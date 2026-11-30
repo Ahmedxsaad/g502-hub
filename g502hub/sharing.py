@@ -6,7 +6,7 @@ from . import __version__, onboard
 
 FORMAT = "g502-hub-profile"
 VERSION = 1
-DEVICE = "046d:c08b"
+DEVICE = "046d:c08b"  # the G502 HERO; G502.device_id for the mouse in use
 SUFFIX = ".g502profile"
 
 
@@ -14,7 +14,7 @@ class ShareError(ValueError):
     pass
 
 
-def export(profile):
+def export(profile, device=DEVICE):
     """A JSON text for one onboard profile."""
     data = profile.encode()
     summary = {
@@ -27,12 +27,12 @@ def export(profile):
         "buttons": [b.describe() for b in profile.buttons[:11]],
         "gshift": [b.describe() for b in profile.gshift[:11]],
     }
-    return json.dumps({"format": FORMAT, "version": VERSION, "device": DEVICE,
+    return json.dumps({"format": FORMAT, "version": VERSION, "device": device,
                        "app": f"G502 Hub {__version__}", "summary": summary,
                        "sector": data.hex()}, indent=2) + "\n"
 
 
-def load(text):
+def load(text, device=DEVICE, sector_size=255):
     """(Profile, notes) from an exported file. Notes explain anything that was changed."""
     try:
         doc = json.loads(text)
@@ -42,13 +42,13 @@ def load(text):
         raise ShareError("not a G502 Hub profile file")
     if doc.get("version", 0) > VERSION:
         raise ShareError("made by a newer version of G502 Hub; update to import it")
-    if doc.get("device") != DEVICE:
-        raise ShareError(f"made for another device ({doc.get('device')}), not the G502 HERO")
+    if doc.get("device") != device:
+        raise ShareError(f"made for another mouse ({doc.get('device')}), not this one ({device})")
     try:
         data = bytes.fromhex(doc["sector"])
     except (KeyError, TypeError, ValueError):
         raise ShareError("the profile data is missing or damaged") from None
-    if len(data) != 255 or not onboard.crc_ok(data):
+    if len(data) != sector_size or not onboard.crc_ok(data):
         raise ShareError("the profile data is damaged (checksum mismatch)")
     profile = onboard.Profile.decode(data)
     notes = []

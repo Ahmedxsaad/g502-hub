@@ -63,9 +63,9 @@ class SlotCard(Card):
         menu.addSeparator()
         menu.addAction(self.tr("Reset to factory profile"), self._reset)
         copy = menu.addMenu(self.tr("Copy this profile to"))
-        for other in range(1, 6):
-            if other != slot:
-                copy.addAction(self.tr("Slot {other}").format(other=other), lambda o=other: self._copy(o))
+        self.copy_actions = {other: copy.addAction(self.tr("Slot {other}").format(other=other),
+                                                   lambda o=other: self._copy(o))
+                             for other in range(1, 6) if other != slot}
         more.setMenu(menu)
         row.addWidget(more)
         row.addStretch()
@@ -88,7 +88,7 @@ class SlotCard(Card):
         if not path.endswith(sharing.SUFFIX):
             path += sharing.SUFFIX
         try:
-            Path(path).write_text(sharing.export(profile))
+            Path(path).write_text(sharing.export(profile, self.page.state.device_id))
         except OSError as e:
             QMessageBox.warning(self, title, self.tr("Couldn't save the file: {error}").format(error=e))
             return
@@ -101,7 +101,8 @@ class SlotCard(Card):
         if not path:
             return
         try:
-            profile, notes = sharing.load(Path(path).read_text())
+            s = self.page.state
+            profile, notes = sharing.load(Path(path).read_text(), s.device_id, s.info.sector_size)
         except (OSError, UnicodeDecodeError, sharing.ShareError) as e:
             QMessageBox.warning(self, title, self.tr("Couldn't import {filename}: {error}").format(filename=Path(path).name, error=e))
             return
@@ -157,9 +158,9 @@ class ProfilesPage(Page):
         title = QLabel(self.tr("Onboard memory"))
         title.setObjectName("Title")
         grid.addWidget(title, 0, 0, 1, 2)
-        grid.addWidget(muted(self.tr("These 5 profiles live on the mouse and work on any computer. "
+        grid.addWidget(muted(self.tr("These profiles live on the mouse and work on any computer. "
                                      "G9 switches between the included ones."), "Faint"), 1, 0, 1, 2)
-        self.cards = [SlotCard(self, n) for n in range(1, 6)]
+        self.cards = [SlotCard(self, n) for n in range(1, 6)]  # the HERO's 5; others have fewer
         for i, card in enumerate(self.cards):
             grid.addWidget(card, 2 + i // 2, i % 2)
         grid.setRowStretch(5, 1)
@@ -194,6 +195,11 @@ class ProfilesPage(Page):
         dev_text = self.tr("{name}\nFirmware {fw}\nProfile format {format}, {sectors} × {size} B onboard memory")
         self.device.setText(dev_text.format(name=s.name, fw=fw, format=s.info.profile_format,
                                             sectors=s.info.sector_count, size=s.info.sector_size))
+        count = len(s.directory.entries)
+        for card in self.cards:
+            card.setVisible(card.slot <= count)
+            for other, action in card.copy_actions.items():
+                action.setVisible(other <= count)
         for card, entry, profile in zip(self.cards, s.directory.entries, s.profiles):
             card.show_profile(profile, entry.enabled, card.slot == s.active_slot)
 

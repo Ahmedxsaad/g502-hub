@@ -168,9 +168,9 @@ class MainWindow(QMainWindow):
         row.setContentsMargins(24, 0, 24, 0)
         titles = QVBoxLayout()
         titles.setSpacing(0)
-        name = QLabel("G502 HERO")
-        name.setFont(theme.font(15, QFont.Weight.Bold))
-        titles.addWidget(name)
+        self.model_label = QLabel("G502 HERO")
+        self.model_label.setFont(theme.font(15, QFont.Weight.Bold))
+        titles.addWidget(self.model_label)
         self.subtitle = QLabel(self.tr("ONBOARD MEMORY"))
         self.subtitle.setObjectName("Heading")
         titles.addWidget(self.subtitle)
@@ -239,6 +239,8 @@ class MainWindow(QMainWindow):
         self._fill_profile_box()
 
     def _connected(self, connected):
+        if connected:
+            self.model_label.setText(self.state.model)
         self.side.setEnabled(connected)
         self.profile_box.setEnabled(connected)
         self._sync_center()

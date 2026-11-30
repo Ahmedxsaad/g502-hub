@@ -346,9 +346,11 @@ class GamesPage(Page):
             self._show_rules()
 
     def slot_names(self):
+        count = len(self.state.profiles) or 5  # the HERO's 5 until a mouse is read
         for n, button in enumerate(self.slot.group.buttons()):
             value = self.slot.values[n]
             if value:
-                profile = self.state.profile(value) if self.state.profiles else None
+                button.setVisible(value <= count)
+                profile = self.state.profile(value) if value <= len(self.state.profiles) else None
                 name_suffix = f" · {profile.name}" if profile and profile.name else ""
                 button.setText(self.tr("Slot {value}").format(value=value) + name_suffix)
