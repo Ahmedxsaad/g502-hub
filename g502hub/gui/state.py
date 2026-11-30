@@ -127,6 +127,11 @@ class MouseState(QObject):
         def job(dev):
             if dev.get_mode() != MODE_ONBOARD:
                 dev.set_mode(MODE_ONBOARD)
+            # A mouse G HUB never set up runs its factory profiles, which can't be written (#12)
+            copied = dev.user_directory() is None
+            if copied:
+                backup.save(backup.dump(dev))
+                dev.init_user_profiles()
             directory = dev.read_directory()
             rom = onboard.Directory.decode(dev.read_sector(ROM))
             return {
@@ -139,6 +144,7 @@ class MouseState(QObject):
                 "pages": {n: dev.read_sector(n) for n in range(1, dev.onboard_info().sector_count)
                           if n not in {e.sector for e in directory.entries}},
                 "active": dev.get_current_profile(), "dpi_index": dev.get_current_dpi_index(),
+                "copied": copied,
             }
 
         if not self.connected:
@@ -165,9 +171,11 @@ class MouseState(QObject):
             setattr(self, key, data[key])
         self.active_slot = self.slot_of(data["active"])
         self._dirty.clear()
+        self._backed_up |= data["copied"]  # the copy was backed up first
         self._set_connected(True)
         self.loaded.emit()
-        self.status.emit("ok", "Ready")
+        self.status.emit("ok", "Copied the factory profiles to the mouse's memory, so they can be edited"
+                         if data["copied"] else "Ready")
 
     def _set_connected(self, connected):
         if connected != self.connected:

@@ -66,8 +66,16 @@ class Session:
             print(f"backup saved to {path}")
             self.backed_up = True
 
+    def ensure_user_profiles(self):
+        """A mouse G HUB never set up runs its factory profiles, which can't be written: copy them first."""
+        if self.dev.user_directory() is None:
+            self.ensure_backup()
+            self.dev.init_user_profiles()
+            print("copied the factory profiles to the mouse's memory so they can be edited")
+
     def edit_profile(self, slot, change):
         dev = self.dev
+        self.ensure_user_profiles()
         sector = slot_sector(dev, slot)
         profile = dev.read_profile(sector)
         change(profile)
@@ -234,6 +242,8 @@ def cmd_led(dev, args):
 
 
 def cmd_enable(dev, args, enabled=True):
+    session = Session(dev)
+    session.ensure_user_profiles()  # otherwise this is the ROM directory, which can't be written back
     directory = dev.read_directory()
     if not 1 <= args.slot <= len(directory.entries):
         raise ValueError(f"slot must be 1-{len(directory.entries)}")
@@ -243,7 +253,7 @@ def cmd_enable(dev, args, enabled=True):
         print("no change")
         return
     current = dev.get_current_profile()
-    Session(dev).ensure_backup()
+    session.ensure_backup()
     dev.write_sector(0, data)
     dev.set_current_profile(current)  # directory writes can shift the current profile
     print(f"slot {args.slot} {'enabled' if enabled else 'disabled'}")

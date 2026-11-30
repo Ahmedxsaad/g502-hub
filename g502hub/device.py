@@ -277,10 +277,34 @@ class G502:
             if sealed:
                 raise IOError(f"mouse rejected the CRC of sector 0x{sector:04X}") from e
 
+    def user_directory(self):
+        """The user profile directory, or None while the mouse still runs its factory profiles."""
+        return onboard.Directory.decode(self.read_sector(0x0000))
+
     def read_directory(self):
         """The user profile directory, or the ROM one if the user one was never written."""
-        user = onboard.Directory.decode(self.read_sector(0x0000))
-        return user or onboard.Directory.decode(self.read_sector(ROM))
+        return self.user_directory() or onboard.Directory.decode(self.read_sector(ROM))
+
+    @_exclusive
+    def init_user_profiles(self):
+        """Copy the factory profiles into the user area, as G HUB does on first use.
+
+        A mouse G HUB never set up has an erased user area and runs its ROM
+        profiles, which can't be written (#12). Each one is copied to user
+        sector 1, 2… (ROM sectors carry no CRC, so the copy gets one), the
+        directory is written last, so a failure leaves the mouse on its factory
+        profiles, and then the mouse moves to the copy of the profile it was on.
+        """
+        info = self.onboard_info()
+        rom = onboard.Directory.decode(self.read_sector(ROM)).entries[:info.profile_count]
+        for n, entry in enumerate(rom, 1):
+            self.write_sector(n, onboard.seal(self.read_sector(entry.sector)))
+        entries = [onboard.DirEntry(n, entry.enabled) for n, entry in enumerate(rom, 1)]
+        self.write_sector(0x0000, onboard.Directory(entries).encode(info.sector_size))
+        current = self.get_current_profile()
+        for n, entry in enumerate(rom, 1):
+            if entry.sector == current:
+                self.set_current_profile(n)
 
     def read_profile(self, sector):
         return onboard.Profile.decode(self.read_sector(sector))

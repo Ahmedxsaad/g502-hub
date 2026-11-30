@@ -10,6 +10,11 @@ HID++ 4.2, profile format 2. Tested 2026-10-25.
   none (`FF FF`).
 - The user directory uses `00` as the reserved byte and `FF FF 00 00` as the
   terminator.
+- Not this unit, from a user's backup (#12, firmware U1 74.00): a new mouse that
+  G HUB never set up has an erased user area (every sector `FF`), getCurrentProfile
+  answers `0x0101`, and it runs its ROM profiles. G502 Hub then copies them to
+  sectors 1-5 with a CRC added, writes the directory last and moves to the copy
+  of the profile it was on.
 - **Neither the factory profiles nor the user profiles have a G-Shift layer**:
   bytes 96-159 are all `FF`. Profile names are all zeros (user) or all `FF` (ROM).
 - Writing a sector with a correct CRC: memoryWriteEnd acks and the read-back
