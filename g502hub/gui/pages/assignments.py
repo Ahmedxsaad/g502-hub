@@ -1,11 +1,13 @@
 """ASSIGNMENTS page: what each button does, on the primary and G-Shift layers."""
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QStackedWidget,
+                               QVBoxLayout, QWidget)
 
 from ... import keys
 from ...onboard import SPECIAL_CODES, Consumer, Disabled, Key, MouseButton, Special, Unassigned
 from .. import labels
+from ..macro_engine import toggleable
 from ..widgets import Card, ChoiceList, KeyCapture, Segmented, heading, muted
 from . import Page
 
@@ -81,10 +83,16 @@ class AssignmentsPage(Page):
         self.default_btn.clicked.connect(self._restore_default)
         row.addWidget(self.default_btn)
         self.disable_btn = QPushButton(self.tr("Disable"))
-        self.disable_btn.clicked.connect(lambda: self._assign(self._off_binding()))
+        self.disable_btn.clicked.connect(lambda: self._assign(self._off_binding(), toggle=False))
         row.addWidget(self.disable_btn)
         row.addStretch()
         current.body.addLayout(row)
+        self.toggle = QCheckBox(self.tr("Toggle: press once to hold it down, again to let go"))
+        self.toggle.toggled.connect(self._toggle_changed)
+        current.body.addWidget(self.toggle)
+        self.toggle_hint = muted("", "Faint")
+        self.toggle_hint.setWordWrap(True)
+        current.body.addWidget(self.toggle_hint)
         self.layout.addWidget(current)
 
         self.categories = Segmented([self.tr("Commands"), self.tr("Keys"), self.tr("Media"), self.tr("Macros")])
@@ -200,10 +208,13 @@ class AssignmentsPage(Page):
         self.slot = key
         self.refresh()
 
-    def _assign(self, binding):
+    def _assign(self, binding, toggle=None):
+        """Put `binding` on the selected button; a key or mouse button toggles while the box is ticked."""
         profile = self.state.profile()
         if profile is None:
             return
+        if toggle is None:
+            toggle = self.toggle.isChecked()
         if self.layer == 0 and self.slot == 0 and not same_action(binding, LEFT_CLICK):
             others = [b for i, b in enumerate(profile.buttons) if i != 0 and same_action(b, LEFT_CLICK)]
             if not others:
@@ -215,9 +226,40 @@ class AssignmentsPage(Page):
                     self.refresh()
                     return
         slot, layer = self.slot, self.layer
-        self.engine.unassign_app(self.state.active_slot, layer, slot)
-        self.state.edit(lambda p: (p.gshift if layer else p.buttons).__setitem__(slot, binding))
+        if toggle and self._can_toggle() and toggleable(binding):
+            self.engine.set_toggle(self.state.active_slot, layer, slot, binding)
+        else:
+            self.engine.unassign_app(self.state.active_slot, layer, slot)
+            self.state.edit(lambda p: (p.gshift if layer else p.buttons).__setitem__(slot, binding))
         self.state.free_macro_pages()  # if this button played a macro stored in the mouse
+
+    def _can_toggle(self):
+        """Left click on G1 stays with the mouse, so clicking always works."""
+        return self.layer or self.slot != 0
+
+    def _toggle_changed(self, on):
+        profile = self.state.profile()
+        if profile is None:
+            return
+        slot = self.state.active_slot
+        held = self.engine.toggle_on(slot, self.layer, self.slot)
+        if on and held is None:
+            self._assign(self._bindings(profile)[self.slot], toggle=True)
+        elif not on and held is not None:
+            self._assign(held, toggle=False)
+        self.refresh()
+
+    def _describe(self, button, binding):
+        """What a button does, as shown on this page."""
+        slot = self.state.active_slot
+        held = self.engine.toggle_on(slot, self.layer, button)
+        if held is not None:
+            return self.tr("{action} (toggle), run by the app").format(action=labels.binding(held, self.keylabels))
+        macro = self.engine.macro_on(slot, self.layer, button, binding)
+        if macro:
+            where = self.tr("saved on the mouse") if macro.target == "mouse" else self.tr("run by the app")
+            return f"Macro “{macro.name}”, {where}"
+        return labels.binding(binding, self.keylabels)
 
     def _assign_macro(self, macro_id):
         def done(error):
@@ -241,29 +283,42 @@ class AssignmentsPage(Page):
 
     def _restore_default(self):
         if self.layer:
-            self._assign(Unassigned())
+            self._assign(Unassigned(), toggle=False)
             return
         slot = self.state.active_slot
         factory = self.state.factory[(slot - 1) % len(self.state.factory)]
-        self._assign(factory.buttons[self.slot])
+        self._assign(factory.buttons[self.slot], toggle=False)
 
     def refresh(self):
         profile = self.state.profile()
         if profile is None:
             return
         bindings = self._bindings(profile)
-        self.view.tooltips = {i: f"{labels.button_name(i)}\n{labels.binding(bindings[i], self.keylabels)}"
+        self.view.tooltips = {i: f"{labels.button_name(i)}\n{self._describe(i, bindings[i])}"
                               for i in range(len(labels.BUTTON_NAMES))}
         self.view.set_selected([self.slot])
         current = bindings[self.slot]
-        macro = self.engine.macro_on(self.state.active_slot, self.layer, self.slot, current)
+        held = self.engine.toggle_on(self.state.active_slot, self.layer, self.slot)
+        macro = None if held else self.engine.macro_on(self.state.active_slot, self.layer, self.slot, current)
         self.button_name.setText(labels.button_name(self.slot))
-        where_text = self.tr("saved on the mouse") if (macro and macro.target == "mouse") else self.tr("run by the app")
-        text = (f"Macro “{macro.name}”, {where_text}"
-                if macro else labels.binding(current, self.keylabels))
         prefix = self.tr("G-Shift layer: ") if self.layer else ""
-        self.current.setText(prefix + text)
+        self.current.setText(prefix + self._describe(self.slot, current))
         self._show_macros(macro)
+        self.toggle.blockSignals(True)
+        self.toggle.setChecked(held is not None)
+        self.toggle.blockSignals(False)
+        self.toggle.setEnabled(held is not None or (self._can_toggle() and toggleable(current)))
+        if not self._can_toggle():
+            self.toggle.setToolTip(self.tr("G1 can't toggle, so you can always click."))
+        elif held is None and not toggleable(current):
+            self.toggle.setToolTip(self.tr("Set this button to a key or a mouse button first."))
+        else:
+            self.toggle.setToolTip("")
+        self.toggle_hint.setText(self.tr("G502 Hub does the toggling, so this button does nothing "
+                                         "while the app isn't running.") if held is not None else "")
+        self.toggle_hint.setVisible(held is not None)
+        if held is not None:
+            current = held
         for lst in self.choice_lists:
             match = next((v for v in lst.values if same_action(v, current)), None)
             lst.set_value(match)

@@ -46,6 +46,8 @@ def test_round_trip_and_load_skips_junk():
     Step("key", {"combo": "ctrl+nope"}), Step("key", {"combo": ""}), Step("text", {"text": ""}),
     Step("delay", {"ms": "5"}), Step("click", {"button": "top"}), Step("scroll", {"amount": True}),
     Step("move", {"dx": 1}), Step("media", {"key": "laser"}), Step("teleport", {}),
+    Step("key", {"combo": "w", "hold_ms": -1}), Step("click", {"button": "left", "hold_ms": "50"}),
+    Step("key", {"combo": "w", "hold_ms": True}),
 ])
 def test_bad_steps_are_rejected(step):
     with pytest.raises(ValueError):
@@ -67,6 +69,22 @@ def test_descriptions():
     assert Step("delay", {"ms": 1500}).describe() == "Wait 1.5 s"
     assert Macro("m", every_step()[:2], target="mouse").describe() == "2 steps · plays once · stored in the mouse"
     assert Macro("m", [], mode="while-held").describe() == "0 steps · repeats while held · run by the app"
+
+
+def test_hold_time_on_keys_and_clicks():
+    key = Step("key", {"combo": "w", "hold_ms": 150}).validate()
+    click = Step("click", {"button": "left", "hold_ms": 1500}).validate()
+    W = keys.KEYS["w"]
+    assert macros.step_events(key, us) == [("key", 0, W, True), ("delay", 150), ("key", 0, W, False)]
+    assert macros.step_events(click, us) == [("button", 1, True), ("delay", 1500), ("button", 1, False)]
+    assert key.describe() == "Press w for 150 ms"
+    assert click.describe() == "Left click for 1.5 s"
+    assert Step("key", {"combo": "w", "hold_ms": 0}).validate().describe() == "Press w"
+    assert Step("delay", {"ms": 50, "hold_ms": 9}).hold_ms == 0  # only keys and clicks hold
+    m = Macro("m", [key, click], target="mouse")
+    assert Macro.from_dict(m.to_dict()) == m
+    assert macros.to_onboard(m, us) == macro.encode([("key-down", 0, W), ("delay", 150), ("key-up", 0, W),
+                                                     ("button-down", 1), ("delay", 1500), ("button-up", 1)])
 
 
 def test_unknown_usages_round_trip():
@@ -258,6 +276,38 @@ def test_toggle_second_press_stops():
     wait_idle(player)
     loops = sum(1 for _, t, *_ in dev.log if t == macroplayer.EV_REL)
     assert loops >= 3
+
+
+def test_latch_holds_until_the_next_press():
+    dev = FakeDevice()
+    player = macroplayer.MacroPlayer(dev)
+    W = keys.HID_TO_EVDEV[keys.KEYS["w"]]
+    hold_w = [("key", 0x02, keys.KEYS["w"], True)]
+    player.press("g7", hold_w, "latch")
+    time.sleep(0.1)
+    player.release("g7")  # letting go of the button keeps the key down
+    assert dev.keys() == [(42, 1), (W, 1)] and "g7" in player.running()
+    player.press("g7", hold_w, "latch")
+    wait_idle(player)
+    assert dev.keys() == [(42, 1), (W, 1), (W, 0), (42, 0)]
+
+
+def test_unlatch_lets_go_of_matching_latches_only():
+    dev = FakeDevice()
+    player = macroplayer.MacroPlayer(dev)
+    player.press((1, 0, 6), [("button", 0x01, True)], "latch")
+    player.press((1, 0, 7), [("button", 0x02, True)], "latch")
+    time.sleep(0.05)
+    assert not player.unlatch(lambda k: k[2] == 8)
+    assert player.unlatch(lambda k: k[2] == 6)
+    deadline = time.monotonic() + 2
+    while (1, 0, 6) in player.running() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert player.running() == {(1, 0, 7)}
+    assert (0x110, 0) in dev.keys() and (0x111, 0) not in dev.keys()
+    player.stop_all()
+    wait_idle(player)
+    assert dev.keys()[-1] == (0x111, 0)
 
 
 def test_empty_loop_does_not_spin():

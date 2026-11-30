@@ -24,6 +24,8 @@ CONSUMER_EVDEV = {
 PACE_S = 0.004       # after each press or release, so apps see every one
 LOOP_FLOOR_S = 0.01  # a repeating macro takes at least this long per round
 SLICE_S = 0.02
+# once, while-held and toggle are macro modes; latch holds its events down until the next press
+MODES = ("once", "while-held", "toggle", "latch")
 
 
 def device_keys():
@@ -64,6 +66,9 @@ class _Run(threading.Thread):
                         break
                     self._play(ev)
                 if self.mode == "once":
+                    break
+                if self.mode == "latch":  # keep holding until the next press
+                    self.cancel.wait()
                     break
                 rest = LOOP_FLOOR_S - (time.monotonic() - started)
                 if rest > 0:
@@ -171,16 +176,24 @@ class MacroPlayer:
             with self._lock:
                 run = self._runs.get(key)
                 if run is not None and run.is_alive():
-                    if mode == "toggle":
+                    if run.mode in ("toggle", "latch"):
                         run.cancel.set()  # a second press stops it
                     return                # once: ignore presses while it plays
                 if self._device() is None:
                     return
-                run = _Run(self, key, list(events), mode if mode in ("once", "while-held", "toggle") else "once")
+                run = _Run(self, key, list(events), mode if mode in MODES else "once")
                 self._runs[key] = run
                 run.start()
         except Exception as e:
             self.error = str(e)
+
+    def unlatch(self, match):
+        """Let go of every latched run whose key matches; True if there was one."""
+        with self._lock:
+            runs = [r for k, r in self._runs.items() if r.mode == "latch" and r.is_alive() and match(k)]
+        for run in runs:
+            run.cancel.set()
+        return bool(runs)
 
     def release(self, key):
         """The button `key` went up."""

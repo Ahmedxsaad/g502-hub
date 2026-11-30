@@ -61,6 +61,10 @@ def parse_media(text):
     return keys.parse_consumer(text)
 
 
+def _duration(ms):
+    return f"{ms / 1000:g} s" if ms >= 1000 else f"{ms} ms"
+
+
 def _int(args, name, lo, hi):
     value = args.get(name)
     if not isinstance(value, int) or isinstance(value, bool) or not lo <= value <= hi:
@@ -79,6 +83,8 @@ class Step:
         if not isinstance(self.args, dict):
             raise ValueError("step arguments must be a dict")
         a = self.args
+        if self.kind in ("key", "click") and "hold_ms" in a:
+            _int(a, "hold_ms", 0, MAX_DELAY_MS)
         if self.kind in ("key", "key-down", "key-up"):
             if not isinstance(a.get("combo"), str):
                 raise ValueError("a key step needs a combo")
@@ -104,20 +110,25 @@ class Step:
             parse_media(a["key"])
         return self
 
+    @property
+    def hold_ms(self):
+        """How long a key or click step holds its key down (0: a plain tap)."""
+        return self.args.get("hold_ms", 0) if self.kind in ("key", "click") else 0
+
     def describe(self, key_name=None):
         a = self.args
+        held = f" for {_duration(self.hold_ms)}" if self.hold_ms else ""
         if self.kind in ("key", "key-down", "key-up"):
             mods, usage = parse_combo(a["combo"])
             label = key_name(mods, usage) if key_name else keys.combo_name(mods, usage)
             verb = {"key": "Press", "key-down": "Hold", "key-up": "Release"}[self.kind]
-            return f"{verb} {label}"
+            return f"{verb} {label}{held}"
         if self.kind == "text":
             return f"Type “{a['text']}”"
         if self.kind == "delay":
-            ms = a["ms"]
-            return f"Wait {ms / 1000:g} s" if ms >= 1000 else f"Wait {ms} ms"
+            return f"Wait {_duration(a['ms'])}"
         if self.kind == "click":
-            return f"{a['button'].capitalize()} click"
+            return f"{a['button'].capitalize()} click{held}"
         if self.kind == "button-down":
             return f"Hold the {a['button']} button"
         if self.kind == "button-up":
@@ -215,10 +226,11 @@ def _type(text, typing):
 def step_events(step, typing):
     """The low-level events of one step."""
     a = step.args
+    hold = [("delay", step.hold_ms)] if step.hold_ms else []
     if step.kind in ("key", "key-down", "key-up"):
         mods, usage = parse_combo(a["combo"])
         if step.kind == "key":
-            return [("key", mods, usage, True), ("key", mods, usage, False)]
+            return [("key", mods, usage, True)] + hold + [("key", mods, usage, False)]
         return [("key", mods, usage, step.kind == "key-down")]
     if step.kind == "text":
         return _type(a["text"], typing)
@@ -227,7 +239,7 @@ def step_events(step, typing):
     if step.kind in ("click", "button-down", "button-up"):
         mask = _button_mask(a["button"])
         if step.kind == "click":
-            return [("button", mask, True), ("button", mask, False)]
+            return [("button", mask, True)] + hold + [("button", mask, False)]
         return [("button", mask, step.kind == "button-down")]
     if step.kind == "scroll":
         return [("wheel", a["amount"])] if a["amount"] else []

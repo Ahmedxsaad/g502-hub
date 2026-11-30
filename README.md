@@ -59,10 +59,13 @@ shows the new DPI when you change it.
 
 **Assignments**: all 11 buttons, on the primary layer and the G-Shift layer:
 mouse buttons, scrolling, DPI and profile controls, any key combination
-(labelled for your keyboard layout), media keys.
+(labelled for your keyboard layout), media keys. A key or mouse button can
+also be a toggle: press once to hold it down, again to let go (the app does
+this one, so it needs G502 Hub running).
 
 **Macros**: record them by typing or build them step by step (keys, text,
-waits, clicks, scrolling, media keys). Saved on the mouse they play on any
+waits, clicks, scrolling, media keys), with how long each key or click is
+held. Saved on the mouse they play on any
 computer; run by the app they can also type text in your layout, repeat while
 you hold the button, or toggle on and off.
 

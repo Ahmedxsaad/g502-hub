@@ -183,6 +183,7 @@ class MacrosPage(Page):
         self.steps = QListWidget()
         self.steps.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.steps.setMinimumHeight(160)
+        self.steps.currentRowChanged.connect(self._show_hold)
         col.addWidget(self.steps)
         row = QHBoxLayout()
         for text, fn in (("↑", lambda: self._move(-1)), ("↓", lambda: self._move(1)), (self.tr("Remove"), self._remove)):
@@ -190,7 +191,18 @@ class MacrosPage(Page):
             b.clicked.connect(fn)
             row.addWidget(b)
         row.addStretch()
+        self.hold_label = QLabel(self.tr("Hold for"))
+        row.addWidget(self.hold_label)
+        self.hold = QSpinBox()
+        self.hold.setRange(0, 60000)
+        self.hold.setSingleStep(10)
+        self.hold.setSuffix(" ms")
+        self.hold.setSpecialValueText(self.tr("a tap"))
+        self.hold.valueChanged.connect(self._hold_changed)
+        row.addWidget(self.hold)
         col.addLayout(row)
+        self.hold_hint = muted(self.tr("Select a key or click step to set how long it's held down."), "Faint")
+        col.addWidget(self.hold_hint)
         self.capacity = muted("", "Faint")
         col.addWidget(self.capacity)
 
@@ -295,6 +307,35 @@ class MacrosPage(Page):
             self.steps.addItem(step.describe(self.keylabels.combo))
         if select is not None and 0 <= select < self.steps.count():
             self.steps.setCurrentRow(select)
+        self._show_hold()
+        self._update()
+
+    def _selected_step(self):
+        i = self.steps.currentRow()
+        if self.editing is not None and 0 <= i < len(self.editing.steps):
+            return self.editing.steps[i]
+        return None
+
+    def _show_hold(self, _row=None):
+        """The hold time box follows the selected step; only key presses and clicks have one."""
+        step = self._selected_step()
+        holds = step is not None and step.kind in ("key", "click")
+        self.hold.blockSignals(True)
+        self.hold.setValue(step.hold_ms if holds else 0)
+        self.hold.blockSignals(False)
+        self.hold.setEnabled(holds)
+        self.hold_label.setEnabled(holds)
+        self.hold_hint.setVisible(not holds)
+
+    def _hold_changed(self, ms):
+        step = self._selected_step()
+        if step is None or step.kind not in ("key", "click"):
+            return
+        if ms:
+            step.args["hold_ms"] = ms
+        else:
+            step.args.pop("hold_ms", None)
+        self.steps.currentItem().setText(step.describe(self.keylabels.combo))
         self._update()
 
     def _add(self, step):

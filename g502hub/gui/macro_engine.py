@@ -4,6 +4,9 @@ A macro stored in the mouse is a binding the firmware plays by itself. A
 macro run by the app leaves its button disabled in the mouse; Mouse Button
 Spy reports the press and the app plays the macro through a virtual input
 device, so it can do anything the keyboard and mouse can.
+
+A toggled key or mouse button works the same way: its button is disabled in
+the mouse, and the app holds the key down on one press and lets go on the next.
 """
 
 from PySide6.QtCore import QObject, Qt, Signal, Slot
@@ -18,6 +21,19 @@ def _key(slot, layer, button):
     return f"{slot}:{layer}:{button}"
 
 
+def toggleable(binding):
+    """Keys and mouse buttons can be held down by a toggle; other actions can't."""
+    return (isinstance(binding, onboard.Key) and bool(binding.modifiers or binding.usage)) or \
+        (isinstance(binding, onboard.MouseButton) and bool(binding.mask & 0x1F))
+
+
+def toggle_events(binding):
+    """The press a toggle holds down (the player lets go of it when the toggle ends)."""
+    if isinstance(binding, onboard.Key):
+        return [("key", binding.modifiers, binding.usage, True)]
+    return [("button", binding.mask & 0x1F, True)]
+
+
 class MacroEngine(QObject):
     changed = Signal()
     _buttons_changed = Signal()
@@ -29,6 +45,14 @@ class MacroEngine(QObject):
         saved = settings.load()
         self.macros = macros.load(saved.get("macros"))
         self.app_buttons = dict(saved.get("app_macros", {}))  # "slot:layer:button" -> macro id
+        self.toggles = {}  # "slot:layer:button" -> the Key or MouseButton it holds down
+        for key, raw in dict(saved.get("app_toggles", {})).items():
+            try:
+                binding = onboard.Binding.decode(bytes.fromhex(raw))
+            except (TypeError, ValueError, IndexError):
+                continue
+            if toggleable(binding):
+                self.toggles[key] = binding
         self.spy = self.player = None
         self.error = None
         self._mask = 0
@@ -64,7 +88,8 @@ class MacroEngine(QObject):
         self.sync()
 
     def _persist(self):
-        settings.update(macros=[m.to_dict() for m in self.macros], app_macros=self.app_buttons)
+        settings.update(macros=[m.to_dict() for m in self.macros], app_macros=self.app_buttons,
+                        app_toggles={k: b.encode().hex() for k, b in self.toggles.items()})
         self.changed.emit()
 
     # ------------------------------------------------------------ where they're used
@@ -132,10 +157,29 @@ class MacroEngine(QObject):
         self.state.store_macro(macro_id, data, stored)
 
     def unassign_app(self, slot, layer, button):
-        """Forget an app macro on a button (it's getting another assignment)."""
-        if self.app_buttons.pop(_key(slot, layer, button), None):
+        """Forget an app macro or toggle on a button (it's getting another assignment)."""
+        key = _key(slot, layer, button)
+        had_macro = self.app_buttons.pop(key, None)
+        had_toggle = self.toggles.pop(key, None)
+        if had_macro or had_toggle:
+            if had_toggle and self.player is not None:
+                self.player.unlatch(lambda k: k == (slot, layer, button))
             self._persist()
             self.sync()
+
+    def toggle_on(self, slot, layer, button):
+        """The key or mouse button a button toggles, if it's set to toggle."""
+        return self.toggles.get(_key(slot, layer, button))
+
+    def set_toggle(self, slot, layer, button, binding):
+        """Make a button hold `binding` (a Key or MouseButton) down until it's pressed again."""
+        if not toggleable(binding):
+            raise ValueError(f"can't toggle {binding.describe()}")
+        self.unassign_app(slot, layer, button)
+        self.toggles[_key(slot, layer, button)] = binding
+        self._persist()
+        self._set_binding(slot, layer, button, onboard.Disabled())
+        self.sync()
 
     def write_to_mouse(self, macro, done=None):
         try:
@@ -158,7 +202,7 @@ class MacroEngine(QObject):
 
     def sync(self, restart=False):
         """Run the button spy and the player only while some button uses an app macro."""
-        want = bool(self.app_buttons) and self.state.connected
+        want = bool(self.app_buttons or self.toggles) and self.state.connected
         if restart or not want:
             self._stop()
         if want and self.spy is None and not self._starting:
@@ -224,6 +268,14 @@ class MacroEngine(QObject):
                 if not new & bit:  # released: stop whatever this button started, on either layer
                     self.player.release(key)
                     self.player.release((slot, 1 - layer, button))
+                    continue
+                # A toggled key is let go by the next press of its button, even after a
+                # profile or G-Shift change, so nothing stays stuck down.
+                if self.player.unlatch(lambda k: k[2] == button):
+                    continue
+                held = self.toggles.get(_key(*key))
+                if held is not None:
+                    self.player.press(key, toggle_events(held), "latch")
                     continue
                 mid = self.app_buttons.get(_key(*key))
                 macro = self.get(mid) if mid else None

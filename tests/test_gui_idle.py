@@ -16,7 +16,8 @@ from g502hub import macros
 from g502hub.effects import macroplayer, spy
 from g502hub.gui import macro_engine
 from g502hub.gui import mouse_view
-from g502hub.onboard import LedEffect
+from g502hub import keys
+from g502hub.onboard import Consumer, Disabled, Key, LedEffect, MouseButton
 
 
 @pytest.fixture(scope="module")
@@ -49,6 +50,9 @@ def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
 
         def release(self, *args):
             calls.append(("release", args, QThread.currentThread()))
+
+        def unlatch(self, match):
+            return False
 
         def stop_all(self):
             pass
@@ -91,6 +95,74 @@ def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
         engine.shutdown()
         os.close(r)
         os.close(w)
+
+
+def test_toggles_latch_on_press_and_persist(app, monkeypatch):
+    saved = {"app_toggles": {"1:0:3": "zz", "1:0:4": "90050000", "1:0:5": "80020000"}}  # all junk
+    monkeypatch.setattr(macro_engine.settings, "load", lambda: dict(saved))
+    monkeypatch.setattr(macro_engine.settings, "update", lambda **values: saved.update(values))
+    W = keys.KEYS["w"]
+    calls, edits = [], []
+
+    class State(QObject):
+        connectedChanged = Signal(bool)
+        active_slot = 1
+        connected = False
+        profile = lambda self: None
+
+        def edit(self, fn, slot=None):
+            p = SimpleNamespace(buttons=[None] * 11, gshift=[None] * 11)
+            fn(p)
+            edits.append((slot, p.buttons, p.gshift))
+
+    class Player:
+        def __init__(self):
+            self.latched = set()
+
+        def press(self, key, events, mode):
+            calls.append(("press", key, events, mode))
+            if mode == "latch":
+                self.latched.add(key)
+
+        def release(self, key):
+            pass
+
+        def stop_all(self):
+            pass
+
+        def unlatch(self, match):
+            hit = {k for k in self.latched if match(k)}
+            self.latched -= hit
+            calls.extend(("unlatch", k) for k in sorted(hit))
+            return bool(hit)
+
+    engine = macro_engine.MacroEngine(State(), SimpleNamespace(typing=None))
+    assert engine.toggles == {}
+    assert macro_engine.toggleable(Key(0x02, 0)) and macro_engine.toggleable(MouseButton(0x01))
+    assert not macro_engine.toggleable(Consumer(0x00E9)) and not macro_engine.toggleable(Key(0, 0))
+    with pytest.raises(ValueError):
+        engine.set_toggle(1, 0, 6, Consumer(0x00E9))
+
+    engine.set_toggle(1, 0, 6, Key(0, W))
+    assert engine.toggle_on(1, 0, 6) == Key(0, W) and engine.toggle_on(1, 1, 6) is None
+    assert saved["app_toggles"] == {"1:0:6": Key(0, W).encode().hex()}
+    assert edits[-1][0] == 1 and isinstance(edits[-1][1][6], Disabled)  # the mouse leaves it to the app
+    assert macro_engine.MacroEngine(State(), SimpleNamespace(typing=None)).toggles == {"1:0:6": Key(0, W)}
+
+    # Press: hold W. Release: nothing. Press again (here on the G-Shift layer): let go, start nothing.
+    engine.player = Player()
+    gshift = [False, False, True]
+    monkeypatch.setattr(engine, "_gshift_held", lambda mask: gshift.pop(0) if gshift else False)
+    engine.spy = SimpleNamespace(changes=lambda: [(0, 1 << 6), (1 << 6, 0), (0, 1 << 6), (1 << 6, 0), (0, 1 << 6)],
+                                 stop=lambda: None)
+    engine._tick()
+    assert calls == [("press", (1, 0, 6), [("key", 0, W, True)], "latch"), ("unlatch", (1, 0, 6)),
+                     ("press", (1, 0, 6), [("key", 0, W, True)], "latch")]
+
+    engine.unassign_app(1, 0, 6)
+    assert calls[-1] == ("unlatch", (1, 0, 6))
+    assert engine.toggles == {} and saved["app_toggles"] == {}
+    assert engine.spy is None  # nothing left for the app to watch
 
 
 def test_spy_notifies_only_on_changes():
