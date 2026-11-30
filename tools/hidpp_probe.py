@@ -52,19 +52,31 @@ class HidppError(Exception):
     pass
 
 
+def hidpp_nodes(vid):
+    """Every hidraw node of this vendor that carries HID++ reports: (path, product id, name).
+
+    On recent kernels a mouse paired to a receiver also gets a node of its own (hid-logitech-dj),
+    with the mouse's product id, and its replies can arrive there instead of on the receiver's.
+    """
+    found = []
+    for node in sorted(glob.glob("/sys/class/hidraw/hidraw*"), key=lambda n: int(n.rsplit("hidraw", 1)[1])):
+        try:
+            with open(f"{node}/device/uevent") as f:
+                fields = dict(line.split("=", 1) for line in f.read().splitlines() if "=" in line)
+            with open(f"{node}/device/report_descriptor", "rb") as f:
+                desc = f.read()
+        except OSError:
+            continue
+        _, vendor, product = (fields.get("HID_ID") or "0:0:0").split(":")
+        # Vendor usage page 0xFF00 with report id 0x11 = HID++ long reports
+        if int(vendor, 16) == vid and b"\x06\x00\xff" in desc and b"\x85\x11" in desc:
+            found.append(("/dev/" + os.path.basename(node), int(product, 16), fields.get("HID_NAME", "?")))
+    return found
+
+
 def find_hidpp_hidraw(vid, pid):
     """Return the hidraw node of the interface that carries HID++ reports."""
-    want = f"{vid:08X}:{pid:08X}"
-    for node in sorted(glob.glob("/sys/class/hidraw/hidraw*")):
-        with open(f"{node}/device/uevent") as f:
-            if want not in f.read().upper():
-                continue
-        with open(f"{node}/device/report_descriptor", "rb") as f:
-            desc = f.read()
-        # Vendor usage page 0xFF00 with report id 0x11 = HID++ long reports
-        if b"\x06\x00\xff" in desc and b"\x85\x11" in desc:
-            return "/dev/" + os.path.basename(node)
-    return None
+    return next((path for path, product, _ in hidpp_nodes(vid) if product == pid), None)
 
 
 class Device:
@@ -118,20 +130,25 @@ def read_firmware(dev, idx):
     return entities
 
 
-def find_device(dev, indexes):
+def find_device(dev, indexes, answers):
     """Point dev at the first index that answers as HID++ 2.0 and return its protocol version.
 
     A device on its own cable is 0xFF. Behind a receiver, 0xFF is the receiver itself (HID++ 1.0)
-    and the paired devices are 1 to 6.
+    and the paired devices are 1 to 6. What each index answered goes into answers.
     """
     for index in indexes:
         dev.index = index
         try:
             proto = dev.request(0, 1, [0, 0, 0x5A])
-        except (HidppError, TimeoutError):
+        except HidppError as e:
+            answers.append((index, str(e)))
+            continue
+        except TimeoutError:
+            answers.append((index, "no answer"))
             continue
         if proto[0] >= 2:
             return proto
+        answers.append((index, f"HID++ {proto[0]}.{proto[1]}"))
     return None
 
 
@@ -173,7 +190,13 @@ def main():
     ap.add_argument("--onboard", action="store_true",
                     help="also dump the profile directory and the active profile (reads only)")
     ap.add_argument("--json", help="also write the result to this JSON file")
+    ap.add_argument("--list", action="store_true", help="list the HID++ devices of this vendor and stop")
     args = ap.parse_args()
+
+    if args.list:
+        for path, product, name in hidpp_nodes(args.vid):
+            print(f"{path:<14} {args.vid:04x}:{product:04x}  {name}")
+        return
 
     path = args.hidraw or find_hidpp_hidraw(args.vid, args.pid)
     if not path:
@@ -183,9 +206,14 @@ def main():
     except PermissionError:
         sys.exit(f"Permission denied on {path}: install udev/70-g502-hub.rules first.")
 
-    proto = find_device(dev, [args.index] if args.index is not None else [0xFF, 1, 2, 3, 4, 5, 6])
+    answers = []
+    proto = find_device(dev, [args.index] if args.index is not None else [0xFF, 1, 2, 3, 4, 5, 6], answers)
     if proto is None:
-        sys.exit(f"{path}: no HID++ 2.0 device answered. Behind a receiver, is the mouse switched on?")
+        print(f"{path}: no HID++ 2.0 device answered.")
+        for index, answer in answers:
+            print(f"  index 0x{index:02X}: {answer}")
+        sys.exit("Behind a receiver, move the mouse so it's awake. The mouse may also have a device of its own:\n"
+                 "see --list, then try --hidraw with it.")
     behind = "" if dev.index == 0xFF else f", device {dev.index} behind a receiver"
     print(f"{path}: HID++ {proto[0]}.{proto[1]}{behind}")
 
