@@ -129,9 +129,11 @@ protocol G HUB uses.
 
 **Does it support other G502 models?** The wired G502 HERO (USB
 `046d:c08b`) and the G502 Proteus Spectrum (`046d:c332`). The G502 X
-LIGHTSPEED is being worked on. For another model, open an issue with your
-"Copy for a bug report" info from the About page; it needs someone with the
-mouse to help test.
+LIGHTSPEED is being worked on. For another model, run
+`sudo python3 tools/hidpp_probe.py --report` from a clone of this repository
+and open an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml)
+with the file it saves. It only reads from the mouse. Adding a model needs
+someone with it to help test.
 
 **Wayland?** Yes, that's what it's built on. Screen capture goes through the
 desktop's screen-sharing portal (KDE asks once which screen to share), the

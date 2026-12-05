@@ -1,0 +1,26 @@
+name: Another mouse
+description: Help add support for a Logitech mouse G502 Hub doesn't know yet
+labels: [enhancement]
+body:
+  - type: input
+    id: mouse
+    attributes:
+      label: Which mouse?
+      placeholder: G502 LIGHTSPEED, wireless
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Probe report
+      description: |
+        Plug in the mouse (or its receiver, with the mouse turned on), then run this in a terminal. It only reads from the mouse:
+
+        ```
+        git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub
+        sudo python3 tools/hidpp_probe.py --report
+        ```
+
+        It saves `g502-hub-report.md` in that folder. Paste what's in it here.
+    validations:
+      required: true
