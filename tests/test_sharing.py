@@ -37,7 +37,7 @@ def test_macros_are_disabled_with_a_note():
 
 @pytest.mark.parametrize("change, message", [
     (lambda d: d.update(format="other"), "not a G502 Hub"),
-    (lambda d: d.update(device="046d:c332"), "another device"),
+    (lambda d: d.update(device="046d:c332"), "another mouse"),
     (lambda d: d.update(version=99), "newer version"),
     (lambda d: d.update(sector=d["sector"][:-4] + "0000"), "damaged"),
     (lambda d: d.update(sector="zz"), "damaged"),

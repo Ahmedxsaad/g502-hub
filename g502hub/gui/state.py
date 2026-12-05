@@ -88,6 +88,7 @@ class MouseState(QObject):
         self.connected = False
         self.no_permission = False
         self.name = ""
+        self.model, self.device_id = "G502 HERO", "046d:c08b"  # until a mouse is read
         self.firmware = []
         self.info = None
         self.zones = []
@@ -135,7 +136,8 @@ class MouseState(QObject):
             directory = dev.read_directory()
             rom = onboard.Directory.decode(dev.read_sector(ROM))
             return {
-                "name": dev.name(), "firmware": dev.firmware(), "info": dev.onboard_info(),
+                "name": dev.name(), "model": dev.model, "device_id": dev.device_id,
+                "firmware": dev.firmware(), "info": dev.onboard_info(),
                 "zones": dev.led_zones(), "dpi_range": dev.dpi_range(),
                 "intervals": dev.report_intervals(), "directory": directory,
                 "profiles": [dev.read_profile(e.sector) for e in directory.entries],
@@ -166,7 +168,7 @@ class MouseState(QObject):
                 self.status.emit("info", str(error) if isinstance(error, DeviceNotFound)
                                  else "Mouse disconnected")
             return
-        for key in ("name", "firmware", "info", "zones", "dpi_range", "intervals",
+        for key in ("name", "model", "device_id", "firmware", "info", "zones", "dpi_range", "intervals",
                     "directory", "profiles", "factory", "dpi_index", "pages"):
             setattr(self, key, data[key])
         self.active_slot = self.slot_of(data["active"])
@@ -272,6 +274,8 @@ class MouseState(QObject):
         self.bridge.call(job, done)
 
     def activate(self, slot):
+        if not 1 <= slot <= len(self.directory.entries):
+            return  # a rule made for a mouse with more slots
         self.flush()
         if not self.directory.entries[slot - 1].enabled:
             self.set_slot_enabled(slot, True)  # the mouse won't switch to a disabled slot

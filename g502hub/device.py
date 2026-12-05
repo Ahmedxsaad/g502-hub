@@ -13,7 +13,10 @@ from dataclasses import dataclass
 from . import onboard
 from .hidpp import ERR_BUSY, ERR_HARDWARE, Hidpp, HidppError, find_hidraw
 
-VID, PID = 0x046D, 0xC08B
+VID = 0x046D
+# The mice this works with, by USB product id. The Proteus Spectrum keeps its profiles like
+# the HERO (format 2), but in 3 slots of 256-byte sectors (#7).
+MODELS = {0xC08B: "G502 HERO", 0xC332: "G502 Proteus Spectrum"}
 
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060
@@ -83,11 +86,20 @@ class LedZone:
         return {1: "primary", 2: "logo"}.get(self.location, f"location-{self.location}")
 
 
+def find_mouse():
+    """(hidraw path, product id) of the first supported mouse plugged in."""
+    for product_id in MODELS:
+        path = find_hidraw(VID, product_id)
+        if path:
+            return path, product_id
+    raise DeviceNotFound("No G502 HERO or Proteus Spectrum found (is it plugged in?)")
+
+
 class G502:
-    def __init__(self, path=None):
-        path = path or find_hidraw(VID, PID)
-        if not path:
-            raise DeviceNotFound("G502 HERO not found (is it plugged in?)")
+    def __init__(self, path=None, product_id=0xC08B):
+        if path is None:
+            path, product_id = find_mouse()
+        self.product_id = product_id
         try:
             self.hidpp = Hidpp(path)
         except PermissionError:
@@ -97,6 +109,15 @@ class G502:
         self._zones = None
         self._lock_fd = None
         self._lock_depth = 0
+
+    @property
+    def model(self):
+        return MODELS.get(self.product_id, "G502")
+
+    @property
+    def device_id(self):
+        """vendor:product, as profile files record it."""
+        return f"{VID:04x}:{self.product_id:04x}"
 
     def close(self):
         self.hidpp.close()
