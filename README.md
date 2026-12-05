@@ -127,9 +127,11 @@ protocol G HUB uses.
 
 ## FAQ
 
-**Does it support other G502 models?** Only the wired G502 HERO (USB
-`046d:c08b`) so far. Other models need someone with one to help test; open
-an issue with your "Copy for a bug report" info from the About page.
+**Does it support other G502 models?** The wired G502 HERO (USB
+`046d:c08b`) and the G502 Proteus Spectrum (`046d:c332`). The G502 X
+LIGHTSPEED is being worked on. For another model, open an issue with your
+"Copy for a bug report" info from the About page; it needs someone with the
+mouse to help test.
 
 **Wayland?** Yes, that's what it's built on. Screen capture goes through the
 desktop's screen-sharing portal (KDE asks once which screen to share), the
