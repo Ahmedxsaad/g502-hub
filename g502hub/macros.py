@@ -16,14 +16,15 @@ from .onboard import MOUSE_BUTTON_NAMES
 
 KINDS = ("key", "key-down", "key-up", "text", "delay", "click", "button-down", "button-up",
          "scroll", "hscroll", "move", "media")
-MODES = ("once", "while-held", "toggle")
+MODES = ("once", "while-held", "toggle", "sequence")
 TARGETS = ("app", "mouse")
 BUTTONS = ("left", "right", "middle", "back", "forward")
 ONBOARD_CAPACITY = 253   # bytes in one flash sector before its 2-byte CRC
 MAX_DELAY_MS = 600_000
 WHITESPACE = {" ": (0, keys.KEYS["space"]), "\n": (0, keys.KEYS["enter"]), "\t": (0, keys.KEYS["tab"])}
 
-_MODE_TEXT = {"once": "plays once", "while-held": "repeats while held", "toggle": "toggles on and off"}
+_MODE_TEXT = {"once": "plays once", "while-held": "repeats while held", "toggle": "toggles on and off",
+              "sequence": "plays on press, while held and on release"}
 _TARGET_TEXT = {"app": "run by the app", "mouse": "stored in the mouse"}
 
 
@@ -147,12 +148,16 @@ class Step:
 
 @dataclass
 class Macro:
+    """steps play on press. A "sequence" macro also has hold_steps, repeated while the button is
+    held, and release_steps, played when it's let go; other modes keep but ignore them."""
     name: str
     steps: list = field(default_factory=list)
     mode: str = "once"
     target: str = "app"
     gap_ms: int = 0
     id: str = field(default_factory=new_id)
+    hold_steps: list = field(default_factory=list)
+    release_steps: list = field(default_factory=list)
 
     def validate(self):
         if not isinstance(self.name, str) or not self.name.strip():
@@ -167,30 +172,54 @@ class Macro:
             raise ValueError("the gap between steps must be 0 to 10000 ms")
         if not isinstance(self.id, str) or not self.id:
             raise ValueError("a macro needs an id")
-        for step in self.steps:
+        for step in self.steps + self.hold_steps + self.release_steps:
             step.validate()
         return self
 
+    def parts(self):
+        """(on press, while held, on release) steps; only a sequence has the last two."""
+        if self.mode == "sequence":
+            return self.steps, self.hold_steps, self.release_steps
+        return self.steps, [], []
+
     def to_dict(self):
-        return {"id": self.id, "name": self.name, "mode": self.mode, "target": self.target,
-                "gap_ms": self.gap_ms, "steps": [{"kind": s.kind, "args": dict(s.args)} for s in self.steps]}
+        out = {"id": self.id, "name": self.name, "mode": self.mode, "target": self.target,
+               "gap_ms": self.gap_ms, "steps": _steps_dict(self.steps)}
+        for name in ("hold_steps", "release_steps"):
+            if getattr(self, name):
+                out[name] = _steps_dict(getattr(self, name))
+        return out
 
     @staticmethod
     def from_dict(d):
-        if not isinstance(d, dict) or not isinstance(d.get("steps", []), list):
+        if not isinstance(d, dict):
             raise ValueError("not a macro")
-        steps = []
-        for s in d.get("steps", []):
-            if not isinstance(s, dict):
-                raise ValueError("not a macro step")
-            steps.append(Step(s.get("kind"), dict(s.get("args") or {})))
-        m = Macro(name=d.get("name"), steps=steps, mode=d.get("mode", "once"),
-                  target=d.get("target", "app"), gap_ms=d.get("gap_ms", 0), id=d.get("id") or new_id())
+        m = Macro(name=d.get("name"), steps=_steps_from(d.get("steps", [])), mode=d.get("mode", "once"),
+                  target=d.get("target", "app"), gap_ms=d.get("gap_ms", 0), id=d.get("id") or new_id(),
+                  hold_steps=_steps_from(d.get("hold_steps", [])),
+                  release_steps=_steps_from(d.get("release_steps", [])))
         return m.validate()
 
     def describe(self):
-        n = len(self.steps)
-        return f"{n} step{'s' if n != 1 else ''} · {_MODE_TEXT[self.mode]} · {_TARGET_TEXT[self.target]}"
+        counts = [len(p) for p in self.parts()] if self.mode == "sequence" else [len(self.steps)]
+        n = sum(counts)
+        count = " + ".join(map(str, counts)) if len(counts) > 1 else str(n)
+        return f"{count} step{'s' if n != 1 else ''} · {_MODE_TEXT[self.mode]} · {_TARGET_TEXT[self.target]}"
+
+
+def _steps_dict(steps):
+    return [{"kind": s.kind, "args": dict(s.args)} for s in steps]
+
+
+def _steps_from(items):
+    if not isinstance(items, list):
+        raise ValueError("not a macro")
+    steps = []
+    for s in items:
+        if not isinstance(s, dict):
+            raise ValueError("not a macro step")
+        steps.append(Step(s.get("kind"), dict(s.get("args") or {})))
+    return steps
 
 
 def load(items):
@@ -251,18 +280,26 @@ def step_events(step, typing):
     return [("consumer", usage, True), ("consumer", usage, False)]
 
 
-def expand(macro_, typing):
-    """Low-level events, in order:
+def expand(macro_, typing, steps=None):
+    """Low-level events of the macro's steps (or of `steps`), in order:
 
     ("key", mods, usage, down) ("button", mask, down) ("wheel", n) ("hwheel", n)
     ("move", dx, dy) ("consumer", usage, down) ("delay", ms)
     """
     out = []
-    for n, step in enumerate(macro_.steps):
+    for n, step in enumerate(macro_.steps if steps is None else steps):
         if n and macro_.gap_ms:
             out.append(("delay", macro_.gap_ms))
         out += step_events(step, typing)
     return out
+
+
+def play_events(macro_, typing):
+    """What the app's macro player plays: expand() for most modes, and for a sequence the
+    (on press, while held, on release) events."""
+    if macro_.mode == "sequence":
+        return tuple(expand(macro_, typing, part) for part in macro_.parts())
+    return expand(macro_, typing)
 
 
 # ------------------------------------------------------------ in the mouse

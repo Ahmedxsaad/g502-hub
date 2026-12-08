@@ -281,7 +281,7 @@ class MacroEngine(QObject):
                 macro = self.get(mid) if mid else None
                 if macro is not None:
                     try:
-                        events = macros.expand(macro, self.keylabels.typing)
+                        events = macros.play_events(macro, self.keylabels.typing)
                     except macros.MacroError as e:
                         self.state.status.emit("error", f"“{macro.name}”: {e}")
                         continue

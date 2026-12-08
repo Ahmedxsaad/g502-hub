@@ -67,7 +67,8 @@ this one, so it needs G502 Hub running).
 waits, clicks, scrolling, media keys), with how long each key or click is
 held. Saved on the mouse they play on any
 computer; run by the app they can also type text in your layout, repeat while
-you hold the button, or toggle on and off.
+you hold the button, toggle on and off, or play different steps on press,
+while held and on release.
 
 **Profiles**: the 5 onboard slots: rename, activate, include in the G9 cycle,
 reset to factory, copy, **export to a file and import** (share your setup),

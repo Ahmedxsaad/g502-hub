@@ -71,6 +71,29 @@ def test_descriptions():
     assert Macro("m", [], mode="while-held").describe() == "0 steps · repeats while held · run by the app"
 
 
+def test_sequence_parts_round_trip_and_describe():
+    m = Macro("Swap and fire", [Step("key", {"combo": "2"}), Step("button-down", {"button": "left"})],
+              mode="sequence", hold_steps=[Step("delay", {"ms": 50})],
+              release_steps=[Step("button-up", {"button": "left"}), Step("key", {"combo": "1"})])
+    assert Macro.from_dict(m.to_dict()) == m
+    assert m.describe() == "2 + 1 + 2 steps · plays on press, while held and on release · run by the app"
+    assert macros.play_events(m, None) == (
+        [("key", 0, keys.KEYS["2"], True), ("key", 0, keys.KEYS["2"], False), ("button", 0x01, True)],
+        [("delay", 50)],
+        [("button", 0x01, False), ("key", 0, keys.KEYS["1"], True), ("key", 0, keys.KEYS["1"], False)])
+    # Other modes keep the extra parts (switching back restores them) but don't play them
+    m.mode = "once"
+    assert Macro.from_dict(m.to_dict()).release_steps == m.release_steps
+    assert m.parts()[1:] == ([], []) and macros.play_events(m, None) == macros.expand(m, None)
+    assert m.describe() == "2 steps · plays once · run by the app"
+    with pytest.raises(ValueError):
+        Macro("m", [], mode="sequence", target="mouse").validate()
+    with pytest.raises(ValueError):
+        Macro("m", [], mode="sequence", release_steps=[Step("laser")]).validate()
+    with pytest.raises(ValueError):
+        Macro.from_dict({"name": "m", "mode": "sequence", "hold_steps": "junk"})
+
+
 def test_hold_time_on_keys_and_clicks():
     key = Step("key", {"combo": "w", "hold_ms": 150}).validate()
     click = Step("click", {"button": "left", "hold_ms": 1500}).validate()
@@ -290,6 +313,73 @@ def test_latch_holds_until_the_next_press():
     player.press("g7", hold_w, "latch")
     wait_idle(player)
     assert dev.keys() == [(42, 1), (W, 1), (W, 0), (42, 0)]
+
+
+def seq(press, hold, release):
+    return ([("key", 0, keys.KEYS[k], d) for k, d in press], hold,
+            [("key", 0, keys.KEYS[k], d) for k, d in release])
+
+
+def test_sequence_plays_press_hold_and_release_parts():
+    dev = FakeDevice()
+    player = macroplayer.MacroPlayer(dev)
+    K = {k: keys.HID_TO_EVDEV[keys.KEYS[k]] for k in "12"}
+    events = ([("key", 0, keys.KEYS["2"], True), ("key", 0, keys.KEYS["2"], False), ("button", 0x01, True)],
+              [("wheel", 1), ("delay", 20)],
+              [("button", 0x01, False), ("key", 0, keys.KEYS["1"], True), ("key", 0, keys.KEYS["1"], False)])
+    player.press("g5", events, "sequence")
+    time.sleep(0.15)
+    player.press("g5", events, "sequence")  # pressed again while held: ignored
+    assert dev.keys() == [(K["2"], 1), (K["2"], 0), (0x110, 1)]
+    wheel = [v for _, t, c, v in dev.log if t == macroplayer.EV_REL]
+    assert len(wheel) >= 3  # the hold part repeats
+    player.release("g5")
+    wait_idle(player)
+    assert dev.keys() == [(K["2"], 1), (K["2"], 0), (0x110, 1), (0x110, 0), (K["1"], 1), (K["1"], 0)]
+    last_wheel = max(t for t, kind, _, _ in dev.log if kind == macroplayer.EV_REL)
+    assert last_wheel < next(t for t, _, code, v in dev.log if code == 0x110 and v == 0)  # hold stopped first
+
+
+def test_sequence_release_during_press_part_still_plays_it_all():
+    dev = FakeDevice()
+    player = macroplayer.MacroPlayer(dev)
+    A, B = (keys.HID_TO_EVDEV[keys.KEYS[k]] for k in "ab")
+    events = ([("key", 0, keys.KEYS["a"], True), ("delay", 100), ("key", 0, keys.KEYS["a"], False)],
+              [("key", 0, keys.KEYS["x"], True), ("key", 0, keys.KEYS["x"], False)],
+              [("key", 0, keys.KEYS["b"], True), ("key", 0, keys.KEYS["b"], False)])
+    start = time.monotonic()
+    player.press(1, events, "sequence")
+    player.release(1)  # a quick tap: no hold part, but the whole press part, then the release part
+    wait_idle(player)
+    assert dev.keys() == [(A, 1), (A, 0), (B, 1), (B, 0)]
+    assert time.monotonic() - start >= 0.1
+
+
+def test_sequence_letting_go_mid_hold_undoes_that_round():
+    dev = FakeDevice()
+    player = macroplayer.MacroPlayer(dev)
+    X = keys.HID_TO_EVDEV[keys.KEYS["x"]]
+    events = ([], [("key", 0, keys.KEYS["x"], True), ("delay", 5000), ("key", 0, keys.KEYS["x"], False),
+                   ("delay", 5000)], [])
+    player.press(1, events, "sequence")
+    time.sleep(0.1)
+    start = time.monotonic()
+    player.release(1)  # cuts the 5 s wait short and lets go of x
+    wait_idle(player)
+    assert time.monotonic() - start < 1
+    assert dev.keys() == [(X, 1), (X, 0)]
+
+
+def test_sequence_stop_all_skips_the_release_part():
+    dev = FakeDevice()
+    player = macroplayer.MacroPlayer(dev)
+    A = keys.HID_TO_EVDEV[keys.KEYS["a"]]
+    events = ([("key", 0, keys.KEYS["a"], True)], [("delay", 5000)], [("key", 0, keys.KEYS["b"], True)])
+    player.press(1, events, "sequence")
+    time.sleep(0.05)
+    player.stop_all()
+    wait_idle(player)
+    assert dev.keys() == [(A, 1), (A, 0)]  # held keys let go, no b
 
 
 def test_unlatch_lets_go_of_matching_latches_only():

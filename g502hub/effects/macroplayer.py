@@ -24,8 +24,9 @@ CONSUMER_EVDEV = {
 PACE_S = 0.004       # after each press or release, so apps see every one
 LOOP_FLOOR_S = 0.01  # a repeating macro takes at least this long per round
 SLICE_S = 0.02
-# once, while-held and toggle are macro modes; latch holds its events down until the next press
-MODES = ("once", "while-held", "toggle", "latch")
+# once, while-held, toggle and sequence are macro modes; latch holds its events down until the
+# next press. A sequence's events are (on press, while held, on release).
+MODES = ("once", "while-held", "toggle", "latch", "sequence")
 
 
 def device_keys():
@@ -55,29 +56,64 @@ class _Run(threading.Thread):
         super().__init__(daemon=True, name=f"macro {key!r}")
         self.player, self.key, self.events, self.mode = player, key, events, mode
         self.cancel = threading.Event()
+        self.released = threading.Event()  # a sequence's button went up
+        self.wake = threading.Event()      # set with either, to cut a wait short
         self.held = {}  # evdev key code -> presses not yet released by this macro
+
+    def stop(self):
+        self.cancel.set()
+        self.wake.set()
+
+    def let_go(self):
+        self.released.set()
+        self.wake.set()
 
     def run(self):
         try:
-            while not self.cancel.is_set():
-                started = time.monotonic()
-                for ev in self.events:
-                    if self.cancel.is_set():
-                        break
-                    self._play(ev)
-                if self.mode == "once":
-                    break
-                if self.mode == "latch":  # keep holding until the next press
-                    self.cancel.wait()
-                    break
-                rest = LOOP_FLOOR_S - (time.monotonic() - started)
-                if rest > 0:
-                    self.cancel.wait(rest)
+            self._sequence() if self.mode == "sequence" else self._repeat()
         except Exception as e:  # a closed device, an odd event
             self.player.error = str(e)
         finally:
             self._release_all()
             self.player._finished(self)
+
+    def _repeat(self):
+        while not self.cancel.is_set():
+            started = time.monotonic()
+            self._play_all(self.events, self.cancel)
+            if self.mode == "once":
+                break
+            if self.mode == "latch":  # keep holding until the next press
+                self.cancel.wait()
+                break
+            rest = LOOP_FLOOR_S - (time.monotonic() - started)
+            if rest > 0:
+                self.cancel.wait(rest)
+
+    def _sequence(self):
+        """The on-press events once, the while-held ones until the button is let go, then the
+        on-release ones. A press part always plays to its end, like G HUB's."""
+        press, hold, release = self.events
+        self._play_all(press, self.cancel)
+        while hold and not self.wake.is_set():
+            started = time.monotonic()
+            for n, ev in enumerate(hold):
+                if self.wake.is_set():  # let go: undo what this round pressed, then stop
+                    for rest in hold[n:]:
+                        if rest[0] in ("key", "button", "consumer") and not rest[-1] and not self.cancel.is_set():
+                            self._play(rest)
+                    break
+                self._play(ev, self.wake)
+            rest = LOOP_FLOOR_S - (time.monotonic() - started)
+            if rest > 0:
+                self.wake.wait(rest)
+        self._play_all(release, self.cancel)
+
+    def _play_all(self, events, waiter):
+        for ev in events:
+            if self.cancel.is_set():
+                break
+            self._play(ev, waiter)
 
     def _key(self, code, down):
         count = self.held.get(code, 0)
@@ -91,10 +127,10 @@ class _Run(threading.Thread):
                 del self.held[code]
                 self.player._write([(EV_KEY, code, 0)])
 
-    def _play(self, ev):
+    def _play(self, ev, waiter=None):
         kind = ev[0]
         if kind == "delay":
-            self.cancel.wait(ev[1] / 1000)
+            (waiter or self.cancel).wait(ev[1] / 1000)
             return
         if kind == "key":
             _, mods, usage, down = ev
@@ -177,8 +213,8 @@ class MacroPlayer:
                 run = self._runs.get(key)
                 if run is not None and run.is_alive():
                     if run.mode in ("toggle", "latch"):
-                        run.cancel.set()  # a second press stops it
-                    return                # once: ignore presses while it plays
+                        run.stop()  # a second press stops it
+                    return          # once, sequence: ignore presses while it plays
                 if self._device() is None:
                     return
                 run = _Run(self, key, list(events), mode if mode in MODES else "once")
@@ -192,7 +228,7 @@ class MacroPlayer:
         with self._lock:
             runs = [r for k, r in self._runs.items() if r.mode == "latch" and r.is_alive() and match(k)]
         for run in runs:
-            run.cancel.set()
+            run.stop()
         return bool(runs)
 
     def release(self, key):
@@ -201,7 +237,9 @@ class MacroPlayer:
             with self._lock:
                 run = self._runs.get(key)
             if run is not None and run.mode == "while-held":
-                run.cancel.set()
+                run.stop()
+            elif run is not None and run.mode == "sequence":
+                run.let_go()
         except Exception as e:
             self.error = str(e)
 
@@ -210,7 +248,7 @@ class MacroPlayer:
             with self._lock:
                 runs = list(self._runs.values())
             for run in runs:
-                run.cancel.set()
+                run.stop()
             deadline = time.monotonic() + wait
             for run in runs:
                 run.join(max(0.0, deadline - time.monotonic()))

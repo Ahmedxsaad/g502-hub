@@ -111,6 +111,7 @@ class MacrosPage(Page):
         super().__init__(state, view, keylabels)
         self.engine = engine
         self.editing = None
+        self._showing_sequence = False
         self.pages = Switcher()
         self.pages.addWidget(self._list_page())
         self.pages.addWidget(self._editor_page())
@@ -129,8 +130,8 @@ class MacrosPage(Page):
         title.setObjectName("Title")
         col.addWidget(title)
         col.addWidget(muted(self.tr("Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, "
-                                    "scrolling and waits. Run by G502 Hub, it can also type text and repeat while "
-                                    "you hold the button, but needs the app running."), "Faint"))
+                                    "scrolling and waits. Run by G502 Hub, it can also type text, repeat while you "
+                                    "hold the button and play steps when you let go, but needs the app running."), "Faint"))
         self.list_col = QVBoxLayout()
         self.list_col.setSpacing(10)
         col.addLayout(self.list_col)
@@ -174,12 +175,18 @@ class MacrosPage(Page):
             ("once", self.tr("Once per press")),
             ("while-held", self.tr("Repeats while held")),
             ("toggle", self.tr("Press to start, again to stop")),
+            ("sequence", self.tr("On press, while held and on release")),
         ]
         self.mode = ChoiceList(modes, columns=1)
         self.mode.changed.connect(lambda _: self._update())
         col.addWidget(self.mode)
 
         col.addWidget(heading(self.tr("Steps")))
+        self.part_tabs = Segmented([self.tr("On press"), self.tr("While held"), self.tr("On release")])
+        self.part_tabs.changed.connect(lambda _: self._show_steps())
+        col.addWidget(self.part_tabs)
+        self.part_hint = muted("", "Faint")
+        col.addWidget(self.part_hint)
         self.steps = QListWidget()
         self.steps.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.steps.setMinimumHeight(160)
@@ -295,15 +302,22 @@ class MacrosPage(Page):
         self.name.setText(macro.name)
         self.target.set_value(macro.target)
         self.mode.set_value(macro.mode)
+        self.part_tabs.set_index(0)
         self.error.setText("")
         self._show_steps()
         self._update()
         self.pages.setCurrentIndex(1)
         self.panel.verticalScrollBar().setValue(0)
 
+    def _part(self):
+        """The steps being edited: a sequence's selected part, or all of them."""
+        if self.mode.value() != "sequence":
+            return self.editing.steps
+        return [self.editing.steps, self.editing.hold_steps, self.editing.release_steps][self.part_tabs.index()]
+
     def _show_steps(self, select=None):
         self.steps.clear()
-        for step in self.editing.steps:
+        for step in self._part():
             self.steps.addItem(step.describe(self.keylabels.combo))
         if select is not None and 0 <= select < self.steps.count():
             self.steps.setCurrentRow(select)
@@ -312,8 +326,8 @@ class MacrosPage(Page):
 
     def _selected_step(self):
         i = self.steps.currentRow()
-        if self.editing is not None and 0 <= i < len(self.editing.steps):
-            return self.editing.steps[i]
+        if self.editing is not None and 0 <= i < len(self._part()):
+            return self._part()[i]
         return None
 
     def _show_hold(self, _row=None):
@@ -339,8 +353,8 @@ class MacrosPage(Page):
         self._update()
 
     def _add(self, step):
-        at = self.steps.currentRow() + 1 if self.steps.currentRow() >= 0 else len(self.editing.steps)
-        self.editing.steps.insert(at, step)
+        at = self.steps.currentRow() + 1 if self.steps.currentRow() >= 0 else len(self._part())
+        self._part().insert(at, step)
         self._show_steps(select=at)
 
     def _recorded(self, steps):
@@ -350,16 +364,16 @@ class MacrosPage(Page):
     def _move(self, d):
         i = self.steps.currentRow()
         j = i + d
-        if 0 <= i < len(self.editing.steps) and 0 <= j < len(self.editing.steps):
-            s = self.editing.steps
+        s = self._part()
+        if 0 <= i < len(s) and 0 <= j < len(s):
             s[i], s[j] = s[j], s[i]
             self._show_steps(select=j)
 
     def _remove(self):
         i = self.steps.currentRow()
-        if 0 <= i < len(self.editing.steps):
-            del self.editing.steps[i]
-            self._show_steps(select=min(i, len(self.editing.steps) - 1))
+        if 0 <= i < len(self._part()):
+            del self._part()[i]
+            self._show_steps(select=min(i, len(self._part()) - 1))
 
     def _update(self):
         """Keep the choices consistent and show how much mouse memory the macro needs."""
@@ -370,6 +384,19 @@ class MacrosPage(Page):
             button.setEnabled(not on_mouse or self.mode.values[i] == "once")
         if on_mouse and self.mode.value() != "once":
             self.mode.set_value("once")
+        sequence = self.mode.value() == "sequence"
+        self.part_tabs.setVisible(sequence)
+        self.part_hint.setVisible(sequence)
+        if sequence != self._showing_sequence:  # the list shows other steps now
+            self._showing_sequence = sequence
+            self.part_tabs.set_index(0)
+            self._show_steps()
+            return
+        self.part_hint.setText([
+            self.tr("Plays once when you press the button."),
+            self.tr("Repeats until you let go of the button."),
+            self.tr("Plays when you let go of the button."),
+        ][self.part_tabs.index()])
         if not on_mouse:
             self.capacity.setText(self.tr("Runs from the app, so there's no size limit. Its button does nothing "
                                           "while G502 Hub isn't running."))
@@ -387,7 +414,7 @@ class MacrosPage(Page):
         m.name = self.name.text().strip() or self.tr("Macro")
         m.target = self.target.value() or "app"
         m.mode = self.mode.value() or "once"
-        if not m.steps:
+        if not any(m.parts()):
             self.error.setText(self.tr("Add at least one step."))
             return
         if m.target == "mouse":

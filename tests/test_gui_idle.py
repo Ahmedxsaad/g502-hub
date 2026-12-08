@@ -33,7 +33,7 @@ def wait_for(app, predicate):
     assert predicate()
 
 
-@pytest.mark.parametrize("mode", ["once", "while-held", "toggle"])
+@pytest.mark.parametrize("mode", ["once", "while-held", "toggle", "sequence"])
 def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
     """A press and release arriving together survive the reader/Qt handoff."""
     monkeypatch.setattr(macro_engine.settings, "load", lambda: {})
@@ -61,7 +61,7 @@ def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
             pass
 
     monkeypatch.setattr(macroplayer, "MacroPlayer", Player)
-    monkeypatch.setattr(macros, "expand", lambda macro, typing: ["events"])
+    monkeypatch.setattr(macros, "play_events", lambda macro, typing: ["events"])
     r, w = os.pipe()
     real_spy = spy.ButtonSpy
     monkeypatch.setattr(spy, "ButtonSpy", lambda *args, **kw: real_spy(*args, fd=r, **kw))
