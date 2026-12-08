@@ -48,22 +48,45 @@ class Event:
         return f"Event(idx={self.feature_index}, id={self.event_id}, {self.params.hex(' ')})"
 
 
-def find_hidraw(vid, pid):
-    """Return the hidraw node of the interface that carries HID++ reports."""
-    want = f"{vid:08X}:{pid:08X}"
-    for node in sorted(glob.glob("/sys/class/hidraw/hidraw*")):
+def hidpp_nodes(vid):
+    """(hidraw path, product id, HID_PHYS) of every node of this vendor that carries HID++ reports.
+
+    Behind a receiver, the kernel (hid-logitech-dj) gives each paired device a node of its own,
+    with the device's product id and a HID_PHYS ending in ":<device index>".
+    """
+    found = []
+    for node in sorted(glob.glob("/sys/class/hidraw/hidraw*"), key=lambda n: int(n.rsplit("hidraw", 1)[1])):
         try:
             with open(f"{node}/device/uevent") as f:
-                if want not in f.read().upper():
-                    continue
+                fields = dict(line.split("=", 1) for line in f.read().splitlines() if "=" in line)
             with open(f"{node}/device/report_descriptor", "rb") as f:
                 desc = f.read()
-        except OSError:
+            _, vendor, product = fields["HID_ID"].split(":")
+            vendor, product = int(vendor, 16), int(product, 16)
+        except (OSError, KeyError, ValueError):
             continue
         # Vendor usage page 0xFF00 with report id 0x11 = HID++ long reports
-        if b"\x06\x00\xff" in desc and b"\x85\x11" in desc:
-            return "/dev/" + os.path.basename(node)
-    return None
+        if vendor == vid and b"\x06\x00\xff" in desc and b"\x85\x11" in desc:
+            found.append(("/dev/" + os.path.basename(node), product, fields.get("HID_PHYS", "")))
+    return found
+
+
+def find_hidraw(vid, pid):
+    """Return the hidraw node of the interface that carries HID++ reports."""
+    return next((path for path, product, _ in hidpp_nodes(vid) if product == pid), None)
+
+
+def phys_index(phys):
+    """The device index a node behind a receiver talks to (its HID_PHYS ends in ":<n>"), or CORDED."""
+    tail = phys.rsplit("/", 1)[-1]
+    if ":" in tail:
+        try:
+            index = int(tail.rsplit(":", 1)[1])
+        except ValueError:
+            return CORDED
+        if 1 <= index <= 6:
+            return index
+    return CORDED
 
 
 class Hidpp:
@@ -148,6 +171,6 @@ class Hidpp:
             self._features[feature_id] = reply[0] or None
         return self._features[feature_id]
 
-    def protocol_version(self):
-        reply = self.request(0, 1, [0, 0, 0x5A])
+    def protocol_version(self, **kw):
+        reply = self.request(0, 1, [0, 0, 0x5A], **kw)
         return reply[0], reply[1]

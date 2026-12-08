@@ -264,7 +264,7 @@ class AssignmentsPage(Page):
     def _assign_macro(self, macro_id):
         def done(error):
             if error:
-                err_text = self.tr("Couldn't put the macro on {button}: {error}").format(button=labels.button_name(self.slot), error=error)
+                err_text = self.tr("Couldn't put the macro on {button}: {error}").format(button=labels.button_name(self.slot, self.state.positions), error=error)
                 self.state.status.emit("error", err_text)
             self.refresh()
         self.engine.assign(self.state.active_slot, self.layer, self.slot, macro_id, done)
@@ -294,13 +294,13 @@ class AssignmentsPage(Page):
         if profile is None:
             return
         bindings = self._bindings(profile)
-        self.view.tooltips = {i: f"{labels.button_name(i)}\n{self._describe(i, bindings[i])}"
-                              for i in range(len(labels.BUTTON_NAMES))}
+        self.view.tooltips = {i: f"{labels.button_name(i, self.state.positions)}\n{self._describe(i, bindings[i])}"
+                              for i in range(len(self.state.positions))}
         self.view.set_selected([self.slot])
         current = bindings[self.slot]
         held = self.engine.toggle_on(self.state.active_slot, self.layer, self.slot)
         macro = None if held else self.engine.macro_on(self.state.active_slot, self.layer, self.slot, current)
-        self.button_name.setText(labels.button_name(self.slot))
+        self.button_name.setText(labels.button_name(self.slot, self.state.positions))
         prefix = self.tr("G-Shift layer: ") if self.layer else ""
         self.current.setText(prefix + self._describe(self.slot, current))
         self._show_macros(macro)

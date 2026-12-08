@@ -1,4 +1,4 @@
-"""The G502 HERO's HID++ features: onboard profiles, DPI, report rate, LEDs, button spy.
+"""The G502's HID++ features: onboard profiles, DPI, report rate, LEDs, button spy, battery.
 
 Function numbers and payloads come from docs/protocol.md.
 """
@@ -11,16 +11,44 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 from . import onboard
-from .hidpp import ERR_BUSY, ERR_HARDWARE, Hidpp, HidppError, find_hidraw
+from .hidpp import CORDED, ERR_BUSY, ERR_HARDWARE, Hidpp, HidppError, hidpp_nodes, phys_index
 
 VID = 0x046D
-# The mice this works with, by USB product id. The Proteus Spectrum keeps its profiles like
-# the HERO (format 2), but in 3 slots of 256-byte sectors (#7).
-MODELS = {0xC08B: "G502 HERO", 0xC332: "G502 Proteus Spectrum"}
+HERO_POSITIONS = tuple(range(11))
+
+
+@dataclass(frozen=True)
+class Model:
+    """A supported mouse.
+
+    `device_id` is what profile files record: one per model, however it's connected.
+    `positions[slot]` is where button slot `slot` sits on the mouse, as the G502 HERO's slot
+    number for that spot (its names and its place on the photo). `photo` picks the picture
+    of it (gui/photo.py).
+    """
+    name: str
+    device_id: str
+    positions: tuple = HERO_POSITIONS
+    photo: str = "hero"
+
+
+HERO = Model("G502 HERO", "046d:c08b")
+# Keeps its profiles like the HERO (format 2), in 3 slots of 256-byte sectors (#7)
+PROTEUS_SPECTRUM = Model("G502 Proteus Spectrum", "046d:c332")
+# Profile format 3, no RGB, a battery. Same buttons in the same places, numbered differently:
+# forward and sniper swap, the wheel tilts come before G9 and the two left buttons last (#6).
+X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=(0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6), photo="x")
+
+# By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
+# it behind its receiver. Cables come first.
+MODELS = {0xC08B: HERO, 0xC332: PROTEUS_SPECTRUM, 0xC098: X_LIGHTSPEED, 0x409F: X_LIGHTSPEED}
+# Receivers, for kernels that give the mouse no node of its own: paired mice by their name
+RECEIVERS = {0xC547: {"G502 X LIGHTSPEED": X_LIGHTSPEED}}
 
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060
 COLOR_LED_EFFECTS, ONBOARD_PROFILES, BUTTON_SPY = 0x8070, 0x8100, 0x8110
+UNIFIED_BATTERY = 0x1004
 
 MODE_ONBOARD, MODE_HOST = 1, 2
 ROM = 0x0100  # memory type 1 = read-only factory profiles
@@ -28,6 +56,10 @@ ROM = 0x0100  # memory type 1 = read-only factory profiles
 
 class DeviceNotFound(Exception):
     pass
+
+
+class DeviceAsleep(DeviceNotFound):
+    """A wireless mouse's receiver is there, but the mouse doesn't answer."""
 
 
 class NoPermission(DeviceNotFound):
@@ -87,21 +119,56 @@ class LedZone:
 
 
 def find_mouse():
-    """(hidraw path, product id) of the first supported mouse plugged in."""
+    """(hidraw path, product id, device index) of the first supported mouse plugged in."""
+    nodes = hidpp_nodes(VID)
     for product_id in MODELS:
-        path = find_hidraw(VID, product_id)
-        if path:
-            return path, product_id
-    raise DeviceNotFound("No G502 HERO or Proteus Spectrum found (is it plugged in?)")
+        for path, product, phys in nodes:
+            if product == product_id:
+                return path, product_id, phys_index(phys)
+    for path, product, phys in nodes:
+        if product in RECEIVERS and phys_index(phys) == CORDED:
+            index = paired_index(path, RECEIVERS[product])
+            if index:
+                return path, product, index
+    raise DeviceNotFound("No supported G502 found (is it plugged in?)")
+
+
+def paired_index(path, names):
+    """The device index of the first mouse behind this receiver whose name is in `names`."""
+    try:
+        hidpp = Hidpp(path)
+    except OSError:
+        return None
+    try:
+        for index in range(1, 7):
+            hidpp.index, hidpp._features = index, {0x0000: 0}
+            try:
+                if hidpp.protocol_version(timeout=0.3, retries=0)[0] < 2:
+                    continue
+                if _read_name(lambda fn, params=b"": hidpp.request(hidpp.feature_index(DEVICE_NAME), fn, params)) in names:
+                    return index
+            except (HidppError, TimeoutError, TypeError):
+                continue
+    finally:
+        hidpp.close()
+    return None
+
+
+def _read_name(call):
+    length = call(0)[0]
+    name = b""
+    while len(name) < length:
+        name += call(1, [len(name)])
+    return name[:length].decode(errors="replace")
 
 
 class G502:
-    def __init__(self, path=None, product_id=0xC08B):
+    def __init__(self, path=None, product_id=0xC08B, index=CORDED):
         if path is None:
-            path, product_id = find_mouse()
-        self.product_id = product_id
+            path, product_id, index = find_mouse()
+        self.product_id, self.index = product_id, index
         try:
-            self.hidpp = Hidpp(path)
+            self.hidpp = Hidpp(path, index)
         except PermissionError:
             raise NoPermission(f"no permission on {path}: install udev/70-g502-hub.rules") from None
         self.path = path
@@ -109,15 +176,32 @@ class G502:
         self._zones = None
         self._lock_fd = None
         self._lock_depth = 0
+        if self.wireless:
+            try:
+                self.hidpp.protocol_version(timeout=0.5, retries=0)
+            except (HidppError, TimeoutError):
+                self.hidpp.close()
+                raise DeviceAsleep(f"The {self.model} is asleep or out of range. Move it to wake it up.") from None
+
+    @property
+    def info(self):
+        """The Model: through a receiver, the mouse paired to it."""
+        if self.product_id in MODELS:
+            return MODELS[self.product_id]
+        return next(iter(RECEIVERS.get(self.product_id, {"": HERO}).values()))
 
     @property
     def model(self):
-        return MODELS.get(self.product_id, "G502")
+        return self.info.name
 
     @property
     def device_id(self):
         """vendor:product, as profile files record it."""
-        return f"{VID:04x}:{self.product_id:04x}"
+        return self.info.device_id
+
+    @property
+    def wireless(self):
+        return self.index != CORDED
 
     def close(self):
         self.hidpp.close()
@@ -146,11 +230,7 @@ class G502:
         return out
 
     def name(self):
-        length = self._call(DEVICE_NAME, 0)[0]
-        name = b""
-        while len(name) < length:
-            name += self._call(DEVICE_NAME, 1, [len(name)])
-        return name[:length].decode(errors="replace")
+        return _read_name(lambda fn, params=b"": self._call(DEVICE_NAME, fn, params))
 
     def firmware(self):
         entities = []
@@ -361,8 +441,11 @@ class G502:
     # ------------------------------------------------------------ LEDs
 
     def led_zones(self):
+        """The lighting zones; none on a mouse without RGB (no 0x8070)."""
         if self._zones is None:
             self._zones = []
+            if self.hidpp.feature_index(COLOR_LED_EFFECTS) is None:
+                return self._zones
             for z in range(self._call(COLOR_LED_EFFECTS, 0)[0]):
                 zi = self._call(COLOR_LED_EFFECTS, 1, [z])
                 effects = {}
@@ -384,6 +467,15 @@ class G502:
 
     def set_led_software_control(self, on):
         self._call(COLOR_LED_EFFECTS, 8, [1, 1] if on else [0, 0])
+
+    # ------------------------------------------------------------ battery
+
+    def battery(self):
+        """(percent, charging) from 0x1004 Unified Battery, or None for a mouse without one."""
+        if self.hidpp.feature_index(UNIFIED_BATTERY) is None:
+            return None
+        r = self._call(UNIFIED_BATTERY, 1)  # getStatus: charge %, level, charging status, external power
+        return r[0], r[2] in (1, 2)  # 1 charging, 2 charging slowly; 3 full, 0 discharging
 
     # ------------------------------------------------------------ button spy
 

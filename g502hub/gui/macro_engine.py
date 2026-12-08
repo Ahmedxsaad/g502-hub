@@ -217,7 +217,8 @@ class MacroEngine(QObject):
 
         def job(dev):
             dev.spy_start()
-            return dev.path, dev.hidpp.feature_index(SPY_FEATURE)
+            # Behind a receiver, the spy's events carry the mouse's device index
+            return dev.path, dev.hidpp.feature_index(SPY_FEATURE), dev.hidpp.index
 
         def started(result, error):
             self._starting = False

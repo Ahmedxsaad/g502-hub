@@ -11,8 +11,8 @@ BUTTON_NAMES = [
     QT_TRANSLATE_NOOP("Labels", "G4 · Back"),
     QT_TRANSLATE_NOOP("Labels", "G5 · Forward"),
     QT_TRANSLATE_NOOP("Labels", "G6 · Sniper"),
-    QT_TRANSLATE_NOOP("Labels", "G7 · Front left"),
-    QT_TRANSLATE_NOOP("Labels", "G8 · Behind G7"),
+    QT_TRANSLATE_NOOP("Labels", "G7 · Behind G8"),
+    QT_TRANSLATE_NOOP("Labels", "G8 · Front left"),
     QT_TRANSLATE_NOOP("Labels", "G9 · Behind wheel"),
     QT_TRANSLATE_NOOP("Labels", "Wheel tilt right"),
     QT_TRANSLATE_NOOP("Labels", "Wheel tilt left"),
@@ -74,7 +74,10 @@ EFFECT_LABELS = {
 }
 
 
-def button_name(idx):
+def button_name(idx, positions=None):
+    """The name of button slot idx; positions (device.Model.positions) say where it is."""
+    if positions is not None:
+        idx = positions[idx] if 0 <= idx < len(positions) else -1
     if 0 <= idx < len(BUTTON_NAMES):
         return QCoreApplication.translate("Labels", BUTTON_NAMES[idx])
     return f"G{idx + 1}"

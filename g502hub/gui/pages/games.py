@@ -77,6 +77,7 @@ class GamesPage(Page):
         self.pages.addWidget(self._editor_page())
         self.layout.addWidget(self.pages)
         self.layout.addStretch()
+        self._show_intro()
         engine.changed.connect(self._engine_changed)
 
     # ------------------------------------------------------------ list
@@ -89,9 +90,8 @@ class GamesPage(Page):
         title = QLabel(self.tr("Games & apps"))
         title.setObjectName("Title")
         col.addWidget(title)
-        col.addWidget(muted(self.tr("Make the mouse react to what you're doing: a game, an app, a YouTube "
-                                    "video or an anime. The first rule that matches wins; when none does, "
-                                    "your normal lighting and profile come back."), "Faint"))
+        self.intro = muted("", "Faint")
+        col.addWidget(self.intro)
         now = Card()
         now.body.addWidget(heading(self.tr("Right now")))
         self.now = muted("")
@@ -215,17 +215,22 @@ class GamesPage(Page):
         self.value_hint = muted("", "Faint")
         col.addWidget(self.value_hint)
 
-        col.addWidget(heading(self.tr("Lighting")))
+        self.lighting_box = QWidget()  # hidden for a mouse without lights
+        lcol = QVBoxLayout(self.lighting_box)
+        lcol.setContentsMargins(0, 0, 0, 0)
+        lcol.setSpacing(col.spacing())
+        lcol.addWidget(heading(self.tr("Lighting")))
         lighting = [(None, self.tr("Don't change"))] + [(k, self.tr(v)) for k, v in LIGHTING.items()]
         self.lighting = ChoiceList(lighting, columns=2)
         self.lighting.changed.connect(lambda _: self._show_lighting_inputs())
-        col.addWidget(self.lighting)
+        lcol.addWidget(self.lighting)
         self.color = ColorPicker()
-        col.addWidget(self.color)
+        lcol.addWidget(self.color)
         self.period = SliderRow(self.tr("Breathing speed"), 1000, 12000, "{:,} ms", step=100)
-        col.addWidget(self.period)
+        lcol.addWidget(self.period)
         self.lighting_hint = muted("", "Faint")
-        col.addWidget(self.lighting_hint)
+        lcol.addWidget(self.lighting_hint)
+        col.addWidget(self.lighting_box)
 
         col.addWidget(heading(self.tr("Profile slot")))
         col.addWidget(muted(self.tr("Switch to an onboard profile (its DPI levels, buttons and report rate) "
@@ -260,7 +265,8 @@ class GamesPage(Page):
             self.game_box.addItem(self._game_names().get(r.value, f"Steam app {r.value}"), r.value)
         self.game_box.setCurrentIndex(max(self.game_box.findData(r.value), 0))
         self.value.setText("" if r.trigger == "game" else r.value)
-        self.lighting.set_value(r.lighting)
+        self.lighting.set_value(r.lighting if self._has_lights() else None)
+        self.lighting_box.setVisible(self._has_lights())
         self.color.set_color(QColor(r.color))
         self.period.set_value(r.period_ms)
         self.slot.set_value(r.slot)
@@ -319,12 +325,15 @@ class GamesPage(Page):
         r.name = self.name.text().strip() or self.tr("Rule")
         r.trigger = self.trigger.value() or "media"
         r.value = self.game_box.currentData() if r.trigger == "game" else self.value.text().strip()
-        r.lighting = self.lighting.value()
+        r.lighting = self.lighting.value() if self._has_lights() else None
         r.color = self.color.color().name()
         r.period_ms = self.period.slider.value()
         r.slot = self.slot.value()
         if not r.value:
             self.value_hint.setText(self.tr("Type what to look for first."))
+            return
+        if not r.lighting and not r.slot and not self._has_lights():
+            self.value_hint.setText(self.tr("Pick a profile slot for this rule to switch to."))
             return
         if self.editing_new:
             self.engine.add(r)
@@ -339,11 +348,23 @@ class GamesPage(Page):
 
     # ------------------------------------------------------------ page
 
+    def _has_lights(self):
+        return bool(self.state.zones) or not self.state.connected
+
     def refresh(self):
+        self._show_intro()
         self.slot_names()
         self._show_now()
         if self.pages.currentIndex() == 0:
             self._show_rules()
+
+    def _show_intro(self):
+        self.intro.setText(
+            self.tr("Make the mouse react to what you're doing: a game, an app, a YouTube video or an anime. "
+                    "The first rule that matches wins; when none does, your normal lighting and profile come back.")
+            if self._has_lights() else
+            self.tr("Switch the mouse's profile for what you're doing: a game, an app, a YouTube video or an "
+                    "anime. The first rule that matches wins; when none does, your normal profile comes back."))
 
     def slot_names(self):
         count = len(self.state.profiles) or 5  # the HERO's 5 until a mouse is read
@@ -352,5 +373,5 @@ class GamesPage(Page):
             if value:
                 button.setVisible(value <= count)
                 profile = self.state.profile(value) if value <= len(self.state.profiles) else None
-                name_suffix = f" · {profile.name}" if profile and profile.name else ""
+                name_suffix = f" · {profile.label}" if profile and profile.label else ""
                 button.setText(self.tr("Slot {value}").format(value=value) + name_suffix)

@@ -36,7 +36,7 @@ class Placeholder(QWidget):
         super().__init__()
         col = QVBoxLayout(self)
         col.addStretch()
-        self.title = QLabel(self.tr("Connect your G502 HERO"))
+        self.title = QLabel(self.tr("Connect your G502"))
         self.title.setObjectName("Title")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         col.addWidget(self.title)
@@ -140,6 +140,7 @@ class MainWindow(QMainWindow):
         self.state.profileEdited.connect(self._profile_edited)
         self.state.status.connect(self._status)
         self.state.connectedChanged.connect(self._connected)
+        self.state.batteryChanged.connect(self._show_battery)
         self.live.colors.connect(self.view.set_live)
         self.live.status.connect(self._status)
         self.live.runningChanged.connect(self._live_changed)
@@ -187,6 +188,11 @@ class MainWindow(QMainWindow):
         self.status_label = QLabel()
         self.status_label.setObjectName("Status")
         right.addWidget(self.status_label)
+        self.battery = QLabel()
+        self.battery.setObjectName("Battery")
+        self.battery.setFixedHeight(28)
+        self.battery.hide()
+        right.addWidget(self.battery, 0, Qt.AlignmentFlag.AlignVCenter)
         self.live_dpi = QLabel()
         self.live_dpi.setObjectName("LiveDpi")
         self.live_dpi.setToolTip(self.tr("Current DPI on the mouse"))
@@ -215,6 +221,10 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------ state signals
 
     def _loaded(self):
+        s = self.state
+        self.view.set_layout(s.positions, bool(s.zones), s.photo, s.model)
+        self._show_lighting(bool(s.zones))
+        self.live.mouse_loaded()
         self._fill_profile_box()
         self._shown_slot = self.state.active_slot
         self._sync_center()
@@ -241,9 +251,36 @@ class MainWindow(QMainWindow):
     def _connected(self, connected):
         if connected:
             self.model_label.setText(self.state.model)
+        self._show_battery()
         self.side.setEnabled(connected)
         self.profile_box.setEnabled(connected)
         self._sync_center()
+
+    def _show_lighting(self, has_lights):
+        """A mouse without RGB (the G502 X LIGHTSPEED) gets no lighting page or live lighting."""
+        lighting = next(i for i, p in enumerate(self.pages) if isinstance(p, LightingPage))
+        self.rail_group.button(lighting).setVisible(has_lights)
+        if self.tray is not None:
+            self.tray_live.setVisible(has_lights)
+        if not has_lights:
+            if self.live.running:
+                self.live.stop(remember=False)
+            if self.side.currentIndex() == lighting:
+                assignments = next(i for i, p in enumerate(self.pages) if isinstance(p, AssignmentsPage))
+                self.rail_group.button(assignments).setChecked(True)
+                self.show_page(assignments)
+
+    def _show_battery(self):
+        battery = self.state.battery if self.state.connected else None
+        self.battery.setVisible(battery is not None)
+        if battery is not None:
+            percent, charging = battery
+            self.battery.setText(self.tr("{percent} % · charging").format(percent=percent) if charging
+                                 else self.tr("{percent} %").format(percent=percent))
+            self.battery.setProperty("low", "true" if percent <= 15 and not charging else "false")
+            self.battery.style().unpolish(self.battery)
+            self.battery.style().polish(self.battery)
+            self.battery.setToolTip(self.tr("Battery"))
 
     def _status(self, kind, text):
         self.status_label.setText(text)
@@ -259,7 +296,7 @@ class MainWindow(QMainWindow):
         self.profile_box.blockSignals(True)
         self.profile_box.clear()
         for n, profile in enumerate(s.profiles, 1):
-            name = (profile.name or self.tr("Profile {n}").format(n=n)).upper()
+            name = (profile.label or self.tr("Profile {n}").format(n=n)).upper()
             self.profile_box.addItem(self.tr("PROFILE {n}:  {name}").format(n=n, name=name))
         if s.active_slot:
             self.profile_box.setCurrentIndex(s.active_slot - 1)
@@ -292,7 +329,7 @@ class MainWindow(QMainWindow):
             return
         profile = s.profile()
         if now[0] != before[0]:
-            name = profile.name if profile and profile.name else self.tr("Profile {slot}").format(slot=now[0])
+            name = profile.label if profile and profile.label else self.tr("Profile {slot}").format(slot=now[0])
             system.show_osd(self.tr("{name}  ·  slot {slot}").format(name=name, slot=now[0]))
         elif profile and now[1] is not None and now[1] < 5 and profile.dpi[now[1]]:
             system.show_osd(f"{profile.dpi[now[1]]} DPI")

@@ -589,6 +589,20 @@ libratbag only *maps* codes 0x00 to 0x0B to ratbag actions ([`hidpp20.c` L3029-3
 
 Evidence: the libratbag [#1473](https://github.com/libratbag/libratbag/issues/1473) c08b dump (`5 resolution-alternate, 6 resolution-down, 7 resolution-up, 8 profile-cycle-up, 9 wheel-right, 10 wheel-left`), the [#1831](https://github.com/libratbag/libratbag/issues/1831) spy capture (bits 0-10, with tilt R at bit 9 and L at bit 10), and the G502 LIGHTSPEED fixture. **[?]** #1831 labels bits 3/4 as "thumb back/forward (small)" and bits 6/7 as "Back/Forward". That is almost certainly a mislabel of G7/G8, but verify physically.
 
+**G502 X LIGHTSPEED slot map** (`046d:c098` on its cable, `409f` behind its `c547` receiver), from the owner's `hidpp_probe.py --buttons` run in [#6](https://github.com/Ahmedxsaad/g502-hub/issues/6). The buttons are the HERO's, in the same places, with the same G numbers (Logitech's G502 X guide puts G8 = DPI up in front of G7 = DPI down), but the slots are ordered differently. `device.X_LIGHTSPEED.positions` maps each slot to the HERO slot of the same button:
+
+| Slot | Button | HERO slot |
+|---|---|---|
+| 0, 1, 2, 3 | left, right, wheel click, back (G4) | same |
+| 4 | sniper / DPI shift (G6) | 5 |
+| 5 | forward (G5) | 4 |
+| 6, 7 | wheel tilt left, right | 10, 9 |
+| 8 | G9, profile cycle under the wheel-mode button | 8 |
+| 9 | G8, front left | 7 |
+| 10 | G7, behind G8 | 6 |
+
+Its profile (format 3) also holds slots 11 and 12 = `90 10` scroll down and `90 11` scroll up; they're kept as they are. The X has no 0x8070/0x8071 (no RGB) and reports its battery through 0x1004. Its profiles decode and re-encode byte for byte (`tests/fixtures/onboard-c098-probe.json`).
+
 ### 3.8 Macro memory format (macro format 1)
 Opcodes come from libratbag [`hidpp20.h` L826-875](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.h#L826-L875) and cvuchener [`hidpp20/MacroFormat.cpp`](https://github.com/cvuchener/hidpp/blob/474ac10db5673da8f2f1c8911414d394c0eb6d12/src/libhidpp/hidpp20/MacroFormat.cpp). cvuchener's is the complete encoder/decoder. **The instruction length is implied by `opcode & 0xE0`:** 0x00 means 1 byte, 0x20 means 2, 0x40 means 3, 0x60 means 5.
 

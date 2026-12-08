@@ -105,30 +105,36 @@ class SettingsPage(Page):
         self._fix = system.PermissionFix()
         self._fix.finished.connect(self._fixed)
 
-        self.layout.addWidget(heading(self.tr("Game integrations")))
-        self.layout.addWidget(muted(self.tr("Used by rules with “Game-driven” lighting (Games & apps)."), "Faint"))
+        # Lighting integrations: hidden for a mouse without lights
+        self.light_settings = QWidget()
+        lcol = QVBoxLayout(self.light_settings)
+        lcol.setContentsMargins(0, 0, 0, 0)
+        lcol.setSpacing(self.layout.spacing())
+        lcol.addWidget(heading(self.tr("Game integrations")))
+        lcol.addWidget(muted(self.tr("Used by rules with “Game-driven” lighting (Games & apps)."), "Faint"))
         self.gsi_status = muted("")
-        self.layout.addWidget(self.gsi_status)
+        lcol.addWidget(self.gsi_status)
         row = QHBoxLayout()
         self.gsi_btn = QPushButton()
         self.gsi_btn.clicked.connect(self._toggle_gsi)
         row.addWidget(self.gsi_btn)
         row.addStretch()
-        self.layout.addLayout(row)
+        lcol.addLayout(row)
         self.gsi_note = muted(self.tr("Restart the game after setting this up. Dota 2 also needs "
                                       "-gamestateintegration in its Steam launch options."), "Faint")
-        self.layout.addWidget(self.gsi_note)
+        lcol.addWidget(self.gsi_note)
 
-        self.layout.addWidget(heading(self.tr("LIGHTSYNC bridge for Proton games")))
-        self.layout.addWidget(muted(self.tr("Windows games with Logitech lighting (like Uncharted, The Last of "
-                                            "Us or GTA V) can drive the mouse through Proton, like with G HUB on "
-                                            "Windows. Turn it on per game; it adds a small LogitechLed.dll to that "
-                                            "game's Proton prefix, nothing in the game itself."), "Faint"))
+        lcol.addWidget(heading(self.tr("LIGHTSYNC bridge for Proton games")))
+        lcol.addWidget(muted(self.tr("Windows games with Logitech lighting (like Uncharted, The Last of "
+                                     "Us or GTA V) can drive the mouse through Proton, like with G HUB on "
+                                     "Windows. Turn it on per game; it adds a small LogitechLed.dll to that "
+                                     "game's Proton prefix, nothing in the game itself."), "Faint"))
         self.bridge = QWidget()
         self.bridge_col = QVBoxLayout(self.bridge)
         self.bridge_col.setContentsMargins(0, 0, 0, 0)
         self.bridge_col.setSpacing(6)
-        self.layout.addWidget(self.bridge)
+        lcol.addWidget(self.bridge)
+        self.layout.addWidget(self.light_settings)
         self.layout.addStretch()
 
     def _lang_changed(self, idx):
@@ -200,9 +206,11 @@ class SettingsPage(Page):
 
     def refresh(self):
         ready = self.view.skin.ready
-        photo_desc = self.tr("Logitech's product photo of the G502 HERO. It's their image, so G502 Hub doesn't include it: "
-                             "it was downloaded from logitechg.com the first time the app started, and is kept in {path}.")
-        self.picture.setText(photo_desc.format(path=photo.PHOTO_PATH.parent) if ready else self.view.skin.message)
+        photo_desc = self.tr("Logitech's product photo of the {model}. It's their image, so G502 Hub doesn't include "
+                             "it: it was downloaded from logitechg.com the first time the app saw this mouse, and is "
+                             "kept in {path}.")
+        self.picture.setText(photo_desc.format(model=self.view.model, path=photo.DATA_DIR)
+                             if ready else self.view.skin.message)
         self.picture_btn.setText(self.tr("Downloading…") if self.view.fetcher.busy else self.tr("Download it again"))
         self.picture_btn.setEnabled(not self.view.fetcher.busy)
         rule = system.udev_rule_status()
@@ -217,6 +225,7 @@ class SettingsPage(Page):
         self.fix_btn.setText(self.tr("Update the rule (asks for your password)") if rule == "old" else
                              self.tr("Allow access (asks for your password)"))
         self.fix_btn.setVisible(rule != "current")
+        self.light_settings.setVisible(bool(self.state.zones) or not self.state.connected)
         self._show_games()
         self._show_bridge()
 

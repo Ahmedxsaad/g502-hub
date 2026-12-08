@@ -74,8 +74,11 @@ class MemoryG502(G502):
         for n in range(16):
             self.sectors.setdefault(n, b"\xff" * size)
         self.current, self.dpi_index, self.writes = backup["current_profile"], 0, []
-        self.product_id = 0xC08B
+        self.product_id, self.index = 0xC08B, 0xFF
         self._onboard_info = OnboardInfo(1, 2, 1, 5, 5, 11, 16, size, 0x0A, 0x01)
+
+    def battery(self):
+        return None
 
     def exclusive(self, timeout=10.0):
         return nullcontext()

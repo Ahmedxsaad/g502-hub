@@ -1,12 +1,13 @@
-"""Logitech's product photo of the G502 HERO, with button and LED positions on it.
+"""Logitech's product photos of the mice, with button and LED positions on them.
 
-The photo is Logitech's, so it isn't part of G502 Hub: each installation
-downloads it once from logitechg.com on first start and keeps it in
+The photos are Logitech's, so they aren't part of G502 Hub: each installation
+downloads the one for its mouse once from logitechg.com and keeps it in
 ~/.local/share/g502-hub. Coordinates below are in the prepared photo's pixels.
 """
 
 import os
 import threading
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -16,38 +17,56 @@ from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen, QRadialGradient
 from . import theme
 from .shapes import Element, ellipse, polygon, rounded
 
-PHOTO_PATH = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "g502-hub" / "g502-hero.png"
-PHOTO_SIZE = (618, 1110)
-PHOTO_URL = ("https://resource.logitechg.com/f_png,q_auto/content/dam/gaming/en/non-braid/"
-             "hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png")
-# The mouse inside Logitech's 2500x2160 picture, with a short stub of cable
-PHOTO_CROP = (730, 130, 1030, 1850)
+DATA_DIR = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "g502-hub"
+SOURCE = "https://resource.logitechg.com/f_png,q_auto/content/dam/gaming/en/"
 
 
-def download():
-    """Fetch Logitech's photo, crop it to the mouse and save it to PHOTO_PATH. Raises on failure."""
+@dataclass(frozen=True)
+class Photo:
+    """One mouse's photo. `crop` is the mouse inside Logitech's 2500x2160 picture, scaled to `size`."""
+    file: str
+    url: str
+    crop: tuple
+    size: tuple
+
+    @property
+    def path(self):
+        return DATA_DIR / self.file
+
+
+HERO_PHOTO = Photo("g502-hero.png", SOURCE + "non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png",
+                   (730, 130, 1030, 1850), (618, 1110))  # with a short stub of cable
+X_PHOTO = Photo("g502-x-lightspeed.png",
+                SOURCE + "products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png",
+                (725, 140, 1055, 1850), (633, 1110))
+PHOTOS = {"hero": HERO_PHOTO, "x": X_PHOTO}  # by device.Model.photo
+PHOTO_PATH, PHOTO_SIZE = HERO_PHOTO.path, HERO_PHOTO.size
+
+
+def download(photo=HERO_PHOTO):
+    """Fetch Logitech's photo, crop it to the mouse and save it to photo.path. Raises on failure."""
     import urllib.request
-    req = urllib.request.Request(PHOTO_URL, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(photo.url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     image = QImage.fromData(data)
     if image.isNull() or (image.width(), image.height()) != (2500, 2160):
         raise ValueError(f"unexpected image ({image.width()}x{image.height()}); Logitech may have changed it")
-    image = image.convertToFormat(QImage.Format.Format_ARGB32).copy(QRect(*PHOTO_CROP))
-    image = image.scaled(*PHOTO_SIZE, Qt.AspectRatioMode.IgnoreAspectRatio,
+    image = image.convertToFormat(QImage.Format.Format_ARGB32).copy(QRect(*photo.crop))
+    image = image.scaled(*photo.size, Qt.AspectRatioMode.IgnoreAspectRatio,
                          Qt.TransformationMode.SmoothTransformation)
-    PHOTO_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = PHOTO_PATH.with_suffix(".part.png")
+    photo.path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = photo.path.with_suffix(".part.png")
     if not image.save(str(tmp)):
-        raise OSError(f"couldn't write {PHOTO_PATH}")
-    tmp.replace(PHOTO_PATH)
-    return PHOTO_PATH
+        raise OSError(f"couldn't write {photo.path}")
+    tmp.replace(photo.path)
+    return photo.path
 
 
-def load_image():
+def load_image(photo=HERO_PHOTO):
     """The downloaded photo, or None if it isn't there (or is damaged)."""
-    image = QImage(str(PHOTO_PATH))
-    if image.isNull() or (image.width(), image.height()) != PHOTO_SIZE:
+    image = QImage(str(photo.path))
+    if image.isNull() or (image.width(), image.height()) != photo.size:
         return None
     return image
 
@@ -61,14 +80,14 @@ class PhotoFetcher(QObject):
         super().__init__(parent)
         self.busy = False
 
-    def start(self):
+    def start(self, photo=HERO_PHOTO):
         if self.busy:
             return
         self.busy = True
 
         def run():
             try:
-                download()
+                download(photo)
                 error = None
             except Exception as e:  # network, an unexpected image, disk
                 error = e
@@ -76,15 +95,32 @@ class PhotoFetcher(QObject):
             self.done.emit(error)
         threading.Thread(target=run, daemon=True).start()
 
-# Lit areas in the photo: (bounding box, glow center, glow radius)
+# Lit areas in the HERO photo: (bounding box, glow center, glow radius)
 LED_AREAS = {
     0: (QRect(112, 529, 41, 116), QPointF(132, 586), 70),
     1: (QRect(202, 704, 98, 100), QPointF(251, 754), 120),
 }
 
 
-def elements():
-    """Hotspots on the photo; side buttons hidden from above get a badge out to the left."""
+def elements(positions=tuple(range(11)), leds=True, photo=HERO_PHOTO):
+    """Hotspots on the photo; side buttons hidden from above get a badge out to the left.
+
+    Buttons are keyed by slot: positions[slot] is the HERO slot whose spot it has. Without
+    LEDs there are no light zones.
+    """
+    slot_at = {pos: slot for slot, pos in enumerate(positions)}
+    out = []
+    for el in (_x_elements() if photo is X_PHOTO else _hero_elements()):
+        if el.kind == "led":
+            if leds:
+                out.append(el)
+        elif el.key in slot_at:
+            el.key = slot_at[el.key]
+            out.append(el)
+    return out
+
+
+def _hero_elements():
     return [
         # Smaller elements first: hit-testing takes the first match
         Element(10, ellipse(276, 322, 17), (276, 322)),
@@ -106,6 +142,28 @@ def elements():
     ]
 
 
+def _x_elements():
+    """The G502 X: G8 in front of G7 on the left edge, G9 under the wheel-mode button, tilt
+    arrows beside the wheel, and the thumb buttons badged out to the left. No lights."""
+    return [
+        Element(10, ellipse(288, 296, 17), (288, 296)),
+        Element(9, ellipse(432, 268, 17), (432, 268)),
+        Element(2, rounded(322, 207, 78, 170, 22), (361, 292)),
+        Element(8, rounded(340, 495, 46, 57, 8), (363, 523)),
+        Element(7, polygon([(140, 105), (176, 100), (158, 272), (112, 276)]), (146, 196)),
+        Element(6, polygon([(102, 300), (152, 288), (140, 400), (122, 515), (80, 458), (84, 380)]), (116, 400)),
+        # Thumb side, seen edge-on from above: sniper at the front of the thumb rest, then
+        # forward (G5) and back (G4) above it
+        Element(5, polygon([(16, 498), (40, 482), (56, 540), (26, 560)]), (-70, 450), anchor=(36, 515)),
+        Element(4, polygon([(58, 478), (78, 470), (104, 598), (90, 606)]), (-70, 570), anchor=(82, 540)),
+        Element(3, polygon([(94, 606), (108, 600), (154, 790), (140, 798)]), (-70, 700), anchor=(124, 700)),
+        Element(0, polygon([(178, 98), (300, 58), (316, 60), (316, 558), (128, 602), (122, 515), (140, 400),
+                            (156, 288), (176, 100)]), (240, 330)),
+        Element(1, polygon([(416, 45), (470, 60), (540, 120), (578, 220), (598, 360), (596, 470), (588, 515),
+                            (424, 566), (416, 500)]), (500, 330)),
+    ]
+
+
 class PhotoSkin:
     canvas = QRectF(-190, -10, 990, 1130)
     halo = (QPointF(300, 560), 620)
@@ -115,17 +173,25 @@ class PhotoSkin:
 
     @property
     def callouts(self):
+        if not self.leds:
+            return []
         return [
             (QCoreApplication.translate("PhotoSkin", "DPI LIGHTS"), QPointF(110, 586), QPointF(-170, 586), "zone0"),
             (QCoreApplication.translate("PhotoSkin", "LOGO"), QPointF(308, 754), QPointF(780, 754), "zone1"),
         ]
 
-    def __init__(self, image=None):
-        self.elements = elements()
+    def __init__(self, image=None, photo=HERO_PHOTO):
+        self.photo = photo
+        self.leds = photo is HERO_PHOTO
+        self.elements = elements(leds=self.leds, photo=photo)
         self.base = self.masks = None
         self.message = ""  # shown where the mouse goes until the photo is there
         if image is not None:
             self.set_image(image)
+
+    def set_layout(self, positions, leds):
+        self.leds = leds and self.photo is HERO_PHOTO  # only the HERO photo has its lights mapped
+        self.elements = elements(positions, self.leds, self.photo)
 
     @property
     def ready(self):
@@ -145,7 +211,7 @@ class PhotoSkin:
         strength = np.clip((sat - 0.18) / 0.35, 0, 1) * np.clip((mx - 0.08) / 0.3, 0, 1) * (blue > 0.05)
         base = px.copy()
         masks = {}
-        for zone, (rect, _, _) in LED_AREAS.items():
+        for zone, (rect, _, _) in (LED_AREAS if self.photo is HERO_PHOTO else {}).items():
             sl = (slice(rect.top(), rect.bottom() + 1), slice(rect.left(), rect.right() + 1))
             s = strength[sl]
             # LEDs off: dark smoked plastic, keeping a little of the photo's shading
@@ -168,12 +234,12 @@ class PhotoSkin:
             f.setPixelSize(30)
             p.setFont(f)
             p.setPen(QColor(theme.MUTED))
-            p.drawText(QRectF(0, 380, *PHOTO_SIZE).adjusted(0, 0, 0, -760),
+            p.drawText(QRectF(0, 380, *self.photo.size).adjusted(0, 0, 0, -760),
                        Qt.AlignmentFlag.AlignCenter | Qt.TextFlag.TextWordWrap, self.message)
             return
         p.drawImage(0, 0, self.base)
         for zone, color in colors.items():
-            if color is not None and color.value() > 6:
+            if color is not None and color.value() > 6 and zone in self.masks:
                 self._paint_light(p, zone, color)
         for el in self.elements:
             fill, pen = view._state_colors(el)

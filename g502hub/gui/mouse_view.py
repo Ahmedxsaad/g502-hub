@@ -1,7 +1,7 @@
-"""An interactive top view of the G502 HERO.
+"""An interactive top view of the mouse.
 
-Buttons are hit-testable regions keyed by onboard slot (0-10); the two LED
-zones are "zone0" (DPI lights) and "zone1" (logo) and show live effects.
+Buttons are hit-testable regions keyed by onboard slot (0-10); the HERO's two
+LED zones are "zone0" (DPI lights) and "zone1" (logo) and show live effects.
 The mouse is Logitech's product photo (see photo.py), downloaded on first start.
 """
 
@@ -13,7 +13,7 @@ from PySide6.QtGui import QColor, QFont, QPainter, QPen, QRadialGradient, QTrans
 from PySide6.QtWidgets import QToolTip, QWidget
 
 from . import theme
-from .photo import PhotoFetcher, PhotoSkin, load_image
+from .photo import HERO_PHOTO, PHOTOS, PhotoFetcher, PhotoSkin, load_image
 
 BADGES = {0: "G1", 1: "G2", 2: "G3", 3: "G4", 4: "G5", 5: "G6", 6: "G7", 7: "G8",
           8: "G9", 9: "›", 10: "‹"}
@@ -44,12 +44,11 @@ class MouseView(QWidget):
         super().__init__(parent)
         self.setMouseTracking(True)
         self.setMinimumSize(300, 400)
+        self.model = "G502 HERO"
         self.skin = PhotoSkin(load_image())
         self.elements = self.skin.elements
         self.fetcher = PhotoFetcher(self)
-        self.fetcher.done.connect(self._fetched)
-        if not self.skin.ready:
-            self.fetch_photo()
+        self.fetcher.done.connect(self._fetched)  # set_layout fetches the photo once the mouse is known
         self.mode = "plain"  # "assign", "light" or "plain"
         self.selected = set()
         self.hovered = None
@@ -66,6 +65,21 @@ class MouseView(QWidget):
     def set_mode(self, mode):
         self.mode = mode
         self.hovered = None
+        self.update()
+
+    def set_layout(self, positions, leds, photo="hero", model="G502 HERO"):
+        """The mouse's picture, which spot each button slot has (device.Model.positions), and
+        whether it has lights."""
+        self.model = model
+        photo = PHOTOS.get(photo, HERO_PHOTO)
+        if photo is not self.skin.photo:
+            self.skin = PhotoSkin(load_image(photo), photo)
+            self.photoChanged.emit()
+        if not self.skin.ready and not self.fetcher.busy:
+            self.fetch_photo()
+        self.skin.set_layout(positions, leds)
+        self.elements = self.skin.elements
+        self.badges = {slot: BADGES[pos] for slot, pos in enumerate(positions) if pos in BADGES}
         self.update()
 
     def set_selected(self, keys):
@@ -89,12 +103,13 @@ class MouseView(QWidget):
 
     def fetch_photo(self):
         """Download Logitech's photo (first start, or to replace a damaged copy)."""
-        self.skin.message = self.tr("Getting the picture of your G502 HERO from logitechg.com…")
+        self.skin.message = self.tr("Getting the picture of your {model} from logitechg.com…").format(
+            model=self.model)
         self.update()
-        self.fetcher.start()
+        self.fetcher.start(self.skin.photo)
 
     def _fetched(self, error):
-        image = None if error else load_image()
+        image = None if error else load_image(self.skin.photo)
         if image is None:
             err_msg = error or self.tr("damaged file")
             self.skin.message = (self.tr("Couldn't download the picture of the mouse ({error}). ").format(error=err_msg) +

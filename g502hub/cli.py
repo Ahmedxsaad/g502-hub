@@ -8,11 +8,12 @@ from . import backup, keys, onboard
 from .device import MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502
 from .hidpp import HidppError
 
-# Physical buttons in onboard slot / spy bit order (docs/protocol.md §3.7)
+# Physical buttons in the G502 HERO's onboard slot / spy bit order (docs/protocol.md §3.7).
+# Other models put them in other slots: device.Model.positions[slot] is the index here.
 BUTTONS = [
     ("g1", "G1 left click"), ("g2", "G2 right click"), ("g3", "G3 middle click"),
     ("g4", "G4 back"), ("g5", "G5 forward"), ("g6", "G6 sniper"),
-    ("g7", "G7 front of left"), ("g8", "G8 behind G7"), ("g9", "G9 behind wheel"),
+    ("g7", "G7 behind G8"), ("g8", "G8 front of left"), ("g9", "G9 behind wheel"),
     ("tilt-right", "wheel tilt right"), ("tilt-left", "wheel tilt left"),
 ]
 BUTTON_ALIASES = {"left": "g1", "right": "g2", "middle": "g3", "back": "g4",
@@ -27,12 +28,18 @@ FEATURE_NAMES = {
 }
 
 
-def button_slot(name):
+def button_slot(name, positions=tuple(range(len(BUTTONS)))):
+    """The onboard slot of a button name, on a mouse whose slots sit at `positions`."""
     name = BUTTON_ALIASES.get(name.lower(), name.lower())
     for i, (key, _) in enumerate(BUTTONS):
         if key == name:
-            return i
+            return positions.index(i)
     raise ValueError(f"unknown button '{name}' (use g1-g9, tilt-left, tilt-right)")
+
+
+def button_label(dev, slot):
+    positions = dev.info.positions
+    return BUTTONS[positions[slot]][1] if slot < len(positions) else f"bit {slot}"
 
 
 def parse_color(text):
@@ -99,6 +106,9 @@ def cmd_info(dev, args):
     info = dev.onboard_info()
     mode = {MODE_ONBOARD: "onboard", MODE_HOST: "host (software)"}.get(dev.get_mode(), "?")
     print(f"  mode: {mode}")
+    battery = dev.battery()
+    if battery is not None:
+        print(f"  battery: {battery[0]} %{' (charging)' if battery[1] else ''}")
     if dev.get_mode() == MODE_ONBOARD:
         cur = dev.get_current_profile()
         print(f"  active profile: {'ROM ' if cur >= ROM else ''}slot {cur & 0xFF}, "
@@ -112,7 +122,7 @@ def cmd_info(dev, args):
           f"G-Shift {'yes' if info.has_gshift else 'no'}")
     zones = ", ".join(f"{z.name}: " + "/".join(onboard.LED_EFFECTS.get(e, hex(e)) for e in z.effects)
                       for z in dev.led_zones())
-    print(f"  LED zones: {zones}")
+    print(f"  LED zones: {zones or 'none'}")
     if args.features:
         print("\n  idx  id      ver  name")
         for idx, fid, flags, ver in dev.features():
@@ -147,8 +157,8 @@ def cmd_show(dev, args):
         print(f"  DPI {i + 1}: {d if d not in (0, 0xFFFF) else 'off'} {' '.join(tags)}")
     print(f"  angle snapping: {'on' if p.angle_snapping == 1 else 'off'}")
     print(f"\n  {'button':<22}{'normal':<26}G-Shift layer")
-    for i, (_, label) in enumerate(BUTTONS):
-        print(f"  {label:<22}{p.buttons[i].describe():<26}{p.gshift[i].describe()}")
+    for i in range(len(dev.info.positions)):
+        print(f"  {button_label(dev, i):<22}{p.buttons[i].describe():<26}{p.gshift[i].describe()}")
     print()
     for z, (led, alt) in enumerate(zip(p.leds, p.alt_leds)):
         extra = "" if alt.encode() == led.encode() else f"   (alt block: {alt.describe()})"
@@ -210,7 +220,7 @@ def cmd_set(dev, args):
 
 
 def cmd_bind(dev, args):
-    slot = button_slot(args.button)
+    slot = button_slot(args.button, dev.info.positions)
     action = onboard.Binding.parse(args.action)
 
     def change(p):
@@ -280,7 +290,7 @@ def cmd_spy(dev, args):
                 for i in range(16):
                     bit = 1 << i
                     if (mask ^ held) & bit:
-                        label = BUTTONS[i][1] if i < len(BUTTONS) else f"bit {i}"
+                        label = button_label(dev, i)
                         print(f"{time.strftime('%H:%M:%S')}  {'down' if mask & bit else 'up  '}  "
                               f"bit {i:<2} {label}", flush=True)
                 held = mask

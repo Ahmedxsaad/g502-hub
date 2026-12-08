@@ -96,7 +96,13 @@ class LiveLighting(QObject):
 
     # ------------------------------------------------------------ control
 
+    @property
+    def has_lights(self):
+        return bool(self.state.zones)
+
     def start(self, effect=None):
+        if not self.has_lights:
+            return
         effect = effect or self.selected
         self.selected, self.effect = effect, effect
         self._save(on=True)
@@ -126,7 +132,7 @@ class LiveLighting(QObject):
 
     def resume(self):
         """Turn the last live effect back on if it was on when the app closed."""
-        if self.wanted_on and not self.running:
+        if self.wanted_on and not self.running and self.has_lights:
             self.start(self.selected)
 
     def select(self, effect):
@@ -159,9 +165,13 @@ class LiveLighting(QObject):
         self.wanted_on = on
         settings.update(live={"effect": self.selected, "on": on, "options": self.options})
 
+    def mouse_loaded(self):
+        """The mouse was read: its lights may have come or gone."""
+        self._refresh()
+
     def _refresh(self):
         """Start or stop sources and the frame timer for whatever should show now."""
-        kind = self.active
+        kind = self.active if self.has_lights else None
         if kind != self._shown:
             self._current, self._sent = {}, {}
         self._sync_sources(kind)

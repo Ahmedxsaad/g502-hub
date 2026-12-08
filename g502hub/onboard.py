@@ -326,12 +326,21 @@ class Profile:
         return seal(out)
 
     @property
+    def label(self):
+        """The name to show: None for an unnamed profile, including G HUB's placeholder."""
+        return None if self.name in (None, "", GHUB_DEFAULT_NAME) else self.name
+
+    @property
     def report_rate_hz(self):
         return 1000 // self.report_interval_ms if self.report_interval_ms else 0
 
     def dpi_levels(self):
         """(slot, dpi) for every enabled DPI slot."""
         return [(i, d) for i, d in enumerate(self.dpi) if d not in (0, 0xFFFF)]
+
+
+# What G HUB writes as the name of a profile it didn't name (seen on the G502 X LIGHTSPEED)
+GHUB_DEFAULT_NAME = "PROFILE_NAME_DEFAULT"
 
 
 def _decode_name(raw):
