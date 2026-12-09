@@ -589,7 +589,7 @@ libratbag only *maps* codes 0x00 to 0x0B to ratbag actions ([`hidpp20.c` L3029-3
 
 Evidence: the libratbag [#1473](https://github.com/libratbag/libratbag/issues/1473) c08b dump (`5 resolution-alternate, 6 resolution-down, 7 resolution-up, 8 profile-cycle-up, 9 wheel-right, 10 wheel-left`), the [#1831](https://github.com/libratbag/libratbag/issues/1831) spy capture (bits 0-10, with tilt R at bit 9 and L at bit 10), and the G502 LIGHTSPEED fixture. **[?]** #1831 labels bits 3/4 as "thumb back/forward (small)" and bits 6/7 as "Back/Forward". That is almost certainly a mislabel of G7/G8, but verify physically.
 
-**G502 X LIGHTSPEED slot map** (`046d:c098` on its cable, `409f` behind its `c547` receiver), from the owner's `hidpp_probe.py --buttons` run in [#6](https://github.com/Ahmedxsaad/g502-hub/issues/6). The buttons are the HERO's, in the same places, with the same G numbers (Logitech's G502 X guide puts G8 = DPI up in front of G7 = DPI down), but the slots are ordered differently. `device.X_LIGHTSPEED.positions` maps each slot to the HERO slot of the same button:
+**G502 X LIGHTSPEED slot map** (`046d:c098` on its cable, `409f` behind its `c547` receiver or a POWERPLAY mousepad's `c53a`), from the owner's `hidpp_probe.py --buttons` run in [#6](https://github.com/Ahmedxsaad/g502-hub/issues/6). The buttons are the HERO's, in the same places, with the same G numbers (Logitech's G502 X guide puts G8 = DPI up in front of G7 = DPI down), but the slots are ordered differently. `device.X_LIGHTSPEED.positions` maps each slot to the HERO slot of the same button:
 
 | Slot | Button | HERO slot |
 |---|---|---|

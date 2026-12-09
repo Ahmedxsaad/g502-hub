@@ -10,6 +10,13 @@ def test_embedded_udev_rule_matches_the_repository_file():
     assert system.UDEV_RULE == (Path(__file__).parent.parent / "udev/70-g502-hub.rules").read_text()
 
 
+def test_the_rule_covers_every_mouse_and_receiver():
+    from g502hub import device
+    for pid in (*device.MODELS, *device.RECEIVERS):
+        assert (f'ATTRS{{idProduct}}=="{pid:04x}"' in system.UDEV_RULE
+                or f'KERNELS=="0003:046D:{pid:04X}.*"' in system.UDEV_RULE), hex(pid)
+
+
 def test_udev_rule_status(tmp_path, monkeypatch):
     etc, lib = tmp_path / "etc.rules", tmp_path / "lib.rules"
     monkeypatch.setattr(system, "UDEV_RULE_PATH", str(etc))

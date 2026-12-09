@@ -24,16 +24,21 @@ CABLE, RECEIVER = "usb-0000:00:14.0-1/input1", "usb-0000:00:14.0-2/input2"
     # The G502 X on its cable, and through its receiver: the kernel's node for the mouse
     ([("/dev/hidraw3", 0xC098, CABLE)], ("/dev/hidraw3", 0xC098, 0xFF)),
     ([("/dev/hidraw2", 0xC547, RECEIVER), ("/dev/hidraw5", 0x409F, RECEIVER + ":2")], ("/dev/hidraw5", 0x409F, 2)),
+    # Behind a POWERPLAY mousepad, next to the pad's own node (#14)
+    ([("/dev/hidraw3", 0xC53A, RECEIVER), ("/dev/hidraw7", 0x409F, RECEIVER + ":1"),
+      ("/dev/hidraw8", 0x405F, RECEIVER + ":7")], ("/dev/hidraw7", 0x409F, 1)),
 ])
 def test_each_model_is_found(monkeypatch, nodes, found):
     monkeypatch.setattr(device, "hidpp_nodes", lambda vid: nodes)
     assert device.find_mouse() == found
 
 
-def test_a_receiver_without_a_node_for_the_mouse(monkeypatch):
-    monkeypatch.setattr(device, "hidpp_nodes", lambda vid: [("/dev/hidraw2", 0xC547, RECEIVER)])
+@pytest.mark.parametrize("receiver", [0xC547, 0xC53A])
+def test_a_receiver_without_a_node_for_the_mouse(monkeypatch, receiver):
+    monkeypatch.setattr(device, "hidpp_nodes", lambda vid: [("/dev/hidraw2", receiver, RECEIVER)])
     monkeypatch.setattr(device, "paired_index", lambda path, names: 3 if "G502 X LIGHTSPEED" in names else None)
-    assert device.find_mouse() == ("/dev/hidraw2", 0xC547, 3)
+    assert device.find_mouse() == ("/dev/hidraw2", receiver, 3)
+    assert device.RECEIVERS[receiver]["G502 X LIGHTSPEED"] is device.X_LIGHTSPEED
 
 
 def test_no_supported_mouse(monkeypatch):

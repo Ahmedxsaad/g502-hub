@@ -42,8 +42,9 @@ X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=(0, 1, 2, 3, 5,
 # By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
 # it behind its receiver. Cables come first.
 MODELS = {0xC08B: HERO, 0xC332: PROTEUS_SPECTRUM, 0xC098: X_LIGHTSPEED, 0x409F: X_LIGHTSPEED}
-# Receivers, for kernels that give the mouse no node of its own: paired mice by their name
-RECEIVERS = {0xC547: {"G502 X LIGHTSPEED": X_LIGHTSPEED}}
+# Receivers, for kernels that give the mouse no node of its own: paired mice by their name.
+# The X's own LIGHTSPEED receiver, and the one built into the POWERPLAY mousepad (#14).
+RECEIVERS = {0xC547: {"G502 X LIGHTSPEED": X_LIGHTSPEED}, 0xC53A: {"G502 X LIGHTSPEED": X_LIGHTSPEED}}
 
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060

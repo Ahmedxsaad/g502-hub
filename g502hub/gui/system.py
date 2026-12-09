@@ -14,13 +14,17 @@ PACKAGED_RULE_PATH = "/usr/lib/udev/rules.d/70-g502-hub.rules"  # where distro p
 # Same as udev/70-g502-hub.rules in the repository (a test keeps them identical)
 UDEV_RULE = """\
 # Give the logged-in user access to the HID++ channel of the Logitech G502 HERO,
-# G502 Proteus Spectrum and G502 X LIGHTSPEED (on its cable, or through its
-# receiver: the mouse's own node sits under the receiver's USB device),
-# so g502-hub can configure the mouse without root.
+# G502 Proteus Spectrum and G502 X LIGHTSPEED, so g502-hub can configure the mouse
+# without root.
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c08b", TAG+="uaccess"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c332", TAG+="uaccess"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c098", TAG+="uaccess"
+# The G502 X through any receiver (its own, a POWERPLAY mousepad's...): the kernel
+# gives the mouse a node of its own, under a HID device named after the mouse's id.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0003:046D:409F.*", TAG+="uaccess"
+# Its LIGHTSPEED receiver and the POWERPLAY's, for kernels that give the mouse no node.
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c53a", TAG+="uaccess"
 # Let it create the virtual keyboard that plays macros run by the app
 # (the same rule Steam ships for its controllers).
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
