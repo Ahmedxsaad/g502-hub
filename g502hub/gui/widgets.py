@@ -1,12 +1,14 @@
 """Small reusable widgets: segmented tabs, color picker, slider rows, key capture."""
 
+from functools import lru_cache
 from math import atan2, cos, hypot, pi, sin
 
 import numpy as np
-from PySide6.QtCore import QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QPointF, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QConicalGradient, QImage, QLinearGradient, QPainter, QPen
-from PySide6.QtWidgets import (QButtonGroup, QFrame, QGridLayout, QHBoxLayout, QLabel,
-                               QLineEdit, QPushButton, QSlider, QSpinBox, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
+                               QLineEdit, QPushButton, QSizePolicy, QSlider, QSpinBox, QStyle,
+                               QStyleOptionButton, QStylePainter, QVBoxLayout, QWidget)
 
 from .. import keys, settings
 from . import theme
@@ -90,6 +92,66 @@ class Switcher(QWidget):
         return self._current
 
 
+class CheckBox(QCheckBox):
+    """A check box whose label wraps onto more lines. QCheckBox's never does, so a long
+    translation made the whole side panel wider than the window gives it."""
+
+    GAP = 8  # between the box and the text, as the stylesheet's QCheckBox spacing
+
+    def __init__(self, text="", parent=None):
+        super().__init__(parent)
+        self._label = QLabel(text, self)
+        self._label.setWordWrap(True)
+        self._label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)  # clicks reach the box
+        policy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+        policy.setHeightForWidth(True)
+        self.setSizePolicy(policy)
+
+    def text(self):
+        return self._label.text()
+
+    def setText(self, text):
+        self._label.setText(text)
+        self.updateGeometry()
+
+    def _indent(self):
+        return self.style().pixelMetric(QStyle.PixelMetric.PM_IndicatorWidth, None, self) + self.GAP
+
+    def _box(self):
+        return max(self.style().pixelMetric(QStyle.PixelMetric.PM_IndicatorHeight, None, self),
+                   self._label.fontMetrics().height())
+
+    def hasHeightForWidth(self):
+        return True
+
+    def heightForWidth(self, width):
+        return max(self._box(), self._label.heightForWidth(max(1, width - self._indent())))
+
+    def sizeHint(self):
+        hint = self._label.sizeHint()
+        return QSize(self._indent() + hint.width(), max(self._box(), hint.height()))
+
+    def minimumSizeHint(self):
+        return QSize(self._indent() + 80, self._box())
+
+    def hitButton(self, pos):
+        return self.rect().contains(pos)  # the text toggles it too
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        indent = self._indent()
+        rect = QRect(indent, 0, self.width() - indent, self.heightForWidth(self.width()))
+        self._label.setGeometry(QStyle.visualRect(self.layoutDirection(), self.rect(), rect))
+
+    def paintEvent(self, _):
+        p = QStylePainter(self)
+        opt = QStyleOptionButton()
+        self.initStyleOption(opt)
+        opt.text = ""
+        opt.rect = QRect(0, 0, self.width(), self._box())  # the box beside the first line
+        p.drawControl(QStyle.ControlElement.CE_CheckBox, opt)
+
+
 class Segmented(QWidget):
     """A row of exclusive tab-like buttons."""
 
@@ -120,6 +182,50 @@ class Segmented(QWidget):
         self.group.button(i).setChecked(True)
 
 
+class ElideButton(QPushButton):
+    """A button that gives up width before its panel does: a label too long for it (a long
+    translation) ends in "…", with the whole text in its tooltip."""
+
+    MIN_WIDTH = 56
+
+    def __init__(self, text="", parent=None):
+        super().__init__(text, parent)
+        self._full = text
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+
+    def text(self):
+        return self._full
+
+    def setText(self, text):
+        self._full = text
+        super().setText(text)
+        self.updateGeometry()
+        self._elide()
+
+    def sizeHint(self):
+        super().setText(self._full)  # measured with the whole label
+        hint = super().sizeHint()
+        self._elide()
+        return hint
+
+    def minimumSizeHint(self):
+        return QSize(self.MIN_WIDTH, super().minimumSizeHint().height())
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self._elide()
+
+    def _elide(self):
+        opt = QStyleOptionButton()
+        self.initStyleOption(opt)
+        # The room the style leaves for the label (the stylesheet's padding and border taken off)
+        room = self.style().subElementRect(QStyle.SubElement.SE_PushButtonContents, opt, self).width()
+        shown = self.fontMetrics().elidedText(self._full, Qt.TextElideMode.ElideRight, max(room, 10))
+        if shown != super().text():
+            super().setText(shown)
+        self.setToolTip(self._full if shown != self._full else "")
+
+
 class ChoiceList(QWidget):
     """Exclusive list of large buttons (effect types, actions...)."""
 
@@ -133,13 +239,15 @@ class ChoiceList(QWidget):
         self.group = QButtonGroup(self)
         self.values = []
         for i, (value, label) in enumerate(choices):
-            b = QPushButton(label)
+            b = ElideButton(label)
             b.setObjectName("Choice")
             b.setCheckable(True)
             b.setCursor(Qt.CursorShape.PointingHandCursor)
             self.group.addButton(b, i)
             self.values.append(value)
             grid.addWidget(b, i // columns, i % columns)
+        for c in range(columns):
+            grid.setColumnStretch(c, 1)  # equal columns, whatever the labels' lengths
         self.group.idClicked.connect(lambda i: self.changed.emit(self.values[i]))
 
     def value(self):
@@ -209,6 +317,7 @@ class _HueSatWheel(QWidget):
         self._image = self._render(size)
 
     @staticmethod
+    @lru_cache(maxsize=4)  # each color picker shows the same wheel: draw it once (QImage is shared, read-only)
     def _render(size, dpr=2):
         n = size * dpr
         y, x = np.mgrid[0:n, 0:n].astype(np.float32)

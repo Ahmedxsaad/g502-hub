@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QHBoxLayout, QLabel, QLineEdit
                                QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from ... import keys, macros
+from ...buttons import HERO_BUTTONS
 from ...macros import Macro, Step
 from .. import labels
 from ..widgets import Card, ChoiceList, KeyCapture, Segmented, Switcher, heading, muted
@@ -14,8 +15,7 @@ from . import Page
 
 MEDIA = ["play-pause", "next", "previous", "stop", "volume-up", "volume-down", "mute"]
 # By the HERO's slot number for each spot (device.Model.positions)
-BUTTON_NAMES = {0: "G1", 1: "G2", 2: "G3", 3: "G4", 4: "G5", 5: "G6", 6: "G7", 7: "G8", 8: "G9",
-                9: "tilt right", 10: "tilt left"}
+BUTTON_NAMES = {slot: b.short for slot, b in enumerate(HERO_BUTTONS)}
 
 
 class Recorder(QPushButton):

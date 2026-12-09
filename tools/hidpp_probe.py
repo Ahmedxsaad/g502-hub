@@ -76,6 +76,9 @@ BUTTON_GUIDE = [
     "the button left of the left click, at the front",
     "the button behind that one",
 ]
+# The G502 HERO's button slot for each of them (its G1…G9 and tilts): tools/new_mouse.py turns a
+# --buttons answer into the Model.positions of g502hub/device.py with this. Keep the two lists aligned.
+GUIDE_HERO_SLOTS = [0, 1, 2, 10, 9, 3, 4, 5, 7, 6]
 
 
 class HidppError(Exception):

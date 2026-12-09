@@ -4,17 +4,18 @@ import os
 
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QVBoxLayout, QWidget
 
 from ... import about, settings
 from .. import photo, system
-from ..i18n import AVAILABLE_LANGUAGES, effective_language, get_current_language
+from ..i18n import AVAILABLE_LANGUAGES, detect_system_language, effective_language, get_current_language
 from ..updates import Updates
-from ..widgets import heading, muted
+from ..widgets import CheckBox, heading, muted
 from . import Page
 
 
 class SettingsPage(Page):
+    needs_mouse = False
     icon = "settings"
     mouse_mode = "plain"
 
@@ -28,11 +29,22 @@ class SettingsPage(Page):
         title = QLabel(self.tr("Settings"))
         title.setObjectName("Title")
         self.layout.addWidget(title)
+        self.show_tour = None  # set by the window
+        tour_row = QHBoxLayout()
+        self.tour_btn = QPushButton(self.tr("Show the tour"))
+        self.tour_btn.setToolTip(self.tr("A quick walk through what each page does"))
+        self.tour_btn.clicked.connect(lambda: self.show_tour and self.show_tour())
+        tour_row.addWidget(self.tour_btn)
+        tour_row.addStretch()
+        self.layout.addLayout(tour_row)
 
         # Language selection
         self.layout.addWidget(heading(self.tr("Language")))
         self.lang_box = QComboBox()
         for code, label in AVAILABLE_LANGUAGES.items():
+            if code == "auto":  # say which language that is, so it doesn't look like a language of its own
+                label = self.tr("System default ({language})").format(
+                    language=AVAILABLE_LANGUAGES.get(detect_system_language(), "English"))
             self.lang_box.addItem(label, code)
         self.restart_app = None  # set by the window: quit and start again
         self.start_lang = get_current_language()  # the one this run is showing
@@ -46,11 +58,11 @@ class SettingsPage(Page):
         self.layout.addWidget(self.lang_hint)
 
         self.layout.addWidget(heading(self.tr("Startup")))
-        self.autostart = QCheckBox(self.tr("Start G502 Hub when I log in (in the tray)"))
+        self.autostart = CheckBox(self.tr("Start G502 Hub when I log in (in the tray)"))
         self.autostart.setChecked(system.autostart_enabled())
         self.autostart.toggled.connect(system.set_autostart)
         self.layout.addWidget(self.autostart)
-        self.close_to_tray = QCheckBox(self.tr("Keep running in the tray when I close the window"))
+        self.close_to_tray = CheckBox(self.tr("Keep running in the tray when I close the window"))
         self.close_to_tray.setChecked(settings.load().get("close_to_tray", True))
         self.close_to_tray.toggled.connect(lambda on: settings.update(close_to_tray=on))
         self.layout.addWidget(self.close_to_tray)
@@ -70,7 +82,7 @@ class SettingsPage(Page):
         row.addWidget(self.notes_btn)
         row.addStretch()
         self.layout.addLayout(row)
-        self.update_check = QCheckBox(self.tr("Check for updates once a day"))
+        self.update_check = CheckBox(self.tr("Check for updates once a day"))
         self.update_check.setChecked(settings.load().get("update_check", True))
         self.update_check.toggled.connect(self._toggle_update_check)
         self.layout.addWidget(self.update_check)
@@ -80,7 +92,7 @@ class SettingsPage(Page):
         self._show_updates()
 
         self.layout.addWidget(heading(self.tr("On-screen popup")))
-        self.osd = QCheckBox(self.tr("Show DPI and profile changes on screen"))
+        self.osd = CheckBox(self.tr("Show DPI and profile changes on screen"))
         self.osd.setChecked(settings.load().get("osd", True))
         self.osd.toggled.connect(lambda on: settings.update(osd=on))
         self.layout.addWidget(self.osd)
@@ -205,6 +217,7 @@ class SettingsPage(Page):
             self.restart_app()
 
     def refresh(self):
+        self.tour_btn.setEnabled(self.state.connected)  # the tour shows the mouse's own settings
         ready = self.view.skin.ready
         photo_desc = self.tr("Logitech's product photo of the {model}. It's their image, so G502 Hub doesn't include "
                              "it: it was downloaded from logitechg.com the first time the app saw this mouse, and is "
@@ -284,7 +297,7 @@ class SettingsPage(Page):
             self.bridge_col.addWidget(muted(self.tr("The bridge DLL isn't built in this copy yet: install lld "
                                                     "(sudo pacman -S lld) and run bridge/logitechled/build.sh."),
                                             "Faint"))
-        for appid, name, pfx in prefixes:
+        for _appid, name, pfx in prefixes:
             row = QHBoxLayout()
             row.addWidget(QLabel(name), 1)
             on = bridge.is_installed(pfx)

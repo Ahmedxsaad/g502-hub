@@ -17,8 +17,6 @@ AREAS = {
     "top": (0.0, 0.0, 1.0, 0.33),
     "bottom": (0.0, 0.67, 1.0, 0.33),
 }
-AREA_LABELS = {"screen": "Whole screen", "center": "Center (video)", "left": "Left edge",
-               "right": "Right edge", "top": "Top edge", "bottom": "Bottom edge"}
 
 OFF = (0.0, 0.0, 0.0)
 

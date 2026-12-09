@@ -71,11 +71,6 @@ def hidpp_nodes(vid):
     return found
 
 
-def find_hidraw(vid, pid):
-    """Return the hidraw node of the interface that carries HID++ reports."""
-    return next((path for path, product, _ in hidpp_nodes(vid) if product == pid), None)
-
-
 def phys_index(phys):
     """The device index a node behind a receiver talks to (its HID_PHYS ends in ":<n>"), or CORDED."""
     tail = phys.rsplit("/", 1)[-1]

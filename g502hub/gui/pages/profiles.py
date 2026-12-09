@@ -1,15 +1,15 @@
-"""PROFILES page: the 5 onboard slots, plus device info and backups."""
+"""PROFILES page: the onboard slots (up to 5), plus device info and backups."""
 
 from pathlib import Path
 
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import (QCheckBox, QFileDialog, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
+from PySide6.QtWidgets import (QFileDialog, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
                                QMenu, QMessageBox, QPushButton, QScrollArea, QWidget)
 
 from ... import backup, sharing
 from .. import labels, theme
-from ..widgets import Card, LedSwatch, heading, muted
+from ..widgets import Card, CheckBox, LedSwatch, heading, muted
 from . import Page
 
 
@@ -50,7 +50,7 @@ class SlotCard(Card):
             self.light_names.append((zone_labels[zone], name))
         lights.addStretch()
         self.body.addWidget(self.lights)
-        self.cycle = QCheckBox(self.tr("Included when G9 cycles profiles"))
+        self.cycle = CheckBox(self.tr("Included when G9 cycles profiles"))
         self.cycle.clicked.connect(lambda on: page.state.set_slot_enabled(slot, on))
         self.body.addWidget(self.cycle)
         row = QHBoxLayout()
@@ -170,6 +170,9 @@ class ProfilesPage(Page):
         grid.setRowStretch(5, 1)
         self.center.setWidget(inner)
 
+        side_title = QLabel(self.tr("Profiles"))
+        side_title.setObjectName("Title")
+        self.layout.addWidget(side_title)
         self.layout.addWidget(heading(self.tr("Device")))
         self.device = QLabel()
         self.device.setObjectName("Muted")

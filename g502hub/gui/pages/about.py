@@ -31,6 +31,7 @@ def _label(text, name=None, size=None, weight=None, spacing=None, color=None):
 
 
 class AboutPage(Page):
+    needs_mouse = False
     icon = "about"
 
     @property

@@ -14,7 +14,7 @@ body:
     attributes:
       label: Probe report
       description: |
-        Plug in the mouse (or its receiver, with the mouse turned on), then run this in a terminal. It only reads from the mouse:
+        Quit G502 Hub if it's running (tray icon > Quit). Plug in the mouse, then run this in a terminal. It only reads from the mouse:
 
         ```
         git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub
@@ -22,5 +22,21 @@ body:
         ```
 
         It saves `g502-hub-report.md` in that folder. Paste what's in it here.
+
+        **Wireless mouse?** Run it twice and paste both: once with the mouse on its cable, once through its receiver (move the mouse first so it's awake).
     validations:
       required: true
+  - type: textarea
+    id: buttons
+    attributes:
+      label: Button test
+      description: |
+        Still with G502 Hub closed, run this in the same folder and press each button it asks for (Enter skips one the mouse doesn't have):
+
+        ```
+        sudo python3 tools/hidpp_probe.py --buttons
+        ```
+
+        It saves `g502-hub-buttons.md`. Paste it here. If it found a button it didn't ask for ("another button"), say which one you pressed.
+    validations:
+      required: false

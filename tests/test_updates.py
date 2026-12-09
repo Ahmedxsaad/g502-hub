@@ -5,6 +5,7 @@ import json
 import subprocess
 import time
 import urllib.error
+import urllib.request
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -51,7 +52,7 @@ def test_fetch_latest_reads_the_release(monkeypatch):
     def urlopen(req, timeout):
         seen["url"], seen["agent"] = req.full_url, req.get_header("User-agent")
         return io.BytesIO(json.dumps(reply).encode())
-    monkeypatch.setattr(updates.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
     assert REAL_FETCH() == Release("0.4.0", reply["html_url"])
     assert seen["url"].endswith(f"/repos/{about.GITHUB}/g502-hub/releases/latest")
     assert seen["agent"] == f"g502-hub/{about.VERSION}"

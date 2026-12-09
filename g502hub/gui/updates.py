@@ -5,7 +5,6 @@ import os
 import subprocess
 import threading
 import time
-import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -41,6 +40,7 @@ def is_newer(version, than=about.VERSION):
 
 
 def fetch_latest():
+    import urllib.request  # only when checking: it costs ~30 ms of every startup otherwise
     req = urllib.request.Request(LATEST_URL, headers={"Accept": "application/vnd.github+json",
                                                       "User-Agent": f"g502-hub/{about.VERSION}"})
     with urllib.request.urlopen(req, timeout=15) as r:

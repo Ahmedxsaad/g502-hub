@@ -1,4 +1,5 @@
-"""The G502 Proteus Spectrum next to the HERO: finding it, its 256-byte profiles, 3 slots (#7)."""
+"""The models besides the HERO: the Proteus Spectrum (#7: 256-byte sectors, 3 slots) and the G502 X
+LIGHTSPEED (#6, #14: format 3, receivers, battery, no lights, its own button order)."""
 
 import json
 from pathlib import Path
@@ -203,3 +204,36 @@ def test_an_empty_slot_gets_the_factory_profile_before_use(monkeypatch, tmp_path
         assert state.empty == {5} and state.profiles[3].dpi == used.dpi and state.profiles[3].name == "Mine"
     finally:
         state.shutdown()
+
+
+def test_every_button_table_follows_the_hero_slots():
+    from g502hub import buttons, cli
+    from g502hub.gui import labels, mouse_view
+    from g502hub.gui.pages import macros as macros_page
+    n = len(buttons.HERO_BUTTONS)
+    assert n == len(device.HERO_POSITIONS) == len(labels.BUTTON_NAMES) == len(cli.BUTTONS)
+    assert sorted(mouse_view.BADGES) == sorted(macros_page.BUTTON_NAMES) == list(range(n))
+    # The translated names and the shared table agree on which G number sits in each slot
+    for b, name in zip(buttons.HERO_BUTTONS, labels.BUTTON_NAMES):
+        assert name.startswith(b.badge + " ") or b.key.startswith("tilt")
+    for model in set(device.MODELS.values()):
+        assert sorted(model.positions) == list(range(n)), model.name
+
+
+@pytest.mark.parametrize("model", device.ALL_MODELS, ids=lambda m: m.name)
+def test_every_model_has_what_the_app_needs(model):
+    """What a new Model must come with (docs/adding-a-mouse.md); each failure says what's missing."""
+    from g502hub import udev
+    from g502hub.gui import photo
+    vid, pid = model.device_id.split(":")
+    assert vid == "046d" and len(pid) == 4, "device_id is '046d:<its cable's product id>'"
+    assert model.cable or model.nodes, "give it the USB ids it shows up with (cable= and/or nodes=)"
+    assert sorted(model.positions) == list(range(11)), "positions maps each of its 11 slots to a HERO slot"
+    assert model.photo in photo.PHOTOS, "add its Photo to gui/photo.py PHOTOS"
+    spots = {el.key for el in photo.PHOTOS[model.photo].spots() if el.kind == "button"}
+    assert spots == set(range(11)), "its photo needs a spot for every HERO slot its buttons map to"
+    fixtures = list((Path(__file__).parent / "fixtures").glob(f"onboard-{pid}*.json"))
+    assert fixtures, f"add tests/fixtures/onboard-{pid}-probe.json (tools/new_mouse.py --fixture)"
+    rule = (Path(__file__).parent.parent / "udev/70-g502-hub.rules").read_text()
+    assert rule == udev.rule(), "regenerate the rule: python3 -m g502hub.udev > udev/70-g502-hub.rules"
+    assert len({m.name for m in device.ALL_MODELS}) == len(device.ALL_MODELS)

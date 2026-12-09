@@ -1,3 +1,3 @@
-"""A G HUB replacement for the Logitech G502 HERO on Linux."""
+"""A G HUB replacement for Logitech G502 mice on Linux (HERO, Proteus Spectrum, X LIGHTSPEED)."""
 
 __version__ = "0.6.0"

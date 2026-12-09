@@ -2,12 +2,12 @@
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QCheckBox, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ...onboard import LedEffect
 from .. import labels
 from ..live import EFFECTS as LIVE_EFFECTS
-from ..widgets import ChoiceList, ColorPicker, Segmented, SliderRow, Switcher, heading, muted
+from ..widgets import CheckBox, ChoiceList, ColorPicker, Segmented, SliderRow, Switcher, heading, muted
 from . import Page
 
 SCREEN_AREAS = [
@@ -62,7 +62,7 @@ class LightingPage(Page):
         self.zones = Segmented([self.tr("DPI lights"), self.tr("Logo")])
         self.zones.changed.connect(self._zone_clicked)
         col.addWidget(self.zones)
-        self.sync = QCheckBox(self.tr("Same effect on both zones"))
+        self.sync = CheckBox(self.tr("Same effect on both zones"))
         self.sync.toggled.connect(self._sync_toggled)
         col.addWidget(self.sync)
         self.live_banner = muted("", "Faint")
@@ -242,7 +242,7 @@ class LightingPage(Page):
         self._slider(col, "wave", "period", self.tr("Cycle time"), 10, 200, lambda v: f"{v / 10:.1f} s", factor=10)
         self._slider(col, "wave", "saturation", self.tr("Saturation"), 0, 100, "{} %")
         self._slider(col, "wave", "brightness", self.tr("Brightness"), 10, 100, "{} %")
-        reverse = QCheckBox(self.tr("Flow from the logo to the DPI lights"))
+        reverse = CheckBox(self.tr("Flow from the logo to the DPI lights"))
         reverse.setChecked(self.live.options["wave"]["reverse"])
         reverse.toggled.connect(lambda on: self.live.set_option("wave", "reverse", on))
         col.addWidget(reverse)

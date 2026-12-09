@@ -24,6 +24,7 @@ body:
       options:
         - G502 HERO (wired, 046d:c08b)
         - G502 Proteus Spectrum (046d:c332)
+        - G502 X LIGHTSPEED (046d:c098, or through its receiver)
         - Another G502 (please say which in the description)
     validations:
       required: true

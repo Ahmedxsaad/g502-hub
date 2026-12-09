@@ -1,7 +1,5 @@
 """Live-effect inputs: audio analysis, screen frame plumbing and the portal handshake (with a fake portal)."""
 
-import asyncio
-import os
 import shutil
 import subprocess
 import threading

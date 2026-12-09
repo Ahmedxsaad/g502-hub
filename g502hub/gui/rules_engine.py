@@ -106,7 +106,7 @@ class RulesEngine(QObject):
                 s.activate(self._slot_before)
             self._slot_before = None
         if rule:
-            s.status.emit("ok", f"Rule “{rule.name}”: {rule.describe_action()}")
+            s.status.emit("ok", self.tr("Rule “{name}”: {action}").format(name=rule.name, action=rule.describe_action()))
         elif before:
-            s.status.emit("info", f"Rule “{before.name}” ended")
+            s.status.emit("info", self.tr("Rule “{name}” ended").format(name=before.name))
         self.changed.emit()

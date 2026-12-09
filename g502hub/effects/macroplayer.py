@@ -23,7 +23,6 @@ CONSUMER_EVDEV = {
 }
 PACE_S = 0.004       # after each press or release, so apps see every one
 LOOP_FLOOR_S = 0.01  # a repeating macro takes at least this long per round
-SLICE_S = 0.02
 # once, while-held, toggle and sequence are macro modes; latch holds its events down until the
 # next press. A sequence's events are (on press, while held, on release).
 MODES = ("once", "while-held", "toggle", "latch", "sequence")

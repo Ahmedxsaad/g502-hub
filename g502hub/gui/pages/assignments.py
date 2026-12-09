@@ -1,14 +1,14 @@
 """ASSIGNMENTS page: what each button does, on the primary and G-Shift layers."""
 
 from PySide6.QtCore import QT_TRANSLATE_NOOP
-from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QStackedWidget,
+from PySide6.QtWidgets import (QHBoxLayout, QLabel, QMessageBox, QPushButton, QStackedWidget,
                                QVBoxLayout, QWidget)
 
 from ... import keys
 from ...onboard import SPECIAL_CODES, Consumer, Disabled, Key, MouseButton, Special, Unassigned
 from .. import labels
 from ..macro_engine import toggleable
-from ..widgets import Card, ChoiceList, KeyCapture, Segmented, heading, muted
+from ..widgets import Card, CheckBox, ChoiceList, KeyCapture, Segmented, heading, muted
 from . import Page
 
 LEFT_CLICK = MouseButton(0x0001)
@@ -87,7 +87,7 @@ class AssignmentsPage(Page):
         row.addWidget(self.disable_btn)
         row.addStretch()
         current.body.addLayout(row)
-        self.toggle = QCheckBox(self.tr("Toggle: press once to hold it down, again to let go"))
+        self.toggle = CheckBox(self.tr("Toggle: press once to hold it down, again to let go"))
         self.toggle.toggled.connect(self._toggle_changed)
         current.body.addWidget(self.toggle)
         self.toggle_hint = muted("", "Faint")

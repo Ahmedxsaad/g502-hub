@@ -56,8 +56,8 @@ HID++ 4.2, profile format 2. Tested 2026-10-25.
 
 | Bit | Button | Bit | Button |
 |---|---|---|---|
-| 0 | G1 left | 6 | G7 (front, left of left click) |
-| 1 | G2 right | 7 | G8 (behind G7) |
+| 0 | G1 left | 6 | G7 (behind G8) |
+| 1 | G2 right | 7 | G8 (front, left of left click) |
 | 2 | G3 wheel click | 8 | G9 (behind wheel) |
 | 3 | G4 back | 9 | wheel tilt right |
 | 4 | G5 forward | 10 | wheel tilt left |

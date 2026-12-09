@@ -1,0 +1,175 @@
+# G502 Hub: notes for Claude
+
+An unofficial G HUB replacement for Logitech G502 mice on Linux: the G502 HERO (046d:c08b), the
+Proteus Spectrum (c332) and the G502 X LIGHTSPEED (c098 on its cable, 409f behind a receiver).
+Python ≥ 3.11 (developed on 3.14) and PySide6. It talks HID++ 2.0 straight over `/dev/hidraw*`
+and edits the mouse's onboard memory, so most settings work on any computer, even without the app.
+Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-3.0-or-later.
+
+## Rules
+
+**The mouse**
+- **Back up before writing.** Every write path goes through `MouseState.flush()` (GUI) or
+  `cli.Session` (CLI), which save a full `backup.dump()` once per session before the first
+  write. Write sectors only with `G502.write_sector()`. It refuses ROM sectors, out-of-range
+  sectors and bad CRCs, retries on BUSY and checks by reading back.
+- **The profile directory is written last** (`init_user_profiles`, `backup.restore`), so an
+  interrupted copy leaves the factory profiles in use.
+- **Never call hidden engineering features**: 0x1801, 0x1802, 0x1806, 0x180B, 0x18A1, 0x18B1,
+  0x1E00, 0x1E22, 0x1EB0. The probe lists them and must never call them (a test checks 0x1E00).
+- **Don't use Piper/ratbagd**: it overwrites the G-Shift layer. The app warns when ratbagd runs.
+- **Unknown bytes must survive**: decoders keep `raw` and encoders write over it (`onboard.py`).
+  Never rebuild a sector from scratch.
+- **Other tools share the mouse**: the HID++ software id is picked from `hidpp.FREE_SW_IDS`
+  (not the kernel's, OpenRGB's, libratbag's, Solaar's or G HUB's), and `G502.exclusive()` locks
+  across processes.
+
+**Tests**
+- Tests never open `/dev/hidraw*` or `/dev/uinput`, never emit real input events, and never use
+  the network. Use the fakes: `MemoryG502` (tests/test_device.py), `FakeHidpp` (test_models),
+  `FakeNode` (test_probe), and the fake portal in test_effects.
+- Run them with `QT_QPA_PLATFORM=offscreen python3 -m pytest -q`. They must stay green, and
+  every change gets a test.
+
+**Git and GitHub**
+- **Commit only when asked.** No `Co-Authored-By` or any AI attribution in commits or PRs.
+- Commit as `163880552+Ahmedxsaad@users.noreply.github.com`. Never publish any other address.
+- **The owner posts GitHub comments.** Write each reply to a file, with a small `post.sh` that runs
+  `gh issue comment N --body-file …`, and let the owner run it.
+- **Don't run code from outside PRs locally.** Read it.
+- **Downloads need the owner's OK first**, including Logitech's mouse photos.
+
+**On the owner's machine**
+- Don't run `hidpp_probe.py --buttons` while G502 Hub runs: it stops the app's Button Spy.
+- Don't start the screen-capture portal (it pops a share dialog) without saying so.
+- Never close, kill or ask to close the owner's desktop apps. For benchmarks, measure several
+  times and use the median.
+- Look at the GUI with an offscreen render and a fake mouse, not the real one.
+
+**Text and translations**
+- Every user-visible string goes through `self.tr()` or `QCoreApplication.translate(ctx, …)`.
+  `QT_TRANSLATE_NOOP` marks tables.
+- 13 languages: English plus de, es, fr, it, pl, pt_BR, tr, ru, ar (laid out right to left),
+  ja, ko and zh_CN (`gui/i18n.py` `AVAILABLE_LANGUAGES`, each under its own name).
+- After changing strings, run `tools/update-translations.sh`, which updates every `.ts` and
+  compiles the `.qm` files. Then translate the new `type="unfinished"` entries in **every**
+  language and run the script again. The `.qm` files are committed and ship. `tests/test_i18n.py`
+  fails while any language is incomplete or a translation drops a `{placeholder}`.
+- Long translations must never widen the side panel (410 px). Use `widgets.CheckBox`, whose
+  label wraps, rather than `QCheckBox`, and `widgets.ElideButton` for buttons in rows and grids
+  (it ends with "…" and shows the full text in a tooltip). Rail labels stay at about 11
+  characters. Check German, Russian and Spanish renders after layout changes.
+- UI copy is short and plain: sentence case, says what happens to the mouse, no jargon.
+
+**Must stay in sync**
+- `udev/70-g502-hub.rules` is generated from `device.ALL_MODELS` by `python3 -m g502hub.udev`
+  (the app installs the same text). Regenerate it after touching a model; tests check it.
+- `tools/hidpp_probe.py` must not import `g502hub`: it runs under sudo from a fresh clone.
+  `BUTTON_GUIDE` and `GUIDE_HERO_SLOTS` there stay aligned.
+- The version appears in `pyproject.toml`, `g502hub/__init__.py`, `packaging/aur/PKGBUILD` and
+  `.SRCINFO`.
+- `website/index.html` re-implements the HERO photo's LED masks and hotspots from `gui/photo.py`.
+- `effects/lightsync.py` constants mirror `bridge/logitechled/protocol.h` (a test checks them).
+
+## Commands
+
+```sh
+python3 -m g502hub.gui                          # the app (one instance; a second one raises the window)
+python3 -m g502hub info                         # the CLI (g502hub --help)
+QT_QPA_PLATFORM=offscreen python3 -m pytest -q  # tests
+tools/update-translations.sh                    # lupdate + lrelease for zh_CN
+sudo python3 tools/hidpp_probe.py --report      # what a user runs for a new mouse or a bug
+tools/new_mouse.py report.md --buttons b.md     # triage a new mouse from what they sent
+QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (reads the real mouse, LEDs untouched)
+sh bridge/logitechled/build.sh                  # LogitechLed.dll (clang, llvm, lld)
+sh tools/deploy-site.sh                         # publish website/ + install.sh (Cloudflare)
+```
+
+**Release X.Y.Z**
+1. Bump the four version spots, then run `makepkg --printsrcinfo > .SRCINFO` in `packaging/aur`.
+2. Run the tests.
+3. Commit "Release X.Y.Z" and tag `vX.Y.Z` ("G502 Hub X.Y.Z"). Push main and the tag.
+4. Check that the AUR package builds cleanly (in an archlinux container).
+5. `gh release create vX.Y.Z --verify-tag --title "G502 Hub X.Y.Z" --notes-file …`.
+6. `sh tools/deploy-site.sh`.
+
+The app's update check reads GitHub's `releases/latest`. The AUR package is maintained by
+someone else, who syncs `packaging/aur` from release tags. `tools/check-aur.sh` (CI every 15
+minutes) checks that every AUR commit matches the tag byte for byte.
+
+## How it works
+
+1. **Finding the mouse.** `device.find_mouse()` scans `hidpp.hidpp_nodes()` (hidraw nodes
+   with HID++ long reports):
+   - first a node whose pid is in `MODELS` (cables first, then the node the kernel makes for a
+     mouse behind a receiver: its HID_PHYS ends in `:<device index>`);
+   - otherwise a receiver in `RECEIVERS`, where `paired_index()` pings indexes 1–6 by name.
+
+   `G502()` pings a wireless mouse first and raises `DeviceAsleep`. A `PermissionError`
+   becomes `NoPermission`: the window offers "Allow access", which installs the udev rule
+   through pkexec (`system.PermissionFix`).
+2. **One thread talks to the mouse.** `gui/state.py` `Bridge`/`_Worker`: every device call is
+   `bridge.call(fn(dev), done(result, error))`. It runs in order on one QThread, and `done`
+   comes back on the UI thread. The worker opens `G502()` lazily and drops it on
+   `OSError`/`DeviceNotFound`.
+3. **Loading.** `MouseState.load()` reads everything once (directory, profiles, ROM
+   profiles, other sectors, active slot, DPI index, model data) and emits `loaded`.
+   - A mouse G HUB never set up gets its factory profiles copied first (#12), after a backup.
+   - Polling: the active slot and DPI every 250 ms on a cable, 1 s wireless, 2 s while
+     reconnecting; the battery every 60 s.
+4. **Editing.** Pages call `state.edit(mutate)`: the profile changes in memory, and 700 ms
+   later `flush()` backs up (once a session), writes and reloads the active profile. LED/DPI
+   previews are RAM-only and never saved.
+5. **Engines** (all optional, all from the tray):
+   - `LiveLighting`: a 30 fps timer, RAM-only `set_led`, sources started lazily (screen
+     portal, audio via `parec`, CS2/Dota GSI on :41502, the LIGHTSYNC UDP bridge on :41503).
+   - `MacroEngine`: app macros disable the button on the mouse. The Button Spy (0x8110,
+     its own hidraw fd and thread) then tells `MacroPlayer` (evdev uinput) to play.
+   - `RulesEngine`: a 300 ms tick over `ContextWatcher` (KWin script and MPRIS over D-Bus,
+     a Steam /proc scan) switches profile and/or lighting.
+6. **Window** (`gui/app.py`):
+   - a rail of pages, each a `Page` with a side `panel` and an optional `center`
+     (otherwise the `MouseView` photo);
+   - the top bar: profile picker, status, DPI or battery pill, the ? tour button;
+   - `gui/tour.py`: the first-run tour (`settings["tour_done"]`);
+   - single instance through `QLocalServer`;
+   - close-to-tray.
+
+## Files
+
+```
+g502hub/hidpp.py         HID++ 2.0 transport: framing, replies by feature/function/sw id, node scan
+g502hub/device.py        Model/ALL_MODELS (everything per mouse), find_mouse, G502 (onboard, DPI, rate, LEDs, battery, spy)
+g502hub/udev.py          the permission rule, made from ALL_MODELS
+g502hub/onboard.py       codecs: Profile (formats 2 and 3), Directory, Binding, LedEffect, CRC
+g502hub/macro.py         onboard macro codec (format 1); macros.py: the user's macros, app playback
+g502hub/backup.py        dump/save/restore (~/.local/share/g502-hub/backups)
+g502hub/cli.py           command line (info, show, bind, set, led, backup, restore, spy, …)
+g502hub/buttons.py       the G502's buttons in HERO-slot order: CLI names, badges, short names
+g502hub/sharing.py       .g502profile files; settings.py: ~/.config/g502-hub/settings.json
+g502hub/rules.py         Games & apps rules; context.py: what's in front (KWin, MPRIS, Steam)
+g502hub/keys.py          HID usages ↔ names ↔ evdev; keylabels.py: layout-aware key labels
+g502hub/lightfx.py       live effect color maths; lightsync_bridge.py: the DLL into Proton prefixes
+g502hub/effects/         screen.py, audio.py, gsi.py, lightsync.py, macroplayer.py, spy.py
+g502hub/gui/app.py       MainWindow, top bar, rail, tray, single instance
+g502hub/gui/state.py     MouseState and the device thread (Bridge)
+g502hub/gui/tour.py      the guided tour overlay
+g502hub/gui/mouse_view.py, photo.py, shapes.py   the mouse picture: a Photo per model (download/crop,
+                         button spots, light areas), the LED glow
+g502hub/gui/live.py, macro_engine.py, rules_engine.py   the engines above
+g502hub/gui/pages/       lighting, assignments, sensitivity, profiles, macros, games, settings, about
+g502hub/gui/theme.py     colors, stylesheet, painted icons; widgets.py: shared widgets
+g502hub/gui/labels.py    translated names (buttons in HERO-slot order); i18n.py: languages
+g502hub/gui/system.py    autostart, OSD, udev rule + PermissionFix; updates.py: update check
+tools/                   hidpp_probe.py, new_mouse.py, screenshots.py, update-translations.sh,
+                         deploy-site.sh, install-desktop.sh, check-aur.sh
+bridge/logitechled/      LogitechLed.dll stand-in (freestanding C) for Proton games
+docs/                    protocol.md (wire reference), hardware-notes.md, adding-a-mouse.md, ghub-features.md
+website/                 the site (static); install.sh is served from it too
+packaging/               aur/PKGBUILD + .SRCINFO, the .desktop file; udev/: the permission rule
+tests/fixtures/          real onboard dumps: HERO (full, blank), Proteus, X
+```
+
+**Buttons by HERO slot.** `buttons.HERO_BUTTONS`, the translated `gui/labels.BUTTON_NAMES` and
+the photo's hotspots are all in the HERO's slot order (G1 left … G9, tilt right, tilt left). Every model maps its own slots onto
+them with `Model.positions`. Adding a mouse: `docs/adding-a-mouse.md`.

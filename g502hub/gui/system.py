@@ -9,26 +9,12 @@ from PySide6.QtCore import QObject, QProcess, Signal
 
 import g502hub
 
+from .. import udev
+
 UDEV_RULE_PATH = "/etc/udev/rules.d/70-g502-hub.rules"
 PACKAGED_RULE_PATH = "/usr/lib/udev/rules.d/70-g502-hub.rules"  # where distro packages put it
-# Same as udev/70-g502-hub.rules in the repository (a test keeps them identical)
-UDEV_RULE = """\
-# Give the logged-in user access to the HID++ channel of the Logitech G502 HERO,
-# G502 Proteus Spectrum and G502 X LIGHTSPEED, so g502-hub can configure the mouse
-# without root.
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c08b", TAG+="uaccess"
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c332", TAG+="uaccess"
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c098", TAG+="uaccess"
-# The G502 X through any receiver (its own, a POWERPLAY mousepad's...): the kernel
-# gives the mouse a node of its own, under a HID device named after the mouse's id.
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0003:046D:409F.*", TAG+="uaccess"
-# Its LIGHTSPEED receiver and the POWERPLAY's, for kernels that give the mouse no node.
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", TAG+="uaccess"
-KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c53a", TAG+="uaccess"
-# Let it create the virtual keyboard that plays macros run by the app
-# (the same rule Steam ships for its controllers).
-KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
-"""
+# Made from the models in device.py; udev/70-g502-hub.rules is the same text (a test checks it)
+UDEV_RULE = udev.rule()
 
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 AUTOSTART = CONFIG / "autostart" / "g502-hub.desktop"
@@ -41,6 +27,26 @@ def launch_command(*args):
     if (root / "pyproject.toml").exists():  # a source checkout, not an installed package
         cmd = ["env", f"PYTHONPATH={root}", *cmd]
     return cmd
+
+
+def process_running(name, proc="/proc"):
+    """Whether a process with this name (its 15-character comm, like `pgrep -x`) runs.
+
+    Reads /proc instead of starting pgrep, which takes several times longer at startup.
+    """
+    target = name[:15].encode()
+    try:
+        pids = [p for p in os.listdir(proc) if p.isdigit()]
+    except OSError:
+        return False
+    for pid in pids:
+        try:
+            with open(f"{proc}/{pid}/comm", "rb") as f:
+                if f.read().rstrip(b"\n") == target:
+                    return True
+        except OSError:  # gone meanwhile
+            continue
+    return False
 
 
 # ------------------------------------------------------------ start at login
@@ -58,7 +64,7 @@ def set_autostart(on):
     AUTOSTART.write_text(f"""[Desktop Entry]
 Type=Application
 Name=G502 Hub
-Comment=Keeps live lighting and game rules running for the G502 HERO
+Comment=Keeps live lighting and game rules running for your G502
 Exec={exec_line}
 Icon=input-mouse
 Terminal=false
@@ -111,16 +117,16 @@ class PermissionFix(QObject):
                   "&& udevadm trigger --action=change --sysname-match=uinput")
         self._proc = QProcess(self)
         self._proc.finished.connect(self._done)
-        self._proc.errorOccurred.connect(lambda _: self.finished.emit(False, "pkexec isn't available"))
+        self._proc.errorOccurred.connect(lambda _: self.finished.emit(False, self.tr("pkexec isn't available")))
         self._proc.start("pkexec", ["sh", "-c", script])
         self._proc.write(UDEV_RULE.encode())
         self._proc.closeWriteChannel()
 
     def _done(self, code, _status):
         if code == 0:
-            self.finished.emit(True, "Access granted. Replug the mouse if it isn't found in a few seconds.")
+            self.finished.emit(True, self.tr("Access granted. Replug the mouse if it isn't found in a few seconds."))
         elif code in (126, 127):
-            self.finished.emit(False, "The password prompt was cancelled")
+            self.finished.emit(False, self.tr("The password prompt was cancelled"))
         else:
             err = bytes(self._proc.readAllStandardError()).decode(errors="replace").strip()
             self.finished.emit(False, err or f"Setup failed (exit code {code})")

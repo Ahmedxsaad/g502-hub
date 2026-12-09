@@ -25,7 +25,8 @@ FONT_FAMILY = "Inter"
 
 STYLESHEET = f"""
 * {{
-    font-family: "{FONT_FAMILY}", "Noto Sans", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+    font-family: "{FONT_FAMILY}", "Noto Sans", "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP",
+                 "Noto Sans CJK KR", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
     font-size: 13px;
     color: {TEXT};
 }}
@@ -70,7 +71,7 @@ QPushButton::menu-indicator {{ image: none; width: 0; }}
 QPushButton#Segment {{
     background: transparent; border: none; border-bottom: 2px solid transparent;
     border-radius: 0; color: {MUTED}; font-size: 11px; font-weight: 600;
-    letter-spacing: 1.2px; padding: 8px 10px;
+    letter-spacing: 1px; padding: 8px 8px;
 }}
 QPushButton#Segment:hover {{ color: {TEXT}; }}
 QPushButton#Segment:checked {{ color: {TEXT}; border-bottom: 2px solid {ACCENT}; }}
@@ -86,6 +87,7 @@ QToolButton#RailButton {{
 }}
 QToolButton#RailButton:hover {{ color: {TEXT}; }}
 QToolButton#RailButton:checked {{ color: {TEXT}; border-left: 3px solid {ACCENT}; }}
+QToolButton#RailButton:disabled {{ color: #3d424b; border-left-color: transparent; }}
 
 QLineEdit, QSpinBox, QComboBox {{
     background: {RAISED}; border: 1px solid {BORDER}; border-radius: 4px; padding: 6px 8px;
@@ -138,6 +140,17 @@ QMenu {{ background: {RAISED}; border: 1px solid {BORDER}; padding: 4px; }}
 QMenu::item {{ padding: 6px 18px; border-radius: 3px; }}
 QMenu::item:selected {{ background: {HOVER}; }}
 QMenu::separator {{ height: 1px; background: {BORDER}; margin: 4px 6px; }}
+
+QToolButton#HelpButton {{
+    background: transparent; border: 1px solid {BORDER}; border-radius: 14px;
+    color: {MUTED}; font-size: 13px; font-weight: 700;
+}}
+QToolButton#HelpButton:hover {{ color: {TEXT}; border-color: {ACCENT}; }}
+QToolButton#HelpButton:disabled {{ color: {BORDER}; }}
+
+#TourCard {{ background: {RAISED}; border: 1px solid #343944; border-radius: 12px; }}
+QLabel#TourTitle {{ font-size: 18px; font-weight: 600; }}
+QLabel#TourBody {{ color: #c3c6cc; font-size: 13px; line-height: 140%; }}
 
 QToolTip {{ background: {RAISED}; color: {TEXT}; border: 1px solid {BORDER}; padding: 4px; }}
 QMessageBox {{ background: {PANEL}; }}

@@ -9,6 +9,7 @@ class Page:
     icon = ""
     mouse_mode = "plain"
     center = None  # a widget to show instead of the mouse view
+    needs_mouse = True  # False: usable with no mouse connected (Settings, About)
 
     def __init__(self, state, view, keylabels):
         self.state = state

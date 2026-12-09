@@ -3,12 +3,11 @@
 from . import __version__
 
 APP_NAME = "G502 Hub"
-TAGLINE = "An unofficial G HUB alternative for the Logitech G502 HERO, on Linux"
+TAGLINE = "An unofficial G HUB alternative for Logitech G502 mice, on Linux"
 VERSION = __version__
 AUTHOR = "Ahmed Saad"
-LICENSE = "GPL-3.0-or-later"
 
-# Fill these in before publishing (tools/set-github-user.sh sets GITHUB); empty ones are hidden.
+# Links on the About page; empty ones are hidden.
 GITHUB = "Ahmedxsaad"   # GitHub username that hosts the g502-hub repository
 REDDIT = ""   # Reddit username, without u/
 DONATE = ""   # a Ko-fi, PayPal or GitHub Sponsors link

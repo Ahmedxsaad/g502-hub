@@ -5,17 +5,13 @@ import sys
 import time
 
 from . import backup, keys, onboard
+from .buttons import HERO_BUTTONS
 from .device import MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502
 from .hidpp import HidppError
 
 # Physical buttons in the G502 HERO's onboard slot / spy bit order (docs/protocol.md §3.7).
 # Other models put them in other slots: device.Model.positions[slot] is the index here.
-BUTTONS = [
-    ("g1", "G1 left click"), ("g2", "G2 right click"), ("g3", "G3 middle click"),
-    ("g4", "G4 back"), ("g5", "G5 forward"), ("g6", "G6 sniper"),
-    ("g7", "G7 behind G8"), ("g8", "G8 front of left"), ("g9", "G9 behind wheel"),
-    ("tilt-right", "wheel tilt right"), ("tilt-left", "wheel tilt left"),
-]
+BUTTONS = [(b.key, b.label) for b in HERO_BUTTONS]
 BUTTON_ALIASES = {"left": "g1", "right": "g2", "middle": "g3", "back": "g4",
                   "forward": "g5", "sniper": "g6"}
 FEATURE_NAMES = {

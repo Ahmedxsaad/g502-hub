@@ -951,5 +951,5 @@ Events:
 6. **Macro pointer high nibble** (Solaar's MACRO_STOP 0x1 and MACRO_STOP_ALL 0x2): only Solaar documents it.
 7. **Profile bytes 16-31 on c08b**, the power and timeouts area: their meaning on a corded mouse. They are probably 0xFF and unused.
 8. **Color wave (0x04) parameter layout:** Solaar and OpenRGB disagree. c08b does not list wave anyway.
-9. **The G7/G8 physical labels for slots 6 and 7,** and the #1831 mislabelling of bits 3/4 vs 6/7.
+9. ~~**The G7/G8 physical labels for slots 6 and 7**~~ Settled: slot 7 is G8, the front button left of the left click (DPI up), and slot 6 is G7 behind it (DPI down). That's Logitech's numbering, and the G502 X owner's button test agrees (#6). The #1831 mislabelling of bits 3/4 vs 6/7 is unrelated.
 10. **No public Logitech spec exists for 0x8100, 0x8070 or 0x8110.** cpg-docs only covers framing and IRoot. Everything above is reverse-engineered.

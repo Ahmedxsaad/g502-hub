@@ -8,11 +8,14 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSpinBox, QWidge
 
 from ...onboard import SPECIAL_CODES, Special
 from .. import theme
-from ..widgets import ChoiceList, heading, muted
+from ..widgets import ChoiceList, ElideButton, heading, muted
 from . import Page
 
 TICKS = [100, 400, 800, 1600, 3200, 6400, 12800, 25600]
 SNIPER_RED = "#ff5a5f"
+
+
+MARKER_GAP = 21  # px between level markers (18 px wide), so close levels never cover each other
 
 
 class DpiTrack(QWidget):
@@ -44,6 +47,27 @@ class DpiTrack(QWidget):
     def _track(self):
         return QRectF(14, 40, self.width() - 28, 4)
 
+    def _positions(self):
+        """{slot: x} of each level's marker: at its DPI, nudged apart where levels sit close together."""
+        r = self._track()
+        clusters = []  # [sum of the levels' x, [slots]], left to right
+        for x, slot in sorted((self._x(dpi), slot) for slot, dpi in self.levels):
+            clusters.append([x, [slot]])
+            while len(clusters) > 1:
+                (a_sum, a), (b_sum, b) = clusters[-2], clusters[-1]
+                a_right = a_sum / len(a) + (len(a) - 1) * MARKER_GAP / 2
+                b_left = b_sum / len(b) - (len(b) - 1) * MARKER_GAP / 2
+                if b_left - a_right >= MARKER_GAP:
+                    break
+                clusters[-2:] = [[a_sum + b_sum, a + b]]
+        out = {}
+        for total, slots in clusters:
+            span = (len(slots) - 1) * MARKER_GAP
+            start = min(max(total / len(slots) - span / 2, r.left()), r.right() - span)
+            for i, slot in enumerate(slots):
+                out[slot] = start + i * MARKER_GAP
+        return out
+
     def paintEvent(self, _):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -63,8 +87,9 @@ class DpiTrack(QWidget):
         f.setPixelSize(10)
         f.setWeight(QFont.Weight.Bold)
         p.setFont(f)
+        spots = self._positions()
         for n, (slot, dpi) in enumerate(self.levels):
-            c = QPointF(self._x(dpi), r.center().y())
+            c = QPointF(spots[slot], r.center().y())
             if slot == self.shift:
                 p.setPen(QPen(QColor(SNIPER_RED), 2))
                 p.setBrush(Qt.BrushStyle.NoBrush)
@@ -82,7 +107,7 @@ class DpiTrack(QWidget):
 
     def mousePressEvent(self, e):
         x = e.position().x()
-        near = [(abs(self._x(dpi) - x), slot) for slot, dpi in self.levels]
+        near = [(abs(spot - x), slot) for slot, spot in self._positions().items()]
         if near and min(near)[0] < 14:
             self._drag = min(near)[1]
         elif len(self.levels) < 5 and abs(e.position().y() - self._track().center().y()) < 16:
@@ -113,20 +138,21 @@ class LevelRow(QWidget):
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(6)
-        self.name = QLabel()
-        self.name.setFixedWidth(52)
+        self.name = QLabel()  # the level's number, like its marker on the track
+        self.name.setFixedSize(22, 22)
+        self.name.setAlignment(Qt.AlignmentFlag.AlignCenter)
         row.addWidget(self.name)
         self.spin = QSpinBox()
         self.spin.setKeyboardTracking(False)
         self.spin.setSuffix(" DPI")
-        self.spin.setMinimumWidth(110)
+        self.spin.setMinimumWidth(90)
         self.spin.valueChanged.connect(lambda v: self.changed.emit(self.slot, v))
         row.addWidget(self.spin)
-        self.default_btn = QPushButton(self.tr("Default"))
+        self.default_btn = ElideButton(self.tr("Default"))
         self.default_btn.setCheckable(True)
         self.default_btn.clicked.connect(lambda: self.make_default.emit(self.slot))
         row.addWidget(self.default_btn)
-        self.shift_btn = QPushButton(self.tr("Sniper"))
+        self.shift_btn = ElideButton(self.tr("Sniper"))
         self.shift_btn.setCheckable(True)
         self.shift_btn.clicked.connect(lambda: self.make_shift.emit(self.slot))
         row.addWidget(self.shift_btn)
@@ -138,8 +164,12 @@ class LevelRow(QWidget):
 
     def show_level(self, n, slot, dpi, rng, is_default, is_shift, active, removable):
         self.slot = slot
-        self.name.setText(self.tr("Level {n}").format(n=n))
-        self.name.setStyleSheet(f"color: {theme.ACCENT if active else theme.TEXT}; font-weight: {600 if active else 400};")
+        self.name.setText(str(n))
+        self.name.setToolTip(self.tr("Level {n}").format(n=n))
+        self.name.setStyleSheet(
+            f"border-radius: 11px; font-size: 11px; font-weight: 700; border: 1px solid "
+            + (f"{theme.ACCENT}; background: {theme.ACCENT}; color: #001018;" if active
+               else f"#5c6470; background: {theme.RAISED}; color: {theme.TEXT};"))
         self.spin.blockSignals(True)
         self.spin.setRange(rng[0], rng[1])
         self.spin.setSingleStep(rng[2])

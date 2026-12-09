@@ -9,7 +9,7 @@ cat > "$dest" <<ENTRY
 Type=Application
 Name=G502 Hub
 GenericName=Mouse Settings
-Comment=DPI, lighting, buttons and profiles for the Logitech G502 HERO
+Comment=DPI, lighting, buttons and profiles for Logitech G502 mice
 Exec=env "PYTHONPATH=$repo" python3 -m g502hub.gui
 Icon=input-mouse
 Terminal=false

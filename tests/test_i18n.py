@@ -91,3 +91,46 @@ def test_picking_another_language_offers_a_restart(monkeypatch, tmp_path):
     assert pick("zh_CN", box.StandardButton.Yes)
     page.restart_app.assert_called_once()
     assert settings.load()["language"] == "zh_CN"
+
+
+def _messages(ts):
+    import xml.etree.ElementTree as ET
+    for ctx in ET.parse(ts).getroot().iter("context"):
+        for m in ctx.iter("message"):
+            yield ctx.find("name").text, m.find("source").text, m.find("translation")
+
+
+def test_every_language_is_complete_and_keeps_placeholders():
+    import re
+    for code in AVAILABLE_LANGUAGES:
+        if code in ("auto", "en_US"):
+            continue
+        ts = i18n.TRANSLATIONS_DIR / f"{code}.ts"
+        assert ts.exists() and ts.with_suffix(".qm").exists(), f"{code}: run tools/update-translations.sh"
+        for context, source, tr in _messages(ts):
+            assert tr.get("type") != "unfinished" and (tr.text or "").strip(), f"{code}: {context}: {source!r}"
+            assert sorted(re.findall(r"\{[a-z_]*\}", source)) == sorted(re.findall(r"\{[a-z_]*\}", tr.text)), \
+                f"{code}: {context}: placeholders changed in {tr.text!r}"
+
+
+def test_arabic_is_laid_out_right_to_left():
+    from PySide6.QtCore import Qt
+    app = QApplication.instance() or QApplication([])
+    try:
+        setup_translation(app, "ar")
+        assert app.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        setup_translation(app, "fr")
+        assert app.layoutDirection() == Qt.LayoutDirection.LeftToRight
+        assert labels.button_name(0).startswith("G1 · ")
+    finally:
+        reset_translation(app)
+        setup_translation(app, "en_US")
+
+
+def test_system_default_says_which_language_it_is(monkeypatch, tmp_path):
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr(settings, "PATH", tmp_path / "settings.json")
+    monkeypatch.setattr(settings_page, "detect_system_language", lambda: "fr")
+    page = SettingsPage(MagicMock(), MagicMock(), MagicMock())
+    assert page.lang_box.itemText(page.lang_box.findData("auto")) == "System default (Français)"
+    assert page.lang_box.itemText(page.lang_box.findData("de")) == "Deutsch"

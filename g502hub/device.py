@@ -19,32 +19,45 @@ HERO_POSITIONS = tuple(range(11))
 
 @dataclass(frozen=True)
 class Model:
-    """A supported mouse.
+    """A supported mouse: everything about it the app needs, in one place.
 
-    `device_id` is what profile files record: one per model, however it's connected.
-    `positions[slot]` is where button slot `slot` sits on the mouse, as the G502 HERO's slot
-    number for that spot (its names and its place on the photo). `photo` picks the picture
-    of it (gui/photo.py).
+    `name` is how the app shows it and what it answers to DeviceName (0x0005), which is how it's
+    found behind a receiver. `device_id` is what profile files record: one per model, however
+    it's connected (its cable's id). `positions[slot]` is where button slot `slot` sits on the
+    mouse, as the G502 HERO's slot number for that spot (its names and its place on the photo).
+    `photo` picks its picture in gui/photo.py PHOTOS.
+
+    USB product ids: `cable` for the mouse plugged in, `nodes` for the node the kernel gives it
+    behind a receiver, `receivers` for the receivers it pairs with. The permission rule is made
+    from these (g502hub/udev.py). Adding a mouse: docs/adding-a-mouse.md.
     """
     name: str
     device_id: str
     positions: tuple = HERO_POSITIONS
     photo: str = "hero"
+    cable: tuple = ()
+    nodes: tuple = ()
+    receivers: tuple = ()
 
 
-HERO = Model("G502 HERO", "046d:c08b")
+HERO = Model("G502 HERO", "046d:c08b", cable=(0xC08B,))
 # Keeps its profiles like the HERO (format 2), in 3 slots of 256-byte sectors (#7)
-PROTEUS_SPECTRUM = Model("G502 Proteus Spectrum", "046d:c332")
+PROTEUS_SPECTRUM = Model("G502 Proteus Spectrum", "046d:c332", cable=(0xC332,))
 # Profile format 3, no RGB, a battery. Same buttons in the same places, numbered differently:
 # forward and sniper swap, the wheel tilts come before G9 and the two left buttons last (#6).
-X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=(0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6), photo="x")
+# Pairs with its own LIGHTSPEED receiver and the one built into the POWERPLAY mousepad (#14).
+X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=(0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6), photo="x",
+                     cable=(0xC098,), nodes=(0x409F,), receivers=(0xC547, 0xC53A))
 
+ALL_MODELS = (HERO, PROTEUS_SPECTRUM, X_LIGHTSPEED)
 # By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
-# it behind its receiver. Cables come first.
-MODELS = {0xC08B: HERO, 0xC332: PROTEUS_SPECTRUM, 0xC098: X_LIGHTSPEED, 0x409F: X_LIGHTSPEED}
-# Receivers, for kernels that give the mouse no node of its own: paired mice by their name.
-# The X's own LIGHTSPEED receiver, and the one built into the POWERPLAY mousepad (#14).
-RECEIVERS = {0xC547: {"G502 X LIGHTSPEED": X_LIGHTSPEED}, 0xC53A: {"G502 X LIGHTSPEED": X_LIGHTSPEED}}
+# it behind its receiver. Cables come first: find_mouse() tries them in this order.
+MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_MODELS for pid in m.nodes}
+# Receivers, for kernels that give the mouse no node of its own: the mice paired to each, by name
+RECEIVERS = {}
+for _m in ALL_MODELS:
+    for _r in _m.receivers:
+        RECEIVERS.setdefault(_r, {})[_m.name] = _m
 
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060
@@ -61,6 +74,10 @@ class DeviceNotFound(Exception):
 
 class DeviceAsleep(DeviceNotFound):
     """A wireless mouse's receiver is there, but the mouse doesn't answer."""
+
+    def __init__(self, model):
+        super().__init__(f"The {model} is asleep or out of range. Move it to wake it up.")
+        self.model = model
 
 
 class NoPermission(DeviceNotFound):
@@ -182,7 +199,7 @@ class G502:
                 self.hidpp.protocol_version(timeout=0.5, retries=0)
             except (HidppError, TimeoutError):
                 self.hidpp.close()
-                raise DeviceAsleep(f"The {self.model} is asleep or out of range. Move it to wake it up.") from None
+                raise DeviceAsleep(self.model) from None
 
     @property
     def info(self):

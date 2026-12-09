@@ -1,11 +1,10 @@
 """Main window: top bar, navigation rail, mouse view and page panels."""
 
 import os
-import subprocess
 import sys
 
 from PySide6.QtCore import QSize, Qt, QTimer
-from PySide6.QtGui import QAction, QFont, QIcon
+from PySide6.QtGui import QAction, QFont, QIcon, QKeySequence, QShortcut
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QComboBox, QHBoxLayout, QLabel,
                                QMainWindow, QMenu, QPushButton, QStackedWidget, QSystemTrayIcon,
@@ -28,14 +27,25 @@ from .pages.sensitivity import SensitivityPage
 from .pages.settings import SettingsPage
 from .rules_engine import RulesEngine
 from .state import MouseState
+from .tour import Step, Tour
 from .updates import Updates
+
+STATUS_CLEAR_MS = {"ok": 5000, "info": 12000}  # errors and work in progress stay until replaced
 
 
 class Placeholder(QWidget):
+    """What the window shows until a mouse is connected."""
+
     def __init__(self):
         super().__init__()
         col = QVBoxLayout(self)
+        col.setSpacing(6)
         col.addStretch()
+        art = QLabel()
+        art.setPixmap(theme.icon("assignments", color=theme.FAINT, size=56).pixmap(56, 56))
+        art.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        col.addWidget(art)
+        col.addSpacing(10)
         self.title = QLabel(self.tr("Connect your G502"))
         self.title.setObjectName("Title")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -45,17 +55,26 @@ class Placeholder(QWidget):
         self.detail.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.detail.setWordWrap(True)
         col.addWidget(self.detail)
+        self.hint = QLabel(self.tr("Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up."))
+        self.hint.setObjectName("Faint")
+        self.hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.hint.setWordWrap(True)
+        col.addWidget(self.hint)
         col.addSpacing(12)
         self.fix = QPushButton(self.tr("Allow access (asks for your password)"))
         self.fix.setObjectName("Primary")
         self.fix.hide()
         col.addWidget(self.fix, 0, Qt.AlignmentFlag.AlignHCenter)
         col.addStretch()
+        col.setContentsMargins(48, 0, 48, 0)
 
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        # A new install has no settings file yet: that's when the tour shows by itself
+        self._first_run = not settings.PATH.exists()
+        self._tour = None
         self.setWindowTitle("G502 Hub")
         self.resize(1180, 760)
         self.setMinimumSize(980, 640)
@@ -134,6 +153,13 @@ class MainWindow(QMainWindow):
         body.addWidget(self.center, 1)
 
         self.rail_group.idClicked.connect(self.show_page)
+        self._shortcuts = []
+        for n in range(1, len(self.pages) + 1):  # Ctrl+1… opens the nth page shown in the rail
+            shortcut = QShortcut(QKeySequence(f"Ctrl+{n}"), self)
+            shortcut.activated.connect(lambda n=n: self._rail_shortcut(n))
+            self._shortcuts.append(shortcut)
+        self._name_rail()
+        self._status_timer = QTimer(self, singleShot=True, timeout=self._clear_status)
         self.view.clicked.connect(lambda key: self.page.on_view_click(key))
         self.state.loaded.connect(self._loaded)
         self.state.activeChanged.connect(self._active_changed)
@@ -149,7 +175,9 @@ class MainWindow(QMainWindow):
         self.placeholder.fix.clicked.connect(self._fix_permissions)
         macros_page = next(i for i, p in enumerate(self.pages) if isinstance(p, MacrosPage))
         self.pages[1].open_macros = lambda: self.rail_group.button(macros_page).click()
-        next(p for p in self.pages if isinstance(p, SettingsPage)).restart_app = self.restart
+        settings_page = next(p for p in self.pages if isinstance(p, SettingsPage))
+        settings_page.restart_app = self.restart
+        settings_page.show_tour = self.start_tour
         self.restarting = False
         self.updates.changed.connect(self._update_found)
         QTimer.singleShot(15_000, self.updates.check_if_due)  # once startup has settled
@@ -199,6 +227,14 @@ class MainWindow(QMainWindow):
         self.live_dpi.setFixedHeight(28)
         self.live_dpi.hide()
         right.addWidget(self.live_dpi, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.help_btn = QToolButton()
+        self.help_btn.setObjectName("HelpButton")
+        self.help_btn.setText("?")
+        self.help_btn.setFixedSize(28, 28)
+        self.help_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.help_btn.setToolTip(self.tr("Show the tour"))
+        self.help_btn.clicked.connect(self.start_tour)
+        right.addWidget(self.help_btn, 0, Qt.AlignmentFlag.AlignVCenter)
         row.addLayout(right, 1)
         return bar
 
@@ -209,14 +245,39 @@ class MainWindow(QMainWindow):
     def show_page(self, i):
         self.side.setCurrentIndex(i)
         self._sync_center()
-        if self.state.connected:
+        if self.state.connected or not self.page.needs_mouse:
             self.page.activate()
 
+    def open_page(self, page_type):
+        i = next(i for i, p in enumerate(self.pages) if isinstance(p, page_type))
+        self.rail_group.button(i).setChecked(True)
+        self.show_page(i)
+
     def _sync_center(self):
-        if not self.state.connected:
-            self.center.setCurrentWidget(self.placeholder)
-        else:
+        """With no mouse, only Settings and About open; the other pages wait for it."""
+        usable = self.state.connected or not self.page.needs_mouse
+        self.side.setVisible(usable)
+        if self.state.connected:
             self.center.setCurrentWidget(self.page.center or self.view)
+        elif usable and self.page.center is not None:
+            self.center.setCurrentWidget(self.page.center)  # About doesn't need the mouse
+        else:
+            self.center.setCurrentWidget(self.placeholder)
+
+    def _rail_buttons(self):
+        """The rail's buttons that are shown, top to bottom (Lighting is hidden on a mouse without lights)."""
+        return [self.rail_group.button(i) for i in range(len(self.pages)) if not self.rail_group.button(i).isHidden()]
+
+    def _rail_shortcut(self, n):
+        buttons = self._rail_buttons()
+        if n <= len(buttons) and buttons[n - 1].isEnabled():
+            buttons[n - 1].click()
+
+    def _name_rail(self):
+        for n, b in enumerate(self._rail_buttons(), 1):
+            page = self.pages[self.rail_group.id(b)]
+            name = page.title.replace("&", "&&").capitalize()
+            b.setToolTip(self.tr("{page}  (Ctrl+{n})").format(page=name, n=n))
 
     # ------------------------------------------------------------ state signals
 
@@ -233,6 +294,11 @@ class MainWindow(QMainWindow):
             self._resumed = True
             self.live.resume()
             self.macros.sync()
+        if self._first_run and self._tour is None and not settings.load().get("tour_done"):
+            if self.isVisible():
+                QTimer.singleShot(400, self.start_tour)  # once the window has its size and the page its data
+            else:
+                self._tour_pending = True  # started in the tray: wait until the window is opened
 
     def _active_changed(self):
         self._show_osd()
@@ -249,26 +315,32 @@ class MainWindow(QMainWindow):
         self._fill_profile_box()
 
     def _connected(self, connected):
-        if connected:
-            self.model_label.setText(self.state.model)
+        self.model_label.setText(self.state.model if connected else "G502 Hub")
+        if not connected:
+            self.subtitle.setText(self.tr("NO MOUSE CONNECTED"))
+            self.live_dpi.hide()
+            if self._tour is not None:
+                self._tour.cancel()
         self._show_battery()
-        self.side.setEnabled(connected)
-        self.profile_box.setEnabled(connected)
+        for i, page in enumerate(self.pages):
+            self.rail_group.button(i).setEnabled(connected or not page.needs_mouse)
+        self.profile_box.setVisible(connected)
+        self.help_btn.setEnabled(connected)
+        self.status_label.setVisible(connected)  # with no mouse, the middle of the window says why
         self._sync_center()
 
     def _show_lighting(self, has_lights):
         """A mouse without RGB (the G502 X LIGHTSPEED) gets no lighting page or live lighting."""
         lighting = next(i for i, p in enumerate(self.pages) if isinstance(p, LightingPage))
         self.rail_group.button(lighting).setVisible(has_lights)
+        self._name_rail()
         if self.tray is not None:
             self.tray_live.setVisible(has_lights)
         if not has_lights:
             if self.live.running:
                 self.live.stop(remember=False)
             if self.side.currentIndex() == lighting:
-                assignments = next(i for i, p in enumerate(self.pages) if isinstance(p, AssignmentsPage))
-                self.rail_group.button(assignments).setChecked(True)
-                self.show_page(assignments)
+                self.open_page(AssignmentsPage)
 
     def _show_battery(self):
         battery = self.state.battery if self.state.connected else None
@@ -287,17 +359,26 @@ class MainWindow(QMainWindow):
         self.status_label.setProperty("kind", kind)
         self.status_label.style().unpolish(self.status_label)
         self.status_label.style().polish(self.status_label)
+        # "Saved", "Ready" and the like fade out; errors stay until something replaces them
+        if kind in STATUS_CLEAR_MS:
+            self._status_timer.start(STATUS_CLEAR_MS[kind])
+        else:
+            self._status_timer.stop()
         if not self.state.connected:
             self.placeholder.detail.setText(text)
             self.placeholder.fix.setVisible(self.state.no_permission)
+
+    def _clear_status(self):
+        self.status_label.clear()
 
     def _fill_profile_box(self):
         s = self.state
         self.profile_box.blockSignals(True)
         self.profile_box.clear()
         for n, profile in enumerate(s.profiles, 1):
-            name = (profile.label or self.tr("Profile {n}").format(n=n)).upper()
-            self.profile_box.addItem(self.tr("PROFILE {n}:  {name}").format(n=n, name=name))
+            # An unnamed profile is just "PROFILE 2", not "PROFILE 2:  PROFILE 2"
+            self.profile_box.addItem(self.tr("PROFILE {n}:  {name}").format(n=n, name=profile.label.upper())
+                                     if profile.label else self.tr("PROFILE {n}").format(n=n))
         if s.active_slot:
             self.profile_box.setCurrentIndex(s.active_slot - 1)
         self.profile_box.blockSignals(False)
@@ -312,11 +393,7 @@ class MainWindow(QMainWindow):
         self.live_dpi.setVisible(bool(profile and s.dpi_index in levels))
 
     def _warn_ratbagd(self):
-        try:
-            running = subprocess.run(["pgrep", "-x", "ratbagd"], capture_output=True).returncode == 0
-        except OSError:
-            running = False
-        if running:
+        if system.process_running("ratbagd"):
             self._status("error", self.tr("ratbagd (Piper) is running and may overwrite your G-Shift layer. "
                                           "Close Piper / stop ratbagd."))
 
@@ -333,6 +410,81 @@ class MainWindow(QMainWindow):
             system.show_osd(self.tr("{name}  ·  slot {slot}").format(name=name, slot=now[0]))
         elif profile and now[1] is not None and now[1] < 5 and profile.dpi[now[1]]:
             system.show_osd(f"{profile.dpi[now[1]]} DPI")
+
+    # ------------------------------------------------------------ tour
+
+    def start_tour(self):
+        """Walk through the window, page by page. Needs the mouse: the pages show its settings."""
+        if self._tour is not None or not self.state.connected:
+            return
+        self._first_run = False
+        self._page_before_tour = type(self.page)
+        tour = self._tour = Tour(self, self._tour_steps())
+        tour.finished.connect(self._tour_finished)
+        tour.destroyed.connect(lambda *_: setattr(self, "_tour", None) if self._tour is tour else None)
+        tour.start()
+
+    def _tour_finished(self, completed):
+        settings.update(tour_done=True)
+        self._tour = None
+        self.open_page(self._page_before_tour)
+
+    def _tour_steps(self):
+        s = self.state
+        has_lights = bool(s.zones)
+
+        def page(page_type):
+            return lambda: self.open_page(page_type)
+        steps = [
+            Step(self.tr("Welcome to G502 Hub"),
+                 self.tr("Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.\n\n"
+                         "What you change is saved on the mouse itself, so it keeps working on any computer, "
+                         "even without this app. This short tour shows where everything is.")
+                 .format(model=s.model) if has_lights else
+                 self.tr("Set up your {model} on Linux: buttons, DPI, profiles and macros.\n\n"
+                         "What you change is saved on the mouse itself, so it keeps working on any computer, "
+                         "even without this app. This short tour shows where everything is.").format(model=s.model)),
+            Step(self.tr("Profiles"),
+                 self.tr("Your mouse holds {n} profiles. This is the one in use: pick another here, or press "
+                         "G9 on the mouse. Every page edits the profile shown here.").format(n=len(s.profiles)),
+                 lambda: self.profile_box, side="below"),
+        ]
+        if has_lights:
+            steps.append(Step(self.tr("Lighting"),
+                              self.tr("Colors and effects for the DPI lights and the logo, saved on the mouse. "
+                                      "Live effects follow your screen, your music or your game while the app runs."),
+                              lambda: self.side, page(LightingPage)))
+        steps += [
+            Step(self.tr("Buttons"),
+                 self.tr("Click a button on the picture, then choose what it does on the left: a click, a key, "
+                         "a media key, a DPI change or a macro. Try it now.\n\nThe G-Shift tab gives every button "
+                         "a second action, used while you hold the button set to G-Shift."),
+                 lambda: self.view, page(AssignmentsPage)),
+            Step(self.tr("Sensitivity"),
+                 self.tr("Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level "
+                         "applies while you hold G6. The top bar shows the level in use."),
+                 lambda: self.side, page(SensitivityPage)),
+            Step(self.tr("Onboard profiles"),
+                 self.tr("Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to "
+                         "a file or reset it. Backups of the mouse's memory are on the left."),
+                 lambda: self.center, page(ProfilesPage)),
+            Step(self.tr("Macros"),
+                 self.tr("Record keys, clicks, scrolling and waits, then put the macro on a button. Macros "
+                         "saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat "
+                         "while you hold the button."),
+                 lambda: self.side, page(MacrosPage)),
+            Step(self.tr("Games & apps"),
+                 (self.tr("Rules change the lighting or switch profile while a game, an app or a video is in "
+                          "front, and switch back when it's gone.") if has_lights else
+                  self.tr("Rules switch profile while a game, an app or a video is in front, and switch back "
+                          "when it's gone.")),
+                 lambda: self.side, page(GamesPage)),
+            Step(self.tr("Settings"),
+                 self.tr("Start G502 Hub with your computer, keep it in the tray, change the language and get "
+                         "updates. The ? button at the top shows this tour again."),
+                 lambda: self.side, page(SettingsPage)),
+        ]
+        return steps
 
     def _fix_permissions(self):
         self.placeholder.fix.setEnabled(False)
@@ -409,6 +561,12 @@ class MainWindow(QMainWindow):
         """Quit, and have main() start a new copy (to show another language)."""
         self.restarting = True
         self.quit()
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        if getattr(self, "_tour_pending", False):
+            self._tour_pending = False
+            QTimer.singleShot(400, self.start_tour)
 
     def closeEvent(self, e):
         prefs = settings.load()

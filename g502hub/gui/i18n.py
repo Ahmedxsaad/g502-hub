@@ -2,18 +2,33 @@
 
 from pathlib import Path
 
-from PySide6.QtCore import QLocale, QTranslator
+from PySide6.QtCore import QLocale, Qt, QTranslator
 from PySide6.QtWidgets import QApplication
 
 from .. import settings
 
 TRANSLATIONS_DIR = Path(__file__).parent / "translations"
 
+# Each language by its own name, so people find theirs whatever is on screen. "auto" follows the
+# system; Settings shows it as "System default (<the language that gives>)". A code here needs
+# translations/<code>.ts (tools/update-translations.sh makes it) and its compiled .qm.
 AVAILABLE_LANGUAGES = {
-    "auto": "System Default / 跟随系统",
+    "auto": "System default",
     "en_US": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "it": "Italiano",
+    "pl": "Polski",
+    "pt_BR": "Português (Brasil)",
+    "tr": "Türkçe",
+    "ru": "Русский",
+    "ar": "العربية",
+    "ja": "日本語",
+    "ko": "한국어",
     "zh_CN": "简体中文",
 }
+RIGHT_TO_LEFT = {"ar"}
 
 _app_translator = None
 _qt_translator = None
@@ -71,6 +86,8 @@ def setup_translation(app=None, lang_code=None):
         lang_code = get_current_language()
 
     effective_code = effective_language(lang_code)
+    app.setLayoutDirection(Qt.LayoutDirection.RightToLeft if effective_code in RIGHT_TO_LEFT
+                           else Qt.LayoutDirection.LeftToRight)
 
     if effective_code != "en_US":
         qm_path = TRANSLATIONS_DIR / f"{effective_code}.qm"
