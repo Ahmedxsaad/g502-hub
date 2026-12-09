@@ -62,9 +62,10 @@ class FakeNode(threading.Thread):
     Indexes not in devices don't answer at all.
     """
 
-    def __init__(self, devices):
+    def __init__(self, devices, silent=(), slow=()):
         super().__init__(daemon=True)
         self.devices, self.calls = devices, []
+        self.silent, self.slow = set(silent), set(slow)  # feature ids that never answer / drop the first request
         self.ours, self.theirs = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
         self.start()
 
@@ -72,6 +73,12 @@ class FakeNode(threading.Thread):
         while msg := self.ours.recv(64):
             index, feature, func_sw = msg[1], msg[2], msg[3]
             answer = self.devices.get(index)
+            fid = FEATURES[feature] if answer == "mouse" and feature < len(FEATURES) else None
+            if fid in self.silent:
+                continue
+            if fid in self.slow:
+                self.slow.discard(fid)
+                continue
             if answer == "mouse":
                 reply = bytes([0x11, index, feature, func_sw]) + mouse(feature, func_sw >> 4, msg[4:], self.calls)
             elif answer is not None:  # a receiver's HID++ 1.0 error
@@ -84,7 +91,9 @@ class FakeNode(threading.Thread):
         self.ours.send(bytes([0x11, index, SPY, 0x00]) + mask.to_bytes(2, "big") + bytes(14))
 
     def device(self, path="/dev/fake", index=0xFF):
-        return probe.Device(path, index, fd=os.dup(self.theirs.fileno()))
+        dev = probe.Device(path, index, fd=os.dup(self.theirs.fileno()))
+        dev.timeout = 0.05
+        return dev
 
 
 def test_scan_finds_a_cable_mouse_at_0xff():
@@ -121,6 +130,42 @@ def test_probe_reads_details_without_writing():
     text = "\n".join(probe.describe(result))
     assert "Firmware: main       MPM 30.00 build 0014" in text
     assert "  9  0x1E00    0  EnableHiddenFeatures [hidden]" in text
+
+
+def test_a_slow_reply_gets_a_second_chance():
+    node = FakeNode({0xFF: "mouse"}, slow={0x0005})
+    assert probe.probe(node.device())["name"] == "G502 X LS"
+
+
+def test_one_read_that_fails_doesnt_hide_the_rest():
+    """#15: a wired G502 X stopped answering one read, and the report showed nothing else."""
+    node = FakeNode({0xFF: "mouse"}, silent={0x0005})
+    result = probe.probe(node.device(), dump=True)
+    assert "name" not in result and result["errors"] == ["name: no reply for feature index 3 function 0"]
+    assert result["firmware"] and result["details"]["DPI"] and result["onboard"]["profile_format"] == 3
+    text = "\n".join(probe.describe(result))
+    assert "Couldn't read the name: no reply for feature index 3 function 0" in text
+    assert "  7  0x8100" in text
+
+
+def test_a_feature_list_that_stops_keeps_what_was_read():
+    node = FakeNode({0xFF: "mouse"}, silent={0x0001})
+    result = probe.probe(node.device())
+    assert [f["id"] for f in result["features"]] == ["0x0000"]
+    assert result["errors"][0].startswith("feature list: no reply for feature index 1 function 0")
+
+
+def test_buttons_finds_any_mouse_without_a_pid(monkeypatch, capsys):
+    """--buttons used to look only for a HERO (c08b) unless given --pid."""
+    nodes = [("/dev/hidraw8", 0xC099, "Logitech G502 X")]
+    monkeypatch.setattr(probe, "hidpp_nodes", lambda vid: nodes)
+    assert probe.find_hidpp_hidraw(0x046D) == "/dev/hidraw8"
+    assert probe.find_hidpp_hidraw(0x046D, 0xC08B) is None
+    nodes.append(("/dev/hidraw9", 0xC547, "USB Receiver"))
+    assert probe.find_hidpp_hidraw(0x046D) == "/dev/hidraw8"
+    assert "2 HID++ devices; using /dev/hidraw8" in capsys.readouterr().out
+    monkeypatch.setattr(probe, "hidpp_nodes", lambda vid: [])
+    assert probe.find_hidpp_hidraw(0x046D) is None
 
 
 def test_report_lists_each_device_once(tmp_path):

@@ -109,9 +109,15 @@ def hidpp_nodes(vid):
     return found
 
 
-def find_hidpp_hidraw(vid, pid):
-    """Return the hidraw node of the interface that carries HID++ reports."""
-    return next((path for path, product, _ in hidpp_nodes(vid) if product == pid), None)
+def find_hidpp_hidraw(vid, pid=None):
+    """The hidraw node of the interface that carries HID++ reports: pid's, or without a pid the
+    first one (a receiver's is fine: the device behind it is found by index)."""
+    nodes = hidpp_nodes(vid)
+    if pid is None:
+        if len(nodes) > 1:
+            print(f"{len(nodes)} HID++ devices; using {nodes[0][0]} ({nodes[0][2]}). Pick another with --hidraw (see --list).")
+        return nodes[0][0] if nodes else None
+    return next((path for path, product, _ in nodes if product == pid), None)
 
 
 def node_driver(path):
@@ -129,25 +135,30 @@ class Device:
     def close(self):
         os.close(self.fd)
 
-    def request(self, feature_index, function, params=b"", timeout=1.0):
+    timeout = 1.0  # seconds for the first try
+
+    def request(self, feature_index, function, params=b"", timeout=None, retries=1):
+        """Send one request and return its reply's payload. Without a reply in time it's sent
+        again (retries times, waiting twice as long each time)."""
+        timeout = timeout or self.timeout
         params = bytes(params)
         report = SHORT if len(params) <= 3 else LONG
         func_sw = (function << 4) | SW_ID
         msg = bytes([report, self.index, feature_index, func_sw]) + params
-        os.write(self.fd, msg.ljust(SIZES[report], b"\0"))
-
-        deadline = time.monotonic() + timeout
-        while (left := deadline - time.monotonic()) > 0:
-            ready, _, _ = select.select([self.fd], [], [], left)
-            if not ready:
-                break
-            data = os.read(self.fd, 64)
-            if len(data) < 5 or data[0] not in SIZES or data[1] != self.index:
-                continue
-            if data[2] in (0xFF, 0x8F) and data[3] == feature_index and data[4] == func_sw:
-                raise HidppError(data[5], feature_index, function)
-            if data[2] == feature_index and data[3] == func_sw:
-                return data[4:]
+        for attempt in range(retries + 1):
+            os.write(self.fd, msg.ljust(SIZES[report], b"\0"))
+            deadline = time.monotonic() + timeout * 2 ** attempt
+            while (left := deadline - time.monotonic()) > 0:
+                ready, _, _ = select.select([self.fd], [], [], left)
+                if not ready:
+                    break
+                data = os.read(self.fd, 64)
+                if len(data) < 5 or data[0] not in SIZES or data[1] != self.index:
+                    continue
+                if data[2] in (0xFF, 0x8F) and data[3] == feature_index and data[4] == func_sw:
+                    raise HidppError(data[5], feature_index, function)
+                if data[2] == feature_index and data[3] == func_sw:
+                    return data[4:]
         raise TimeoutError(f"no reply for feature index {feature_index} function {function}")
 
     def feature_index(self, feature_id):
@@ -159,7 +170,7 @@ def ping(dev, index):
     """(major, minor) HID++ version of whatever answers at index, or a short reason it didn't."""
     dev.index = index
     try:
-        proto = dev.request(0, 1, [0, 0, 0x5A])
+        proto = dev.request(0, 1, [0, 0, 0x5A], retries=0)  # empty receiver slots don't answer
     except HidppError as e:
         name = RECEIVER_ERRORS.get(e.code)
         return f"error 0x{e.code:02X}" + (f" ({name})" if name else "")
@@ -316,24 +327,34 @@ def read_details(dev, ids):
 
 def probe(dev, dump=False):
     """Everything the device that dev points at says about itself through its read functions."""
-    fs = dev.feature_index(0x0001)
-    count = dev.request(fs, 0)[0]
     features = [{"index": 0, "id": "0x0000", "name": "Root", "version": 0, "flags": []}]
-    for i in range(1, count + 1):
-        r = dev.request(fs, 1, [i])
-        fid = int.from_bytes(r[0:2], "big")
-        flags = [name for bit, name in TYPE_FLAGS.items() if r[2] & bit]
-        features.append({"index": i, "id": f"0x{fid:04X}",
-                         "name": FEATURE_NAMES.get(fid, "unknown"),
-                         "version": r[3], "flags": flags})
-
     result = {"hidraw": dev.path, "device_index": dev.index, "features": features}
+    try:
+        fs = dev.feature_index(0x0001)
+        count = dev.request(fs, 0)[0]
+        for i in range(1, count + 1):
+            r = dev.request(fs, 1, [i])
+            fid = int.from_bytes(r[0:2], "big")
+            flags = [name for bit, name in TYPE_FLAGS.items() if r[2] & bit]
+            features.append({"index": i, "id": f"0x{fid:04X}",
+                             "name": FEATURE_NAMES.get(fid, "unknown"),
+                             "version": r[3], "flags": flags})
+    except (HidppError, TimeoutError) as e:
+        result["errors"] = [f"feature list: {e} (the features above were read before it)"]
     ids = {int(f["id"], 16): f["index"] for f in features}
+
+    def attempt(key, read):
+        """One read that fails is noted, and the others still run."""
+        try:
+            result[key] = read()
+        except (HidppError, TimeoutError) as e:
+            result.setdefault("errors", []).append(f"{key}: {e}")
+
     if 0x0005 in ids:
-        result["name"] = read_name(dev, ids[0x0005])
+        attempt("name", lambda: read_name(dev, ids[0x0005]))
     if 0x0003 in ids:
-        result["firmware"] = read_firmware(dev, ids[0x0003])
-    result["details"] = read_details(dev, ids)
+        attempt("firmware", lambda: read_firmware(dev, ids[0x0003]))
+    attempt("details", lambda: read_details(dev, ids))
     if 0x8100 in ids:
         try:
             result["onboard"] = read_onboard(dev, ids[0x8100], dump)
@@ -354,6 +375,8 @@ def describe(result):
     if result.get("details"):
         lines.append("")
         lines += [f"{label}: {text}" for label, text in result["details"].items()]
+    for error in result.get("errors", []):
+        lines.append(f"Couldn't read the {error}")
     if "onboard_error" in result:
         lines += ["", f"Onboard memory: couldn't read it ({result['onboard_error']})"]
     elif "onboard" in result:
@@ -597,7 +620,7 @@ def open_or_exit(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vid", type=lambda s: int(s, 16), default=0x046D)
-    ap.add_argument("--pid", type=lambda s: int(s, 16), default=0xC08B)
+    ap.add_argument("--pid", type=lambda s: int(s, 16), help="product id, e.g. c08b (default: the first HID++ device)")
     ap.add_argument("--hidraw", help="hidraw node (default: autodetect)")
     ap.add_argument("--index", type=lambda s: int(s, 0),
                     help="HID++ device index: 0xFF on a cable, 1-6 behind a receiver (default: try them)")
@@ -634,7 +657,7 @@ def main():
 
     path = args.hidraw or find_hidpp_hidraw(args.vid, args.pid)
     if not path:
-        sys.exit("No HID++ interface found for that device.")
+        sys.exit("No HID++ interface found" + (" for that device." if args.pid else ". Is the mouse plugged in?"))
     dev = open_or_exit(path)
 
     answers = []
