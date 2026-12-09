@@ -18,8 +18,8 @@ no root.
 | [![G502 Hub with a G502 HERO](docs/screenshots/models/g502-hero.webp)](docs/screenshots/models/g502-hero.webp) | [![G502 Hub with a G502 Proteus Spectrum](docs/screenshots/models/g502-proteus-spectrum.webp)](docs/screenshots/models/g502-proteus-spectrum.webp) | [![G502 Hub with a G502 X LIGHTSPEED](docs/screenshots/models/g502-x-lightspeed.webp)](docs/screenshots/models/g502-x-lightspeed.webp) |
 | Wired (`046d:c08b`). 5 profiles, DPI lights and logo. | Wired (`046d:c332`). 3 profiles, DPI lights and logo. It has the HERO's shape, so the app shows the HERO's photo. | On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
 
-Another Logitech mouse? Open an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml);
-[docs/adding-a-mouse.md](docs/adding-a-mouse.md) shows how a model gets added.
+Want another Logitech mouse supported? [Here's how to help](docs/get-your-mouse-supported.md):
+two read-only commands, an issue, and trying a test version.
 
 ## Install
 
@@ -142,9 +142,9 @@ protocol G HUB uses.
 **Which G502 models?** The wired G502 HERO (USB `046d:c08b`), the G502
 Proteus Spectrum (`046d:c332`) and the G502 X LIGHTSPEED, on its cable
 (`046d:c098`), through its receiver or through a POWERPLAY mousepad. For
-another model, open an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml):
-it says what to run (two read-only commands from a clone of this repository).
-Adding a model needs someone with it to help test; the steps are in
+another model, follow [docs/get-your-mouse-supported.md](docs/get-your-mouse-supported.md):
+two read-only commands, then an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml).
+Adding a model needs someone with it to help test; how the code side works is in
 [docs/adding-a-mouse.md](docs/adding-a-mouse.md).
 
 **Wayland?** Yes, that's what it's built on. Screen capture goes through the
@@ -213,6 +213,7 @@ g502hub/gui/translations/  GUI translation files (.ts source and .qm binary)
 bridge/logitechled/    the LogitechLed.dll stand-in (freestanding C)
 docs/protocol.md       wire protocol reference with sources
 docs/hardware-notes.md behaviour verified on the real mouse
+docs/get-your-mouse-supported.md  what a mouse owner does to get it added
 docs/adding-a-mouse.md how a new model gets supported
 CLAUDE.md              rules and a code map for working on the repository
 ```

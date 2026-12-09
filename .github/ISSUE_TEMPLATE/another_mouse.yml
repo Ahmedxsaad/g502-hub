@@ -2,6 +2,10 @@ name: Another mouse
 description: Help add support for a Logitech mouse G502 Hub doesn't know yet
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping! The steps, including what happens after this issue, are in [Get your mouse supported](https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md).
   - type: input
     id: mouse
     attributes:

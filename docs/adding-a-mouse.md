@@ -25,8 +25,9 @@ real work (codec, pictures, pages), not just a new `Model`.
 
 ## 2. What to ask the owner
 
-The **Another mouse** issue template asks for both of these. If someone writes in a plain
-issue, send them the same commands:
+The **Another mouse** issue template asks for both of these, and
+[get-your-mouse-supported.md](get-your-mouse-supported.md) walks owners through them. If
+someone writes in a plain issue, send them that page or the same commands:
 
 ```
 git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub

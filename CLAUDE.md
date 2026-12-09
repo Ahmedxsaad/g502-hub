@@ -167,7 +167,8 @@ g502hub/gui/system.py    autostart, OSD, udev rule + PermissionFix; updates.py: 
 tools/                   hidpp_probe.py, new_mouse.py, screenshots.py, update-translations.sh,
                          deploy-site.sh, install-desktop.sh, check-aur.sh
 bridge/logitechled/      LogitechLed.dll stand-in (freestanding C) for Proton games
-docs/                    protocol.md (wire reference), hardware-notes.md, adding-a-mouse.md, ghub-features.md
+docs/                    protocol.md (wire reference), hardware-notes.md, adding-a-mouse.md,
+                         get-your-mouse-supported.md (for owners), ghub-features.md
 website/                 the site (static); install.sh is served from it too
 packaging/               aur/PKGBUILD + .SRCINFO, the .desktop file; udev/: the permission rule
 tests/fixtures/          real onboard dumps: HERO (full, blank), Proteus, X
