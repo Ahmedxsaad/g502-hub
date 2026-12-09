@@ -77,7 +77,7 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
 python3 -m g502hub.gui                          # the app (one instance; a second one raises the window)
 python3 -m g502hub info                         # the CLI (g502hub --help)
 QT_QPA_PLATFORM=offscreen python3 -m pytest -q  # tests
-tools/update-translations.sh                    # lupdate + lrelease for zh_CN
+tools/update-translations.sh                    # lupdate + lrelease for every language
 sudo python3 tools/hidpp_probe.py --report      # what a user runs for a new mouse or a bug
 tools/new_mouse.py report.md --buttons b.md     # triage a new mouse from what they sent
 QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (reads the real mouse, LEDs untouched)
