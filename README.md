@@ -11,6 +11,16 @@ no root.
 
 ![G502 Hub: live lighting following the screen](docs/screenshots/lighting-live.webp)
 
+## Supported mice
+
+| G502 HERO | G502 Proteus Spectrum | G502 X LIGHTSPEED |
+|:---:|:---:|:---:|
+| [![G502 Hub with a G502 HERO](docs/screenshots/models/g502-hero.webp)](docs/screenshots/models/g502-hero.webp) | [![G502 Hub with a G502 Proteus Spectrum](docs/screenshots/models/g502-proteus-spectrum.webp)](docs/screenshots/models/g502-proteus-spectrum.webp) | [![G502 Hub with a G502 X LIGHTSPEED](docs/screenshots/models/g502-x-lightspeed.webp)](docs/screenshots/models/g502-x-lightspeed.webp) |
+| Wired (`046d:c08b`). 5 profiles, DPI lights and logo. | Wired (`046d:c332`). 3 profiles, DPI lights and logo. It has the HERO's shape, so the app shows the HERO's photo. | On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
+
+Another Logitech mouse? Open an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml);
+[docs/adding-a-mouse.md](docs/adding-a-mouse.md) shows how a model gets added.
+
 ## Install
 
 ```sh
@@ -99,8 +109,7 @@ playing contains something (browsers, mpv, VLC, Spotify, anime apps…).
 **Internationalization (i18n)**
 - In 13 languages: English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe, Русский, العربية, 日本語, 한국어 and 简体中文. It follows your system language, or pick one in Settings.
   Fixes from native speakers are welcome (`g502hub/gui/translations/*.ts`, opened with Qt Linguist).
-- Automatically matches your system locale with a toggle in Settings.
-- Status bar messages and dynamic rule descriptions remain in English for this initial version.
+- A rule's one-line summary on the Games & apps page is still in English.
 
 ## Screenshots
 

@@ -39,6 +39,11 @@ class Model:
     nodes: tuple = ()
     receivers: tuple = ()
 
+    @property
+    def slug(self):
+        """For file names, e.g. "g502-x-lightspeed" (its README screenshot)."""
+        return self.name.lower().replace(" ", "-")
+
 
 HERO = Model("G502 HERO", "046d:c08b", cable=(0xC08B,))
 # Keeps its profiles like the HERO (format 2), in 3 slots of 256-byte sectors (#7)

@@ -69,6 +69,8 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
 - The version appears in `pyproject.toml`, `g502hub/__init__.py`, `packaging/aur/PKGBUILD` and
   `.SRCINFO`.
 - `website/index.html` re-implements the HERO photo's LED masks and hotspots from `gui/photo.py`.
+- Every model in `device.ALL_MODELS` has a column in the README's "Supported mice" table
+  (`docs/screenshots/models/<slug>.webp`) and a card in the website's mice section (a test checks).
 - `effects/lightsync.py` constants mirror `bridge/logitechled/protocol.h` (a test checks them).
 
 ## Commands
@@ -81,6 +83,7 @@ tools/update-translations.sh                    # lupdate + lrelease for every l
 sudo python3 tools/hidpp_probe.py --report      # what a user runs for a new mouse or a bug
 tools/new_mouse.py report.md --buttons b.md     # triage a new mouse from what they sent
 QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (reads the real mouse, LEDs untouched)
+QT_QPA_PLATFORM=offscreen tools/screenshots.py --models  # one picture per model, simulated from tests/fixtures
 sh bridge/logitechled/build.sh                  # LogitechLed.dll (clang, llvm, lld)
 sh tools/deploy-site.sh                         # publish website/ + install.sh (Cloudflare)
 ```

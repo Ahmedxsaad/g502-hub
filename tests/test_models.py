@@ -234,6 +234,12 @@ def test_every_model_has_what_the_app_needs(model):
     assert spots == set(range(11)), "its photo needs a spot for every HERO slot its buttons map to"
     fixtures = list((Path(__file__).parent / "fixtures").glob(f"onboard-{pid}*.json"))
     assert fixtures, f"add tests/fixtures/onboard-{pid}-probe.json (tools/new_mouse.py --fixture)"
-    rule = (Path(__file__).parent.parent / "udev/70-g502-hub.rules").read_text()
+    root = Path(__file__).parent.parent
+    rule = (root / "udev/70-g502-hub.rules").read_text()
     assert rule == udev.rule(), "regenerate the rule: python3 -m g502hub.udev > udev/70-g502-hub.rules"
+    shot = f"docs/screenshots/models/{model.slug}.webp"
+    assert (root / shot).exists(), "make its picture: QT_QPA_PLATFORM=offscreen tools/screenshots.py --models"
+    assert shot in (root / "README.md").read_text(), "add it to the README's Supported mice table"
+    site = (root / "website/index.html").read_text()
+    assert f"<h3>{model.name}</h3>" in site, "add its card to the website's mice section"
     assert len({m.name for m in device.ALL_MODELS}) == len(device.ALL_MODELS)

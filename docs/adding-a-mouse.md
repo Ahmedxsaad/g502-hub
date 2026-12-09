@@ -117,7 +117,12 @@ For a G502-like mouse (11 buttons, known format), most of it is two entries:
    - a decode and re-encode of the fixture's profile;
    - the names `positions` gives;
    - if it's wireless, the battery, asleep and receiver paths with `FakeHidpp`.
-6. **Docs**: the slot map in `docs/protocol.md`, the supported list in `README.md`,
+6. **Pictures**: `QT_QPA_PLATFORM=offscreen tools/screenshots.py --models` saves the
+   Assignments page of every model to `docs/screenshots/models/<model.slug>.webp`, simulated
+   from its fixture (no mouse needed). Add a column for it to the "Supported mice" table in
+   `README.md` and a card to the "mice" section of `website/index.html`. The website links
+   Logitech's photo on `resource.logitechg.com` (same crop as its `Photo`) and hosts none.
+7. **Docs**: the slot map in `docs/protocol.md`, the supported list in `README.md`,
    `website/index.html`, `.github/ISSUE_TEMPLATE/bug_report.yml`, and the descriptions in
    `pyproject.toml`, `packaging/aur/PKGBUILD` and `.SRCINFO`, `packaging/g502-hub.desktop`
    and `about.py`.

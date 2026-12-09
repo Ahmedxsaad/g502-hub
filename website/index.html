@@ -151,6 +151,20 @@ nav.top ul a:hover { color: var(--ink); }
 .ruler .lvl text { fill: var(--ink); text-anchor: middle; font-weight: 600; }
 @media (max-width: 720px) { .ruler .wrap { grid-template-columns: minmax(0, 1fr); } }
 
+/* ------------------------------------------------------------ mice */
+.mice { padding-block: 96px 10px; }
+.mice .head { display: grid; gap: 16px; margin-bottom: 36px; }
+.models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.models figure { margin: 0; border: 1px solid var(--seam); border-radius: 14px; background: var(--carbon); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.models .shot { height: 340px; display: flex; justify-content: center; padding: 24px; background: radial-gradient(60% 55% at 50% 50%, #14202b, var(--void)); }
+.models .shot img { height: 100%; width: auto; }
+.models figcaption { padding: 16px 18px 20px; display: grid; gap: 8px; align-content: start; border-top: 1px solid var(--seam); }
+.models h3 { font-size: 26px; }
+.models .spec { font: 500 13px/1.6 var(--mono); color: var(--dust); }
+.models .spec b { color: var(--ink); font-weight: 600; }
+.models .note { font-size: 14px; color: var(--dust); }
+@media (max-width: 820px) { .models { grid-template-columns: minmax(0, 1fr); } .models .shot { height: 280px; } }
+
 /* ------------------------------------------------------------ chapters */
 section.chapter { padding-block: 96px 30px; }
 .chapter .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 54px; align-items: center; }
@@ -269,6 +283,7 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
   <div class="wrap">
     <a class="mark" href="#top"><i></i>G502 HUB</a>
     <ul>
+      <li class="opt"><a href="#mice">Mice</a></li>
       <li class="opt"><a href="#lighting">Features</a></li>
       <li class="opt"><a href="#rules">Rules</a></li>
       <li><a href="#install">Install</a></li>
@@ -343,6 +358,41 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
       <text x="250" y="12" text-anchor="middle" style="fill:#ff4d3d">SNIPER</text>
       <text x="500" y="12" text-anchor="middle" style="fill:var(--z1)">DEFAULT</text>
     </svg>
+  </div>
+</section>
+
+<section class="mice" id="mice">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Works with</div>
+      <h2>Three G502s</h2>
+      <p class="muted">Each with its own buttons, profile slots and picture in the app. The photos are Logitech's, loaded from logitechg.com.</p>
+    </div>
+    <div class="models">
+      <figure>
+        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 2x" width="320" height="575" alt="The Logitech G502 HERO from above" loading="lazy" decoding="async"></div>
+        <figcaption>
+          <h3>G502 HERO</h3>
+          <p class="spec"><b>Wired</b> · 046d:c08b<br>5 profiles · DPI lights and logo</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 2x" width="320" height="575" alt="The Logitech G502 HERO, which has the same shape as the Proteus Spectrum" loading="lazy" decoding="async"></div>
+        <figcaption>
+          <h3>G502 Proteus Spectrum</h3>
+          <p class="spec"><b>Wired</b> · 046d:c332<br>3 profiles · DPI lights and logo</p>
+          <p class="note">Pictured: the HERO, which has the same shape. The app shows it for the Proteus too.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 2x" width="320" height="561" alt="The Logitech G502 X LIGHTSPEED from above" loading="lazy" decoding="async"></div>
+        <figcaption>
+          <h3>G502 X LIGHTSPEED</h3>
+          <p class="spec"><b>Cable, LIGHTSPEED receiver or POWERPLAY</b> · 046d:c098<br>5 profiles · battery level · no lights</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="muted" style="margin-top: 22px">Another Logitech mouse? <a href="https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml">Open an "Another mouse" issue</a>: it says what to run, and that's how the X got added.</p>
   </div>
 </section>
 
