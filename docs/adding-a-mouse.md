@@ -8,8 +8,9 @@ model with tests built from the owner's data, then have the owner try a test bra
 ## 1. Is it a candidate?
 
 G502 Hub edits the mouse's onboard memory, so the mouse must speak HID++ 2.0 and have
-**0x8100 Onboard Profiles** in a layout `onboard.Profile` knows (formats 2 and 3 today: the
-HERO and Proteus use 2, the X uses 3, same byte layout). Everything else is optional and
+**0x8100 Onboard Profiles** in a layout `onboard.Profile` knows (formats 1 to 4 today: the
+Proteus Core uses 1, the HERO and Proteus Spectrum 2, the X LIGHTSPEED 3 and the wired X 4, same
+byte layout). Everything else is optional and
 the app adapts:
 
 | Feature | Without it |

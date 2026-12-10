@@ -1,4 +1,4 @@
-"""Onboard memory formats of the G502 mice (0x8100 profile formats 2 and 3, the same layout).
+"""Onboard memory formats of the G502 mice (0x8100 profile formats 1 to 4, the same layout).
 
 Layouts follow docs/protocol.md §3. Every decoder keeps the bytes it read and
 every encoder writes its fields on top of them, so bytes we don't understand

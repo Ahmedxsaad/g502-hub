@@ -77,10 +77,14 @@ class FixtureMouse(device.G502):
             self.sectors.update({e.sector: first for e in rom})
         self.blank = b"\xff" * size
         effects = {0x00: 0, 0x01: 1, 0x03: 2, 0x0A: 3}
-        lights = bool(PHOTOS[MODEL.photo].leds)
+        # RGB (0x8070), from the owner's report when the fixture has its features
+        lights = "0x8070" in dump["features"] if "features" in dump else bool(PHOTOS[MODEL.photo].leds)
         self.zones = [device.LedZone(0, 1, effects), device.LedZone(1, 2, effects)] if lights else []
         self.product_id = (MODEL.cable or MODEL.nodes)[0]
-        self.index, self.path, self.current, self.dpi_index = 0xFF, "/dev/null", 1, 1
+        profile = onboard.Profile.decode(first)  # it starts at its default DPI level
+        levels = [n for n, _ in profile.dpi_levels()]
+        self.dpi_index = profile.default_dpi_index if profile.default_dpi_index in levels else levels[0]
+        self.index, self.path, self.current = 0xFF, "/dev/null", 1
         self.hidpp = SimpleNamespace(index=0xFF, feature_index=lambda f: None, close=lambda: None, path="/dev/null")
 
     def exclusive(self, timeout=10.0):

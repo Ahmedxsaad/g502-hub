@@ -1,7 +1,7 @@
 # G502 Hub
 
 **An unofficial G HUB alternative for Logitech G502 mice, on Linux:** the G502 HERO,
-G502 Proteus Spectrum and G502 X LIGHTSPEED.
+G502 Proteus Spectrum, G502 Proteus Core, G502 X LIGHTSPEED and G502 X.
 [g502hub.ahmedxsaad.me](https://g502hub.ahmedxsaad.me)
 
 DPI levels and sniper, lighting with live screen, audio and game effects,
@@ -13,10 +13,13 @@ no root.
 
 ## Supported mice
 
-| G502 HERO | G502 Proteus Spectrum | G502 X LIGHTSPEED |
-|:---:|:---:|:---:|
-| [![G502 Hub with a G502 HERO](docs/screenshots/models/g502-hero.webp)](docs/screenshots/models/g502-hero.webp) | [![G502 Hub with a G502 Proteus Spectrum](docs/screenshots/models/g502-proteus-spectrum.webp)](docs/screenshots/models/g502-proteus-spectrum.webp) | [![G502 Hub with a G502 X LIGHTSPEED](docs/screenshots/models/g502-x-lightspeed.webp)](docs/screenshots/models/g502-x-lightspeed.webp) |
-| Wired (`046d:c08b`). 5 profiles, DPI lights and logo. | Wired (`046d:c332`). 3 profiles, DPI lights and logo. It has the HERO's shape, so the app shows the HERO's photo. | On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
+| | |
+|---|---|
+| <a href="docs/screenshots/models/g502-hero.webp"><img src="docs/screenshots/models/g502-hero.webp" width="320" alt="G502 Hub with a G502 HERO"></a> | **G502 HERO**<br>Wired (`046d:c08b`). 5 profiles, DPI lights and logo. |
+| <a href="docs/screenshots/models/g502-proteus-spectrum.webp"><img src="docs/screenshots/models/g502-proteus-spectrum.webp" width="320" alt="G502 Hub with a G502 Proteus Spectrum"></a> | **G502 Proteus Spectrum**<br>Wired (`046d:c332`). 3 profiles, DPI lights and logo. It has the HERO's shape, so the app shows the HERO's photo. |
+| <a href="docs/screenshots/models/g502-proteus-core.webp"><img src="docs/screenshots/models/g502-proteus-core.webp" width="320" alt="G502 Hub with a G502 Proteus Core"></a> | **G502 Proteus Core**<br>The first G502, wired (`046d:c07d`). 3 profiles. Its lights aren't supported yet (it uses an older lighting feature). The app shows the HERO's photo, which has the same shape. |
+| <a href="docs/screenshots/models/g502-x-lightspeed.webp"><img src="docs/screenshots/models/g502-x-lightspeed.webp" width="320" alt="G502 Hub with a G502 X LIGHTSPEED"></a> | **G502 X LIGHTSPEED**<br>On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
+| <a href="docs/screenshots/models/g502-x.webp"><img src="docs/screenshots/models/g502-x.webp" width="320" alt="G502 Hub with a G502 X"></a> | **G502 X**<br>Wired (`046d:c099`). 5 profiles; it has no lights. The app shows the X LIGHTSPEED's photo, which has the same shape. |
 
 Want another Logitech mouse supported? [Here's how to help](docs/get-your-mouse-supported.md):
 two read-only commands, an issue, and trying a test version.
@@ -140,8 +143,9 @@ protocol G HUB uses.
 ## FAQ
 
 **Which G502 models?** The wired G502 HERO (USB `046d:c08b`), the G502
-Proteus Spectrum (`046d:c332`) and the G502 X LIGHTSPEED, on its cable
-(`046d:c098`), through its receiver or through a POWERPLAY mousepad. For
+Proteus Spectrum (`046d:c332`), the first G502 (Proteus Core, `046d:c07d`), the G502 X LIGHTSPEED, on its cable
+(`046d:c098`), through its receiver or through a POWERPLAY mousepad, and the
+wired-only G502 X (`046d:c099`). For
 another model, follow [docs/get-your-mouse-supported.md](docs/get-your-mouse-supported.md):
 two read-only commands, then an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml).
 Adding a model needs someone with it to help test; how the code side works is in

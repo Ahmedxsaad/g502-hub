@@ -48,13 +48,22 @@ class Model:
 HERO = Model("G502 HERO", "046d:c08b", cable=(0xC08B,))
 # Keeps its profiles like the HERO (format 2), in 3 slots of 256-byte sectors (#7)
 PROTEUS_SPECTRUM = Model("G502 Proteus Spectrum", "046d:c332", cable=(0xC332,))
-# Profile format 3, no RGB, a battery. Same buttons in the same places, numbered differently:
-# forward and sniper swap, the wheel tilts come before G9 and the two left buttons last (#6).
+# The G502 X family: the HERO's buttons in the same places, numbered differently. Forward and
+# sniper swap, the wheel tilts come before G9 and the two left buttons last (#6).
+X_POSITIONS = (0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6)
+# Profile format 3, no RGB, a battery.
 # Pairs with its own LIGHTSPEED receiver and the one built into the POWERPLAY mousepad (#14).
-X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=(0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6), photo="x",
+X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=X_POSITIONS, photo="x",
                      cable=(0xC098,), nodes=(0x409F,), receivers=(0xC547, 0xC53A))
+# The wired-only G502 X: profile format 4, laid out like 2 and 3. No RGB, no battery. Its
+# button test matches the X LIGHTSPEED's (#15).
+X_WIRED = Model("G502 X", "046d:c099", positions=X_POSITIONS, photo="x", cable=(0xC099,))
+# The first G502 ("Tunable FPS Gaming Mouse G502"): the HERO's shape and button order, profile
+# format 1 (same layout) in 3 slots of 256-byte sectors. Its lights use 0x1300 LED Control,
+# which the app doesn't speak, so it has no Lighting page (#16).
+PROTEUS_CORE = Model("G502 Proteus Core", "046d:c07d", cable=(0xC07D,))
 
-ALL_MODELS = (HERO, PROTEUS_SPECTRUM, X_LIGHTSPEED)
+ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, X_LIGHTSPEED, X_WIRED)
 # By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
 # it behind its receiver. Cables come first: find_mouse() tries them in this order.
 MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_MODELS for pid in m.nodes}

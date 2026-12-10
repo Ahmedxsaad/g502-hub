@@ -1,0 +1,34 @@
+{
+  "source": "hidpp_probe.py --report, G502 X (#15)",
+  "description": "01 04 01 05 02 0b 10 00 ff 0a 01 00 00 00 00 00",
+  "sector_size": 255,
+  "active_sector": "0x0001",
+  "features": [
+    "0x0000",
+    "0x0001",
+    "0x0003",
+    "0x0005",
+    "0x0020",
+    "0x00C2",
+    "0x1801",
+    "0x1802",
+    "0x1805",
+    "0x1806",
+    "0x1875",
+    "0x18A1",
+    "0x18B1",
+    "0x18C0",
+    "0x1E00",
+    "0x1E22",
+    "0x1EB0",
+    "0x2121",
+    "0x2201",
+    "0x8060",
+    "0x8100",
+    "0x8110"
+  ],
+  "sectors": {
+    "0x0000": "0001010000020100000300000004000000050000ffff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd96a",
+    "0x0001": "0102002003b00440066009800cffffffffffffffffffffffffffffffffffffff8001000180010002800100048001000880020a16800100109001ff009002ff00800300cd8002005780020056ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff00004001001fffffffffffffffffffffffffffffffff00004001001fffdc6e"
+  }
+}

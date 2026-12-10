@@ -25,6 +25,9 @@ CABLE, RECEIVER = "usb-0000:00:14.0-1/input1", "usb-0000:00:14.0-2/input2"
     # The G502 X on its cable, and through its receiver: the kernel's node for the mouse
     ([("/dev/hidraw3", 0xC098, CABLE)], ("/dev/hidraw3", 0xC098, 0xFF)),
     ([("/dev/hidraw2", 0xC547, RECEIVER), ("/dev/hidraw5", 0x409F, RECEIVER + ":2")], ("/dev/hidraw5", 0x409F, 2)),
+    # The wired-only G502 X (#15) and the first G502, the Proteus Core (#16)
+    ([("/dev/hidraw8", 0xC099, CABLE)], ("/dev/hidraw8", 0xC099, 0xFF)),
+    ([("/dev/hidraw2", 0xC07D, CABLE)], ("/dev/hidraw2", 0xC07D, 0xFF)),
     # Behind a POWERPLAY mousepad, next to the pad's own node (#14)
     ([("/dev/hidraw3", 0xC53A, RECEIVER), ("/dev/hidraw7", 0x409F, RECEIVER + ":1"),
       ("/dev/hidraw8", 0x405F, RECEIVER + ":7")], ("/dev/hidraw7", 0x409F, 1)),
@@ -161,6 +164,58 @@ def test_x_memory_reads_and_writes_like_the_hero():
     assert profile.name == "PROFILE_NAME_DEFAULT" and profile.label is None
     # Its scroll wheel bindings sit after the 11 buttons and are kept
     assert [(b.function, b.arg) for b in profile.buttons[11:13]] == [(0x10, 0), (0x11, 0)]
+
+
+X_WIRED = json.loads((Path(__file__).parent / "fixtures/onboard-c099-probe.json").read_text())
+X_WIRED_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in X_WIRED["sectors"].items()}
+
+
+def test_wired_x_memory_reads_and_writes_like_the_hero():
+    """#15: profile format 4 has the same layout as 2 and 3."""
+    info = bytes.fromhex(X_WIRED["description"])
+    assert (info[1], info[3], info[4], info[10]) == (4, 5, 2, 0x01)  # format 4, 5 + 2 ROM profiles, corded
+    directory = onboard.Directory.decode(X_WIRED_SECTORS[0x0000])
+    assert [(e.sector, e.enabled) for e in directory.entries] == [(1, True), (2, True), (3, False), (4, False), (5, False)]
+    assert directory.encode(255) == X_WIRED_SECTORS[0x0000]
+    profile = onboard.Profile.decode(X_WIRED_SECTORS[0x0001])
+    assert profile.encode() == X_WIRED_SECTORS[0x0001]
+    assert profile.dpi == [800, 1200, 1600, 2400, 3200]
+    # The owner's button test matches the X LIGHTSPEED's; his defaults agree (the rest are his own)
+    pos = device.X_WIRED.positions
+    assert pos == device.X_LIGHTSPEED.positions
+    assert profile.buttons[pos.index(4)] == onboard.MouseButton(mask=0x10)  # forward
+    assert [profile.buttons[pos.index(n)].function for n in (10, 9)] == [0x01, 0x02]  # tilt left, right
+
+
+def test_wired_x(monkeypatch):
+    class Wired(FakeHidpp):
+        def __init__(self, path, index=0xFF):
+            super().__init__(path, index)
+            self.features = {0x0000: 0, 0x8100: 20}
+    monkeypatch.setattr(device, "Hidpp", Wired)
+    dev = device.G502("/dev/hidraw8", 0xC099)
+    assert (dev.model, dev.device_id, dev.wireless) == ("G502 X", "046d:c099", False)
+    assert dev.led_zones() == [] and dev.battery() is None and dev.info.photo == "x"
+
+
+CORE = json.loads((Path(__file__).parent / "fixtures/onboard-c07d-probe.json").read_text())
+CORE_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in CORE["sectors"].items()}
+
+
+def test_proteus_core_memory_reads_and_writes_like_the_hero():
+    """#16: profile format 1 has the same layout as 2, in 3 slots of 256-byte sectors."""
+    info = bytes.fromhex(CORE["description"])
+    assert (info[1], info[3], info[4], int.from_bytes(info[7:9], "big")) == (1, 3, 3, 256)
+    directory = onboard.Directory.decode(CORE_SECTORS[0x0000])
+    assert [(e.sector, e.enabled) for e in directory.entries] == [(1, True), (2, True), (3, True)]
+    assert directory.encode(256) == CORE_SECTORS[0x0000]
+    profile = onboard.Profile.decode(CORE_SECTORS[0x0001])
+    assert profile.encode() == CORE_SECTORS[0x0001]
+    assert profile.dpi_levels() == [(0, 3200)]  # the other four levels are off (0)
+    # The HERO's button order: its tilts sit in the HERO's slots 9 (right) and 10 (left)
+    assert device.PROTEUS_CORE.positions == device.HERO_POSITIONS
+    assert [profile.buttons[n].function for n in (9, 10)] == [0x02, 0x01]
+    assert "0x8070" not in CORE["features"] and "0x1300" in CORE["features"]  # older LED Control: no Lighting page
 
 
 def test_x_buttons_are_named_by_where_they_are():

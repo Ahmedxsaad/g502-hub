@@ -27,7 +27,7 @@ _spec = importlib.util.spec_from_file_location("hidpp_probe", Path(__file__).wit
 probe = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(probe)
 
-KNOWN_FORMATS = {2, 3}           # onboard profile layouts onboard.Profile reads and writes
+KNOWN_FORMATS = {1, 2, 3, 4}     # onboard profile layouts onboard.Profile reads and writes
 KNOWN_SECTOR_SIZES = {255, 256}  # HERO / X, Proteus Spectrum
 HERO_BUTTONS = 11                # the slots the app's pictures, names and pages know
 
@@ -160,6 +160,8 @@ def fixture_from(dev, source):
         "description": dev.get("description", ""),
         "sector_size": dev["onboard"]["sector_size"],
         "active_sector": f"0x{dev.get('active_sector', 1):04X}",
+        # Which HID++ features it has: tools/screenshots.py --models lights the picture only with 0x8070
+        "features": [f"0x{fid:04X}" for fid in sorted(dev["features"])],
         "sectors": {f"0x{n:04X}": bytes(data).hex() for n, data in sorted(dev["sectors"].items())},
     }
 

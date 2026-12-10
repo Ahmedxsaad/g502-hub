@@ -348,10 +348,10 @@ Reply bytes, as read by libratbag (`hidpp20_onboard_profiles_info`, [`hidpp20.h`
 
 | ID | Used by |
 |---|---|
-| 1 | G402, G502 Proteus Core |
+| 1 | G402, G502 Proteus Core c07d (same layout as 2: its dump in [#16](https://github.com/Ahmedxsaad/g502-hub/issues/16) decodes and re-encodes byte for byte) |
 | 2 | G303, G502 Proteus Spectrum, **G502 HERO c08b [C08B]** |
 | 3 | G900, G502 X LIGHTSPEED (via receiver) |
-| 4 | G915, G502 X wired c099 |
+| 4 | G915, G502 X wired c099 (same layout as 2 and 3: its dump in [#15](https://github.com/Ahmedxsaad/g502-hub/issues/15) decodes and re-encodes byte for byte) |
 | 5 | G502 X PLUS |
 
 libratbag refuses memory model ≠ 1 and macro format ≠ 1 ([L2213-2243](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L2213-L2243)).
@@ -589,7 +589,7 @@ libratbag only *maps* codes 0x00 to 0x0B to ratbag actions ([`hidpp20.c` L3029-3
 
 Evidence: the libratbag [#1473](https://github.com/libratbag/libratbag/issues/1473) c08b dump (`5 resolution-alternate, 6 resolution-down, 7 resolution-up, 8 profile-cycle-up, 9 wheel-right, 10 wheel-left`), the [#1831](https://github.com/libratbag/libratbag/issues/1831) spy capture (bits 0-10, with tilt R at bit 9 and L at bit 10), and the G502 LIGHTSPEED fixture. **[?]** #1831 labels bits 3/4 as "thumb back/forward (small)" and bits 6/7 as "Back/Forward". That is almost certainly a mislabel of G7/G8, but verify physically.
 
-**G502 X LIGHTSPEED slot map** (`046d:c098` on its cable, `409f` behind its `c547` receiver or a POWERPLAY mousepad's `c53a`), from the owner's `hidpp_probe.py --buttons` run in [#6](https://github.com/Ahmedxsaad/g502-hub/issues/6). The buttons are the HERO's, in the same places, with the same G numbers (Logitech's G502 X guide puts G8 = DPI up in front of G7 = DPI down), but the slots are ordered differently. `device.X_LIGHTSPEED.positions` maps each slot to the HERO slot of the same button:
+**G502 X LIGHTSPEED slot map** (`046d:c098` on its cable, `409f` behind its `c547` receiver or a POWERPLAY mousepad's `c53a`), from the owner's `hidpp_probe.py --buttons` run in [#6](https://github.com/Ahmedxsaad/g502-hub/issues/6). The buttons are the HERO's, in the same places, with the same G numbers (Logitech's G502 X guide puts G8 = DPI up in front of G7 = DPI down), but the slots are ordered differently. `device.X_POSITIONS` maps each slot to the HERO slot of the same button (the wired G502 X `c099` uses it too: its default forward and tilt bindings sit in the same slots, #15):
 
 | Slot | Button | HERO slot |
 |---|---|---|

@@ -330,7 +330,7 @@ class MainWindow(QMainWindow):
         self._sync_center()
 
     def _show_lighting(self, has_lights):
-        """A mouse without RGB (the G502 X LIGHTSPEED) gets no lighting page or live lighting."""
+        """A mouse without RGB (the G502 X) gets no lighting page or live lighting."""
         lighting = next(i for i, p in enumerate(self.pages) if isinstance(p, LightingPage))
         self.rail_group.button(lighting).setVisible(has_lights)
         self._name_rail()
