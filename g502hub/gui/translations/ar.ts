@@ -416,22 +416,22 @@ Continue?</source>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="444"/>
+        <location filename="../widgets.py" line="447"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>لون بصيغة Hex، مثل #14b4ff</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="466"/>
+        <location filename="../widgets.py" line="469"/>
         <source>My colors</source>
         <translation>ألواني</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="482"/>
+        <location filename="../widgets.py" line="485"/>
         <source>right-click to remove</source>
         <translation>انقر بزر الماوس الأيمن للإزالة</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="501"/>
+        <location filename="../widgets.py" line="504"/>
         <source>Save the current color</source>
         <translation>حفظ اللون الحالي</translation>
     </message>
@@ -778,13 +778,13 @@ Continue?</source>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="577"/>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="580"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Click, then press a key combination</source>
         <translation>انقر، ثم اضغط مجموعة مفاتيح</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>اضغط المفاتيح الآن… (Esc للإلغاء)</translation>
     </message>
@@ -847,237 +847,242 @@ Continue?</source>
         <translation>إمالة العجلة لليسار</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="22"/>
+        <location filename="../labels.py" line="20"/>
+        <source>G6 · Behind wheel</source>
+        <translation>G6 · خلف العجلة</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="24"/>
         <source>Left click</source>
         <translation>نقرة يسرى</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="23"/>
+        <location filename="../labels.py" line="25"/>
         <source>Right click</source>
         <translation>نقرة يمنى</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="24"/>
+        <location filename="../labels.py" line="26"/>
         <source>Middle click</source>
         <translation>نقرة وسطى</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="25"/>
+        <location filename="../labels.py" line="27"/>
         <source>Back</source>
         <translation>للخلف</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="26"/>
+        <location filename="../labels.py" line="28"/>
         <source>Forward</source>
         <translation>للأمام</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="30"/>
+        <location filename="../labels.py" line="32"/>
         <source>Nothing</source>
         <translation>لا شيء</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="31"/>
+        <location filename="../labels.py" line="33"/>
         <source>Scroll left</source>
         <translation>تمرير لليسار</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="32"/>
+        <location filename="../labels.py" line="34"/>
         <source>Scroll right</source>
         <translation>تمرير لليمين</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="33"/>
+        <location filename="../labels.py" line="35"/>
         <source>DPI up</source>
         <translation>رفع DPI</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="34"/>
+        <location filename="../labels.py" line="36"/>
         <source>DPI down</source>
         <translation>خفض DPI</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="35"/>
+        <location filename="../labels.py" line="37"/>
         <source>DPI cycle</source>
         <translation>تدوير DPI</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="36"/>
+        <location filename="../labels.py" line="38"/>
         <source>DPI default</source>
         <translation>DPI الافتراضي</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="37"/>
+        <location filename="../labels.py" line="39"/>
         <source>DPI shift (sniper)</source>
         <translation>تحويل DPI (القنّاص)</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="38"/>
+        <location filename="../labels.py" line="40"/>
         <source>Next profile</source>
         <translation>ملف التعريف التالي</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="39"/>
+        <location filename="../labels.py" line="41"/>
         <source>Previous profile</source>
         <translation>ملف التعريف السابق</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="40"/>
+        <location filename="../labels.py" line="42"/>
         <source>Cycle profiles</source>
         <translation>تدوير ملفات التعريف</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="41"/>
+        <location filename="../labels.py" line="43"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="42"/>
+        <location filename="../labels.py" line="44"/>
         <source>Scroll up</source>
         <translation>تمرير لأعلى</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="43"/>
+        <location filename="../labels.py" line="45"/>
         <source>Scroll down</source>
         <translation>تمرير لأسفل</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="44"/>
+        <location filename="../labels.py" line="46"/>
         <source>Battery status</source>
         <translation>حالة البطارية</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="45"/>
+        <location filename="../labels.py" line="47"/>
         <source>Mode switch</source>
         <translation>تبديل الوضع</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="46"/>
+        <location filename="../labels.py" line="48"/>
         <source>Host button</source>
         <translation>زر المضيف</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="50"/>
+        <location filename="../labels.py" line="52"/>
         <source>Play / Pause</source>
         <translation>تشغيل / إيقاف مؤقت</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="51"/>
+        <location filename="../labels.py" line="53"/>
         <source>Next track</source>
         <translation>المسار التالي</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="52"/>
+        <location filename="../labels.py" line="54"/>
         <source>Previous track</source>
         <translation>المسار السابق</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="53"/>
+        <location filename="../labels.py" line="55"/>
         <source>Stop</source>
         <translation>إيقاف</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="54"/>
+        <location filename="../labels.py" line="56"/>
         <source>Mute</source>
         <translation>كتم الصوت</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="55"/>
+        <location filename="../labels.py" line="57"/>
         <source>Volume up</source>
         <translation>رفع الصوت</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="56"/>
+        <location filename="../labels.py" line="58"/>
         <source>Volume down</source>
         <translation>خفض الصوت</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="57"/>
+        <location filename="../labels.py" line="59"/>
         <source>Brightness up</source>
         <translation>رفع السطوع</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="58"/>
+        <location filename="../labels.py" line="60"/>
         <source>Brightness down</source>
         <translation>خفض السطوع</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="59"/>
+        <location filename="../labels.py" line="61"/>
         <source>Calculator</source>
         <translation>الآلة الحاسبة</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="60"/>
+        <location filename="../labels.py" line="62"/>
         <source>File manager</source>
         <translation>مدير الملفات</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="61"/>
+        <location filename="../labels.py" line="63"/>
         <source>Mail</source>
         <translation>البريد</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="62"/>
+        <location filename="../labels.py" line="64"/>
         <source>Browser home</source>
         <translation>المتصفح: الصفحة الرئيسية</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="63"/>
+        <location filename="../labels.py" line="65"/>
         <source>Browser back</source>
         <translation>المتصفح: للخلف</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="64"/>
+        <location filename="../labels.py" line="66"/>
         <source>Browser forward</source>
         <translation>المتصفح: للأمام</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="65"/>
+        <location filename="../labels.py" line="67"/>
         <source>Browser refresh</source>
         <translation>المتصفح: تحديث</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="66"/>
+        <location filename="../labels.py" line="68"/>
         <source>Search</source>
         <translation>بحث</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="70"/>
+        <location filename="../labels.py" line="72"/>
         <source>Off</source>
         <translation>إيقاف</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="71"/>
+        <location filename="../labels.py" line="73"/>
         <source>Fixed</source>
         <translation>ثابت</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="72"/>
+        <location filename="../labels.py" line="74"/>
         <source>Breathing</source>
         <translation>تنفّس</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="73"/>
+        <location filename="../labels.py" line="75"/>
         <source>Color cycle</source>
         <translation>تدوير الألوان</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="104"/>
+        <location filename="../labels.py" line="106"/>
         <source>Switch to profile {slot}</source>
         <translation>التبديل إلى ملف التعريف {slot}</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="108"/>
+        <location filename="../labels.py" line="110"/>
         <source>Macro</source>
         <translation>ماكرو</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="110"/>
+        <location filename="../labels.py" line="112"/>
         <source>Disabled</source>
         <translation>معطّل</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="112"/>
+        <location filename="../labels.py" line="114"/>
         <source>Not set</source>
         <translation>غير معيّن</translation>
     </message>
@@ -2744,37 +2749,37 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>Tour</name>
     <message>
-        <location filename="../tour.py" line="100"/>
+        <location filename="../tour.py" line="102"/>
         <source>Skip tour</source>
         <translation>تخطي الجولة</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="103"/>
+        <location filename="../tour.py" line="105"/>
         <source>Back</source>
         <translation>السابق</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="160"/>
+        <location filename="../tour.py" line="162"/>
         <source>Quick tour</source>
         <translation>جولة سريعة</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="161"/>
+        <location filename="../tour.py" line="163"/>
         <source>Step {n} of {total}</source>
         <translation>الخطوة {n} من {total}</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Done</source>
         <translation>تم</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Show me around</source>
         <translation>ابدأ الجولة</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Next</source>
         <translation>التالي</translation>
     </message>

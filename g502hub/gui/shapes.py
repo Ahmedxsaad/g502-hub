@@ -5,7 +5,7 @@ from PySide6.QtGui import QPainterPath, QPolygonF
 
 
 class Element:
-    """A clickable part of the mouse: an onboard button slot (0-10) or "zone0"/"zone1".
+    """A clickable part of the mouse: a button, by its HERO slot (0-10, or 11 for the G203's DPI button), or "zone0"/"zone1".
 
     `badge_at` is where its label goes; `anchor`, when set, is the point on the
     mouse a leader line runs to from a badge placed off the body.

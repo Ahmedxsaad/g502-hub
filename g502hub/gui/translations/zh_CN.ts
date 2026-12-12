@@ -416,22 +416,22 @@ Continue?</source>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="444"/>
+        <location filename="../widgets.py" line="447"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>十六进制颜色值，例如 #14b4ff</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="466"/>
+        <location filename="../widgets.py" line="469"/>
         <source>My colors</source>
         <translation>自定义预设颜色</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="482"/>
+        <location filename="../widgets.py" line="485"/>
         <source>right-click to remove</source>
         <translation>右键点击删除</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="501"/>
+        <location filename="../widgets.py" line="504"/>
         <source>Save the current color</source>
         <translation>收藏当前颜色</translation>
     </message>
@@ -778,13 +778,13 @@ Continue?</source>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="577"/>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="580"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Click, then press a key combination</source>
         <translation>点击此处，然后按下键盘按键或组合键</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>请按键…（按 Esc 取消）</translation>
     </message>
@@ -847,237 +847,242 @@ Continue?</source>
         <translation>滚轮向左倾斜</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="22"/>
+        <location filename="../labels.py" line="20"/>
+        <source>G6 · Behind wheel</source>
+        <translation>G6 · 滚轮后方按键</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="24"/>
         <source>Left click</source>
         <translation>左键单击</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="23"/>
+        <location filename="../labels.py" line="25"/>
         <source>Right click</source>
         <translation>右键单击</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="24"/>
+        <location filename="../labels.py" line="26"/>
         <source>Middle click</source>
         <translation>中键单击</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="25"/>
+        <location filename="../labels.py" line="27"/>
         <source>Back</source>
         <translation>后退键</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="26"/>
+        <location filename="../labels.py" line="28"/>
         <source>Forward</source>
         <translation>前进键</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="30"/>
+        <location filename="../labels.py" line="32"/>
         <source>Nothing</source>
         <translation>无功能</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="31"/>
+        <location filename="../labels.py" line="33"/>
         <source>Scroll left</source>
         <translation>向左滚动</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="32"/>
+        <location filename="../labels.py" line="34"/>
         <source>Scroll right</source>
         <translation>向右滚动</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="33"/>
+        <location filename="../labels.py" line="35"/>
         <source>DPI up</source>
         <translation>DPI 增加</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="34"/>
+        <location filename="../labels.py" line="36"/>
         <source>DPI down</source>
         <translation>DPI 减少</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="35"/>
+        <location filename="../labels.py" line="37"/>
         <source>DPI cycle</source>
         <translation>DPI 循环</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="36"/>
+        <location filename="../labels.py" line="38"/>
         <source>DPI default</source>
         <translation>默认 DPI</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="37"/>
+        <location filename="../labels.py" line="39"/>
         <source>DPI shift (sniper)</source>
         <translation>DPI 切换（狙击键）</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="38"/>
+        <location filename="../labels.py" line="40"/>
         <source>Next profile</source>
         <translation>下一个配置文件</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="39"/>
+        <location filename="../labels.py" line="41"/>
         <source>Previous profile</source>
         <translation>上一个配置文件</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="40"/>
+        <location filename="../labels.py" line="42"/>
         <source>Cycle profiles</source>
         <translation>循环配置文件</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="41"/>
+        <location filename="../labels.py" line="43"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="42"/>
+        <location filename="../labels.py" line="44"/>
         <source>Scroll up</source>
         <translation>向上滚动</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="43"/>
+        <location filename="../labels.py" line="45"/>
         <source>Scroll down</source>
         <translation>向下滚动</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="44"/>
+        <location filename="../labels.py" line="46"/>
         <source>Battery status</source>
         <translation>电量状态</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="45"/>
+        <location filename="../labels.py" line="47"/>
         <source>Mode switch</source>
         <translation>模式切换</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="46"/>
+        <location filename="../labels.py" line="48"/>
         <source>Host button</source>
         <translation>主机切换键</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="50"/>
+        <location filename="../labels.py" line="52"/>
         <source>Play / Pause</source>
         <translation>播放 / 暂停</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="51"/>
+        <location filename="../labels.py" line="53"/>
         <source>Next track</source>
         <translation>下一曲</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="52"/>
+        <location filename="../labels.py" line="54"/>
         <source>Previous track</source>
         <translation>上一曲</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="53"/>
+        <location filename="../labels.py" line="55"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="54"/>
+        <location filename="../labels.py" line="56"/>
         <source>Mute</source>
         <translation>静音</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="55"/>
+        <location filename="../labels.py" line="57"/>
         <source>Volume up</source>
         <translation>音量增大</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="56"/>
+        <location filename="../labels.py" line="58"/>
         <source>Volume down</source>
         <translation>音量减小</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="57"/>
+        <location filename="../labels.py" line="59"/>
         <source>Brightness up</source>
         <translation>提高亮度</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="58"/>
+        <location filename="../labels.py" line="60"/>
         <source>Brightness down</source>
         <translation>降低亮度</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="59"/>
+        <location filename="../labels.py" line="61"/>
         <source>Calculator</source>
         <translation>计算器</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="60"/>
+        <location filename="../labels.py" line="62"/>
         <source>File manager</source>
         <translation>文件资源管理器</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="61"/>
+        <location filename="../labels.py" line="63"/>
         <source>Mail</source>
         <translation>邮件</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="62"/>
+        <location filename="../labels.py" line="64"/>
         <source>Browser home</source>
         <translation>浏览器主页</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="63"/>
+        <location filename="../labels.py" line="65"/>
         <source>Browser back</source>
         <translation>浏览器后退</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="64"/>
+        <location filename="../labels.py" line="66"/>
         <source>Browser forward</source>
         <translation>浏览器前进</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="65"/>
+        <location filename="../labels.py" line="67"/>
         <source>Browser refresh</source>
         <translation>浏览器刷新</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="66"/>
+        <location filename="../labels.py" line="68"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="70"/>
+        <location filename="../labels.py" line="72"/>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="71"/>
+        <location filename="../labels.py" line="73"/>
         <source>Fixed</source>
         <translation>常亮</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="72"/>
+        <location filename="../labels.py" line="74"/>
         <source>Breathing</source>
         <translation>呼吸灯</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="73"/>
+        <location filename="../labels.py" line="75"/>
         <source>Color cycle</source>
         <translation>彩色循环</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="104"/>
+        <location filename="../labels.py" line="106"/>
         <source>Switch to profile {slot}</source>
         <translation>切换到配置文件 {slot}</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="108"/>
+        <location filename="../labels.py" line="110"/>
         <source>Macro</source>
         <translation>宏</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="110"/>
+        <location filename="../labels.py" line="112"/>
         <source>Disabled</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="112"/>
+        <location filename="../labels.py" line="114"/>
         <source>Not set</source>
         <translation>未设置</translation>
     </message>
@@ -2744,37 +2749,37 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>Tour</name>
     <message>
-        <location filename="../tour.py" line="100"/>
+        <location filename="../tour.py" line="102"/>
         <source>Skip tour</source>
         <translation>跳过导览</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="103"/>
+        <location filename="../tour.py" line="105"/>
         <source>Back</source>
         <translation>上一步</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="160"/>
+        <location filename="../tour.py" line="162"/>
         <source>Quick tour</source>
         <translation>快速导览</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="161"/>
+        <location filename="../tour.py" line="163"/>
         <source>Step {n} of {total}</source>
         <translation>第 {n} 步，共 {total} 步</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Done</source>
         <translation>完成</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Show me around</source>
         <translation>开始导览</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Next</source>
         <translation>下一步</translation>
     </message>

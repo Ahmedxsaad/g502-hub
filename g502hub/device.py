@@ -80,7 +80,12 @@ X_PLUS = Model("G502 X PLUS", "046d:c095", positions=X_POSITIONS, photo="x",
 LIGHTSPEED = Model("G502 LIGHTSPEED", "046d:c08d", cable=(0xC08D,), nodes=(0x407F,), receivers=(0xC53A,),
                    device_name="G502 LIGHTSPEED Wireless Gaming Mouse")
 
-ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, LIGHTSPEED, X_LIGHTSPEED, X_WIRED, X_PLUS)
+# The G203 LIGHTSYNC, the first mouse that isn't a G502: six buttons (the HERO's first five and
+# a DPI button behind the wheel), one profile slot, profile format 4 like the wired X. Its
+# lights use 0x8071 RGB Effects, which the app doesn't speak yet (#17).
+G203 = Model("G203 LIGHTSYNC", "046d:c092", positions=(0, 1, 2, 3, 4, 11), photo="g203", cable=(0xC092,))
+
+ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, LIGHTSPEED, X_LIGHTSPEED, X_WIRED, X_PLUS, G203)
 # By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
 # it behind its receiver. Cables come first: find_mouse() tries them in this order.
 MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_MODELS for pid in m.nodes}

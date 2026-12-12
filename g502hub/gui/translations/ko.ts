@@ -416,22 +416,22 @@ Continue?</source>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="444"/>
+        <location filename="../widgets.py" line="447"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>16진수 색상(예: #14b4ff)</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="466"/>
+        <location filename="../widgets.py" line="469"/>
         <source>My colors</source>
         <translation>내 색상</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="482"/>
+        <location filename="../widgets.py" line="485"/>
         <source>right-click to remove</source>
         <translation>오른쪽 클릭으로 삭제</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="501"/>
+        <location filename="../widgets.py" line="504"/>
         <source>Save the current color</source>
         <translation>현재 색상 저장</translation>
     </message>
@@ -778,13 +778,13 @@ Continue?</source>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="577"/>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="580"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Click, then press a key combination</source>
         <translation>클릭한 다음 키 조합을 누르세요</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>지금 키를 누르세요… (Esc로 취소)</translation>
     </message>
@@ -847,237 +847,242 @@ Continue?</source>
         <translation>휠 왼쪽 기울이기</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="22"/>
+        <location filename="../labels.py" line="20"/>
+        <source>G6 · Behind wheel</source>
+        <translation>G6 · 휠 뒤쪽</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="24"/>
         <source>Left click</source>
         <translation>왼쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="23"/>
+        <location filename="../labels.py" line="25"/>
         <source>Right click</source>
         <translation>오른쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="24"/>
+        <location filename="../labels.py" line="26"/>
         <source>Middle click</source>
         <translation>가운데 클릭</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="25"/>
+        <location filename="../labels.py" line="27"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="26"/>
+        <location filename="../labels.py" line="28"/>
         <source>Forward</source>
         <translation>앞으로</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="30"/>
+        <location filename="../labels.py" line="32"/>
         <source>Nothing</source>
         <translation>없음</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="31"/>
+        <location filename="../labels.py" line="33"/>
         <source>Scroll left</source>
         <translation>왼쪽으로 스크롤</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="32"/>
+        <location filename="../labels.py" line="34"/>
         <source>Scroll right</source>
         <translation>오른쪽으로 스크롤</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="33"/>
+        <location filename="../labels.py" line="35"/>
         <source>DPI up</source>
         <translation>DPI 증가</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="34"/>
+        <location filename="../labels.py" line="36"/>
         <source>DPI down</source>
         <translation>DPI 감소</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="35"/>
+        <location filename="../labels.py" line="37"/>
         <source>DPI cycle</source>
         <translation>DPI 순환</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="36"/>
+        <location filename="../labels.py" line="38"/>
         <source>DPI default</source>
         <translation>DPI 기본값</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="37"/>
+        <location filename="../labels.py" line="39"/>
         <source>DPI shift (sniper)</source>
         <translation>DPI 시프트(스나이퍼)</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="38"/>
+        <location filename="../labels.py" line="40"/>
         <source>Next profile</source>
         <translation>다음 프로필</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="39"/>
+        <location filename="../labels.py" line="41"/>
         <source>Previous profile</source>
         <translation>이전 프로필</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="40"/>
+        <location filename="../labels.py" line="42"/>
         <source>Cycle profiles</source>
         <translation>프로필 순환</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="41"/>
+        <location filename="../labels.py" line="43"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="42"/>
+        <location filename="../labels.py" line="44"/>
         <source>Scroll up</source>
         <translation>위로 스크롤</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="43"/>
+        <location filename="../labels.py" line="45"/>
         <source>Scroll down</source>
         <translation>아래로 스크롤</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="44"/>
+        <location filename="../labels.py" line="46"/>
         <source>Battery status</source>
         <translation>배터리 상태</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="45"/>
+        <location filename="../labels.py" line="47"/>
         <source>Mode switch</source>
         <translation>모드 전환</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="46"/>
+        <location filename="../labels.py" line="48"/>
         <source>Host button</source>
         <translation>호스트 버튼</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="50"/>
+        <location filename="../labels.py" line="52"/>
         <source>Play / Pause</source>
         <translation>재생/일시 정지</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="51"/>
+        <location filename="../labels.py" line="53"/>
         <source>Next track</source>
         <translation>다음 트랙</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="52"/>
+        <location filename="../labels.py" line="54"/>
         <source>Previous track</source>
         <translation>이전 트랙</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="53"/>
+        <location filename="../labels.py" line="55"/>
         <source>Stop</source>
         <translation>정지</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="54"/>
+        <location filename="../labels.py" line="56"/>
         <source>Mute</source>
         <translation>음소거</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="55"/>
+        <location filename="../labels.py" line="57"/>
         <source>Volume up</source>
         <translation>볼륨 높이기</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="56"/>
+        <location filename="../labels.py" line="58"/>
         <source>Volume down</source>
         <translation>볼륨 낮추기</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="57"/>
+        <location filename="../labels.py" line="59"/>
         <source>Brightness up</source>
         <translation>밝기 높이기</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="58"/>
+        <location filename="../labels.py" line="60"/>
         <source>Brightness down</source>
         <translation>밝기 낮추기</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="59"/>
+        <location filename="../labels.py" line="61"/>
         <source>Calculator</source>
         <translation>계산기</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="60"/>
+        <location filename="../labels.py" line="62"/>
         <source>File manager</source>
         <translation>파일 관리자</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="61"/>
+        <location filename="../labels.py" line="63"/>
         <source>Mail</source>
         <translation>메일</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="62"/>
+        <location filename="../labels.py" line="64"/>
         <source>Browser home</source>
         <translation>브라우저 홈</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="63"/>
+        <location filename="../labels.py" line="65"/>
         <source>Browser back</source>
         <translation>브라우저 뒤로</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="64"/>
+        <location filename="../labels.py" line="66"/>
         <source>Browser forward</source>
         <translation>브라우저 앞으로</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="65"/>
+        <location filename="../labels.py" line="67"/>
         <source>Browser refresh</source>
         <translation>브라우저 새로 고침</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="66"/>
+        <location filename="../labels.py" line="68"/>
         <source>Search</source>
         <translation>검색</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="70"/>
+        <location filename="../labels.py" line="72"/>
         <source>Off</source>
         <translation>꺼짐</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="71"/>
+        <location filename="../labels.py" line="73"/>
         <source>Fixed</source>
         <translation>고정</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="72"/>
+        <location filename="../labels.py" line="74"/>
         <source>Breathing</source>
         <translation>호흡</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="73"/>
+        <location filename="../labels.py" line="75"/>
         <source>Color cycle</source>
         <translation>색상 순환</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="104"/>
+        <location filename="../labels.py" line="106"/>
         <source>Switch to profile {slot}</source>
         <translation>{slot}번 프로필로 전환</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="108"/>
+        <location filename="../labels.py" line="110"/>
         <source>Macro</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="110"/>
+        <location filename="../labels.py" line="112"/>
         <source>Disabled</source>
         <translation>비활성화됨</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="112"/>
+        <location filename="../labels.py" line="114"/>
         <source>Not set</source>
         <translation>설정 안 됨</translation>
     </message>
@@ -2744,37 +2749,37 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>Tour</name>
     <message>
-        <location filename="../tour.py" line="100"/>
+        <location filename="../tour.py" line="102"/>
         <source>Skip tour</source>
         <translation>둘러보기 건너뛰기</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="103"/>
+        <location filename="../tour.py" line="105"/>
         <source>Back</source>
         <translation>이전</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="160"/>
+        <location filename="../tour.py" line="162"/>
         <source>Quick tour</source>
         <translation>빠른 둘러보기</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="161"/>
+        <location filename="../tour.py" line="163"/>
         <source>Step {n} of {total}</source>
         <translation>{total}단계 중 {n}단계</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Done</source>
         <translation>완료</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Show me around</source>
         <translation>둘러보기 시작</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Next</source>
         <translation>다음</translation>
     </message>

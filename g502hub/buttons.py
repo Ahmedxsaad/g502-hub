@@ -28,4 +28,6 @@ HERO_BUTTONS = [
     Button("g9", "G9", "G9", "G9 behind wheel"),
     Button("tilt-right", "›", "tilt right", "wheel tilt right"),
     Button("tilt-left", "‹", "tilt left", "wheel tilt left"),
+    # Buttons the HERO lacks, after its 11
+    Button("dpi", "G6", "G6", "G6 behind the wheel (the G203's DPI button)"),
 ]

@@ -416,22 +416,22 @@ Continue?</source>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="444"/>
+        <location filename="../widgets.py" line="447"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>16進カラー（例: #14b4ff）</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="466"/>
+        <location filename="../widgets.py" line="469"/>
         <source>My colors</source>
         <translation>マイカラー</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="482"/>
+        <location filename="../widgets.py" line="485"/>
         <source>right-click to remove</source>
         <translation>右クリックで削除</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="501"/>
+        <location filename="../widgets.py" line="504"/>
         <source>Save the current color</source>
         <translation>現在の色を保存</translation>
     </message>
@@ -778,13 +778,13 @@ Continue?</source>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="577"/>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="580"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Click, then press a key combination</source>
         <translation>クリックしてからキーの組み合わせを押してください</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>キーを押してください…（Escでキャンセル）</translation>
     </message>
@@ -847,237 +847,242 @@ Continue?</source>
         <translation>ホイール左チルト</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="22"/>
+        <location filename="../labels.py" line="20"/>
+        <source>G6 · Behind wheel</source>
+        <translation>G6 · ホイールの後ろ</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="24"/>
         <source>Left click</source>
         <translation>左クリック</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="23"/>
+        <location filename="../labels.py" line="25"/>
         <source>Right click</source>
         <translation>右クリック</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="24"/>
+        <location filename="../labels.py" line="26"/>
         <source>Middle click</source>
         <translation>中クリック</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="25"/>
+        <location filename="../labels.py" line="27"/>
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="26"/>
+        <location filename="../labels.py" line="28"/>
         <source>Forward</source>
         <translation>進む</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="30"/>
+        <location filename="../labels.py" line="32"/>
         <source>Nothing</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="31"/>
+        <location filename="../labels.py" line="33"/>
         <source>Scroll left</source>
         <translation>左スクロール</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="32"/>
+        <location filename="../labels.py" line="34"/>
         <source>Scroll right</source>
         <translation>右スクロール</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="33"/>
+        <location filename="../labels.py" line="35"/>
         <source>DPI up</source>
         <translation>DPIアップ</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="34"/>
+        <location filename="../labels.py" line="36"/>
         <source>DPI down</source>
         <translation>DPIダウン</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="35"/>
+        <location filename="../labels.py" line="37"/>
         <source>DPI cycle</source>
         <translation>DPIサイクル</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="36"/>
+        <location filename="../labels.py" line="38"/>
         <source>DPI default</source>
         <translation>DPIデフォルト</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="37"/>
+        <location filename="../labels.py" line="39"/>
         <source>DPI shift (sniper)</source>
         <translation>DPIシフト</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="38"/>
+        <location filename="../labels.py" line="40"/>
         <source>Next profile</source>
         <translation>次のプロファイル</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="39"/>
+        <location filename="../labels.py" line="41"/>
         <source>Previous profile</source>
         <translation>前のプロファイル</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="40"/>
+        <location filename="../labels.py" line="42"/>
         <source>Cycle profiles</source>
         <translation>プロファイルサイクル</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="41"/>
+        <location filename="../labels.py" line="43"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="42"/>
+        <location filename="../labels.py" line="44"/>
         <source>Scroll up</source>
         <translation>上スクロール</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="43"/>
+        <location filename="../labels.py" line="45"/>
         <source>Scroll down</source>
         <translation>下スクロール</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="44"/>
+        <location filename="../labels.py" line="46"/>
         <source>Battery status</source>
         <translation>バッテリー状態</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="45"/>
+        <location filename="../labels.py" line="47"/>
         <source>Mode switch</source>
         <translation>モード切り替え</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="46"/>
+        <location filename="../labels.py" line="48"/>
         <source>Host button</source>
         <translation>ホストボタン</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="50"/>
+        <location filename="../labels.py" line="52"/>
         <source>Play / Pause</source>
         <translation>再生/一時停止</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="51"/>
+        <location filename="../labels.py" line="53"/>
         <source>Next track</source>
         <translation>次のトラック</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="52"/>
+        <location filename="../labels.py" line="54"/>
         <source>Previous track</source>
         <translation>前のトラック</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="53"/>
+        <location filename="../labels.py" line="55"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="54"/>
+        <location filename="../labels.py" line="56"/>
         <source>Mute</source>
         <translation>ミュート</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="55"/>
+        <location filename="../labels.py" line="57"/>
         <source>Volume up</source>
         <translation>音量を上げる</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="56"/>
+        <location filename="../labels.py" line="58"/>
         <source>Volume down</source>
         <translation>音量を下げる</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="57"/>
+        <location filename="../labels.py" line="59"/>
         <source>Brightness up</source>
         <translation>明るさを上げる</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="58"/>
+        <location filename="../labels.py" line="60"/>
         <source>Brightness down</source>
         <translation>明るさを下げる</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="59"/>
+        <location filename="../labels.py" line="61"/>
         <source>Calculator</source>
         <translation>電卓</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="60"/>
+        <location filename="../labels.py" line="62"/>
         <source>File manager</source>
         <translation>ファイルマネージャー</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="61"/>
+        <location filename="../labels.py" line="63"/>
         <source>Mail</source>
         <translation>メール</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="62"/>
+        <location filename="../labels.py" line="64"/>
         <source>Browser home</source>
         <translation>ブラウザーのホーム</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="63"/>
+        <location filename="../labels.py" line="65"/>
         <source>Browser back</source>
         <translation>ブラウザーの戻る</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="64"/>
+        <location filename="../labels.py" line="66"/>
         <source>Browser forward</source>
         <translation>ブラウザーの進む</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="65"/>
+        <location filename="../labels.py" line="67"/>
         <source>Browser refresh</source>
         <translation>ブラウザーの更新</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="66"/>
+        <location filename="../labels.py" line="68"/>
         <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="70"/>
+        <location filename="../labels.py" line="72"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="71"/>
+        <location filename="../labels.py" line="73"/>
         <source>Fixed</source>
         <translation>固定</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="72"/>
+        <location filename="../labels.py" line="74"/>
         <source>Breathing</source>
         <translation>ブリージング</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="73"/>
+        <location filename="../labels.py" line="75"/>
         <source>Color cycle</source>
         <translation>カラーサイクル</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="104"/>
+        <location filename="../labels.py" line="106"/>
         <source>Switch to profile {slot}</source>
         <translation>プロファイル{slot}に切り替え</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="108"/>
+        <location filename="../labels.py" line="110"/>
         <source>Macro</source>
         <translation>マクロ</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="110"/>
+        <location filename="../labels.py" line="112"/>
         <source>Disabled</source>
         <translation>無効</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="112"/>
+        <location filename="../labels.py" line="114"/>
         <source>Not set</source>
         <translation>未設定</translation>
     </message>
@@ -2744,37 +2749,37 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>Tour</name>
     <message>
-        <location filename="../tour.py" line="100"/>
+        <location filename="../tour.py" line="102"/>
         <source>Skip tour</source>
         <translation>ツアーをスキップ</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="103"/>
+        <location filename="../tour.py" line="105"/>
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="160"/>
+        <location filename="../tour.py" line="162"/>
         <source>Quick tour</source>
         <translation>クイックツアー</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="161"/>
+        <location filename="../tour.py" line="163"/>
         <source>Step {n} of {total}</source>
         <translation>ステップ{n}/{total}</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Done</source>
         <translation>完了</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Show me around</source>
         <translation>ツアーを始める</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Next</source>
         <translation>次へ</translation>
     </message>

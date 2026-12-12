@@ -428,13 +428,16 @@ def test_every_button_table_follows_the_hero_slots():
     from g502hub.gui import labels, mouse_view
     from g502hub.gui.pages import macros as macros_page
     n = len(buttons.HERO_BUTTONS)
-    assert n == len(device.HERO_POSITIONS) == len(labels.BUTTON_NAMES) == len(cli.BUTTONS)
+    assert n == len(labels.BUTTON_NAMES) == len(cli.BUTTONS)
     assert sorted(mouse_view.BADGES) == sorted(macros_page.BUTTON_NAMES) == list(range(n))
     # The translated names and the shared table agree on which G number sits in each slot
     for b, name in zip(buttons.HERO_BUTTONS, labels.BUTTON_NAMES):
         assert name.startswith(b.badge + " ") or b.key.startswith("tilt")
+    # Every G502 has the HERO's 11 buttons; other mice some of them, or ones after them (the G203)
     for model in set(device.MODELS.values()):
-        assert sorted(model.positions) == list(range(n)), model.name
+        assert len(set(model.positions)) == len(model.positions) and set(model.positions) <= set(range(n))
+        if model.name.startswith("G502"):
+            assert sorted(model.positions) == list(device.HERO_POSITIONS), model.name
 
 
 @pytest.mark.parametrize("model", device.ALL_MODELS, ids=lambda m: m.name)
@@ -445,10 +448,12 @@ def test_every_model_has_what_the_app_needs(model):
     vid, pid = model.device_id.split(":")
     assert vid == "046d" and len(pid) == 4, "device_id is '046d:<its cable's product id>'"
     assert model.cable or model.nodes, "give it the USB ids it shows up with (cable= and/or nodes=)"
-    assert sorted(model.positions) == list(range(11)), "positions maps each of its 11 slots to a HERO slot"
+    from g502hub.buttons import HERO_BUTTONS
+    assert len(set(model.positions)) == len(model.positions) and set(model.positions) <= set(range(len(HERO_BUTTONS))), \
+        "positions maps each of its slots to a different row of buttons.HERO_BUTTONS"
     assert model.photo in photo.PHOTOS, "add its Photo to gui/photo.py PHOTOS"
     spots = {el.key for el in photo.PHOTOS[model.photo].spots() if el.kind == "button"}
-    assert spots == set(range(11)), "its photo needs a spot for every HERO slot its buttons map to"
+    assert spots == set(model.positions), "its photo needs a spot for every HERO slot its buttons map to"
     fixtures = list((Path(__file__).parent / "fixtures").glob(f"onboard-{pid}*.json"))
     assert fixtures, f"add tests/fixtures/onboard-{pid}-probe.json (tools/new_mouse.py --fixture)"
     root = Path(__file__).parent.parent

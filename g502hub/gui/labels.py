@@ -16,6 +16,8 @@ BUTTON_NAMES = [
     QT_TRANSLATE_NOOP("Labels", "G9 · Behind wheel"),
     QT_TRANSLATE_NOOP("Labels", "Wheel tilt right"),
     QT_TRANSLATE_NOOP("Labels", "Wheel tilt left"),
+    # Buttons the HERO lacks (buttons.HERO_BUTTONS, same order)
+    QT_TRANSLATE_NOOP("Labels", "G6 · Behind wheel"),
 ]
 
 MOUSE_LABELS = {

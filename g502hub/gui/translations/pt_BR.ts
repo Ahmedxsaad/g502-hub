@@ -416,22 +416,22 @@ Continuar?</translation>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="444"/>
+        <location filename="../widgets.py" line="447"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>Cor hexadecimal, ex.: #14b4ff</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="466"/>
+        <location filename="../widgets.py" line="469"/>
         <source>My colors</source>
         <translation>Minhas cores</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="482"/>
+        <location filename="../widgets.py" line="485"/>
         <source>right-click to remove</source>
         <translation>clique direito para remover</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="501"/>
+        <location filename="../widgets.py" line="504"/>
         <source>Save the current color</source>
         <translation>Salvar a cor atual</translation>
     </message>
@@ -778,13 +778,13 @@ Continuar?</translation>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="577"/>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="580"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Click, then press a key combination</source>
         <translation>Clique e pressione uma combinação de teclas</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>Pressione as teclas… (Esc para cancelar)</translation>
     </message>
@@ -847,237 +847,242 @@ Continuar?</translation>
         <translation>Inclinar roda para a esquerda</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="22"/>
+        <location filename="../labels.py" line="20"/>
+        <source>G6 · Behind wheel</source>
+        <translation>G6 · Atrás da roda</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="24"/>
         <source>Left click</source>
         <translation>Clique esquerdo</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="23"/>
+        <location filename="../labels.py" line="25"/>
         <source>Right click</source>
         <translation>Clique direito</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="24"/>
+        <location filename="../labels.py" line="26"/>
         <source>Middle click</source>
         <translation>Clique do meio</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="25"/>
+        <location filename="../labels.py" line="27"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="26"/>
+        <location filename="../labels.py" line="28"/>
         <source>Forward</source>
         <translation>Avançar</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="30"/>
+        <location filename="../labels.py" line="32"/>
         <source>Nothing</source>
         <translation>Nada</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="31"/>
+        <location filename="../labels.py" line="33"/>
         <source>Scroll left</source>
         <translation>Rolar para a esquerda</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="32"/>
+        <location filename="../labels.py" line="34"/>
         <source>Scroll right</source>
         <translation>Rolar para a direita</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="33"/>
+        <location filename="../labels.py" line="35"/>
         <source>DPI up</source>
         <translation>Aumentar DPI</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="34"/>
+        <location filename="../labels.py" line="36"/>
         <source>DPI down</source>
         <translation>Diminuir DPI</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="35"/>
+        <location filename="../labels.py" line="37"/>
         <source>DPI cycle</source>
         <translation>Ciclo de DPI</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="36"/>
+        <location filename="../labels.py" line="38"/>
         <source>DPI default</source>
         <translation>DPI padrão</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="37"/>
+        <location filename="../labels.py" line="39"/>
         <source>DPI shift (sniper)</source>
         <translation>Modo sniper</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="38"/>
+        <location filename="../labels.py" line="40"/>
         <source>Next profile</source>
         <translation>Próximo perfil</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="39"/>
+        <location filename="../labels.py" line="41"/>
         <source>Previous profile</source>
         <translation>Perfil anterior</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="40"/>
+        <location filename="../labels.py" line="42"/>
         <source>Cycle profiles</source>
         <translation>Ciclo de perfis</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="41"/>
+        <location filename="../labels.py" line="43"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="42"/>
+        <location filename="../labels.py" line="44"/>
         <source>Scroll up</source>
         <translation>Rolar para cima</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="43"/>
+        <location filename="../labels.py" line="45"/>
         <source>Scroll down</source>
         <translation>Rolar para baixo</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="44"/>
+        <location filename="../labels.py" line="46"/>
         <source>Battery status</source>
         <translation>Status da bateria</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="45"/>
+        <location filename="../labels.py" line="47"/>
         <source>Mode switch</source>
         <translation>Alternar modo</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="46"/>
+        <location filename="../labels.py" line="48"/>
         <source>Host button</source>
         <translation>Botão de host</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="50"/>
+        <location filename="../labels.py" line="52"/>
         <source>Play / Pause</source>
         <translation>Reproduzir/Pausar</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="51"/>
+        <location filename="../labels.py" line="53"/>
         <source>Next track</source>
         <translation>Próxima faixa</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="52"/>
+        <location filename="../labels.py" line="54"/>
         <source>Previous track</source>
         <translation>Faixa anterior</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="53"/>
+        <location filename="../labels.py" line="55"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="54"/>
+        <location filename="../labels.py" line="56"/>
         <source>Mute</source>
         <translation>Mudo</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="55"/>
+        <location filename="../labels.py" line="57"/>
         <source>Volume up</source>
         <translation>Aumentar volume</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="56"/>
+        <location filename="../labels.py" line="58"/>
         <source>Volume down</source>
         <translation>Diminuir volume</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="57"/>
+        <location filename="../labels.py" line="59"/>
         <source>Brightness up</source>
         <translation>Aumentar brilho</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="58"/>
+        <location filename="../labels.py" line="60"/>
         <source>Brightness down</source>
         <translation>Diminuir brilho</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="59"/>
+        <location filename="../labels.py" line="61"/>
         <source>Calculator</source>
         <translation>Calculadora</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="60"/>
+        <location filename="../labels.py" line="62"/>
         <source>File manager</source>
         <translation>Gerenciador de arquivos</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="61"/>
+        <location filename="../labels.py" line="63"/>
         <source>Mail</source>
         <translation>E-mail</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="62"/>
+        <location filename="../labels.py" line="64"/>
         <source>Browser home</source>
         <translation>Página inicial do navegador</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="63"/>
+        <location filename="../labels.py" line="65"/>
         <source>Browser back</source>
         <translation>Voltar (navegador)</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="64"/>
+        <location filename="../labels.py" line="66"/>
         <source>Browser forward</source>
         <translation>Avançar (navegador)</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="65"/>
+        <location filename="../labels.py" line="67"/>
         <source>Browser refresh</source>
         <translation>Atualizar (navegador)</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="66"/>
+        <location filename="../labels.py" line="68"/>
         <source>Search</source>
         <translation>Pesquisar</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="70"/>
+        <location filename="../labels.py" line="72"/>
         <source>Off</source>
         <translation>Desligado</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="71"/>
+        <location filename="../labels.py" line="73"/>
         <source>Fixed</source>
         <translation>Fixo</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="72"/>
+        <location filename="../labels.py" line="74"/>
         <source>Breathing</source>
         <translation>Respiração</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="73"/>
+        <location filename="../labels.py" line="75"/>
         <source>Color cycle</source>
         <translation>Ciclo de cores</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="104"/>
+        <location filename="../labels.py" line="106"/>
         <source>Switch to profile {slot}</source>
         <translation>Mudar para o perfil {slot}</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="108"/>
+        <location filename="../labels.py" line="110"/>
         <source>Macro</source>
         <translation>Macro</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="110"/>
+        <location filename="../labels.py" line="112"/>
         <source>Disabled</source>
         <translation>Desativado</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="112"/>
+        <location filename="../labels.py" line="114"/>
         <source>Not set</source>
         <translation>Não atribuído</translation>
     </message>
@@ -2744,37 +2749,37 @@ Formato de perfil {format}, {sectors} × {size} B de memória integrada</transla
 <context>
     <name>Tour</name>
     <message>
-        <location filename="../tour.py" line="100"/>
+        <location filename="../tour.py" line="102"/>
         <source>Skip tour</source>
         <translation>Pular tour</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="103"/>
+        <location filename="../tour.py" line="105"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="160"/>
+        <location filename="../tour.py" line="162"/>
         <source>Quick tour</source>
         <translation>Tour rápido</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="161"/>
+        <location filename="../tour.py" line="163"/>
         <source>Step {n} of {total}</source>
         <translation>Passo {n} de {total}</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Done</source>
         <translation>Concluir</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Show me around</source>
         <translation>Fazer o tour</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Next</source>
         <translation>Próximo</translation>
     </message>

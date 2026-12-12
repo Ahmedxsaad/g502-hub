@@ -57,7 +57,12 @@ X_PHOTO = Photo(
     SOURCE + "products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png",
     (725, 140, 1055, 1850), (633, 1110),
     spots=lambda: _x_elements())  # no lights
-PHOTOS = {"hero": HERO_PHOTO, "x": X_PHOTO}  # by device.Model.photo
+G203_PHOTO = Photo(
+    "g203-lightsync.png",
+    SOURCE + "products/refreshed-g203/2025-update/g203-mouse-top-angle-black-gallery-1.png",
+    (760, 130, 980, 1760), (588, 1056),  # with a short stub of cable
+    spots=lambda: _g203_elements())  # its lights use 0x8071, which the app doesn't speak
+PHOTOS = {"hero": HERO_PHOTO, "x": X_PHOTO, "g203": G203_PHOTO}  # by device.Model.photo
 
 
 def download(photo=HERO_PHOTO):
@@ -171,6 +176,21 @@ def _x_elements():
                             (156, 288), (176, 100)]), (240, 330)),
         Element(1, polygon([(416, 45), (470, 60), (540, 120), (578, 220), (598, 360), (596, 470), (588, 515),
                             (424, 566), (416, 500)]), (500, 330)),
+    ]
+
+
+def _g203_elements():
+    """The G203 LIGHTSYNC: six buttons. Its DPI button sits behind the wheel (slot 11, G6), and
+    the thumb buttons, forward in front of back, are badged out to the left."""
+    return [
+        Element(11, rounded(276, 400, 46, 76, 18), (299, 438)),
+        Element(2, rounded(266, 200, 70, 150, 20), (301, 275)),
+        Element(4, polygon([(31, 410), (44, 404), (47, 528), (34, 532)]), (-70, 465), anchor=(40, 468)),
+        Element(3, polygon([(29, 558), (44, 552), (47, 688), (32, 692)]), (-70, 620), anchor=(38, 622)),
+        Element(0, polygon([(258, 100), (160, 135), (98, 178), (75, 260), (58, 380), (48, 500), (46, 545),
+                            (258, 458)]), (160, 320)),
+        Element(1, polygon([(340, 100), (440, 135), (505, 180), (525, 260), (540, 380), (548, 500), (550, 545),
+                            (340, 458)]), (440, 320)),
     ]
 
 

@@ -29,8 +29,10 @@ def button_slot(name, positions=tuple(range(len(BUTTONS)))):
     name = BUTTON_ALIASES.get(name.lower(), name.lower())
     for i, (key, _) in enumerate(BUTTONS):
         if key == name:
-            return positions.index(i)
-    raise ValueError(f"unknown button '{name}' (use g1-g9, tilt-left, tilt-right)")
+            if i in positions:
+                return positions.index(i)
+            raise ValueError(f"this mouse has no button '{name}'")
+    raise ValueError(f"unknown button '{name}' (use g1-g9, tilt-left, tilt-right, or dpi on a G203)")
 
 
 def button_label(dev, slot):
