@@ -34,5 +34,5 @@ body:
     id: logs
     attributes:
       label: Terminal output
-      description: Optional. Start the app from a terminal with `python3 -m g502hub.gui` (or `g502hub-gui`) and paste any errors.
+      description: Optional. Start the app from a terminal with `python3 -m g502hub.gui` (or `g502hub-gui`) and paste any errors. If saving or switching profiles fails, start it with `G502HUB_TRACE=1` in front: it also prints every message to and from the mouse (macros included).
       render: text

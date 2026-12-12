@@ -78,6 +78,7 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
 
 ```sh
 python3 -m g502hub.gui                          # the app (one instance; a second one raises the window)
+G502HUB_TRACE=1 python3 -m g502hub.gui          # same, printing every HID++ report on stderr
 python3 -m g502hub info                         # the CLI (g502hub --help)
 QT_QPA_PLATFORM=offscreen python3 -m pytest -q  # tests
 tools/update-translations.sh                    # lupdate + lrelease for every language

@@ -1,15 +1,17 @@
 """G502 device logic against a fake mouse (no hardware)."""
 
 import json
+import socket
+from collections import deque
 from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from g502hub import cli, onboard
-from g502hub.device import G502, MODE_HOST, MODE_ONBOARD, ROM, OnboardInfo
-from g502hub.hidpp import HidppError
+from g502hub import cli, hidpp, onboard
+from g502hub.device import G502, MODE_HOST, MODE_ONBOARD, ONBOARD_PROFILES, ROM, OnboardInfo
+from g502hub.hidpp import ERR_HARDWARE, HidppError
 from g502hub.onboard import Directory, DirEntry
 
 # A new G502 HERO that G HUB never set up: erased user area, running its ROM profiles (#12)
@@ -134,6 +136,87 @@ def test_a_failed_copy_leaves_the_factory_profiles_in_use():
     with pytest.raises(OSError):
         dev.init_user_profiles()
     assert dev.user_directory() is None and dev.current == ROM + 1
+
+
+# The wired G502 X of #15: a save failed with a damaged sector, and the mouse then refused to
+# switch to that profile
+WIRED_X = json.loads((Path(__file__).parent / "fixtures/onboard-c099-probe.json").read_text())
+
+
+class FlashG502(G502):
+    """0x8100 memory reads and writes, request by request. The next `damaged` writes lose a byte."""
+
+    def __init__(self, damaged=0):
+        self.sectors = {int(k, 16): bytes.fromhex(v) for k, v in WIRED_X["sectors"].items()}
+        self.damaged, self.writes = damaged, 0
+        self._onboard_info = OnboardInfo(1, 4, 1, 5, 2, 11, 16, 255, 0x0A, 0x01)
+
+    def exclusive(self, timeout=10.0):
+        return nullcontext()
+
+    def _call(self, feature_id, function, params=b"", **kw):
+        assert feature_id == ONBOARD_PROFILES
+        params = bytes(params)
+        if function == 5:  # memoryRead
+            sector, offset = int.from_bytes(params[:2], "big"), int.from_bytes(params[2:4], "big")
+            return self.sectors[sector][offset:offset + 16]
+        if function == 6:  # memoryAddrWrite
+            self.target, self.length, self.buffer = int.from_bytes(params[:2], "big"), int.from_bytes(params[4:6], "big"), b""
+        elif function == 7:  # memoryWrite
+            self.buffer += params[:16]
+        elif function == 8:  # memoryWriteEnd: the firmware checks the CRC of what arrived
+            self.writes += 1
+            data = self.buffer[:self.length]
+            if self.damaged:
+                self.damaged -= 1
+                data = data[:40] + data[41:] + b"\xff"
+            self.sectors[self.target] = data
+            if not onboard.crc_ok(data):
+                raise HidppError(ERR_HARDWARE, 20, 8)
+        return bytes(16)
+
+
+def edited_profile(dev):
+    profile = onboard.Profile.decode(dev.sectors[1])
+    profile.dpi[0] = 400
+    return profile.encode()
+
+
+def test_a_sector_that_arrives_damaged_is_sent_again():
+    dev = FlashG502(damaged=1)
+    new = edited_profile(dev)
+    dev.write_sector(1, new)
+    assert dev.sectors[1] == new and dev.writes == 2
+
+
+def test_a_save_that_keeps_failing_puts_the_old_profile_back():
+    dev = FlashG502(damaged=3)
+    old, new = dev.sectors[1], edited_profile(dev)
+    with pytest.raises(IOError, match="arrived damaged at the mouse. Nothing changed"):
+        dev.write_sector(1, new)
+    assert dev.sectors[1] == old  # still a profile the mouse will switch to
+
+
+def test_if_the_old_profile_cant_go_back_either_it_says_to_restore_a_backup():
+    dev = FlashG502(damaged=6)
+    with pytest.raises(IOError, match="restore a backup"):
+        dev.write_sector(1, edited_profile(dev))
+
+
+def test_trace_shows_what_goes_to_and_comes_from_the_mouse(monkeypatch, capsys):
+    ours, theirs = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+    link = hidpp.Hidpp.__new__(hidpp.Hidpp)
+    link.path, link.index, link.fd, link.events, link._features = "fake", 0xFF, ours.fileno(), deque(), {0: 0}
+    monkeypatch.setattr(hidpp, "TRACE", True)
+    reply = bytes([0x11, 0xFF, 0x00, 0x10 | hidpp.SW_ID, 4, 2]).ljust(20, b"\0")
+    theirs.send(reply)
+    assert link.protocol_version() == (4, 2)
+    lines = capsys.readouterr().err.splitlines()
+    assert [line.split(" ", 2)[1:] for line in lines] == [
+        [">", f"10 ff 00 {0x10 | hidpp.SW_ID:02x} 00 00 5a"],
+        ["<", reply.hex(" ")],
+    ]
+    ours.close(), theirs.close()
 
 
 def test_cli_bind_works_on_a_mouse_g_hub_never_set_up(monkeypatch, capsys):

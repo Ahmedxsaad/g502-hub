@@ -6,6 +6,7 @@ Framing, error frames and reply matching follow docs/protocol.md §1.
 import glob
 import os
 import select
+import sys
 import time
 from collections import deque
 
@@ -17,6 +18,8 @@ CORDED = 0xFF  # device index of a corded device
 # picks its own, so the app and the command line can run side by side.
 FREE_SW_IDS = (0x6, 0x2, 0x3, 0x4, 0x5, 0x9, 0xA, 0xC, 0xE, 0xF)
 SW_ID = FREE_SW_IDS[os.getpid() % len(FREE_SW_IDS)]
+# G502HUB_TRACE=1 prints every report to and from the mouse on stderr, for bug reports
+TRACE = os.environ.get("G502HUB_TRACE") == "1"
 
 ERRORS = {
     0x01: "unknown", 0x02: "invalid argument", 0x03: "out of range",
@@ -46,6 +49,10 @@ class Event:
 
     def __repr__(self):
         return f"Event(idx={self.feature_index}, id={self.event_id}, {self.params.hex(' ')})"
+
+
+def _trace(arrow, data):
+    print(f"{time.monotonic():.3f} {arrow} {bytes(data).hex(' ')}", file=sys.stderr, flush=True)
 
 
 def hidpp_nodes(vid):
@@ -111,9 +118,12 @@ class Hidpp:
         if not ready:
             return None
         try:
-            return os.read(self.fd, 64)
+            data = os.read(self.fd, 64)
         except BlockingIOError:
             return None
+        if TRACE:
+            _trace("<", data)
+        return data
 
     def _queue_if_event(self, data):
         # Events carry software id 0 in the low nibble of byte 3
@@ -130,6 +140,8 @@ class Hidpp:
 
         for attempt in range(retries + 1):
             os.write(self.fd, msg)
+            if TRACE:
+                _trace(">", msg)
             deadline = time.monotonic() + timeout
             try:
                 while (data := self._read_report(deadline - time.monotonic())) is not None:

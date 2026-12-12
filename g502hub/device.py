@@ -98,6 +98,10 @@ class NoPermission(DeviceNotFound):
     """The mouse is there but this user may not open it (the udev rule is missing)."""
 
 
+class WriteRejected(IOError):
+    """The sector the mouse received didn't match its CRC, so it arrived damaged."""
+
+
 def _exclusive(method):
     """Run a multi-request device method under G502.exclusive()."""
     @functools.wraps(method)
@@ -376,6 +380,10 @@ class G502:
         Refuses ROM and out-of-range sectors. A sector with a bad CRC (such as
         an erased one) is only written with allow_bad_crc: the firmware stores
         it, answers HARDWARE_ERROR and then ignores the sector.
+
+        If the write still fails after its retries, the sector's old contents
+        are written back, so a failed save doesn't leave a profile the mouse
+        refuses to load (#15).
         """
         info = self.onboard_info()
         if sector >= ROM or sector >= info.sector_count:
@@ -385,12 +393,26 @@ class G502:
         sealed = onboard.crc_ok(data)
         if not sealed and not allow_bad_crc:
             raise ValueError("refusing to write a sector with a bad CRC")
-        # A whole-sector write is safe to repeat, so a busy or silent mouse gets two more tries
+        old = self.read_sector(sector)
+        try:
+            self._write_verified(sector, data)
+        except (OSError, HidppError) as e:
+            try:
+                self._write_verified(sector, old)
+            except (OSError, HidppError):
+                raise IOError(f"{e}. Putting the old contents back failed too: restore a backup from "
+                              "~/.local/share/g502-hub/backups (g502hub restore FILE)") from e
+            raise IOError(f"{e}. Nothing changed: the old contents are back") from e
+
+    def _write_verified(self, sector, data):
+        # A whole-sector write is safe to repeat, so a busy or silent mouse, or one that got
+        # the sector damaged, gets two more tries
+        sealed = onboard.crc_ok(data)
         for attempt in range(3):
             try:
                 self._write_once(sector, data, sealed)
                 break
-            except (TimeoutError, HidppError) as e:
+            except (TimeoutError, HidppError, WriteRejected) as e:
                 if attempt == 2 or (isinstance(e, HidppError) and e.code != ERR_BUSY):
                     raise
                 time.sleep(0.05)
@@ -408,7 +430,7 @@ class G502:
             if e.code != ERR_HARDWARE:
                 raise
             if sealed:
-                raise IOError(f"mouse rejected the CRC of sector 0x{sector:04X}") from e
+                raise WriteRejected(f"sector 0x{sector:04X} arrived damaged at the mouse") from e
 
     def user_directory(self):
         """The user profile directory, or None while the mouse still runs its factory profiles."""
