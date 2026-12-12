@@ -43,6 +43,11 @@ makepkg -si
 It's also on the AUR as [`g502-hub`](https://aur.archlinux.org/packages/g502-hub)
 (`yay -S g502-hub`), built from that same PKGBUILD for each release.
 
+On openSUSE Tumbleweed and Fedora 45, [throttlemeister](https://github.com/throttlemeister)
+builds RPM packages from each release tag on the
+[openSUSE Build Service](https://build.opensuse.org/package/show/home:throttlemeister/g502-hub):
+download one there, or add the repository to get updates.
+
 Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). Fedora and
 Debian/Ubuntu package names in the installer are best effort; reports welcome.
 
