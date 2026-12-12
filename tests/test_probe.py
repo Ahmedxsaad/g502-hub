@@ -16,6 +16,9 @@ SPY = 6  # feature index of 0x8110 in FEATURES
 FEATURES = [0x0000, 0x0001, 0x0003, 0x0005, 0x2201, 0x8060, 0x8110, 0x8100, 0x1004, 0x1E00]
 HIDDEN = {0x1E00: 0x40}  # feature type flags
 NAME = b"G502 X LS"
+# Its onboard memory: the mode, the current profile, and sectors a test sets (others read as
+# their own number, repeated)
+ONBOARD = {"mode": 1, "current": 1, "sectors": {}}
 
 
 def mouse(feature, function, params, calls):
@@ -48,9 +51,14 @@ def mouse(feature, function, params, calls):
     if fid == 0x8100:
         if function == 0:
             return bytes.fromhex("01 03 01 05 02 0b 10 00 ff 0a 04")
+        if function == 2:
+            return bytes([ONBOARD["mode"]])
         if function == 4:
-            return bytes([0, 1])
+            return ONBOARD["current"].to_bytes(2, "big")
         if function == 5:
+            sector, offset = int.from_bytes(params[:2], "big"), int.from_bytes(params[2:4], "big")
+            if sector in ONBOARD["sectors"]:
+                return ONBOARD["sectors"][sector][offset:offset + 16]
             return bytes([params[1]] * 16)
         return bytes([1])
     raise AssertionError(f"unexpected request {fid:#06x} fn {function}")
@@ -130,6 +138,27 @@ def test_probe_reads_details_without_writing():
     text = "\n".join(probe.describe(result))
     assert "Firmware: main       MPM 30.00 build 0014" in text
     assert "  9  0x1E00    0  EnableHiddenFeatures [hidden]" in text
+
+
+@pytest.mark.parametrize("directory, sector", [
+    ("0001 01ff ffff", 0x0001),             # the G203's (#17): one profile, enabled
+    ("0001 0000 0002 0100 ffff", 0x0002),   # the first enabled one
+    ("0003 0000 ffff", 0x0003),             # none enabled: the first one
+    ("ffff", 0x0101),                       # erased: the first factory profile
+])
+def test_in_host_mode_the_report_dumps_a_profile_the_directory_lists(monkeypatch, directory, sector):
+    """In host mode the current profile is sector 0, the directory (#17)."""
+    monkeypatch.setitem(ONBOARD, "mode", 2)
+    monkeypatch.setitem(ONBOARD, "current", 0)
+    monkeypatch.setitem(ONBOARD, "sectors", {0: bytes.fromhex(directory).ljust(255, b"\xff")})
+    node = FakeNode({0xFF: "mouse"})
+    result = probe.probe(node.device(), dump=True)
+    o = result["onboard"]
+    assert (o["mode"], o["active_sector"], o["profile_sector"]) == ("host", 0, sector)
+    assert bytes.fromhex(o["active_profile"]) == bytes([sector & 0xFF]) * 255
+    text = probe.describe(result)
+    assert f"  profile in sector 0x{sector:04X}:" in text and "  active profile:" not in text
+    assert {fn for fid, fn in node.calls if fid == 0x8100} <= {0, 2, 4, 5}
 
 
 def test_a_slow_reply_gets_a_second_chance():

@@ -248,7 +248,9 @@ def read_onboard(dev, idx, dump):
     """0x8100 Onboard Profiles: how the memory is laid out, the mode and the active profile.
 
     Only its read functions are used: 0 getDescription, 2 getMode, 4 getCurrentProfile and,
-    with dump, 5 memoryRead for the profile directory and the active profile.
+    with dump, 5 memoryRead for the profile directory and the active profile. In host mode
+    there is no active profile (it answers sector 0), so the first one the directory lists is
+    read instead, or the first factory one if the directory is erased (#17).
     """
     r = dev.request(idx, 0)
     mode = dev.request(idx, 2)[0]
@@ -259,9 +261,26 @@ def read_onboard(dev, idx, dump):
             "mode": {1: "onboard", 2: "host"}.get(mode, mode),
             "active_sector": int.from_bytes(dev.request(idx, 4)[:2], "big")}
     if dump and info["sector_size"] >= 16:
-        for name, sector in (("directory", 0x0000), ("active_profile", info["active_sector"])):
-            info[name] = read_sector(dev, idx, sector, info["sector_size"]).hex()
+        directory = read_sector(dev, idx, 0x0000, info["sector_size"])
+        info["directory"] = directory.hex()
+        sector = info["active_sector"] or first_profile(directory)
+        if sector != info["active_sector"]:
+            info["profile_sector"] = sector
+        info["active_profile"] = read_sector(dev, idx, sector, info["sector_size"]).hex()
     return info
+
+
+def first_profile(directory):
+    """The first enabled profile sector a profile directory lists (4 bytes an entry, up to FF FF),
+    else its first one, else the first factory profile (0x0101)."""
+    entries = []
+    for off in range(0, len(directory) - 3, 4):
+        sector = int.from_bytes(directory[off:off + 2], "big")
+        if sector == 0xFFFF:
+            break
+        entries.append((sector, directory[off + 2]))
+    enabled = [sector for sector, on in entries if on == 1]
+    return (enabled or [sector for sector, _ in entries] or [0x0101])[0]
 
 
 def dpi_list(payload):
@@ -389,7 +408,10 @@ def describe(result):
         for name in ("directory", "active_profile"):
             if name in o:
                 data = bytes.fromhex(o[name])
-                lines.append(f"  {name.replace('_', ' ')}:")
+                if name == "active_profile" and "profile_sector" in o:
+                    lines.append(f"  profile in sector 0x{o['profile_sector']:04X}:")
+                else:
+                    lines.append(f"  {name.replace('_', ' ')}:")
                 lines += [f"    {off:04x}  {data[off:off + 16].hex(' ')}" for off in range(0, len(data), 16)]
     return lines
 

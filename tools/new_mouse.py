@@ -43,6 +43,7 @@ FEATURES = [
 ]
 
 HEX_LINE = re.compile(r"^\s*([0-9a-f]{4})\s{2}((?:[0-9a-f]{2} ?)+)\s*$")
+PROFILE_LINE = re.compile(r"^\s*profile in sector 0x([0-9A-Fa-f]{4}):\s*$")
 FEATURE_LINE = re.compile(r"^\s*(\d+)\s+0x([0-9A-Fa-f]{4})\s+(\d+)\s+(.*)$")
 NODE_LINE = re.compile(r"^\s*(/dev/hidraw\d+)\s+([0-9a-f]{4}):([0-9a-f]{4})\s+(.*?)\s+\((.*)\)\s*$")
 ONBOARD_LINE = re.compile(r"Onboard memory: profile format (\d+), (\d+) sectors of (\d+) B, (\d+) profiles "
@@ -93,9 +94,13 @@ def parse_report(text):
             dev["description"] = line.split(":", 1)[1].strip()
         elif "active profile in sector" in line:
             dev["active_sector"] = int(line.rsplit(" ", 1)[1], 16)
-        elif line.strip() in ("directory:", "active profile:"):
+        elif line.strip() in ("directory:", "active profile:") or PROFILE_LINE.match(line):
             dump = bytearray()
-            dev["sectors"][0 if line.strip() == "directory:" else dev.get("active_sector", 1)] = dump
+            if (m := PROFILE_LINE.match(line)):  # host mode: the profile the directory lists (#17)
+                sector = int(m[1], 16)
+            else:
+                sector = 0 if line.strip() == "directory:" else dev.get("active_sector", 1)
+            dev["sectors"][sector] = dump
         elif dump is not None and HEX_LINE.match(line):
             dump += bytes.fromhex(HEX_LINE.match(line)[2])
         elif ": " in line and not line.startswith(" "):
