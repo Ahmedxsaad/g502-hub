@@ -68,8 +68,10 @@ class FixtureMouse(device.G502):
         self._onboard_info = device.OnboardInfo(*r[:7], int.from_bytes(r[7:9], "big"), r[9], r[10])
         size = self._onboard_info.sector_size
         self.sectors = {int(k, 16): bytes.fromhex(v) for k, v in dump["sectors"].items()}
-        first = self.sectors[1]
-        for entry in onboard.Directory.decode(self.sectors[0]).entries:
+        # A mouse G HUB never set up runs its factory profile, and the app copies it over (#19)
+        first = self.sectors.get(1) or onboard.seal(self.sectors[device.ROM + 1])
+        directory = onboard.Directory.decode(self.sectors[0])
+        for entry in directory.entries if directory else ():
             self.sectors.setdefault(entry.sector, first)
         if device.ROM not in self.sectors:
             rom = [onboard.DirEntry(device.ROM + n + 1, True) for n in range(self._onboard_info.rom_profile_count)]
@@ -86,6 +88,9 @@ class FixtureMouse(device.G502):
         self.dpi_index = profile.default_dpi_index if profile.default_dpi_index in levels else levels[0]
         self.index, self.path, self.current = 0xFF, "/dev/null", 1
         self.hidpp = SimpleNamespace(index=0xFF, feature_index=lambda f: None, close=lambda: None, path="/dev/null")
+        if directory is None:  # copied already, as the app does on first use, so the picture shows no notice
+            self.current = device.ROM + 1
+            self.init_user_profiles()
 
     def exclusive(self, timeout=10.0):
         from contextlib import nullcontext

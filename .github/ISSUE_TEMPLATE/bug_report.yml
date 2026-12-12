@@ -27,6 +27,7 @@ body:
         - G502 Proteus Core, the first G502 (046d:c07d)
         - G502 X LIGHTSPEED (046d:c098, or through its receiver)
         - G502 X, wired (046d:c099)
+        - G502 X PLUS (046d:c095, or through its receiver)
         - Another G502 (please say which in the description)
     validations:
       required: true

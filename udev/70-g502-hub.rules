@@ -1,15 +1,17 @@
 # Give the logged-in user access to the HID++ channel of the Logitech G502 HERO, G502 Proteus
-# Spectrum, G502 Proteus Core, G502 X LIGHTSPEED and G502 X, so g502-hub can configure the mouse
-# without root. Made from g502hub/device.py by `python3 -m g502hub.udev`.
+# Spectrum, G502 Proteus Core, G502 X LIGHTSPEED, G502 X and G502 X PLUS, so g502-hub can
+# configure the mouse without root. Made from g502hub/device.py by `python3 -m g502hub.udev`.
 # Mice on their cable
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c08b", TAG+="uaccess"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c332", TAG+="uaccess"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c07d", TAG+="uaccess"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c098", TAG+="uaccess"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c099", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c095", TAG+="uaccess"
 # Wireless mice through any receiver (their own, a POWERPLAY mousepad's...): the kernel
 # gives each one a node of its own, under a HID device named after the mouse's id.
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0003:046D:409F.*", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0003:046D:4099.*", TAG+="uaccess"
 # Their receivers, for kernels that give the mouse no node of its own.
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", TAG+="uaccess"
 KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c53a", TAG+="uaccess"

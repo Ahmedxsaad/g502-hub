@@ -27,7 +27,7 @@ _spec = importlib.util.spec_from_file_location("hidpp_probe", Path(__file__).wit
 probe = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(probe)
 
-KNOWN_FORMATS = {1, 2, 3, 4}     # onboard profile layouts onboard.Profile reads and writes
+KNOWN_FORMATS = {1, 2, 3, 4, 5}     # onboard profile layouts onboard.Profile reads and writes
 KNOWN_SECTOR_SIZES = {255, 256}  # HERO / X, Proteus Spectrum
 HERO_BUTTONS = 11                # the slots the app's pictures, names and pages know
 

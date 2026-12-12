@@ -28,6 +28,9 @@ CABLE, RECEIVER = "usb-0000:00:14.0-1/input1", "usb-0000:00:14.0-2/input2"
     # The wired-only G502 X (#15) and the first G502, the Proteus Core (#16)
     ([("/dev/hidraw8", 0xC099, CABLE)], ("/dev/hidraw8", 0xC099, 0xFF)),
     ([("/dev/hidraw2", 0xC07D, CABLE)], ("/dev/hidraw2", 0xC07D, 0xFF)),
+    # The G502 X PLUS on its cable, and its own node behind the receiver (#19)
+    ([("/dev/hidraw9", 0xC095, CABLE)], ("/dev/hidraw9", 0xC095, 0xFF)),
+    ([("/dev/hidraw2", 0xC547, RECEIVER), ("/dev/hidraw3", 0x4099, RECEIVER + ":1")], ("/dev/hidraw3", 0x4099, 1)),
     # Behind a POWERPLAY mousepad, next to the pad's own node (#14)
     ([("/dev/hidraw3", 0xC53A, RECEIVER), ("/dev/hidraw7", 0x409F, RECEIVER + ":1"),
       ("/dev/hidraw8", 0x405F, RECEIVER + ":7")], ("/dev/hidraw7", 0x409F, 1)),
@@ -43,6 +46,20 @@ def test_a_receiver_without_a_node_for_the_mouse(monkeypatch, receiver):
     monkeypatch.setattr(device, "paired_index", lambda path, names: 3 if "G502 X LIGHTSPEED" in names else None)
     assert device.find_mouse() == ("/dev/hidraw2", receiver, 3)
     assert device.RECEIVERS[receiver]["G502 X LIGHTSPEED"] is device.X_LIGHTSPEED
+
+
+def test_mice_that_share_a_receiver_are_told_apart_by_name(monkeypatch):
+    """The X PLUS pairs with the X LIGHTSPEED's receivers (#19)."""
+    class Paired(FakeHidpp):
+        def request(self, idx, fn, params=b"", **kw):
+            name = b"G502 X PLUS"
+            if (idx, fn) == (5, 0):  # DeviceName: getCount
+                return bytes([len(name)]).ljust(16, b"\0")
+            return name[params[0]:params[0] + 16].ljust(16, b"\0")
+    monkeypatch.setattr(device, "Hidpp", Paired)
+    monkeypatch.setattr(Paired, "feature_index", lambda self, fid: {0x0000: 0, 0x0005: 5}.get(fid))
+    dev = device.G502("/dev/hidraw2", 0xC547, 3)
+    assert (dev.model, dev.device_id) == ("G502 X PLUS", "046d:c095")
 
 
 def test_no_supported_mouse(monkeypatch):
@@ -196,6 +213,41 @@ def test_wired_x(monkeypatch):
     dev = device.G502("/dev/hidraw8", 0xC099)
     assert (dev.model, dev.device_id, dev.wireless) == ("G502 X", "046d:c099", False)
     assert dev.led_zones() == [] and dev.battery() is None and dev.info.photo == "x"
+
+
+X_PLUS = json.loads((Path(__file__).parent / "fixtures/onboard-c095-probe.json").read_text())
+X_PLUS_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in X_PLUS["sectors"].items()}
+
+
+def test_x_plus_memory_reads_and_writes_like_the_hero():
+    """#19: profile format 5 has the same layout too. G HUB never set this one up: it runs its
+    factory profile, which the app copies into the user area first (#12)."""
+    info = bytes.fromhex(X_PLUS["description"])
+    assert (info[1], info[3], info[4], info[10]) == (5, 5, 2, 0x04)  # format 5, 5 + 2 ROM profiles
+    assert onboard.Directory.decode(X_PLUS_SECTORS[0x0000]) is None
+    factory = X_PLUS_SECTORS[device.ROM + 1]
+    profile = onboard.Profile.decode(factory)
+    assert profile.encode()[:-2] == factory[:-2]  # ROM sectors carry no CRC; the copy gets one
+    assert profile.dpi == [800, 1200, 1600, 2400, 3200]
+    # Its factory bindings are the HERO's, through the X's slot order
+    hero = json.loads((Path(__file__).parent / "fixtures/onboard-c08b-blank.json").read_text())
+    hero = onboard.Profile.decode(bytes.fromhex(hero["sectors"]["0x0101"]))
+    for slot, spot in enumerate(device.X_PLUS.positions):
+        mine, theirs = profile.buttons[slot], hero.buttons[spot]
+        assert type(mine) is type(theirs) and getattr(mine, "mask", None) == getattr(theirs, "mask", None)
+        assert getattr(mine, "function", None) == getattr(theirs, "function", None)
+
+
+def test_x_plus(monkeypatch):
+    class Plus(FakeHidpp):
+        def __init__(self, path, index=0xFF):
+            super().__init__(path, index)
+            self.features = {0x0000: 0, 0x1004: 4, 0x8071: 9, 0x8100: 11}
+    monkeypatch.setattr(device, "Hidpp", Plus)
+    dev = device.G502("/dev/hidraw9", 0xC095)
+    assert (dev.model, dev.device_id, dev.wireless) == ("G502 X PLUS", "046d:c095", False)
+    # Its lights are 0x8071, which the app doesn't speak: no Lighting page
+    assert dev.led_zones() == [] and dev.battery() == (62, True) and dev.info.photo == "x"
 
 
 CORE = json.loads((Path(__file__).parent / "fixtures/onboard-c07d-probe.json").read_text())

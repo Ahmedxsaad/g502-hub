@@ -62,8 +62,13 @@ X_WIRED = Model("G502 X", "046d:c099", positions=X_POSITIONS, photo="x", cable=(
 # format 1 (same layout) in 3 slots of 256-byte sectors. Its lights use 0x1300 LED Control,
 # which the app doesn't speak, so it has no Lighting page (#16).
 PROTEUS_CORE = Model("G502 Proteus Core", "046d:c07d", cable=(0xC07D,))
+# The G502 X PLUS: the X LIGHTSPEED with lights, on the same receivers. Profile format 5, laid
+# out like the others. Its lights use 0x8071 RGB Effects, which the app doesn't speak yet, so
+# it has no Lighting page (#19).
+X_PLUS = Model("G502 X PLUS", "046d:c095", positions=X_POSITIONS, photo="x",
+               cable=(0xC095,), nodes=(0x4099,), receivers=(0xC547, 0xC53A))
 
-ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, X_LIGHTSPEED, X_WIRED)
+ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, X_LIGHTSPEED, X_WIRED, X_PLUS)
 # By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
 # it behind its receiver. Cables come first: find_mouse() tries them in this order.
 MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_MODELS for pid in m.nodes}
@@ -199,6 +204,8 @@ def _read_name(call):
 
 
 class G502:
+    _paired_name = None  # through a receiver several models pair with: what the mouse calls itself
+
     def __init__(self, path=None, product_id=0xC08B, index=CORDED):
         if path is None:
             path, product_id, index = find_mouse()
@@ -218,13 +225,19 @@ class G502:
             except (HidppError, TimeoutError):
                 self.hidpp.close()
                 raise DeviceAsleep(self.model) from None
+            if len(RECEIVERS.get(product_id, ())) > 1:
+                try:
+                    self._paired_name = self.name()
+                except (HidppError, TimeoutError):
+                    pass
 
     @property
     def info(self):
         """The Model: through a receiver, the mouse paired to it."""
         if self.product_id in MODELS:
             return MODELS[self.product_id]
-        return next(iter(RECEIVERS.get(self.product_id, {"": HERO}).values()))
+        paired = RECEIVERS.get(self.product_id, {"": HERO})
+        return paired.get(self._paired_name) or next(iter(paired.values()))
 
     @property
     def model(self):
