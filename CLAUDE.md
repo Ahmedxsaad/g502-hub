@@ -146,7 +146,7 @@ minutes) checks that every AUR commit matches the tag byte for byte.
 
 ```
 g502hub/hidpp.py         HID++ 2.0 transport: framing, replies by feature/function/sw id, node scan
-g502hub/device.py        Model/ALL_MODELS (everything per mouse), find_mouse, G502 (onboard, DPI, rate, LEDs, battery, spy)
+g502hub/device.py        Model/ALL_MODELS (everything per mouse), find_mouse, G502 (onboard, DPI, rate, LEDs, battery, spy); kernel_battery (0x1001 mice: the level in /sys/class/power_supply)
 g502hub/udev.py          the permission rule, made from ALL_MODELS
 g502hub/onboard.py       codecs: Profile (formats 2 and 3), Directory, Binding, LedEffect, CRC
 g502hub/macro.py         onboard macro codec (format 1); macros.py: the user's macros, app playback

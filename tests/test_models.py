@@ -287,16 +287,77 @@ def test_lightspeed_memory_reads_and_writes_like_the_hero():
     assert len(profile.leds) == 2  # DPI lights and logo, like the HERO
 
 
-def test_lightspeed(monkeypatch):
-    class Lightspeed(FakeHidpp):
-        def __init__(self, path, index=0xFF):
-            super().__init__(path, index)
-            self.features = {0x0000: 0, 0x8100: 9}
+class Lightspeed(FakeHidpp):
+    """The G502 LIGHTSPEED: 0x1001 Battery Voltage, not 0x1004, and its long name."""
+    NAME = b"G502 LIGHTSPEED Wireless Gaming Mouse"
+
+    def __init__(self, path, index=0xFF):
+        super().__init__(path, index)
+        self.features = {0x0000: 0, 0x0005: 5, 0x1001: 6, 0x8100: 9}
+
+    def request(self, idx, fn, params=b"", **kw):
+        assert idx == 5, "the app asks the mouse for nothing but its name; the kernel reads the battery"
+        if fn == 0:
+            return bytes([len(self.NAME)]).ljust(16, b"\0")
+        return self.NAME[params[0]:params[0] + 16].ljust(16, b"\0")
+
+
+def power_supply(sys, hidraw, hid, capacity, status):
+    """A made-up sysfs: /sys/class/hidraw/<hidraw>/device -> the HID device `hid`, with a
+    battery that hid-logitech-hidpp registered under the last of `hid` (the device or a child)."""
+    devices = sys / "devices"
+    node = devices / hid[0]
+    (sys / "class/hidraw" / hidraw).mkdir(parents=True, exist_ok=True)
+    (sys / "class/hidraw" / hidraw / "device").symlink_to(node)
+    supply = devices.joinpath(*hid) / "power_supply/hidpp_battery_0"
+    supply.mkdir(parents=True)
+    (supply / "capacity").write_text(f"{capacity}\n")
+    (supply / "status").write_text(f"{status}\n")
+    return supply
+
+
+def test_lightspeed(monkeypatch, tmp_path):
     monkeypatch.setattr(device, "Hidpp", Lightspeed)
+    monkeypatch.setattr(device, "SYS_CLASS", str(tmp_path / "class"))
     dev = device.G502("/dev/hidraw9", 0xC08D)
     assert (dev.model, dev.device_id, dev.wireless, dev.info.photo) == ("G502 LIGHTSPEED", "046d:c08d", False, "hero")
     assert device.LIGHTSPEED.answers_to == "G502 LIGHTSPEED Wireless Gaming Mouse"
-    assert dev.battery() is None  # 0x1001 Battery Voltage, not read yet
+    assert dev.battery() is None  # Linux hasn't read it (no hid-logitech-hidpp, or not yet)
+    supply = power_supply(tmp_path, "hidraw9", ["0003:046D:C08D.0009"], 100, "Full")
+    assert dev.battery() == (100, False)
+    (supply / "status").write_text("Charging\n")
+    assert dev.battery() == (100, True)
+
+
+def test_lightspeed_battery_on_its_receivers_node(monkeypatch, tmp_path):
+    """#22: the level Linux read for this mouse (86 %, from 4.039 V), behind its receiver."""
+    monkeypatch.setattr(device, "Hidpp", Lightspeed)
+    monkeypatch.setattr(device, "SYS_CLASS", str(tmp_path / "class"))
+    power_supply(tmp_path, "hidraw5", ["0003:046D:407F.0005"], 86, "Discharging")
+    assert device.G502("/dev/hidraw5", 0x407F, 1).battery() == (86, False)
+
+
+def test_lightspeed_battery_through_the_receiver(monkeypatch, tmp_path):
+    """Opened through the receiver's own node, the battery is the mouse's, not another device's."""
+    monkeypatch.setattr(device, "Hidpp", Lightspeed)
+    monkeypatch.setattr(device, "SYS_CLASS", str(tmp_path / "class"))
+    receiver = "0003:046D:C53A.0003"
+    power_supply(tmp_path, "hidraw4", [receiver, "0003:046D:4099.0004"], 40, "Discharging")  # an X PLUS
+    dev = device.G502("/dev/hidraw4", 0xC53A, 2)
+    assert dev.model == "G502 LIGHTSPEED" and dev.battery() is None
+    supply = tmp_path / "devices" / receiver / "0003:046D:407F.0005/power_supply/hidpp_battery_1"
+    supply.mkdir(parents=True)
+    (supply / "capacity").write_text("86\n")
+    (supply / "status").write_text("Discharging\n")
+    assert dev.battery() == (86, False)
+
+
+def test_a_battery_linux_reads_without_a_percentage_is_left_out(monkeypatch, tmp_path):
+    monkeypatch.setattr(device, "Hidpp", Lightspeed)
+    monkeypatch.setattr(device, "SYS_CLASS", str(tmp_path / "class"))
+    supply = power_supply(tmp_path, "hidraw9", ["0003:046D:C08D.0009"], 0, "Unknown")
+    (supply / "capacity").unlink()  # only capacity_level, as for some older mice
+    assert device.G502("/dev/hidraw9", 0xC08D).battery() is None
 
 
 CORE = json.loads((Path(__file__).parent / "fixtures/onboard-c07d-probe.json").read_text())

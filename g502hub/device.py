@@ -5,6 +5,7 @@ Function numbers and payloads come from docs/protocol.md.
 
 import fcntl
 import functools
+import glob
 import os
 import time
 from contextlib import contextmanager
@@ -74,8 +75,8 @@ PROTEUS_CORE = Model("G502 Proteus Core", "046d:c07d", cable=(0xC07D,))
 X_PLUS = Model("G502 X PLUS", "046d:c095", positions=X_POSITIONS, photo="x",
                cable=(0xC095,), nodes=(0x4099,), receivers=(0xC547, 0xC53A))
 # The G502 LIGHTSPEED, the wireless HERO: its shape, its buttons in its order, its two light
-# zones. Profile format 3, like the X LIGHTSPEED. Its battery is 0x1001 Battery Voltage, which
-# the app doesn't read yet (#22).
+# zones. Profile format 3, like the X LIGHTSPEED. Its battery is 0x1001 Battery Voltage: the app
+# shows the level Linux reads from it (#22).
 LIGHTSPEED = Model("G502 LIGHTSPEED", "046d:c08d", cable=(0xC08D,), nodes=(0x407F,), receivers=(0xC53A,),
                    device_name="G502 LIGHTSPEED Wireless Gaming Mouse")
 
@@ -92,10 +93,11 @@ for _m in ALL_MODELS:
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060
 COLOR_LED_EFFECTS, ONBOARD_PROFILES, BUTTON_SPY = 0x8070, 0x8100, 0x8110
-UNIFIED_BATTERY = 0x1004
+BATTERY_VOLTAGE, UNIFIED_BATTERY = 0x1001, 0x1004
 
 MODE_ONBOARD, MODE_HOST = 1, 2
 ROM = 0x0100  # memory type 1 = read-only factory profiles
+SYS_CLASS = "/sys/class"  # tests point this at a made-up tree
 
 
 class DeviceNotFound(Exception):
@@ -183,6 +185,26 @@ def find_mouse():
             if index:
                 return path, product, index
     raise DeviceNotFound("No supported G502 found (is it plugged in?)")
+
+
+def kernel_battery(path, nodes=()):
+    """(percent, charging) of the battery hid-logitech-hidpp reads for the mouse on this hidraw
+    node, or None. Its power supply hangs off the node's HID device; opened through a receiver,
+    off the receiver's child whose product id is one of `nodes`."""
+    hid = os.path.realpath(f"{SYS_CLASS}/hidraw/{os.path.basename(path)}/device")
+    supplies = sorted(glob.glob(f"{hid}/power_supply/*"))
+    for node in nodes:
+        supplies += sorted(glob.glob(f"{hid}/*:{VID:04X}:{node:04X}.*/power_supply/*"))
+    for supply in supplies:
+        try:
+            with open(f"{supply}/capacity") as f:
+                percent = int(f.read())
+            with open(f"{supply}/status") as f:
+                status = f.read().strip()
+        except (OSError, ValueError):
+            continue
+        return percent, status == "Charging"
+    return None
 
 
 def paired_index(path, names):
@@ -549,11 +571,16 @@ class G502:
     # ------------------------------------------------------------ battery
 
     def battery(self):
-        """(percent, charging) from 0x1004 Unified Battery, or None for a mouse without one."""
-        if self.hidpp.feature_index(UNIFIED_BATTERY) is None:
-            return None
-        r = self._call(UNIFIED_BATTERY, 1)  # getStatus: charge %, level, charging status, external power
-        return r[0], r[2] in (1, 2)  # 1 charging, 2 charging slowly; 3 full, 0 discharging
+        """(percent, charging), or None for a mouse without a battery (or whose level Linux hasn't read).
+
+        From 0x1004 Unified Battery. 0x1001 Battery Voltage only gives a voltage, and the kernel
+        driver already turns that into a percentage, so for those mice the app shows the kernel's."""
+        if self.hidpp.feature_index(UNIFIED_BATTERY) is not None:
+            r = self._call(UNIFIED_BATTERY, 1)  # getStatus: charge %, level, charging status, external power
+            return r[0], r[2] in (1, 2)  # 1 charging, 2 charging slowly; 3 full, 0 discharging
+        if self.hidpp.feature_index(BATTERY_VOLTAGE) is not None:
+            return kernel_battery(self.path, self.info.nodes if self.product_id in RECEIVERS else ())
+        return None
 
     # ------------------------------------------------------------ button spy
 

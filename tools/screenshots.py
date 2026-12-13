@@ -82,8 +82,9 @@ class FixtureMouse(device.G502):
         # RGB (0x8070), from the owner's report when the fixture has its features
         lights = "0x8070" in dump["features"] if "features" in dump else bool(PHOTOS[MODEL.photo].leds)
         self.zones = [device.LedZone(0, 1, effects), device.LedZone(1, 2, effects)] if lights else []
-        # A battery level, made up, where the app would read one (0x1004; not the LIGHTSPEED's 0x1001)
-        self.has_battery = "0x1004" in dump["features"] if "features" in dump else bool(MODEL.receivers)
+        # A battery level, made up, where the app would show one (0x1004, or 0x1001 through the kernel)
+        features = set(dump.get("features", ()))
+        self.has_battery = bool(features & {"0x1004", "0x1001"} if features else MODEL.receivers)
         self.product_id = (MODEL.cable or MODEL.nodes)[0]
         profile = onboard.Profile.decode(first)  # it starts at its default DPI level
         levels = [n for n, _ in profile.dpi_levels()]

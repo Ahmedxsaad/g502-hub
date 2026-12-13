@@ -19,7 +19,7 @@ the app adapts:
 | 0x8060 Report rate | report rate buttons do nothing |
 | 0x8110 Mouse Button Spy | no macros run by the app, no toggles, no `--buttons` test |
 | 0x8070 RGB effects | Lighting page and live lighting hidden (the X) |
-| 0x1004 Unified Battery | no battery pill |
+| 0x1004 Unified Battery | no battery pill, unless it has 0x1001 Battery Voltage and the kernel's hid-logitech-hidpp reads that (the app shows the kernel's level) |
 
 A mouse with another profile format, more or fewer than 11 buttons, or no onboard memory is
 real work (codec, pictures, pages), not just a new `Model`.
