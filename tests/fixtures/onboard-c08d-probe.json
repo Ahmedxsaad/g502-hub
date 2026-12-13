@@ -1,0 +1,42 @@
+{
+  "source": "hidpp_probe.py --report, G502 LIGHTSPEED Wireless Gaming Mouse (#22)",
+  "description": "01 03 01 05 01 0b 10 00 ff 0a 04 00 00 00 00 00",
+  "sector_size": 255,
+  "active_sector": "0x0001",
+  "features": [
+    "0x0000",
+    "0x0001",
+    "0x0003",
+    "0x0005",
+    "0x0020",
+    "0x00C2",
+    "0x1001",
+    "0x1300",
+    "0x1801",
+    "0x1802",
+    "0x1803",
+    "0x1805",
+    "0x1806",
+    "0x1811",
+    "0x1830",
+    "0x1863",
+    "0x1890",
+    "0x1891",
+    "0x18A1",
+    "0x18B1",
+    "0x1D4B",
+    "0x1DF3",
+    "0x1E00",
+    "0x1E22",
+    "0x1EB0",
+    "0x2201",
+    "0x8060",
+    "0x8070",
+    "0x8100",
+    "0x8110"
+  ],
+  "sectors": {
+    "0x0000": "000101ff000200ff000300ff000400ff000500ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4037",
+    "0x0001": "010100900120034006800c0019ffffffff00ffffffffffffffffffffffffffff8001000180010002800100048001000880010010900700009004000090030000900c00009002000090010000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0300000000001f400000000300000000001f40000000ffffffffffffffffffffffffffffffffffffffffffffff3e23"
+  }
+}

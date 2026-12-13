@@ -1,7 +1,8 @@
 # G502 Hub: notes for Claude
 
 An unofficial G HUB replacement for Logitech G502 mice on Linux: the G502 HERO (046d:c08b), the
-Proteus Spectrum (c332), the first G502 or Proteus Core (c07d), the G502 X LIGHTSPEED (c098 on its
+Proteus Spectrum (c332), the first G502 or Proteus Core (c07d), the G502 LIGHTSPEED (c08d on its
+cable, 407f behind a receiver), the G502 X LIGHTSPEED (c098 on its
 cable, 409f behind a receiver), the wired G502 X (c099) and the G502 X PLUS (c095 on its cable,
 4099 behind a receiver).
 Python ≥ 3.11 (developed on 3.14) and PySide6. It talks HID++ 2.0 straight over `/dev/hidraw*`

@@ -187,12 +187,20 @@ def triage(report, buttons=None):
                 lines.append(f"  {label}: {dev['details'][label]}")
         lines.append("")
     ids = list(dict.fromkeys((pid, name, driver) for _, _, pid, name, driver in report["nodes"]))
+    # A node the mouse answered on as "on its cable" is its cable, even when the kernel's
+    # hid-logitech-hidpp holds it (the G502 X PLUS and G502 LIGHTSPEED, #19, #22)
+    corded = {d["node_pid"] for d in report["devices"] if d["where"] == "on its cable"}
+
+    def kind_of(pid, driver):
+        if pid in corded:
+            return "cable"
+        return {"logitech-djreceiver": "receiver", "logitech-hidpp-device": "node"}.get(driver, "cable")
     if ids:
         lines.append("USB ids (for MODELS / RECEIVERS in g502hub/device.py and the udev rule):")
         for pid, name, driver in ids:
-            kind = {"logitech-djreceiver": "receiver: RECEIVERS + an ATTRS line in the rule",
-                    "logitech-hidpp-device": "the mouse's own node behind a receiver: MODELS + a KERNELS line"}.get(
-                        driver, "a cable (or another device): MODELS + an ATTRS line")
+            kind = {"receiver": "receiver: RECEIVERS + an ATTRS line in the rule",
+                    "node": "the mouse's own node behind a receiver: MODELS + a KERNELS line",
+                    "cable": "a cable (or another device): MODELS + an ATTRS line"}[kind_of(pid, driver)]
             lines.append(f"  046d:{pid:04x}  {name}  ({driver}): {kind}")
         lines.append("")
     if buttons:
@@ -204,9 +212,9 @@ def triage(report, buttons=None):
         lines += [f"  note: {n}" for n in notes]
         lines.append("")
     name = report["devices"][0].get("name", "NAME") if report["devices"] else "NAME"
-    cables = [pid for pid, _, d in ids if d not in ("logitech-djreceiver", "logitech-hidpp-device")]
-    nodes = [pid for pid, _, d in ids if d == "logitech-hidpp-device"]
-    receivers = [pid for pid, _, d in ids if d == "logitech-djreceiver"]
+    cables = [pid for pid, _, d in ids if kind_of(pid, d) == "cable"]
+    nodes = [pid for pid, _, d in ids if kind_of(pid, d) == "node"]
+    receivers = [pid for pid, _, d in ids if kind_of(pid, d) == "receiver"]
     positions = "..."
     if buttons:
         pos, _ = positions_from_buttons(buttons[1], buttons[2])

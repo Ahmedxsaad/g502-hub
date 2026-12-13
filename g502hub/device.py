@@ -21,8 +21,8 @@ HERO_POSITIONS = tuple(range(11))
 class Model:
     """A supported mouse: everything about it the app needs, in one place.
 
-    `name` is how the app shows it and what it answers to DeviceName (0x0005), which is how it's
-    found behind a receiver. `device_id` is what profile files record: one per model, however
+    `name` is how the app shows it. `device_name` is what it answers to DeviceName (0x0005), which
+    is how it's found behind a receiver, when that isn't `name`. `device_id` is what profile files record: one per model, however
     it's connected (its cable's id). `positions[slot]` is where button slot `slot` sits on the
     mouse, as the G502 HERO's slot number for that spot (its names and its place on the photo).
     `photo` picks its picture in gui/photo.py PHOTOS.
@@ -38,6 +38,12 @@ class Model:
     cable: tuple = ()
     nodes: tuple = ()
     receivers: tuple = ()
+    device_name: str = None
+
+    @property
+    def answers_to(self):
+        """Its DeviceName (0x0005)."""
+        return self.device_name or self.name
 
     @property
     def slug(self):
@@ -67,8 +73,13 @@ PROTEUS_CORE = Model("G502 Proteus Core", "046d:c07d", cable=(0xC07D,))
 # it has no Lighting page (#19).
 X_PLUS = Model("G502 X PLUS", "046d:c095", positions=X_POSITIONS, photo="x",
                cable=(0xC095,), nodes=(0x4099,), receivers=(0xC547, 0xC53A))
+# The G502 LIGHTSPEED, the wireless HERO: its shape, its buttons in its order, its two light
+# zones. Profile format 3, like the X LIGHTSPEED. Its battery is 0x1001 Battery Voltage, which
+# the app doesn't read yet (#22).
+LIGHTSPEED = Model("G502 LIGHTSPEED", "046d:c08d", cable=(0xC08D,), nodes=(0x407F,), receivers=(0xC53A,),
+                   device_name="G502 LIGHTSPEED Wireless Gaming Mouse")
 
-ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, X_LIGHTSPEED, X_WIRED, X_PLUS)
+ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, LIGHTSPEED, X_LIGHTSPEED, X_WIRED, X_PLUS)
 # By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
 # it behind its receiver. Cables come first: find_mouse() tries them in this order.
 MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_MODELS for pid in m.nodes}
@@ -76,7 +87,7 @@ MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_
 RECEIVERS = {}
 for _m in ALL_MODELS:
     for _r in _m.receivers:
-        RECEIVERS.setdefault(_r, {})[_m.name] = _m
+        RECEIVERS.setdefault(_r, {})[_m.answers_to] = _m
 
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060

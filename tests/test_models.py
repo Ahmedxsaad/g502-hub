@@ -28,6 +28,9 @@ CABLE, RECEIVER = "usb-0000:00:14.0-1/input1", "usb-0000:00:14.0-2/input2"
     # The wired-only G502 X (#15) and the first G502, the Proteus Core (#16)
     ([("/dev/hidraw8", 0xC099, CABLE)], ("/dev/hidraw8", 0xC099, 0xFF)),
     ([("/dev/hidraw2", 0xC07D, CABLE)], ("/dev/hidraw2", 0xC07D, 0xFF)),
+    # The G502 LIGHTSPEED on its cable, and its own node behind its receiver (#22)
+    ([("/dev/hidraw9", 0xC08D, CABLE)], ("/dev/hidraw9", 0xC08D, 0xFF)),
+    ([("/dev/hidraw4", 0xC53A, RECEIVER), ("/dev/hidraw5", 0x407F, RECEIVER + ":1")], ("/dev/hidraw5", 0x407F, 1)),
     # The G502 X PLUS on its cable, and its own node behind the receiver (#19)
     ([("/dev/hidraw9", 0xC095, CABLE)], ("/dev/hidraw9", 0xC095, 0xFF)),
     ([("/dev/hidraw2", 0xC547, RECEIVER), ("/dev/hidraw3", 0x4099, RECEIVER + ":1")], ("/dev/hidraw3", 0x4099, 1)),
@@ -48,18 +51,22 @@ def test_a_receiver_without_a_node_for_the_mouse(monkeypatch, receiver):
     assert device.RECEIVERS[receiver]["G502 X LIGHTSPEED"] is device.X_LIGHTSPEED
 
 
-def test_mice_that_share_a_receiver_are_told_apart_by_name(monkeypatch):
-    """The X PLUS pairs with the X LIGHTSPEED's receivers (#19)."""
+@pytest.mark.parametrize("receiver, name, model, device_id", [
+    (0xC547, b"G502 X PLUS", "G502 X PLUS", "046d:c095"),  # the X LIGHTSPEED's receiver (#19)
+    # A POWERPLAY's or LIGHTSPEED receiver, which the G502 LIGHTSPEED also pairs with: it calls
+    # itself by a longer name than the app shows (#22)
+    (0xC53A, b"G502 LIGHTSPEED Wireless Gaming Mouse", "G502 LIGHTSPEED", "046d:c08d"),
+])
+def test_mice_that_share_a_receiver_are_told_apart_by_name(monkeypatch, receiver, name, model, device_id):
     class Paired(FakeHidpp):
         def request(self, idx, fn, params=b"", **kw):
-            name = b"G502 X PLUS"
             if (idx, fn) == (5, 0):  # DeviceName: getCount
                 return bytes([len(name)]).ljust(16, b"\0")
             return name[params[0]:params[0] + 16].ljust(16, b"\0")
     monkeypatch.setattr(device, "Hidpp", Paired)
     monkeypatch.setattr(Paired, "feature_index", lambda self, fid: {0x0000: 0, 0x0005: 5}.get(fid))
-    dev = device.G502("/dev/hidraw2", 0xC547, 3)
-    assert (dev.model, dev.device_id) == ("G502 X PLUS", "046d:c095")
+    dev = device.G502("/dev/hidraw2", receiver, 3)
+    assert (dev.model, dev.device_id) == (model, device_id)
 
 
 def test_no_supported_mouse(monkeypatch):
@@ -238,6 +245,16 @@ def test_x_plus_memory_reads_and_writes_like_the_hero():
         assert getattr(mine, "function", None) == getattr(theirs, "function", None)
 
 
+def test_a_second_x_plus_set_up_by_g_hub_reads_and_writes_byte_for_byte():
+    """#21: its user profile and directory, from its cable."""
+    plus = json.loads((Path(__file__).parent / "fixtures/onboard-c095-probe-21.json").read_text())
+    sectors = {int(k, 16): bytes.fromhex(v) for k, v in plus["sectors"].items()}
+    directory = onboard.Directory.decode(sectors[0x0000])
+    assert [(e.sector, e.enabled) for e in directory.entries][:2] == [(1, True), (2, True)]
+    assert directory.encode(255) == sectors[0x0000]
+    assert onboard.Profile.decode(sectors[0x0001]).encode() == sectors[0x0001]
+
+
 def test_x_plus(monkeypatch):
     class Plus(FakeHidpp):
         def __init__(self, path, index=0xFF):
@@ -248,6 +265,38 @@ def test_x_plus(monkeypatch):
     assert (dev.model, dev.device_id, dev.wireless) == ("G502 X PLUS", "046d:c095", False)
     # Its lights are 0x8071, which the app doesn't speak: no Lighting page
     assert dev.led_zones() == [] and dev.battery() == (62, True) and dev.info.photo == "x"
+
+
+LS = json.loads((Path(__file__).parent / "fixtures/onboard-c08d-probe.json").read_text())
+LS_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in LS["sectors"].items()}
+
+
+def test_lightspeed_memory_reads_and_writes_like_the_hero():
+    """#22: the G502 LIGHTSPEED keeps profile format 3, like the X LIGHTSPEED, with the HERO's
+    buttons in the HERO's slots (its button test maps each to itself)."""
+    info = bytes.fromhex(LS["description"])
+    assert (info[1], info[3], info[4], info[10]) == (3, 5, 1, 0x04)  # format 3, 5 + 1 ROM profile
+    directory = onboard.Directory.decode(LS_SECTORS[0x0000])
+    assert directory.encode(255) == LS_SECTORS[0x0000]
+    profile = onboard.Profile.decode(LS_SECTORS[0x0001])
+    assert profile.encode() == LS_SECTORS[0x0001]
+    assert profile.dpi == [400, 800, 1600, 3200, 6400]
+    assert device.LIGHTSPEED.positions == device.HERO_POSITIONS
+    assert profile.buttons[4] == onboard.MouseButton(mask=0x10)  # forward
+    assert [profile.buttons[n].function for n in (5, 6, 7, 9, 10)] == [0x07, 0x04, 0x03, 0x02, 0x01]
+    assert len(profile.leds) == 2  # DPI lights and logo, like the HERO
+
+
+def test_lightspeed(monkeypatch):
+    class Lightspeed(FakeHidpp):
+        def __init__(self, path, index=0xFF):
+            super().__init__(path, index)
+            self.features = {0x0000: 0, 0x8100: 9}
+    monkeypatch.setattr(device, "Hidpp", Lightspeed)
+    dev = device.G502("/dev/hidraw9", 0xC08D)
+    assert (dev.model, dev.device_id, dev.wireless, dev.info.photo) == ("G502 LIGHTSPEED", "046d:c08d", False, "hero")
+    assert device.LIGHTSPEED.answers_to == "G502 LIGHTSPEED Wireless Gaming Mouse"
+    assert dev.battery() is None  # 0x1001 Battery Voltage, not read yet
 
 
 CORE = json.loads((Path(__file__).parent / "fixtures/onboard-c07d-probe.json").read_text())
