@@ -194,7 +194,7 @@ Error codes come from libratbag [`hidpp-generic.h` L70-79](https://github.com/li
 ```
 Sources: libratbag `__ERROR_MSG 0x8F` [`hidpp-generic.h` L54-68](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp-generic.h#L54-L68), Solaar [`base.py` L730-746](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py#L730-L746) and [`hidpp10_constants.py` L129-141](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp10_constants.py#L129-L141), cvuchener `checkErrorMessage10`.
 
-You only see this frame for HID++ 1.0 register requests (sub-ids 0x80 to 0x83), or when you ping a 1.0 device. libratbag's ping treats `INVALID_SUBID` (0x01) as "this is a HID++ 1.0 device" ([`hidpp20.c` L299-305](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L299-L305)).
+You see this frame for HID++ 1.0 register requests (sub-ids 0x80 to 0x83), when you ping a 1.0 device, and from a receiver when it can't reach the mouse you asked: a 2.0 request to a mouse that moved to its cable got `8F ... 08` (UNKNOWN_DEVICE) in [#21](https://github.com/Ahmedxsaad/g502-hub/issues/21). Its 0x08 is not the 2.0 BUSY: the app keeps them apart (`HidppError.receiver`), and through a receiver it opens the mouse again after any error, so it finds it on its cable. libratbag's ping treats `INVALID_SUBID` (0x01) as "this is a HID++ 1.0 device" ([`hidpp20.c` L299-305](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L299-L305)).
 
 | Code | Name |
 |---|---|

@@ -29,14 +29,31 @@ ERRORS = {
 ERR_INVALID_ARGUMENT = 0x02
 ERR_HARDWARE = 0x04
 ERR_BUSY = 0x08
+# A receiver answers for a mouse behind it with HID++ 1.0 errors (report 0x8F), numbered differently
+RECEIVER_ERRORS = {
+    0x01: "invalid sub-id", 0x02: "invalid address", 0x03: "invalid value", 0x04: "connect fail",
+    0x05: "too many devices", 0x06: "already exists", 0x07: "busy", 0x08: "unknown device",
+    0x09: "resource error", 0x0A: "request unavailable", 0x0B: "invalid parameter value",
+    0x0C: "wrong PIN code",
+}
+# What it says when it can't reach the mouse: now on its cable, asleep or out of range (#21)
+UNREACHABLE = {0x04, 0x08, 0x09}
 
 
 class HidppError(Exception):
-    def __init__(self, code, feature_index, function):
-        self.code = code
-        name = ERRORS.get(code, "?")
-        super().__init__(f"HID++ error 0x{code:02X} ({name}) on feature index "
-                         f"{feature_index} function {function}")
+    def __init__(self, code, feature_index, function, receiver=False):
+        self.code, self.receiver = code, receiver
+        name = (RECEIVER_ERRORS if receiver else ERRORS).get(code, "?")
+        super().__init__(f"HID++ error 0x{code:02X} ({name}{', from the receiver' if receiver else ''}) "
+                         f"on feature index {feature_index} function {function}")
+
+    def means(self, code):
+        """The mouse's own HID++ 2.0 error `code` (not the receiver's 1.0 one with that number)."""
+        return not self.receiver and self.code == code
+
+    @property
+    def unreachable(self):
+        return self.receiver and self.code in UNREACHABLE
 
 
 class Event:
@@ -148,12 +165,12 @@ class Hidpp:
                     if len(data) < 5 or data[0] not in SIZES or data[1] != self.index:
                         continue
                     if data[2] in (0xFF, 0x8F) and data[3] == feature_index and data[4] == func_sw:
-                        raise HidppError(data[5], feature_index, function)
+                        raise HidppError(data[5], feature_index, function, receiver=data[2] == 0x8F)
                     if data[2] == feature_index and data[3] == func_sw:
                         return bytes(data[4:]).ljust(16, b"\0")
                     self._queue_if_event(data)
             except HidppError as e:
-                if e.code != ERR_BUSY or attempt == retries:
+                if not e.means(ERR_BUSY) or attempt == retries:
                     raise
             time.sleep(0.01)
         raise TimeoutError(f"no reply for feature index {feature_index} function {function}")

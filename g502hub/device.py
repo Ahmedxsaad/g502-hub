@@ -459,7 +459,7 @@ class G502:
                 self._write_once(sector, data, sealed)
                 break
             except (TimeoutError, HidppError, WriteRejected) as e:
-                if attempt == 2 or (isinstance(e, HidppError) and e.code != ERR_BUSY):
+                if attempt == 2 or (isinstance(e, HidppError) and not e.means(ERR_BUSY)):
                     raise
                 time.sleep(0.05)
         if self.read_sector(sector) != bytes(data):
@@ -473,7 +473,7 @@ class G502:
         try:
             self._call(ONBOARD_PROFILES, 8, retries=0)
         except HidppError as e:
-            if e.code != ERR_HARDWARE:
+            if not e.means(ERR_HARDWARE):
                 raise
             if sealed:
                 raise WriteRejected(f"sector 0x{sector:04X} arrived damaged at the mouse") from e

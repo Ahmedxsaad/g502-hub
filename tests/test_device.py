@@ -219,6 +219,64 @@ def test_trace_shows_what_goes_to_and_comes_from_the_mouse(monkeypatch, capsys):
     ours.close(), theirs.close()
 
 
+def fake_link(index=0xFF):
+    ours, theirs = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+    link = hidpp.Hidpp.__new__(hidpp.Hidpp)
+    link.path, link.index, link.fd, link.events, link._features = "fake", index, ours.fileno(), deque(), {0: 0}
+    link._sockets = ours, theirs  # kept open as long as the link
+    return link, theirs
+
+
+def test_a_receiver_that_lost_the_mouse_is_not_a_busy_mouse():
+    """#21: an X PLUS plugged into its cable while the app talked to it through its receiver.
+    The receiver answers with HID++ 1.0 error 0x08, unknown device; the mouse's own 0x08 is busy."""
+    link, theirs = fake_link(index=1)
+    theirs.send(bytes([0x10, 1, 0x8F, 11, 0x20 | hidpp.SW_ID, 0x08, 0]))
+    with pytest.raises(HidppError, match="unknown device, from the receiver") as e:
+        link.request(11, 2, retries=3)
+    assert e.value.unreachable and not e.value.means(hidpp.ERR_BUSY)
+    theirs.setblocking(False)
+    theirs.recv(64)
+    with pytest.raises(BlockingIOError):
+        theirs.recv(64)  # asked once: a busy mouse is asked again, a lost one isn't
+
+
+def test_a_busy_mouse_is_asked_again():
+    link, theirs = fake_link()
+    theirs.send(bytes([0x11, 0xFF, 0xFF, 11, 0x20 | hidpp.SW_ID, hidpp.ERR_BUSY]).ljust(20, b"\0"))
+    theirs.send(bytes([0x11, 0xFF, 11, 0x20 | hidpp.SW_ID, 1]).ljust(20, b"\0"))
+    assert link.request(11, 2)[0] == 1
+
+
+def test_the_app_finds_the_mouse_again_once_its_receiver_lost_it(monkeypatch):
+    """Through the receiver, then on its cable: the app reopens it instead of asking the receiver
+    forever, and says the mouse went away rather than showing an error (#21)."""
+    from g502hub.gui import state as state_mod
+    opened = []
+
+    class Mouse:
+        def __init__(self):
+            self.wireless = not opened  # the receiver first, then the cable
+            self.closed = False
+            opened.append(self)
+
+        def close(self):
+            self.closed = True
+
+    def get_mode(dev):
+        if dev.wireless:
+            raise HidppError(0x08, 11, 2, receiver=True)
+        return 1
+
+    monkeypatch.setattr(state_mod, "G502", Mouse)
+    worker, results = state_mod._Worker(), []
+    worker.finished.connect(lambda callback, result, error: results.append((result, error)))
+    worker.run(get_mode, None)
+    assert isinstance(results[-1][1], ConnectionError) and opened[0].closed and worker.dev is None
+    worker.run(get_mode, None)
+    assert results[-1] == (1, None) and not opened[1].wireless
+
+
 def test_cli_bind_works_on_a_mouse_g_hub_never_set_up(monkeypatch, capsys):
     monkeypatch.setattr(cli.backup, "dump", lambda dev: {})
     monkeypatch.setattr(cli.backup, "save", lambda data, path=None: "/backups/x.json")
