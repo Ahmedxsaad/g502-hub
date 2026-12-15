@@ -17,6 +17,9 @@ MEDIA = ["play-pause", "next-track", "prev-track", "stop", "mute", "volume-up", 
          "browser-back", "browser-forward", "browser-refresh", "browser-home", "browser-search",
          "file-browser", "calculator", "mail", "brightness-up", "brightness-down"]
 
+# Keys the mouse can send but hardly any keyboard has, so they can't be pressed into KeyCapture (#25)
+EXTRA_KEYS = [f"f{n}" for n in range(13, 25)]
+
 # (label, modifiers, character typed on the user's layout, or a key name)
 SHORTCUTS = [
     (QT_TRANSLATE_NOOP("AssignmentsPage", "Copy"), 0x01, "c"),
@@ -154,6 +157,14 @@ class AssignmentsPage(Page):
         self.capture = KeyCapture()
         self.capture.captured.connect(lambda mods, usage: self._assign(Key(mods, usage)))
         col.addWidget(self.capture)
+        col.addWidget(heading(self.tr("Keys most keyboards don't have")))
+        lst = ChoiceList([(Key(0, keys.KEYS[k]), self.keylabels.key(keys.KEYS[k])) for k in EXTRA_KEYS], columns=4)
+        lst.changed.connect(self._assign)
+        self.choice_lists.append(lst)
+        col.addWidget(lst)
+        col.addWidget(muted(self.tr("Linux gives some of these another job: F20 mutes the microphone, F21 to F23 "
+                                    "control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual "
+                                    "function keys” in your desktop's keyboard options."), "Faint"))
         col.addWidget(heading(self.tr("Common shortcuts")))
         shortcuts = []
         for label, mods, char in SHORTCUTS:
