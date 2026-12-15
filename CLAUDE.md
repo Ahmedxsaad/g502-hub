@@ -4,7 +4,7 @@ An unofficial G HUB replacement for Logitech G502 mice on Linux: the G502 HERO (
 Proteus Spectrum (c332), the first G502 or Proteus Core (c07d), the G502 LIGHTSPEED (c08d on its
 cable, 407f behind a receiver), the G502 X LIGHTSPEED (c098 on its
 cable, 409f behind a receiver), the wired G502 X (c099) and the G502 X PLUS (c095 on its cable,
-4099 behind a receiver).
+4099 behind a receiver), and one mouse that isn't a G502, the G203 LIGHTSYNC (c092).
 Python ≥ 3.11 (developed on 3.14) and PySide6. It talks HID++ 2.0 straight over `/dev/hidraw*`
 and edits the mouse's onboard memory, so most settings work on any computer, even without the app.
 Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-3.0-or-later.

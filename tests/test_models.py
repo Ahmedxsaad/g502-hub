@@ -360,6 +360,27 @@ def test_a_battery_linux_reads_without_a_percentage_is_left_out(monkeypatch, tmp
     assert device.G502("/dev/hidraw9", 0xC08D).battery() is None
 
 
+G203 = json.loads((Path(__file__).parent / "fixtures/onboard-c092-probe.json").read_text())
+G203_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in G203["sectors"].items()}
+
+
+def test_g203_memory_reads_and_writes_like_the_g502s():
+    """#17: the G203 LIGHTSYNC keeps profile format 4, like the wired G502 X, with 6 buttons: the
+    HERO's first five, then its DPI button, which the app shows in the HERO's slot 11."""
+    info = bytes.fromhex(G203["description"])
+    assert (info[1], info[3], info[4], info[5]) == (4, 1, 1, 6)  # format 4, 1 + 1 ROM profile, 6 buttons
+    directory = onboard.Directory.decode(G203_SECTORS[0x0000])
+    assert [(e.sector, e.enabled) for e in directory.entries] == [(1, True)]
+    assert directory.encode(255) == G203_SECTORS[0x0000]
+    profile = onboard.Profile.decode(G203_SECTORS[0x0001])
+    assert profile.encode() == G203_SECTORS[0x0001]
+    assert profile.dpi_levels() == [(0, 400), (1, 800), (2, 1600), (3, 3200)]
+    assert profile.buttons[:5] == [onboard.MouseButton(mask=1 << n) for n in range(5)]
+    assert profile.buttons[5].function == 0x05  # DPI cycle, behind the wheel
+    assert device.G203.positions == (0, 1, 2, 3, 4, 11)
+    assert "0x8070" not in G203["features"] and "0x8071" in G203["features"]  # no Lighting page
+
+
 CORE = json.loads((Path(__file__).parent / "fixtures/onboard-c07d-probe.json").read_text())
 CORE_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in CORE["sectors"].items()}
 

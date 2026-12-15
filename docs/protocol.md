@@ -351,7 +351,7 @@ Reply bytes, as read by libratbag (`hidpp20_onboard_profiles_info`, [`hidpp20.h`
 | 1 | G402, G502 Proteus Core c07d (same layout as 2: its dump in [#16](https://github.com/Ahmedxsaad/g502-hub/issues/16) decodes and re-encodes byte for byte) |
 | 2 | G303, G502 Proteus Spectrum, **G502 HERO c08b [C08B]** |
 | 3 | G900, G502 X LIGHTSPEED (via receiver), G502 LIGHTSPEED c08d (same layout as 2: its dump in [#22](https://github.com/Ahmedxsaad/g502-hub/issues/22) decodes and re-encodes byte for byte, and its button test maps every slot to the HERO's) |
-| 4 | G915, G502 X wired c099 (same layout as 2 and 3: its dump in [#15](https://github.com/Ahmedxsaad/g502-hub/issues/15) decodes and re-encodes byte for byte) |
+| 4 | G915, G502 X wired c099 (same layout as 2 and 3: its dump in [#15](https://github.com/Ahmedxsaad/g502-hub/issues/15) decodes and re-encodes byte for byte), G203 LIGHTSYNC c092 (the same: 1 profile, 6 buttons, [#17](https://github.com/Ahmedxsaad/g502-hub/issues/17)) |
 | 5 | G502 X PLUS c095 (same layout as 2: its factory profile in [#19](https://github.com/Ahmedxsaad/g502-hub/issues/19) decodes and re-encodes byte for byte, apart from the CRC that ROM sectors don't carry) |
 
 libratbag refuses memory model ≠ 1 and macro format ≠ 1 ([L2213-2243](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L2213-L2243)).

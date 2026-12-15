@@ -2,7 +2,7 @@
 
 **An unofficial G HUB alternative for Logitech G502 mice, on Linux:** the G502 HERO,
 G502 Proteus Spectrum, G502 Proteus Core, G502 LIGHTSPEED, G502 X LIGHTSPEED, G502 X and
-G502 X PLUS.
+G502 X PLUS, and the G203 LIGHTSYNC.
 [g502hub.ahmedxsaad.me](https://g502hub.ahmedxsaad.me)
 
 DPI levels and sniper, lighting with live screen, audio and game effects,
@@ -23,6 +23,7 @@ no root.
 | <a href="docs/screenshots/models/g502-x-lightspeed.webp"><img src="docs/screenshots/models/g502-x-lightspeed.webp" width="320" alt="G502 Hub with a G502 X LIGHTSPEED"></a> | **G502 X LIGHTSPEED**<br>On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
 | <a href="docs/screenshots/models/g502-x.webp"><img src="docs/screenshots/models/g502-x.webp" width="320" alt="G502 Hub with a G502 X"></a> | **G502 X**<br>Wired (`046d:c099`). 5 profiles; it has no lights. The app shows the X LIGHTSPEED's photo, which has the same shape. |
 | <a href="docs/screenshots/models/g502-x-plus.webp"><img src="docs/screenshots/models/g502-x-plus.webp" width="320" alt="G502 Hub with a G502 X PLUS"></a> | **G502 X PLUS**<br>On its cable (`046d:c095`) or its LIGHTSPEED receiver. 5 profiles and the battery level. Its lights aren't supported yet (they use a newer lighting feature). The app shows the X LIGHTSPEED's photo, which has the same shape. |
+| <a href="docs/screenshots/models/g203-lightsync.webp"><img src="docs/screenshots/models/g203-lightsync.webp" width="320" alt="G502 Hub with a G203 LIGHTSYNC"></a> | **G203 LIGHTSYNC**<br>Wired (`046d:c092`). The first mouse here that isn't a G502: 6 buttons and 1 profile. Its lights aren't supported yet (they use a newer lighting feature). |
 
 Want another Logitech mouse supported? [Here's how to help](docs/get-your-mouse-supported.md):
 two read-only commands, an issue, and trying a test version.
@@ -155,7 +156,7 @@ Proteus Spectrum (`046d:c332`), the first G502 (Proteus Core, `046d:c07d`), the 
 LIGHTSPEED, on its cable (`046d:c08d`) or through its receiver, the G502 X LIGHTSPEED, on its cable
 (`046d:c098`), through its receiver or through a POWERPLAY mousepad, the
 wired-only G502 X (`046d:c099`) and the G502 X PLUS, on its cable (`046d:c095`) or
-through its receiver. For
+through its receiver. One mouse that isn't a G502 works too: the G203 LIGHTSYNC (`046d:c092`). For
 another model, follow [docs/get-your-mouse-supported.md](docs/get-your-mouse-supported.md):
 two read-only commands, then an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml).
 Adding a model needs someone with it to help test; how the code side works is in

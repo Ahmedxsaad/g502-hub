@@ -1,0 +1,31 @@
+{
+  "source": "hidpp_probe.py --report, G203 LIGHTSYNC Gaming Mouse (issue #17)",
+  "description": "01 04 01 01 01 06 10 00 ff 0a 01 00 00 00 00 00",
+  "sector_size": 255,
+  "active_sector": "0x0000",
+  "features": [
+    "0x0000",
+    "0x0001",
+    "0x0003",
+    "0x0005",
+    "0x00C2",
+    "0x1801",
+    "0x1802",
+    "0x1806",
+    "0x18A1",
+    "0x18B1",
+    "0x1E00",
+    "0x1E22",
+    "0x1EB0",
+    "0x2201",
+    "0x8060",
+    "0x8071",
+    "0x8081",
+    "0x8100",
+    "0x8110"
+  ],
+  "sectors": {
+    "0x0000": "000101ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff68ce",
+    "0x0001": "010100900120034006800c0000ffffffff00ffffffffffffffffffffffffffff80010001800100028001000480010008800100109005ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff040000000000004001001f040000000000004001001f00ffffffffffffffffffffffffffffffffffffffffffff2470"
+  }
+}

@@ -29,6 +29,7 @@ body:
         - G502 X LIGHTSPEED (046d:c098, or through its receiver)
         - G502 X, wired (046d:c099)
         - G502 X PLUS (046d:c095, or through its receiver)
+        - G203 LIGHTSYNC (046d:c092)
         - Another G502 (please say which in the description)
     validations:
       required: true
