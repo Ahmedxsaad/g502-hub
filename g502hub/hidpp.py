@@ -14,11 +14,12 @@ SHORT, LONG = 0x10, 0x11
 SIZES = {SHORT: 7, LONG: 20}
 CORDED = 0xFF  # device index of a corded device
 # Software IDs tag our requests so replies can be told apart from other programs' ones.
-# Skips the kernel (1), OpenRGB (7), libratbag (8), Solaar (B) and G HUB (D); each process
-# picks its own, so the app and the command line can run side by side.
+# Skips the kernel (1), OpenRGB (7), libratbag (8), Solaar (B) and G HUB (D). Each request takes
+# the next one and its retries keep it, so a late second reply to a retried request can't pass
+# for the reply to the next one (#26). Each process starts at its own place in the list.
 FREE_SW_IDS = (0x6, 0x2, 0x3, 0x4, 0x5, 0x9, 0xA, 0xC, 0xE, 0xF)
 SW_START = os.getpid() % len(FREE_SW_IDS)
-SW_ID = FREE_SW_IDS[SW_START]
+SW_ID = FREE_SW_IDS[SW_START]  # the first request's
 # G502HUB_TRACE=1 prints every report to and from the mouse on stderr, for bug reports
 TRACE = os.environ.get("G502HUB_TRACE") == "1"
 
