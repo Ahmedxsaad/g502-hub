@@ -6,6 +6,7 @@ from PySide6.QtCore import QCoreApplication, QEventLoop, QObject, QThread, QTime
 
 from .. import backup, onboard, settings
 from ..device import HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502, NoPermission
+from ..hidpp import HidppError
 
 SAVE_DELAY_MS = 700
 POLL_MS = 250
@@ -30,13 +31,22 @@ class _Worker(QObject):
             result = fn(self.dev)
         except (OSError, DeviceNotFound) as e:
             # Unplugged, or never there: reopen on the next call
-            if self.dev is not None:
-                self.dev.close()
-            self.dev = None
+            self._drop()
             error = e
-        except Exception as e:  # HID++ errors, bad values
+        except HidppError as e:
+            # Through a receiver, look for the mouse again next time: it may be on its cable now,
+            # and the receiver says it doesn't know it (#21)
+            if self.dev is not None and self.dev.wireless:
+                self._drop()
+            error = ConnectionError(str(e)) if e.unreachable else e
+        except Exception as e:  # bad values
             error = e
         self.finished.emit(callback, result, error)
+
+    def _drop(self):
+        if self.dev is not None:
+            self.dev.close()
+        self.dev = None
 
 
 class Bridge(QObject):

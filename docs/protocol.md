@@ -194,7 +194,7 @@ Error codes come from libratbag [`hidpp-generic.h` L70-79](https://github.com/li
 ```
 Sources: libratbag `__ERROR_MSG 0x8F` [`hidpp-generic.h` L54-68](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp-generic.h#L54-L68), Solaar [`base.py` L730-746](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/base.py#L730-L746) and [`hidpp10_constants.py` L129-141](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp10_constants.py#L129-L141), cvuchener `checkErrorMessage10`.
 
-You only see this frame for HID++ 1.0 register requests (sub-ids 0x80 to 0x83), or when you ping a 1.0 device. libratbag's ping treats `INVALID_SUBID` (0x01) as "this is a HID++ 1.0 device" ([`hidpp20.c` L299-305](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L299-L305)).
+You see this frame for HID++ 1.0 register requests (sub-ids 0x80 to 0x83), when you ping a 1.0 device, and from a receiver when it can't reach the mouse you asked: a 2.0 request to a mouse that moved to its cable got `8F ... 08` (UNKNOWN_DEVICE) in [#21](https://github.com/Ahmedxsaad/g502-hub/issues/21). Its 0x08 is not the 2.0 BUSY: the app keeps them apart (`HidppError.receiver`), and through a receiver it opens the mouse again after any error, so it finds it on its cable. libratbag's ping treats `INVALID_SUBID` (0x01) as "this is a HID++ 1.0 device" ([`hidpp20.c` L299-305](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L299-L305)).
 
 | Code | Name |
 |---|---|
@@ -348,11 +348,11 @@ Reply bytes, as read by libratbag (`hidpp20_onboard_profiles_info`, [`hidpp20.h`
 
 | ID | Used by |
 |---|---|
-| 1 | G402, G502 Proteus Core |
+| 1 | G402, G502 Proteus Core c07d (same layout as 2: its dump in [#16](https://github.com/Ahmedxsaad/g502-hub/issues/16) decodes and re-encodes byte for byte) |
 | 2 | G303, G502 Proteus Spectrum, **G502 HERO c08b [C08B]** |
-| 3 | G900, G502 X LIGHTSPEED (via receiver) |
-| 4 | G915, G502 X wired c099 |
-| 5 | G502 X PLUS |
+| 3 | G900, G502 X LIGHTSPEED (via receiver), G502 LIGHTSPEED c08d (same layout as 2: its dump in [#22](https://github.com/Ahmedxsaad/g502-hub/issues/22) decodes and re-encodes byte for byte, and its button test maps every slot to the HERO's) |
+| 4 | G915, G502 X wired c099 (same layout as 2 and 3: its dump in [#15](https://github.com/Ahmedxsaad/g502-hub/issues/15) decodes and re-encodes byte for byte) |
+| 5 | G502 X PLUS c095 (same layout as 2: its factory profile in [#19](https://github.com/Ahmedxsaad/g502-hub/issues/19) decodes and re-encodes byte for byte, apart from the CRC that ROM sectors don't carry) |
 
 libratbag refuses memory model ≠ 1 and macro format ≠ 1 ([L2213-2243](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L2213-L2243)).
 
@@ -407,6 +407,7 @@ Sequence, from libratbag `hidpp20_onboard_profiles_write_sector` [L2003-2044](ht
 
 - cvuchener: "If the length passed to memoryAddrWrite is not a multiple of LineSize, the extra data at the end of the last memoryWrite call is ignored."
 - **memoryWriteEnd validates the CRC.** On a mismatch it returns HID++ error **0x04 HARDWARE_ERROR, but the bytes are still stored.** omalogi [docs/hardware-tests.md L290-302](https://github.com/elberacasa/omalogi/blob/382dea7c1c81531fe286f03b32bd1c33acb904ae/docs/hardware-tests.md#L290-L302): "The firmware checks the checksum when a write ends but keeps a sector that fails it."
+- On a wired G502 X (#15), a write ended in HARDWARE_ERROR although the app had sealed the sector, so it arrived damaged. Afterwards setCurrentProfile on that sector answered 0x02 INVALID_ARGUMENT. G502 Hub now resends a whole sector up to 3 times after BUSY, a timeout or HARDWARE_ERROR. If that still fails, it writes the old contents back.
 - libratbag's factory-reset tool relies on exactly this. It writes all-zero sectors 1 to 30 and then 0, without a CRC, and treats error 4 as expected ([`tools/hidpp20-reset.c`](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/tools/hidpp20-reset.c)). The firmware then ignores the invalid sectors and falls back to ROM.
 - Solaar only writes sectors that differ from what the device holds (`write_sector` compares first). It refuses `sector >= sector_count` ("not a writable sector", [L1736-1743](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp20.py#L1736-L1743)). omalogi refuses any sector `>= 0x0100`.
 - libratbag minor bug: for a 255-byte sector it sends 16 slices of 16 bytes from a 255-byte buffer, a one-byte over-read. This is harmless because the device ignores bytes past `len`.
@@ -589,7 +590,7 @@ libratbag only *maps* codes 0x00 to 0x0B to ratbag actions ([`hidpp20.c` L3029-3
 
 Evidence: the libratbag [#1473](https://github.com/libratbag/libratbag/issues/1473) c08b dump (`5 resolution-alternate, 6 resolution-down, 7 resolution-up, 8 profile-cycle-up, 9 wheel-right, 10 wheel-left`), the [#1831](https://github.com/libratbag/libratbag/issues/1831) spy capture (bits 0-10, with tilt R at bit 9 and L at bit 10), and the G502 LIGHTSPEED fixture. **[?]** #1831 labels bits 3/4 as "thumb back/forward (small)" and bits 6/7 as "Back/Forward". That is almost certainly a mislabel of G7/G8, but verify physically.
 
-**G502 X LIGHTSPEED slot map** (`046d:c098` on its cable, `409f` behind its `c547` receiver or a POWERPLAY mousepad's `c53a`), from the owner's `hidpp_probe.py --buttons` run in [#6](https://github.com/Ahmedxsaad/g502-hub/issues/6). The buttons are the HERO's, in the same places, with the same G numbers (Logitech's G502 X guide puts G8 = DPI up in front of G7 = DPI down), but the slots are ordered differently. `device.X_LIGHTSPEED.positions` maps each slot to the HERO slot of the same button:
+**G502 X LIGHTSPEED slot map** (`046d:c098` on its cable, `409f` behind its `c547` receiver or a POWERPLAY mousepad's `c53a`), from the owner's `hidpp_probe.py --buttons` run in [#6](https://github.com/Ahmedxsaad/g502-hub/issues/6). The buttons are the HERO's, in the same places, with the same G numbers (Logitech's G502 X guide puts G8 = DPI up in front of G7 = DPI down), but the slots are ordered differently. `device.X_POSITIONS` maps each slot to the HERO slot of the same button (the wired G502 X `c099` uses it too: its default forward and tilt bindings sit in the same slots, #15, and so does the G502 X PLUS `c095`, whose factory bindings match the HERO's through it, #19, and whose button test in #21 confirms it):
 
 | Slot | Button | HERO slot |
 |---|---|---|

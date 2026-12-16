@@ -27,7 +27,7 @@ _spec = importlib.util.spec_from_file_location("hidpp_probe", Path(__file__).wit
 probe = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(probe)
 
-KNOWN_FORMATS = {2, 3}           # onboard profile layouts onboard.Profile reads and writes
+KNOWN_FORMATS = {1, 2, 3, 4, 5}     # onboard profile layouts onboard.Profile reads and writes
 KNOWN_SECTOR_SIZES = {255, 256}  # HERO / X, Proteus Spectrum
 HERO_BUTTONS = 11                # the slots the app's pictures, names and pages know
 
@@ -165,6 +165,8 @@ def fixture_from(dev, source):
         "description": dev.get("description", ""),
         "sector_size": dev["onboard"]["sector_size"],
         "active_sector": f"0x{dev.get('active_sector', 1):04X}",
+        # Which HID++ features it has: tools/screenshots.py --models lights the picture only with 0x8070
+        "features": [f"0x{fid:04X}" for fid in sorted(dev["features"])],
         "sectors": {f"0x{n:04X}": bytes(data).hex() for n, data in sorted(dev["sectors"].items())},
     }
 
@@ -190,12 +192,20 @@ def triage(report, buttons=None):
                 lines.append(f"  {label}: {dev['details'][label]}")
         lines.append("")
     ids = list(dict.fromkeys((pid, name, driver) for _, _, pid, name, driver in report["nodes"]))
+    # A node the mouse answered on as "on its cable" is its cable, even when the kernel's
+    # hid-logitech-hidpp holds it (the G502 X PLUS and G502 LIGHTSPEED, #19, #22)
+    corded = {d["node_pid"] for d in report["devices"] if d["where"] == "on its cable"}
+
+    def kind_of(pid, driver):
+        if pid in corded:
+            return "cable"
+        return {"logitech-djreceiver": "receiver", "logitech-hidpp-device": "node"}.get(driver, "cable")
     if ids:
         lines.append("USB ids (for MODELS / RECEIVERS in g502hub/device.py and the udev rule):")
         for pid, name, driver in ids:
-            kind = {"logitech-djreceiver": "receiver: RECEIVERS + an ATTRS line in the rule",
-                    "logitech-hidpp-device": "the mouse's own node behind a receiver: MODELS + a KERNELS line"}.get(
-                        driver, "a cable (or another device): MODELS + an ATTRS line")
+            kind = {"receiver": "receiver: RECEIVERS + an ATTRS line in the rule",
+                    "node": "the mouse's own node behind a receiver: MODELS + a KERNELS line",
+                    "cable": "a cable (or another device): MODELS + an ATTRS line"}[kind_of(pid, driver)]
             lines.append(f"  046d:{pid:04x}  {name}  ({driver}): {kind}")
         lines.append("")
     if buttons:
@@ -207,9 +217,9 @@ def triage(report, buttons=None):
         lines += [f"  note: {n}" for n in notes]
         lines.append("")
     name = report["devices"][0].get("name", "NAME") if report["devices"] else "NAME"
-    cables = [pid for pid, _, d in ids if d not in ("logitech-djreceiver", "logitech-hidpp-device")]
-    nodes = [pid for pid, _, d in ids if d == "logitech-hidpp-device"]
-    receivers = [pid for pid, _, d in ids if d == "logitech-djreceiver"]
+    cables = [pid for pid, _, d in ids if kind_of(pid, d) == "cable"]
+    nodes = [pid for pid, _, d in ids if kind_of(pid, d) == "node"]
+    receivers = [pid for pid, _, d in ids if kind_of(pid, d) == "receiver"]
     positions = "..."
     if buttons:
         pos, _ = positions_from_buttons(buttons[1], buttons[2])

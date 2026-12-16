@@ -1,0 +1,32 @@
+{
+  "source": "hidpp_probe.py --report, Tunable FPS Gaming Mouse G502 (#16)",
+  "description": "01 01 01 03 03 0b 10 01 00 0a 01 00 00 00 00 00",
+  "sector_size": 256,
+  "active_sector": "0x0001",
+  "features": [
+    "0x0000",
+    "0x0001",
+    "0x0002",
+    "0x0003",
+    "0x0005",
+    "0x00C1",
+    "0x1300",
+    "0x1801",
+    "0x1802",
+    "0x1850",
+    "0x18A1",
+    "0x1E00",
+    "0x1E20",
+    "0x1EB0",
+    "0x2201",
+    "0x2230",
+    "0x2240",
+    "0x8060",
+    "0x8100",
+    "0x8110"
+  ],
+  "sectors": {
+    "0x0000": "000101000002010000030100ffff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffda84",
+    "0x0001": "010000800c0000000000000000ffffffff00ffffffffffffffffffffffffffff80010001800100028001000480010008800100108002001e800200208002001f800200219002000090010000ffffffffffffffffffffffffffffffffffffffff80010001800100028001000480010008800100108002001e800200208002001f800200219002000090010000ffffffffffffffffffffffffffffffffffffffff500052004f00460049004c0045005f004e0041004d0045005f00440045004600410055004c0054000000000000000000ffffffffffffffffffffff0000000000000000000000ffffffffffffffffffffff000000000000000000000000fff319"
+  }
+}

@@ -68,6 +68,18 @@ def test_a_profile_read_in_host_mode_goes_to_its_own_sector():
     assert fixture["sectors"] == X["sectors"] and fixture["active_sector"] == "0x0000"
 
 
+def test_a_cable_the_kernel_driver_holds_is_still_a_cable():
+    """#22: hid-logitech-hidpp holds the G502 LIGHTSPEED's cable; it answered "on its cable"."""
+    text = "\n".join([
+        "G502 Hub probe report, 2026-12-13", "", "HID++ interfaces:",
+        "  /dev/hidraw9   046d:c08d  Logitech G502 LIGHTSPEED Wireless Gaming Mouse  (logitech-hidpp-device)", "",
+        "== /dev/hidraw9  046d:c08d  Logitech G502 LIGHTSPEED Wireless Gaming Mouse", "",
+        "-- on its cable: HID++ 4.2", "Name: G502 LIGHTSPEED Wireless Gaming Mouse"])
+    out = "\n".join(new_mouse.triage(new_mouse.parse_report(text)))
+    assert "(logitech-hidpp-device): a cable" in out
+    assert '"046d:c08d"' in out and "cable=(0xC08D,), nodes=()" in out
+
+
 def test_the_button_test_gives_the_model_positions():
     # The X owner's answers in #6, as the probe prints them
     answers = list(zip(probe.BUTTON_GUIDE, [[0], [1], [2], [6], [7], [3], [5], [4], [9], [10]]))

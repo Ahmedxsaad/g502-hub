@@ -52,297 +52,307 @@
 <context>
     <name>AssignmentsPage</name>
     <message>
-        <location filename="../pages/assignments.py" line="22"/>
+        <location filename="../pages/assignments.py" line="25"/>
         <source>Copy</source>
         <translation>نسخ</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="23"/>
+        <location filename="../pages/assignments.py" line="26"/>
         <source>Paste</source>
         <translation>لصق</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="24"/>
+        <location filename="../pages/assignments.py" line="27"/>
         <source>Cut</source>
         <translation>قص</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="25"/>
+        <location filename="../pages/assignments.py" line="28"/>
         <source>Undo</source>
         <translation>تراجع</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="26"/>
+        <location filename="../pages/assignments.py" line="29"/>
         <source>Redo</source>
         <translation>إعادة</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="27"/>
+        <location filename="../pages/assignments.py" line="30"/>
         <source>Select all</source>
         <translation>تحديد الكل</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="28"/>
+        <location filename="../pages/assignments.py" line="31"/>
         <source>Save</source>
         <translation>حفظ</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="29"/>
+        <location filename="../pages/assignments.py" line="32"/>
         <source>Find</source>
         <translation>بحث</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="30"/>
+        <location filename="../pages/assignments.py" line="33"/>
         <source>New tab</source>
         <translation>علامة تبويب جديدة</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="31"/>
+        <location filename="../pages/assignments.py" line="34"/>
         <source>Close tab</source>
         <translation>إغلاق علامة التبويب</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="32"/>
+        <location filename="../pages/assignments.py" line="35"/>
         <source>Reopen tab</source>
         <translation>إعادة فتح علامة التبويب</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="33"/>
+        <location filename="../pages/assignments.py" line="36"/>
         <source>Next tab</source>
         <translation>علامة التبويب التالية</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="34"/>
+        <location filename="../pages/assignments.py" line="37"/>
         <source>Previous tab</source>
         <translation>علامة التبويب السابقة</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="35"/>
+        <location filename="../pages/assignments.py" line="38"/>
         <source>Switch window</source>
         <translation>تبديل النافذة</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="36"/>
+        <location filename="../pages/assignments.py" line="39"/>
         <source>Show desktop</source>
         <translation>إظهار سطح المكتب</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="37"/>
+        <location filename="../pages/assignments.py" line="40"/>
         <source>Lock screen</source>
         <translation>قفل الشاشة</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="38"/>
+        <location filename="../pages/assignments.py" line="41"/>
         <source>Screenshot</source>
         <translation>لقطة شاشة</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="39"/>
+        <location filename="../pages/assignments.py" line="42"/>
         <source>Escape</source>
         <translation>Escape</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="40"/>
+        <location filename="../pages/assignments.py" line="43"/>
         <source>Enter</source>
         <translation>Enter</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="41"/>
+        <location filename="../pages/assignments.py" line="44"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="57"/>
+        <location filename="../pages/assignments.py" line="60"/>
         <source>ASSIGNMENTS</source>
         <translation>الأزرار</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="65"/>
+        <location filename="../pages/assignments.py" line="68"/>
         <source>Assignments</source>
         <translation>الأزرار</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="68"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Primary</source>
         <translation>الأساسية</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="68"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="82"/>
+        <location filename="../pages/assignments.py" line="85"/>
         <source>Restore default</source>
         <translation>استعادة الافتراضي</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="85"/>
+        <location filename="../pages/assignments.py" line="88"/>
         <source>Disable</source>
         <translation>تعطيل</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="90"/>
+        <location filename="../pages/assignments.py" line="93"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>تبديل: اضغط مرة لإبقائه مضغوطًا، ومرة أخرى لتحريره</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Commands</source>
         <translation>الأوامر</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Keys</source>
         <translation>المفاتيح</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Media</source>
         <translation>الوسائط</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Macros</source>
         <translation>الماكرو</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="105"/>
+        <location filename="../pages/assignments.py" line="108"/>
         <source>Mouse</source>
         <translation>الماوس</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="106"/>
+        <location filename="../pages/assignments.py" line="109"/>
         <source>Left click</source>
         <translation>نقرة يسرى</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="107"/>
+        <location filename="../pages/assignments.py" line="110"/>
         <source>Right click</source>
         <translation>نقرة يمنى</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="108"/>
+        <location filename="../pages/assignments.py" line="111"/>
         <source>Middle click</source>
         <translation>نقرة وسطى</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="109"/>
+        <location filename="../pages/assignments.py" line="112"/>
         <source>Back</source>
         <translation>للخلف</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="110"/>
+        <location filename="../pages/assignments.py" line="113"/>
         <source>Forward</source>
         <translation>للأمام</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="112"/>
+        <location filename="../pages/assignments.py" line="115"/>
         <source>Scroll</source>
         <translation>التمرير</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="113"/>
+        <location filename="../pages/assignments.py" line="116"/>
         <source>Scroll left</source>
         <translation>تمرير لليسار</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="114"/>
+        <location filename="../pages/assignments.py" line="117"/>
         <source>Scroll right</source>
         <translation>تمرير لليمين</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="115"/>
+        <location filename="../pages/assignments.py" line="118"/>
         <source>Scroll up</source>
         <translation>تمرير لأعلى</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="116"/>
+        <location filename="../pages/assignments.py" line="119"/>
         <source>Scroll down</source>
         <translation>تمرير لأسفل</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="118"/>
+        <location filename="../pages/assignments.py" line="121"/>
         <source>Sensitivity</source>
         <translation>الحساسية</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="119"/>
+        <location filename="../pages/assignments.py" line="122"/>
         <source>DPI up</source>
         <translation>رفع DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="120"/>
+        <location filename="../pages/assignments.py" line="123"/>
         <source>DPI down</source>
         <translation>خفض DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="121"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>DPI cycle</source>
         <translation>تدوير DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="122"/>
+        <location filename="../pages/assignments.py" line="125"/>
         <source>DPI default</source>
         <translation>DPI الافتراضي</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="126"/>
         <source>DPI shift (sniper)</source>
         <translation>تحويل DPI (القنّاص)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="125"/>
+        <location filename="../pages/assignments.py" line="128"/>
         <source>Profiles</source>
         <translation>ملفات التعريف</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="126"/>
+        <location filename="../pages/assignments.py" line="129"/>
         <source>Next profile</source>
         <translation>ملف التعريف التالي</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="127"/>
+        <location filename="../pages/assignments.py" line="130"/>
         <source>Previous profile</source>
         <translation>ملف التعريف السابق</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="128"/>
+        <location filename="../pages/assignments.py" line="131"/>
         <source>Cycle profiles</source>
         <translation>تدوير ملفات التعريف</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="130"/>
+        <location filename="../pages/assignments.py" line="133"/>
         <source>Layers</source>
         <translation>الطبقات</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="131"/>
+        <location filename="../pages/assignments.py" line="134"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift (ضغط مستمر)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="153"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Press a key or combination</source>
         <translation>اضغط مفتاحًا أو مجموعة مفاتيح</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="157"/>
+        <location filename="../pages/assignments.py" line="160"/>
+        <source>Keys most keyboards don&apos;t have</source>
+        <translation>مفاتيح لا توجد في معظم لوحات المفاتيح</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="165"/>
+        <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
+        <translation>يعطي لينكس بعضها وظيفة أخرى: F20 يكتم الميكروفون، وF21 إلى F23 تتحكم في لوحة اللمس. لاستخدامها كمفاتيح عادية، فعّل «استخدم F13-F24 كمفاتيح الوظائف المعتادة» في خيارات لوحة المفاتيح في سطح المكتب.</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="168"/>
         <source>Common shortcuts</source>
         <translation>اختصارات شائعة</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="189"/>
+        <location filename="../pages/assignments.py" line="200"/>
         <source>Make a macro…</source>
         <translation>إنشاء ماكرو…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="221"/>
+        <location filename="../pages/assignments.py" line="232"/>
         <source>Remove left click?</source>
         <translation>إزالة النقرة اليسرى؟</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="222"/>
+        <location filename="../pages/assignments.py" line="233"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -351,64 +361,64 @@ Continue?</source>
 هل تريد المتابعة؟</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="257"/>
+        <location filename="../pages/assignments.py" line="268"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action} (تبديل)، يشغّله التطبيق</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="260"/>
-        <location filename="../pages/assignments.py" line="275"/>
+        <location filename="../pages/assignments.py" line="271"/>
+        <location filename="../pages/assignments.py" line="286"/>
         <source>saved on the mouse</source>
         <translation>محفوظ على الماوس</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="260"/>
-        <location filename="../pages/assignments.py" line="275"/>
+        <location filename="../pages/assignments.py" line="271"/>
+        <location filename="../pages/assignments.py" line="286"/>
         <source>run by the app</source>
         <translation>يشغّله التطبيق</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="267"/>
+        <location filename="../pages/assignments.py" line="278"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>تعذّر تعيين الماكرو على {button}: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="281"/>
+        <location filename="../pages/assignments.py" line="292"/>
         <source>Pick a macro for this button.</source>
         <translation>اختر ماكرو لهذا الزر.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="282"/>
+        <location filename="../pages/assignments.py" line="293"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>ليس لديك أي ماكرو بعد.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="304"/>
+        <location filename="../pages/assignments.py" line="315"/>
         <source>G-Shift layer: </source>
         <translation>طبقة G-Shift: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="312"/>
+        <location filename="../pages/assignments.py" line="323"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>لا يمكن ضبط G1 على التبديل، لتبقى قادرًا على النقر دائمًا.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="314"/>
+        <location filename="../pages/assignments.py" line="325"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>عيّن لهذا الزر مفتاحًا أو زر ماوس أولًا.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="317"/>
+        <location filename="../pages/assignments.py" line="328"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>يتولى G502 Hub التبديل، لذا لا يفعل هذا الزر شيئًا عندما لا يكون التطبيق قيد التشغيل.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="327"/>
+        <location filename="../pages/assignments.py" line="338"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>لا يوجد زر مُعيَّن لـ G-Shift في الطبقة الأساسية بعد. عيّن زرًا (G6 خيار جيد) لاستخدام هذه الطبقة.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="330"/>
+        <location filename="../pages/assignments.py" line="341"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>أثناء الضغط على زر G-Shift، تؤدي الأزرار هذه الوظائف بدلًا من وظائفها المعتادة.</translation>
     </message>
@@ -416,22 +426,22 @@ Continue?</source>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="444"/>
+        <location filename="../widgets.py" line="447"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>لون بصيغة Hex، مثل #14b4ff</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="466"/>
+        <location filename="../widgets.py" line="469"/>
         <source>My colors</source>
         <translation>ألواني</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="482"/>
+        <location filename="../widgets.py" line="485"/>
         <source>right-click to remove</source>
         <translation>انقر بزر الماوس الأيمن للإزالة</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="501"/>
+        <location filename="../widgets.py" line="504"/>
         <source>Save the current color</source>
         <translation>حفظ اللون الحالي</translation>
     </message>
@@ -778,13 +788,13 @@ Continue?</source>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="577"/>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="580"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Click, then press a key combination</source>
         <translation>انقر، ثم اضغط مجموعة مفاتيح</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="587"/>
+        <location filename="../widgets.py" line="590"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>اضغط المفاتيح الآن… (Esc للإلغاء)</translation>
     </message>
@@ -1949,78 +1959,78 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="165"/>
+        <location filename="../state.py" line="175"/>
         <source>Looking for the mouse…</source>
         <translation>جارٍ البحث عن الماوس…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="173"/>
+        <location filename="../state.py" line="183"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>الماوس موصول، لكن هذا المستخدم لا يملك إذنًا بفتحه بعد.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="178"/>
+        <location filename="../state.py" line="188"/>
         <source>Could not read the mouse: {error}</source>
         <translation>تعذّرت قراءة الماوس: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="182"/>
+        <location filename="../state.py" line="192"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>لم يُعثر على G502 مدعوم (هل هو موصول؟)</translation>
     </message>
     <message>
-        <location filename="../state.py" line="183"/>
-        <location filename="../state.py" line="249"/>
+        <location filename="../state.py" line="193"/>
+        <location filename="../state.py" line="259"/>
         <source>Mouse disconnected</source>
         <translation>انقطع اتصال الماوس</translation>
     </message>
     <message>
-        <location filename="../state.py" line="196"/>
+        <location filename="../state.py" line="206"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>نُسخت ملفات تعريف المصنع إلى ذاكرة الماوس ليصبح تعديلها ممكنًا</translation>
     </message>
     <message>
-        <location filename="../state.py" line="197"/>
+        <location filename="../state.py" line="207"/>
         <source>Ready</source>
         <translation>جاهز</translation>
     </message>
     <message>
-        <location filename="../state.py" line="200"/>
+        <location filename="../state.py" line="210"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>الماوس {model} في وضع السكون أو خارج النطاق. حرّكه لإيقاظه.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="275"/>
+        <location filename="../state.py" line="285"/>
         <source>Unsaved changes…</source>
         <translation>تغييرات غير محفوظة…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="303"/>
+        <location filename="../state.py" line="313"/>
         <source>Saving failed: {error}</source>
         <translation>فشل الحفظ: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="306"/>
+        <location filename="../state.py" line="316"/>
         <source>Saved to mouse</source>
         <translation>تم الحفظ على الماوس</translation>
     </message>
     <message>
-        <location filename="../state.py" line="308"/>
+        <location filename="../state.py" line="318"/>
         <source>Saving to mouse…</source>
         <translation>جارٍ الحفظ على الماوس…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="327"/>
+        <location filename="../state.py" line="337"/>
         <source>Could not switch profile: {error}</source>
         <translation>تعذّر تبديل ملف التعريف: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="339"/>
+        <location filename="../state.py" line="349"/>
         <source>At least one profile has to stay included</source>
         <translation>يجب أن يبقى ملف تعريف واحد على الأقل مُضمَّنًا في التدوير</translation>
     </message>
     <message>
-        <location filename="../state.py" line="435"/>
+        <location filename="../state.py" line="445"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>تعذّر تحرير ذاكرة الماكرو: {error}</translation>
     </message>
@@ -2744,37 +2754,37 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>Tour</name>
     <message>
-        <location filename="../tour.py" line="100"/>
+        <location filename="../tour.py" line="102"/>
         <source>Skip tour</source>
         <translation>تخطي الجولة</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="103"/>
+        <location filename="../tour.py" line="105"/>
         <source>Back</source>
         <translation>السابق</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="160"/>
+        <location filename="../tour.py" line="162"/>
         <source>Quick tour</source>
         <translation>جولة سريعة</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="161"/>
+        <location filename="../tour.py" line="163"/>
         <source>Step {n} of {total}</source>
         <translation>الخطوة {n} من {total}</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Done</source>
         <translation>تم</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Show me around</source>
         <translation>ابدأ الجولة</translation>
     </message>
     <message>
-        <location filename="../tour.py" line="167"/>
+        <location filename="../tour.py" line="169"/>
         <source>Next</source>
         <translation>التالي</translation>
     </message>
