@@ -21,7 +21,7 @@ NAME = b"G502 X LS"
 ONBOARD = {"mode": 1, "current": 1, "sectors": {}}
 
 
-def mouse(feature, function, params, calls):
+def mouse(feature, function, params, calls, listed):
     """A G502 X LIGHTSPEED-like mouse: the reply payload to one request."""
     fid = FEATURES[feature]
     calls.append((fid, function))
@@ -33,7 +33,7 @@ def mouse(feature, function, params, calls):
     if fid == 0x0001:
         if function == 0:
             return bytes([len(FEATURES) - 1])
-        f = FEATURES[params[0]]
+        f = listed[params[0]]
         return f.to_bytes(2, "big") + bytes([HIDDEN.get(f, 0), 0])
     if fid == 0x0003:
         return bytes([1]) if function == 0 else bytes([0]) + b"MPM" + bytes([0x30, 0x00, 0x00, 0x14])
@@ -70,9 +70,10 @@ class FakeNode(threading.Thread):
     Indexes not in devices don't answer at all.
     """
 
-    def __init__(self, devices, silent=(), slow=()):
+    def __init__(self, devices, silent=(), slow=(), duplicate=False, listed=FEATURES):
         super().__init__(daemon=True)
         self.devices, self.calls = devices, []
+        self.duplicate, self.listed = duplicate, listed
         self.silent, self.slow = set(silent), set(slow)  # feature ids that never answer / drop the first request
         self.ours, self.theirs = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
         self.start()
@@ -88,12 +89,16 @@ class FakeNode(threading.Thread):
                 self.slow.discard(fid)
                 continue
             if answer == "mouse":
-                reply = bytes([0x11, index, feature, func_sw]) + mouse(feature, func_sw >> 4, msg[4:], self.calls)
+                payload = mouse(feature, func_sw >> 4, msg[4:], self.calls, self.listed)
+                reply = bytes([0x11, index, feature, func_sw]) + payload
             elif answer is not None:  # a receiver's HID++ 1.0 error
                 reply = bytes([0x10, index, 0x8F, feature, func_sw, answer, 0])
             else:
                 continue
-            self.ours.send(reply.ljust(20 if reply[0] == 0x11 else 7, b"\0"))
+            packet = reply.ljust(20 if reply[0] == 0x11 else 7, b"\0")
+            self.ours.send(packet)
+            if self.duplicate:
+                self.ours.send(packet)
 
     def spy(self, index, mask):
         self.ours.send(bytes([0x11, index, SPY, 0x00]) + mask.to_bytes(2, "big") + bytes(14))
@@ -116,6 +121,36 @@ def test_scan_goes_through_every_receiver_slot():
     assert others == [(0xFF, "error 0x01"), (2, "error 0x08 (unknown device)"),
                       (4, "error 0x08 (unknown device)"), (5, "error 0x09 (resource error)"),
                       (6, "error 0x08 (unknown device)")]
+
+
+@pytest.mark.parametrize("client", ["app", "probe"])
+def test_duplicate_replies_do_not_shift_feature_indexes(client, monkeypatch):
+    from g502hub import hidpp
+
+    node = FakeNode({0xFF: "mouse"}, duplicate=True)
+    if client == "app":
+        with monkeypatch.context() as patch:
+            patch.setattr(hidpp.os, "open", lambda path, flags: os.dup(node.theirs.fileno()))
+            dev = hidpp.Hidpp("fake")
+    else:
+        dev = node.device()
+    try:
+        for index, fid in enumerate(FEATURES[1:], 1):
+            assert dev.request(1, 1, [index])[:2] == fid.to_bytes(2, "big")
+    finally:
+        dev.close()
+
+
+def test_a_wrong_onboard_index_never_sends_profile_requests_to_button_spy():
+    listed = FEATURES.copy()
+    onboard = FEATURES.index(0x8100)
+    listed[SPY], listed[onboard] = listed[onboard], listed[SPY]
+    node = FakeNode({0xFF: "mouse"}, listed=listed)
+    result = probe.probe(node.device(), dump=True)
+    assert all(fid not in (0x8110, 0x8100) for fid, fn in node.calls)
+    assert "0x8100" in result["onboard_error"]
+    assert "0x8110" in result["details"]["Button spy"]
+    assert result["name"] == "G502 X LS"
 
 
 def test_probe_reads_details_without_writing():

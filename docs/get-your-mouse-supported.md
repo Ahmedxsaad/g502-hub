@@ -4,6 +4,9 @@ G502 Hub adds a mouse once someone who owns it helps: I can't test mice I don't 
 run two commands, paste what they save into an issue, and later try a test version. That's
 how the G502 Proteus Spectrum (#7) and the G502 X LIGHTSPEED (#6) were added.
 
+Check the [supported mice](../README.md#supported-mice) first. The wired G502 X
+(`046d:c099`) and the G502 X LIGHTSPEED on its cable (`046d:c098`) are separate models.
+
 Most recent Logitech G mice are candidates. The report from step 3 shows whether yours is.
 
 ## 1. Get the probe
@@ -30,6 +33,9 @@ It saves `g502-hub-report.md` in that folder. It only reads from the mouse: its 
 features, DPI, lights, battery and memory layout. It needs `sudo` because the permission rule
 doesn't cover a mouse G502 Hub doesn't know yet. The probe is one file, `tools/hidpp_probe.py`,
 if you want to read it first.
+
+If the report says a feature is listed at one index but Root returned another, the probe
+skipped it. Unplug and reconnect the mouse, then run the report again before the button test.
 
 **Wireless mouse?** Run it twice: once on its cable, once through its receiver. The second
 run replaces the file, so rename the first one in between:
