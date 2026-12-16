@@ -90,6 +90,7 @@ QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (reads
 QT_QPA_PLATFORM=offscreen tools/screenshots.py --models  # one picture per model, simulated from tests/fixtures
 sh bridge/logitechled/build.sh                  # LogitechLed.dll (clang, llvm, lld)
 sh tools/deploy-site.sh                         # publish website/ + install.sh (Cloudflare)
+sh packaging/deb/build.sh                       # dist/g502-hub_<version>-1_all.deb (on Ubuntu 26.04+; CI does it)
 ```
 
 **Release X.Y.Z**
@@ -99,6 +100,8 @@ sh tools/deploy-site.sh                         # publish website/ + install.sh 
 4. Check that the AUR package builds cleanly (in an archlinux container).
 5. `gh release create vX.Y.Z --verify-tag --title "G502 Hub X.Y.Z" --notes-file …`.
 6. `sh tools/deploy-site.sh`.
+7. Publishing the release starts the "Debian package" workflow, which builds the `.deb` on
+   Ubuntu 26.04, installs and tests it, and attaches it to the release. Check it's there.
 
 The app's update check reads GitHub's `releases/latest`. The AUR package is maintained by
 someone else, who syncs `packaging/aur` from release tags. `tools/check-aur.sh` (CI every 15
@@ -174,7 +177,7 @@ bridge/logitechled/      LogitechLed.dll stand-in (freestanding C) for Proton ga
 docs/                    protocol.md (wire reference), hardware-notes.md, adding-a-mouse.md,
                          get-your-mouse-supported.md (for owners), ghub-features.md
 website/                 the site (static); install.sh is served from it too
-packaging/               aur/PKGBUILD + .SRCINFO, the .desktop file; udev/: the permission rule
+packaging/               aur/PKGBUILD + .SRCINFO, deb/ (the .deb: build.sh, control, test.sh), the .desktop file; udev/: the permission rule
 tests/fixtures/          real onboard dumps: HERO (full, blank), Proteus, X
 ```
 

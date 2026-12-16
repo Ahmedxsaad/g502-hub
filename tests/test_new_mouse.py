@@ -59,6 +59,15 @@ def test_a_report_becomes_a_fixture_and_a_triage():
     assert "nodes=(0x409F,), receivers=(0xC547,))" in out
 
 
+def test_a_profile_read_in_host_mode_goes_to_its_own_sector():
+    """#17: in host mode the probe reads the profile the directory lists, not sector 0."""
+    text = x_report().replace("  mode onboard, active profile in sector 0x0001", "  mode host, active profile in sector 0x0000")
+    text = text.replace("  active profile:", "  profile in sector 0x0001:")
+    dev = new_mouse.parse_report(text)["devices"][0]
+    fixture = new_mouse.fixture_from(dev, "test")
+    assert fixture["sectors"] == X["sectors"] and fixture["active_sector"] == "0x0000"
+
+
 def test_a_cable_the_kernel_driver_holds_is_still_a_cable():
     """#22: hid-logitech-hidpp holds the G502 LIGHTSPEED's cable; it answered "on its cable"."""
     text = "\n".join([
@@ -69,15 +78,6 @@ def test_a_cable_the_kernel_driver_holds_is_still_a_cable():
     out = "\n".join(new_mouse.triage(new_mouse.parse_report(text)))
     assert "(logitech-hidpp-device): a cable" in out
     assert '"046d:c08d"' in out and "cable=(0xC08D,), nodes=()" in out
-
-
-def test_a_profile_read_in_host_mode_goes_to_its_own_sector():
-    """#17: in host mode the probe reads the profile the directory lists, not sector 0."""
-    text = x_report().replace("  mode onboard, active profile in sector 0x0001", "  mode host, active profile in sector 0x0000")
-    text = text.replace("  active profile:", "  profile in sector 0x0001:")
-    dev = new_mouse.parse_report(text)["devices"][0]
-    fixture = new_mouse.fixture_from(dev, "test")
-    assert fixture["sectors"] == X["sectors"] and fixture["active_sector"] == "0x0000"
 
 
 def test_the_button_test_gives_the_model_positions():
