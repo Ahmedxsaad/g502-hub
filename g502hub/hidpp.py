@@ -14,10 +14,12 @@ SHORT, LONG = 0x10, 0x11
 SIZES = {SHORT: 7, LONG: 20}
 CORDED = 0xFF  # device index of a corded device
 # Software IDs tag our requests so replies can be told apart from other programs' ones.
-# Skips the kernel (1), OpenRGB (7), libratbag (8), Solaar (B) and G HUB (D); each process
-# picks its own, so the app and the command line can run side by side.
+# Skips the kernel (1), OpenRGB (7), libratbag (8), Solaar (B) and G HUB (D). Each request takes
+# the next one and its retries keep it, so a late second reply to a retried request can't pass
+# for the reply to the next one (#26). Each process starts at its own place in the list.
 FREE_SW_IDS = (0x6, 0x2, 0x3, 0x4, 0x5, 0x9, 0xA, 0xC, 0xE, 0xF)
-SW_ID = FREE_SW_IDS[os.getpid() % len(FREE_SW_IDS)]
+SW_START = os.getpid() % len(FREE_SW_IDS)
+SW_ID = FREE_SW_IDS[SW_START]  # the first request's
 # G502HUB_TRACE=1 prints every report to and from the mouse on stderr, for bug reports
 TRACE = os.environ.get("G502HUB_TRACE") == "1"
 
@@ -109,6 +111,8 @@ def phys_index(phys):
 
 
 class Hidpp:
+    _sw_index = SW_START
+
     def __init__(self, path, index=CORDED):
         self.path = path
         self.index = index
@@ -151,7 +155,8 @@ class Hidpp:
         """Send a request and return the 16 parameter bytes of the reply."""
         params = bytes(params)
         report = SHORT if len(params) <= 3 else LONG
-        func_sw = (function << 4) | SW_ID
+        func_sw = (function << 4) | FREE_SW_IDS[self._sw_index]
+        self._sw_index = (self._sw_index + 1) % len(FREE_SW_IDS)
         msg = bytes([report, self.index, feature_index, func_sw]) + params
         msg = msg.ljust(SIZES[report], b"\0")
 
