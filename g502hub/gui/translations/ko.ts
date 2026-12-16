@@ -2417,7 +2417,7 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
     <message>
         <location filename="../pages/settings.py" line="114"/>
-        <location filename="../pages/settings.py" line="239"/>
+        <location filename="../pages/settings.py" line="241"/>
         <source>Allow access (asks for your password)</source>
         <translation>접근 허용(비밀번호 필요)</translation>
     </message>
@@ -2448,7 +2448,7 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
     <message>
         <location filename="../pages/settings.py" line="160"/>
-        <location filename="../pages/settings.py" line="214"/>
+        <location filename="../pages/settings.py" line="216"/>
         <source>Restart G502 Hub?</source>
         <translation>G502 Hub를 다시 시작할까요?</translation>
     </message>
@@ -2489,136 +2489,141 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
     <message>
         <location filename="../pages/settings.py" line="180"/>
+        <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
+        <translation>&apos;새로운 기능&apos;에서 새 .deb를 내려받아 지난번처럼 설치하세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="182"/>
         <source>Run git pull in {path} to update.</source>
         <translation>업데이트하려면 {path}에서 git pull을 실행하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="182"/>
+        <location filename="../pages/settings.py" line="184"/>
         <source>Couldn&apos;t check for updates: {error}</source>
         <translation>업데이트를 확인하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="184"/>
+        <location filename="../pages/settings.py" line="186"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version} 버전이 최신이에요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="186"/>
+        <location filename="../pages/settings.py" line="188"/>
         <source>You have G502 Hub {version}.</source>
         <translation>G502 Hub {version} 버전을 사용 중이에요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="189"/>
+        <location filename="../pages/settings.py" line="191"/>
         <source>Restart now</source>
         <translation>지금 다시 시작</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="191"/>
+        <location filename="../pages/settings.py" line="193"/>
         <source>Update now</source>
         <translation>지금 업데이트</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="193"/>
+        <location filename="../pages/settings.py" line="195"/>
         <source>Check now</source>
         <translation>지금 확인</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="215"/>
+        <location filename="../pages/settings.py" line="217"/>
         <source>G502 Hub {version} is installed. Restart now to use it?</source>
         <translation>G502 Hub {version} 버전을 설치했어요. 지금 다시 시작해서 사용할까요?</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="222"/>
+        <location filename="../pages/settings.py" line="224"/>
         <source>Logitech&apos;s product photo of the {model}. It&apos;s their image, so G502 Hub doesn&apos;t include it: it was downloaded from logitechg.com the first time the app saw this mouse, and is kept in {path}.</source>
         <translation>Logitech의 {model} 제품 사진이에요. Logitech의 이미지라서 G502 Hub에는 포함되어 있지 않아요. 앱이 이 마우스를 처음 감지했을 때 logitechg.com에서 다운로드했고, {path}에 보관하고 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="227"/>
+        <location filename="../pages/settings.py" line="229"/>
         <source>Downloading…</source>
         <translation>다운로드하는 중…</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="227"/>
+        <location filename="../pages/settings.py" line="229"/>
         <source>Download it again</source>
         <translation>다시 다운로드</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="233"/>
+        <location filename="../pages/settings.py" line="235"/>
         <source>Your user can configure the mouse without root.</source>
         <translation>현재 사용자는 root 권한 없이 마우스를 설정할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="234"/>
+        <location filename="../pages/settings.py" line="236"/>
         <source>The permission rule is from an older version. Update it so macros run by the app can always type.</source>
         <translation>권한 규칙이 이전 버전의 것이에요. 앱에서 실행하는 매크로가 항상 입력할 수 있도록 규칙을 업데이트하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="236"/>
+        <location filename="../pages/settings.py" line="238"/>
         <source>The permission rule isn&apos;t installed, so the app can&apos;t open the mouse.</source>
         <translation>권한 규칙이 설치되어 있지 않아서 앱이 마우스에 접근할 수 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="238"/>
+        <location filename="../pages/settings.py" line="240"/>
         <source>Update the rule (asks for your password)</source>
         <translation>규칙 업데이트(비밀번호 필요)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="253"/>
+        <location filename="../pages/settings.py" line="255"/>
         <source>CS2 and Dota 2 live lighting: neither game is installed.</source>
         <translation>CS2 및 Dota 2 연동 조명: 두 게임 모두 설치되어 있지 않아요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="259"/>
+        <location filename="../pages/settings.py" line="261"/>
         <source>✓ set up</source>
         <translation>✓ 설정됨</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="259"/>
+        <location filename="../pages/settings.py" line="261"/>
         <source>not set up</source>
         <translation>설정 안 됨</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="262"/>
+        <location filename="../pages/settings.py" line="264"/>
         <source>CS2 and Dota 2 live lighting: {state}.</source>
         <translation>CS2 및 Dota 2 연동 조명: {state}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="266"/>
         <source>Remove CS2 / Dota 2 setup</source>
         <translation>CS2 / Dota 2 설정 제거</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="266"/>
         <source>Set up CS2 / Dota 2 lighting</source>
         <translation>CS2 / Dota 2 조명 설정</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="276"/>
+        <location filename="../pages/settings.py" line="278"/>
         <source>Couldn&apos;t change the game config: {error}</source>
         <translation>게임 설정 파일을 변경하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="289"/>
+        <location filename="../pages/settings.py" line="291"/>
         <source>Not available: {error}</source>
         <translation>사용할 수 없어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="292"/>
+        <location filename="../pages/settings.py" line="294"/>
         <source>No Proton games found yet. Run a Windows game through Steam once, then come back here.</source>
         <translation>아직 Proton 게임을 찾지 못했어요. Steam에서 Windows 게임을 한 번 실행한 다음 다시 여기로 오세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="297"/>
+        <location filename="../pages/settings.py" line="299"/>
         <source>The bridge DLL isn&apos;t built in this copy yet: install lld (sudo pacman -S lld) and run bridge/logitechled/build.sh.</source>
         <translation>이 사본에는 아직 브리지 DLL이 빌드되지 않았어요. lld를 설치(sudo pacman -S lld)한 다음 bridge/logitechled/build.sh를 실행하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="304"/>
+        <location filename="../pages/settings.py" line="306"/>
         <source>Turn off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="304"/>
+        <location filename="../pages/settings.py" line="306"/>
         <source>Turn on</source>
         <translation>켜기</translation>
     </message>

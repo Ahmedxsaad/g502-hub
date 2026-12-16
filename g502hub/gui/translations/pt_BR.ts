@@ -2417,7 +2417,7 @@ Formato de perfil {format}, {sectors} × {size} B de memória integrada</transla
     </message>
     <message>
         <location filename="../pages/settings.py" line="114"/>
-        <location filename="../pages/settings.py" line="239"/>
+        <location filename="../pages/settings.py" line="241"/>
         <source>Allow access (asks for your password)</source>
         <translation>Permitir acesso (pede sua senha)</translation>
     </message>
@@ -2448,7 +2448,7 @@ Formato de perfil {format}, {sectors} × {size} B de memória integrada</transla
     </message>
     <message>
         <location filename="../pages/settings.py" line="160"/>
-        <location filename="../pages/settings.py" line="214"/>
+        <location filename="../pages/settings.py" line="216"/>
         <source>Restart G502 Hub?</source>
         <translation>Reiniciar o G502 Hub?</translation>
     </message>
@@ -2489,136 +2489,141 @@ Formato de perfil {format}, {sectors} × {size} B de memória integrada</transla
     </message>
     <message>
         <location filename="../pages/settings.py" line="180"/>
+        <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
+        <translation>Baixe o novo .deb em “Novidades” e instale-o como o anterior.</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="182"/>
         <source>Run git pull in {path} to update.</source>
         <translation>Execute git pull em {path} para atualizar.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="182"/>
+        <location filename="../pages/settings.py" line="184"/>
         <source>Couldn&apos;t check for updates: {error}</source>
         <translation>Não foi possível verificar atualizações: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="184"/>
+        <location filename="../pages/settings.py" line="186"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>O G502 Hub {version} é a versão mais recente.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="186"/>
+        <location filename="../pages/settings.py" line="188"/>
         <source>You have G502 Hub {version}.</source>
         <translation>Você tem o G502 Hub {version}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="189"/>
+        <location filename="../pages/settings.py" line="191"/>
         <source>Restart now</source>
         <translation>Reiniciar agora</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="191"/>
+        <location filename="../pages/settings.py" line="193"/>
         <source>Update now</source>
         <translation>Atualizar agora</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="193"/>
+        <location filename="../pages/settings.py" line="195"/>
         <source>Check now</source>
         <translation>Verificar agora</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="215"/>
+        <location filename="../pages/settings.py" line="217"/>
         <source>G502 Hub {version} is installed. Restart now to use it?</source>
         <translation>O G502 Hub {version} foi instalado. Reiniciar agora para usá-lo?</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="222"/>
+        <location filename="../pages/settings.py" line="224"/>
         <source>Logitech&apos;s product photo of the {model}. It&apos;s their image, so G502 Hub doesn&apos;t include it: it was downloaded from logitechg.com the first time the app saw this mouse, and is kept in {path}.</source>
         <translation>Foto de produto do {model} feita pela Logitech. A imagem é deles, então o G502 Hub não a inclui: ela foi baixada de logitechg.com na primeira vez que o app viu este mouse e fica guardada em {path}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="227"/>
+        <location filename="../pages/settings.py" line="229"/>
         <source>Downloading…</source>
         <translation>Baixando…</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="227"/>
+        <location filename="../pages/settings.py" line="229"/>
         <source>Download it again</source>
         <translation>Baixar de novo</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="233"/>
+        <location filename="../pages/settings.py" line="235"/>
         <source>Your user can configure the mouse without root.</source>
         <translation>Seu usuário pode configurar o mouse sem root.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="234"/>
+        <location filename="../pages/settings.py" line="236"/>
         <source>The permission rule is from an older version. Update it so macros run by the app can always type.</source>
         <translation>A regra de permissão é de uma versão antiga. Atualize-a para que as macros executadas pelo app sempre possam digitar.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="236"/>
+        <location filename="../pages/settings.py" line="238"/>
         <source>The permission rule isn&apos;t installed, so the app can&apos;t open the mouse.</source>
         <translation>A regra de permissão não está instalada, então o app não consegue acessar o mouse.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="238"/>
+        <location filename="../pages/settings.py" line="240"/>
         <source>Update the rule (asks for your password)</source>
         <translation>Atualizar a regra (pede sua senha)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="253"/>
+        <location filename="../pages/settings.py" line="255"/>
         <source>CS2 and Dota 2 live lighting: neither game is installed.</source>
         <translation>Iluminação ao vivo do CS2 e do Dota 2: nenhum dos dois jogos está instalado.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="259"/>
+        <location filename="../pages/settings.py" line="261"/>
         <source>✓ set up</source>
         <translation>✓ configurada</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="259"/>
+        <location filename="../pages/settings.py" line="261"/>
         <source>not set up</source>
         <translation>não configurada</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="262"/>
+        <location filename="../pages/settings.py" line="264"/>
         <source>CS2 and Dota 2 live lighting: {state}.</source>
         <translation>Iluminação ao vivo do CS2 e do Dota 2: {state}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="266"/>
         <source>Remove CS2 / Dota 2 setup</source>
         <translation>Remover configuração do CS2 / Dota 2</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="266"/>
         <source>Set up CS2 / Dota 2 lighting</source>
         <translation>Configurar iluminação do CS2 / Dota 2</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="276"/>
+        <location filename="../pages/settings.py" line="278"/>
         <source>Couldn&apos;t change the game config: {error}</source>
         <translation>Não foi possível alterar a configuração do jogo: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="289"/>
+        <location filename="../pages/settings.py" line="291"/>
         <source>Not available: {error}</source>
         <translation>Indisponível: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="292"/>
+        <location filename="../pages/settings.py" line="294"/>
         <source>No Proton games found yet. Run a Windows game through Steam once, then come back here.</source>
         <translation>Nenhum jogo do Proton encontrado ainda. Rode um jogo de Windows pela Steam uma vez e volte aqui.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="297"/>
+        <location filename="../pages/settings.py" line="299"/>
         <source>The bridge DLL isn&apos;t built in this copy yet: install lld (sudo pacman -S lld) and run bridge/logitechled/build.sh.</source>
         <translation>A DLL da ponte ainda não foi compilada nesta cópia: instale o lld (sudo pacman -S lld) e execute bridge/logitechled/build.sh.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="304"/>
+        <location filename="../pages/settings.py" line="306"/>
         <source>Turn off</source>
         <translation>Desativar</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="304"/>
+        <location filename="../pages/settings.py" line="306"/>
         <source>Turn on</source>
         <translation>Ativar</translation>
     </message>

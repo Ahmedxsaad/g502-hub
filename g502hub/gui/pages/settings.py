@@ -176,6 +176,8 @@ class SettingsPage(Page):
             text = self.tr("G502 Hub {version} is out (you have {current}).").format(version=latest, current=about.VERSION)
             if u.kind == "package":
                 text += " " + self.tr("Update it with your package manager or AUR helper, e.g. yay -Syu.")
+            elif u.kind == "deb":
+                text += " " + self.tr("Get the new .deb under What's new and install it like the last one.")
             elif u.kind == "source":
                 text += " " + self.tr("Run git pull in {path} to update.").format(path=u.root)
         elif u.error:

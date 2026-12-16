@@ -588,12 +588,17 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
     <div class="box">
       <div class="tabs" role="tablist" aria-label="Ways to install">
         <button type="button" role="tab" id="tab-line" aria-selected="true" aria-controls="panel-line">One line</button>
+        <button type="button" role="tab" id="tab-deb" aria-selected="false" aria-controls="panel-deb">Ubuntu package</button>
         <button type="button" role="tab" id="tab-aur" aria-selected="false" aria-controls="panel-aur">Arch package</button>
         <button type="button" role="tab" id="tab-src" aria-selected="false" aria-controls="panel-src">From source</button>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-line" aria-labelledby="tab-line">
         <div class="term"><pre id="cmd-line"><span class="p">$ </span>curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh</pre><button class="copy" type="button" data-copy="cmd-line">Copy</button></div>
         <p class="muted">Installs what it needs with your package manager (it asks for your password), adds the permission rule that lets your user talk to the mouse, and puts G502 Hub in your applications menu. After that, Settings tells you when there's a new version and updates it with one click. Remove it with the same line plus <code>-s -- --uninstall</code>.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="panel-deb" aria-labelledby="tab-deb" hidden>
+        <div class="term"><pre id="cmd-deb"><span class="p">$ </span>sudo apt install ./g502-hub_*_all.deb</pre><button class="copy" type="button" data-copy="cmd-deb">Copy</button></div>
+        <p class="muted">For Ubuntu 26.04 and later. Download the <code>.deb</code> from the <a href="https://github.com/Ahmedxsaad/g502-hub/releases/latest">latest release</a>, then install it with apt from the folder you saved it in: apt fetches everything it needs, the permission rule included. Settings tells you when there's a new version; install the new <code>.deb</code> the same way.</p>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-aur" aria-labelledby="tab-aur" hidden>
         <div class="term"><pre id="cmd-aur"><span class="p">$ </span>git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/aur
@@ -610,7 +615,7 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
     </div>
     <div class="reqs">
       <div><b>Mouse</b>Logitech G502 HERO, wired (USB 046d:c08b), G502 Proteus Spectrum (046d:c332), the first G502 (Proteus Core, 046d:c07d), the wireless G502 LIGHTSPEED on its cable (046d:c08d) or its receiver, G502 X LIGHTSPEED on its cable (046d:c098), its receiver or a POWERPLAY mousepad, the wired G502 X (046d:c099), or the G502 X PLUS on its cable (046d:c095) or its receiver.</div>
-      <div><b>System</b>Built on EndeavourOS with KDE Plasma 6 on Wayland. Fedora and Ubuntu: best effort.</div>
+      <div><b>System</b>Built on EndeavourOS with KDE Plasma 6 on Wayland. The installer and the Ubuntu package are tested on Ubuntu 26.04; Fedora: best effort.</div>
       <div><b>Close Piper</b>ratbagd rewrites the mouse's G-Shift layer when it saves, so quit it first.</div>
     </div>
   </div>

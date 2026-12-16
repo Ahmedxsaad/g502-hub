@@ -6,6 +6,7 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -63,6 +64,13 @@ def test_install_kind(monkeypatch, tmp_path):
     monkeypatch.setattr(updates, "SCRIPT_APP", script)
     package = tmp_path / "site-packages"
     package.mkdir()
+    assert updates.install_kind(package) == "package"
+    # The .deb puts it in Debian's own folder, and dpkg lists it
+    monkeypatch.setattr(updates, "DEB_LIST", tmp_path / "g502-hub.list")
+    deb = Path("/usr/lib/python3/dist-packages")
+    assert updates.install_kind(deb) == "package"  # installed some other way (pip)
+    updates.DEB_LIST.touch()
+    assert updates.install_kind(deb) == "deb"
     assert updates.install_kind(package) == "package"
     for root in (script, tmp_path / "checkout"):
         (root / ".git").mkdir(parents=True)

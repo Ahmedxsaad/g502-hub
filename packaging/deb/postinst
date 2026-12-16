@@ -1,0 +1,9 @@
+#!/bin/sh
+# Apply the permission rule to a mouse that's already plugged in, so it works without replugging
+set -e
+if [ "$1" = configure ] && [ -S /run/udev/control ] && command -v udevadm >/dev/null; then
+    udevadm control --reload-rules || true
+    udevadm trigger --subsystem-match=hidraw --action=change || true
+    udevadm trigger --subsystem-match=misc --sysname-match=uinput --action=change || true
+fi
+exit 0

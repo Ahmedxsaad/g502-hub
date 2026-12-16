@@ -38,6 +38,17 @@ It installs the dependencies with your package manager, puts the app in
 to the mouse, and adds **G502 Hub** to your applications menu. Uninstall with
 `curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh -s -- --uninstall`.
 
+On Ubuntu 26.04 and later, you can install a real Debian package instead:
+download `g502-hub_<version>-1_all.deb` from the
+[latest release](https://github.com/Ahmedxsaad/g502-hub/releases/latest), then
+
+```sh
+sudo apt install ./g502-hub_*_all.deb
+```
+
+apt fetches everything it needs, the permission rule included. Earlier Ubuntu
+versions don't package PySide6, so neither this nor the installer works there.
+
 On Arch, EndeavourOS, Manjaro and CachyOS you can build a real pacman
 package instead, from the PKGBUILD in [`packaging/aur`](packaging/aur):
 
@@ -54,8 +65,9 @@ builds RPM packages from each release tag on the
 [openSUSE Build Service](https://build.opensuse.org/package/show/home:throttlemeister/g502-hub):
 download one there, or add the repository to get updates.
 
-Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). Fedora and
-Debian/Ubuntu package names in the installer are best effort; reports welcome.
+Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). The installer and
+the Debian package are tested on Ubuntu 26.04. Fedora package names in the
+installer are best effort; reports welcome.
 
 Close Piper / ratbagd while using G502 Hub: ratbagd overwrites the mouse's
 G-Shift layer whenever it saves.

@@ -1,0 +1,57 @@
+name: Debian package
+
+# Builds the .deb on the oldest Ubuntu with PySide6 packages, installs it with apt, checks the
+# installed copy and runs the tests there. On a published release (or by hand, naming one) it
+# attaches the .deb to that release.
+on:
+  release:
+    types: [published]
+  push:
+    paths:
+      - packaging/deb/**
+      - .github/workflows/deb.yml
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release to attach the .deb to, e.g. v0.8.0 (empty: just build and test)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Install the build tools
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq git python3 python3-build python3-setuptools clang llvm lld dpkg-dev gh >/dev/null
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG || github.sha }}
+      - name: Build the package
+        run: sh packaging/deb/build.sh
+      - name: Install it with apt and check it
+        run: |
+          apt-get install -y -qq ./dist/g502-hub_*.deb >/dev/null
+          sh packaging/deb/test.sh
+      - name: Run the tests against Ubuntu's libraries
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          apt-get install -y -qq python3-pytest dbus >/dev/null
+          python3 -m pytest -q -p no:cacheprovider
+      - uses: actions/upload-artifact@v7
+        with:
+          name: g502-hub-deb
+          path: dist/*.deb
+      - name: Attach it to the release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/*.deb --clobber --repo "$GITHUB_REPOSITORY"
