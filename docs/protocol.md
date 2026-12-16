@@ -166,6 +166,13 @@ A reply matches its request when the report is 0x10 or 0x11 **and** byte2 equals
 
 While you wait, keep consuming other reports. They may be events from swid 0, or replies to other software that share the hidraw node.
 
+On a wired G502 X (`046d:c099`), consecutive reads sometimes returned the previous reply.
+Neither FeatureSet.getFeatureID nor memoryRead echoes the requested index or offset.
+The app and probe therefore rotate software IDs between requests and keep the same ID
+for retries. The probe also checks each feature index against Root before using it.
+On this mouse, a shifted list put Onboard Profiles at index 21 instead of 20. Function 4
+at index 21 sets the Button Spy mapping instead of reading the current profile.
+
 ### 1.3 HID++ 2.0 error response (feature index 0xFF)
 ```
 11 FF FF <req.featIdx> <req.fn|swid> <errCode> 00 ...      (long report)
