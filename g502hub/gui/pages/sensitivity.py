@@ -6,6 +6,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSpinBox, QWidget
 
+from ...device import dpi_range_summary, snap_dpi, step_dpi
 from ...onboard import SPECIAL_CODES, Special
 from .. import theme
 from ..widgets import ChoiceList, ElideButton, heading, muted
@@ -28,21 +29,40 @@ class DpiTrack(QWidget):
     def __init__(self):
         super().__init__()
         self.setMinimumHeight(96)
+        self.ranges = [(100, 25600, 50)]
         self.lo, self.hi, self.step = 100, 25600, 50
         self.levels = []  # [(slot, dpi)]
         self.default = self.shift = self.active = None
         self._drag = None
         self.setToolTip(self.tr("Drag a level to change it. Click the track to add a level there."))
 
+    def set_ranges(self, ranges):
+        self.ranges = list(ranges)
+        self.lo, self.hi, self.step = dpi_range_summary(self.ranges)
+
     def _x(self, dpi):
         r = self._track()
-        return r.left() + r.width() * log(dpi / self.lo) / log(self.hi / self.lo)
+        if self.hi <= self.lo:
+            return r.left()
+        clamped = min(max(dpi, self.lo), self.hi)
+        return r.left() + r.width() * log(clamped / self.lo) / log(self.hi / self.lo)
 
     def _dpi(self, x):
         r = self._track()
-        frac = min(max((x - r.left()) / r.width(), 0), 1)
-        dpi = self.lo * (self.hi / self.lo) ** frac
-        return int(min(max(round(dpi / self.step) * self.step, self.lo), self.hi))
+        frac = min(max((x - r.left()) / r.width(), 0), 1) if r.width() > 0 else 0
+        dpi = self.lo * (self.hi / self.lo) ** frac if self.hi > self.lo else self.lo
+        return snap_dpi(dpi, self.ranges)
+
+    def _ticks(self):
+        ticks = [self.lo]
+        for t in TICKS:
+            if self.lo < t < self.hi and self._x(t) - self._x(ticks[-1]) >= 26:
+                ticks.append(t)
+        if self.hi > self.lo:
+            if len(ticks) > 1 and self._x(self.hi) - self._x(ticks[-1]) < 26:
+                ticks.pop()
+            ticks.append(self.hi)
+        return ticks
 
     def _track(self):
         return QRectF(14, 40, self.width() - 28, 4)
@@ -78,7 +98,7 @@ class DpiTrack(QWidget):
         f = QFont(theme.FONT_FAMILY)
         f.setPixelSize(10)
         p.setFont(f)
-        for t in TICKS:
+        for t in self._ticks():
             x = self._x(t)
             p.setPen(QPen(QColor(theme.FAINT), 1))
             p.drawLine(QPointF(x, r.bottom() + 4), QPointF(x, r.bottom() + 8))
@@ -126,6 +146,23 @@ class DpiTrack(QWidget):
             self.committed.emit(slot, dict(self.levels)[slot])
 
 
+class DpiSpinBox(QSpinBox):
+    """QSpinBox that steps cleanly across piecewise DPI ranges (0x2201 and 0x2202)."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.ranges = [(100, 25600, 50)]
+
+    def set_ranges(self, ranges):
+        self.ranges = list(ranges)
+        lo, hi, step = dpi_range_summary(self.ranges)
+        self.setRange(lo, hi)
+        self.setSingleStep(step)
+
+    def stepBy(self, steps):
+        self.setValue(step_dpi(self.value(), steps, self.ranges))
+
+
 class LevelRow(QWidget):
     changed = Signal(int, int)
     make_default = Signal(int)
@@ -142,11 +179,11 @@ class LevelRow(QWidget):
         self.name.setFixedSize(22, 22)
         self.name.setAlignment(Qt.AlignmentFlag.AlignCenter)
         row.addWidget(self.name)
-        self.spin = QSpinBox()
+        self.spin = DpiSpinBox()
         self.spin.setKeyboardTracking(False)
         self.spin.setSuffix(" DPI")
         self.spin.setMinimumWidth(90)
-        self.spin.valueChanged.connect(lambda v: self.changed.emit(self.slot, v))
+        self.spin.valueChanged.connect(self._on_value)
         row.addWidget(self.spin)
         self.default_btn = ElideButton(self.tr("Default"))
         self.default_btn.setCheckable(True)
@@ -162,6 +199,14 @@ class LevelRow(QWidget):
         self.remove_btn.clicked.connect(lambda: self.remove.emit(self.slot))
         row.addWidget(self.remove_btn)
 
+    def _on_value(self, value):
+        snapped = snap_dpi(value, self.spin.ranges)
+        if snapped != value:
+            self.spin.blockSignals(True)
+            self.spin.setValue(snapped)
+            self.spin.blockSignals(False)
+        self.changed.emit(self.slot, snapped)
+
     def show_level(self, n, slot, dpi, rng, is_default, is_shift, active, removable):
         self.slot = slot
         self.name.setText(str(n))
@@ -170,9 +215,9 @@ class LevelRow(QWidget):
             f"border-radius: 11px; font-size: 11px; font-weight: 700; border: 1px solid "
             + (f"{theme.ACCENT}; background: {theme.ACCENT}; color: #001018;" if active
                else f"#5c6470; background: {theme.RAISED}; color: {theme.TEXT};"))
+        ranges = [rng] if (len(rng) == 3 and isinstance(rng[0], int)) else list(rng)
         self.spin.blockSignals(True)
-        self.spin.setRange(rng[0], rng[1])
-        self.spin.setSingleStep(rng[2])
+        self.spin.set_ranges(ranges)
         self.spin.setValue(dpi)
         self.spin.blockSignals(False)
         self.default_btn.setChecked(is_default)
@@ -248,11 +293,16 @@ class SensitivityPage(Page):
     def _remove(self, slot):
         self._relevel([(s, d) for s, d in self.state.profile().dpi_levels() if s != slot])
 
+    def _dpi_ranges(self):
+        ranges = getattr(self.state, "dpi_ranges", None)
+        if isinstance(ranges, (list, tuple)) and ranges and isinstance(ranges[0], (list, tuple)):
+            return ranges
+        return [self.state.dpi_range]
+
     def _add(self):
-        lo, hi, step = self.state.dpi_range
         levels = self.state.profile().dpi_levels()
         last = levels[-1][1] if levels else 800
-        self._relevel(levels + [(10, min(hi, max(lo, round(last * 2 / step) * step)))])
+        self._relevel(levels + [(10, snap_dpi(last * 2, self._dpi_ranges()))])
 
     def _add_at(self, dpi):
         levels = self.state.profile().dpi_levels()
@@ -264,16 +314,16 @@ class SensitivityPage(Page):
         if profile is None:
             return
         levels = profile.dpi_levels()
-        lo, hi, step = self.state.dpi_range
+        ranges = self._dpi_ranges()
         t = self.track
-        t.lo, t.hi, t.step = lo, hi, step
+        t.set_ranges(ranges)
         t.levels = levels
         t.default, t.shift, t.active = profile.default_dpi_index, profile.shift_dpi_index, self.state.dpi_index
         t.update()
         for i, row in enumerate(self.rows):
             if i < len(levels):
                 slot, dpi = levels[i]
-                row.show_level(i + 1, slot, dpi, (lo, hi, step), slot == profile.default_dpi_index,
+                row.show_level(i + 1, slot, dpi, ranges, slot == profile.default_dpi_index,
                                slot == profile.shift_dpi_index, slot == self.state.dpi_index, len(levels) > 1)
                 row.show()
             else:

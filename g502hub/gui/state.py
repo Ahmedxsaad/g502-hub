@@ -5,7 +5,8 @@ import time
 from PySide6.QtCore import QCoreApplication, QEventLoop, QObject, QThread, QTimer, Signal, Slot
 
 from .. import backup, onboard, settings
-from ..device import HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502, NoPermission
+from ..device import (HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502,
+                      NoPermission, dpi_range_summary)
 from ..hidpp import HidppError
 
 SAVE_DELAY_MS = 700
@@ -110,6 +111,7 @@ class MouseState(QObject):
         self.info = None
         self.zones = []
         self.dpi_range = (100, 25600, 50)
+        self.dpi_ranges = [(100, 25600, 50)]
         self.intervals = [1, 2, 4, 8]
         self.directory = None
         self.profiles = []  # slot n is profiles[n - 1]
@@ -155,12 +157,14 @@ class MouseState(QObject):
                 dev.init_user_profiles()
             directory = dev.read_directory()
             rom = onboard.Directory.decode(dev.read_sector(ROM))
+            dpi_ranges = dev.dpi_ranges()
             return {
                 "name": dev.name(), "model": dev.model, "device_id": dev.device_id,
                 "positions": dev.info.positions, "photo": dev.info.photo, "wireless": dev.wireless,
                 "battery": dev.battery(),
                 "firmware": dev.firmware(), "info": dev.onboard_info(),
-                "zones": dev.led_zones(), "dpi_range": dev.dpi_range(),
+                "zones": dev.led_zones(), "dpi_range": dpi_range_summary(dpi_ranges),
+                "dpi_ranges": dpi_ranges,
                 "intervals": dev.report_intervals(), "directory": directory,
                 "profiles": [dev.read_profile(e.sector) for e in directory.entries],
                 "factory": [dev.read_profile(e.sector) for e in rom.entries],
@@ -192,8 +196,9 @@ class MouseState(QObject):
                 self.status.emit("info", self.tr("No supported G502 found (is it plugged in?)")
                                  if isinstance(error, DeviceNotFound) else self.tr("Mouse disconnected"))
             return
-        for key in ("name", "model", "device_id", "firmware", "info", "zones", "dpi_range", "intervals",
-                    "directory", "profiles", "factory", "dpi_index", "pages", "positions", "photo", "wireless", "battery"):
+        for key in ("name", "model", "device_id", "firmware", "info", "zones", "dpi_range", "dpi_ranges",
+                    "intervals", "directory", "profiles", "factory", "dpi_index", "pages", "positions",
+                    "photo", "wireless", "battery"):
             setattr(self, key, data[key])
         self.active_slot = self.slot_of(data["active"])
         self.empty = {n for n, p in enumerate(self.profiles, 1) if not onboard.crc_ok(p.raw)}

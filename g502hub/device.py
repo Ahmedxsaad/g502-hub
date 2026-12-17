@@ -7,6 +7,7 @@ import fcntl
 import functools
 import glob
 import os
+import tempfile
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -58,7 +59,8 @@ PROTEUS_SPECTRUM = Model("G502 Proteus Spectrum", "046d:c332", cable=(0xC332,))
 # The G502 X family: the HERO's buttons in the same places, numbered differently. Forward and
 # sniper swap, the wheel tilts come before G9 and the two left buttons last (#6).
 X_POSITIONS = (0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6)
-# Profile format 3, no RGB, a battery.
+# Profile format 3 (or 10 on newer firmware such as MPM 30.01.B0019, which also replaces
+# 0x2201/0x8060 with 0x2202/0x8061), no RGB, a battery.
 # Pairs with its own LIGHTSPEED receiver and the one built into the POWERPLAY mousepad (#14).
 X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=X_POSITIONS, photo="x",
                      cable=(0xC098,), nodes=(0x409F,), receivers=(0xC547, 0xC53A))
@@ -91,9 +93,15 @@ for _m in ALL_MODELS:
         RECEIVERS.setdefault(_r, {})[_m.answers_to] = _m
 
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
-ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060
+ADJUSTABLE_DPI, EXTENDED_ADJUSTABLE_DPI = 0x2201, 0x2202
+REPORT_RATE, EXTENDED_ADJUSTABLE_REPORT_RATE = 0x8060, 0x8061
 COLOR_LED_EFFECTS, ONBOARD_PROFILES, BUTTON_SPY = 0x8070, 0x8100, 0x8110
 BATTERY_VOLTAGE, UNIFIED_BATTERY = 0x1001, 0x1004
+
+# 0x8061 ExtendedAdjustableReportRate bit/index -> Hz (indices 0..3 correspond to 8, 4, 2, 1 ms)
+EXTENDED_REPORT_RATES_HZ = (125, 250, 500, 1000, 2000, 4000, 8000)
+EXTENDED_RATE_TO_MS = {0: 8, 1: 4, 2: 2, 3: 1}
+MS_TO_EXTENDED_RATE = {8: 0, 4: 1, 2: 2, 1: 3, 0.5: 4, 0.25: 5, 0.125: 6}
 
 MODE_ONBOARD, MODE_HOST = 1, 2
 ROM = 0x0100  # memory type 1 = read-only factory profiles
@@ -129,14 +137,103 @@ def _exclusive(method):
     return wrapper
 
 
-def parse_dpi_list(payload):
-    """(min, max, step) from a 0x2201 DPI list: BE16 values where 0xE000|step
-    marks a range between its neighbours, terminated by 0."""
+def parse_dpi_ranges(payload):
+    """[(lo, hi, step), ...] from a 0x2201 / 0x2202 DPI list: BE16 values where
+    0xE000|step marks a range between its neighbours, terminated by 0."""
     values = [int.from_bytes(payload[i:i + 2], "big") for i in range(0, len(payload) - 1, 2)]
     values = values[:values.index(0)] if 0 in values else values
-    steps = [v & 0x1FFF for v in values if v >> 13 == 0b111]
-    plain = [v for v in values if v >> 13 != 0b111]
-    return min(plain), max(plain), (steps[0] if steps else 1)
+    ranges = []
+    i, covered = 0, False
+    while i < len(values):
+        v = values[i]
+        if v >> 13 == 0b111:
+            i += 1
+            covered = False
+            continue
+        if i + 2 < len(values) and values[i + 1] >> 13 == 0b111 and values[i + 2] >> 13 != 0b111:
+            step = (values[i + 1] & 0x1FFF) or 1
+            ranges.append((v, values[i + 2], step))
+            i += 2
+            covered = True
+        else:
+            if not covered:
+                ranges.append((v, v, 1))
+            i += 1
+            covered = False
+    return ranges
+
+
+def dpi_range_summary(ranges):
+    """(min, max, step) summary of piecewise DPI ranges (step is the finest range step)."""
+    steps = [step for lo, hi, step in ranges if lo < hi]
+    return min(lo for lo, _, _ in ranges), max(hi for _, hi, _ in ranges), (min(steps) if steps else 1)
+
+
+def parse_dpi_list(payload):
+    """(min, max, step) from a 0x2201 / 0x2202 DPI list: BE16 values where 0xE000|step
+    marks a range between its neighbours, terminated by 0."""
+    return dpi_range_summary(parse_dpi_ranges(payload))
+
+
+def valid_dpi(dpi, ranges):
+    """True if `dpi` is an exact supported value in any (lo, hi, step) segment."""
+    return any(lo <= dpi <= hi and ((dpi - lo) % step == 0 or dpi == hi) for lo, hi, step in ranges)
+
+
+def snap_dpi(dpi, ranges):
+    """Nearest valid DPI value across all (lo, hi, step) segments."""
+    best = None
+    for lo, hi, step in ranges:
+        if dpi <= lo:
+            candidates = (lo,)
+        elif dpi >= hi:
+            candidates = (hi,)
+        else:
+            k = round((dpi - lo) / step)
+            cand = lo + k * step
+            candidates = (lo + (k - 1) * step, hi) if cand > hi else (cand,)
+        for cand in candidates:
+            key = (abs(cand - dpi), cand)
+            if best is None or key < best[0]:
+                best = (key, int(cand))
+    return best[1] if best is not None else int(round(dpi))
+
+
+def step_dpi(dpi, steps, ranges):
+    """Move `steps` valid steps up (> 0) or down (< 0) across piecewise DPI ranges."""
+    ordered = sorted(ranges)
+    cur = int(dpi)
+    if not ordered or steps == 0:
+        return cur
+    if steps > 0:
+        for _ in range(steps):
+            nxt = cur
+            for lo, hi, step in ordered:
+                if hi <= cur:
+                    continue
+                if cur < lo:
+                    nxt = lo
+                else:
+                    nxt = min(hi, lo + ((cur - lo) // step + 1) * step)
+                break
+            if nxt == cur:
+                break
+            cur = nxt
+    else:
+        for _ in range(-steps):
+            prv = cur
+            for lo, hi, step in reversed(ordered):
+                if lo >= cur:
+                    continue
+                if cur > hi:
+                    prv = hi
+                else:
+                    prv = lo + ((cur - lo - 1) // step) * step
+                break
+            if prv == cur:
+                break
+            cur = prv
+    return cur
 
 
 @dataclass
@@ -250,6 +347,8 @@ class G502:
         self.path = path
         self._onboard_info = None
         self._zones = None
+        self._dpi_ranges = {}
+        self._dpi_caps = {}
         self._lock_fd = None
         self._lock_depth = 0
         if self.wireless:
@@ -293,6 +392,10 @@ class G502:
 
     def __exit__(self, *exc):
         self.close()
+
+    def _has_feature(self, feature_id):
+        hidpp = getattr(self, "hidpp", None)
+        return hidpp is not None and hidpp.feature_index(feature_id) is not None
 
     def _call(self, feature_id, function, params=b"", **kw):
         idx = self.hidpp.feature_index(feature_id)
@@ -357,8 +460,9 @@ class G502:
         """
         if self._lock_depth == 0:
             if self._lock_fd is None:
-                runtime = os.environ.get("XDG_RUNTIME_DIR") or f"/tmp/g502-hub-{os.getuid()}"
-                os.makedirs(runtime, exist_ok=True)
+                runtime = os.environ.get("XDG_RUNTIME_DIR") or os.path.join(
+                    tempfile.gettempdir(), f"g502-hub-lock-{os.getuid()}")
+                os.makedirs(runtime, mode=0o700, exist_ok=True)
                 self._lock_fd = os.open(os.path.join(runtime, "g502-hub.lock"), os.O_RDWR | os.O_CREAT, 0o600)
             deadline = time.monotonic() + timeout
             while True:
@@ -515,27 +619,110 @@ class G502:
 
     # ------------------------------------------------------------ DPI and report rate
 
+    def _extended_dpi_caps(self, sensor=0):
+        """Capability byte of 0x2202 getSensorCapabilities (b0 separate Y, b1 LOD)."""
+        cache = self.__dict__.setdefault("_dpi_caps", {})
+        if sensor not in cache:
+            cache[sensor] = self._call(EXTENDED_ADJUSTABLE_DPI, 1, [sensor])[2]
+        return cache[sensor]
+
+    @_exclusive
+    def _read_extended_dpi_ranges(self, sensor=0, direction=0):
+        """Read all 13-byte pages of 0x2202 getSensorDpiRanges until the BE16 0x0000 terminator."""
+        raw = bytearray()
+        for page in range(32):
+            try:
+                r = self._call(EXTENDED_ADJUSTABLE_DPI, 2, [sensor, direction, page])
+            except HidppError as e:
+                if page > 0 and e.code in (0x02, 0x03):
+                    break
+                raise
+            raw += r[3:16]
+            if any(raw[i] == 0 and raw[i + 1] == 0 for i in range(0, len(raw) - 1, 2)):
+                break
+        return parse_dpi_ranges(raw)
+
+    def dpi_ranges(self, sensor=0):
+        """[(lo, hi, step), ...] from 0x2202 or 0x2201."""
+        custom_range = type(self).dpi_range is not G502.dpi_range or "dpi_range" in self.__dict__
+        custom_ranges = type(self).dpi_ranges is not G502.dpi_ranges or "dpi_ranges" in self.__dict__
+        if custom_range and not custom_ranges:
+            return [self.dpi_range() if sensor == 0 else self.dpi_range(sensor)]
+        cache = self.__dict__.setdefault("_dpi_ranges", {})
+        if sensor not in cache:
+            if self._has_feature(EXTENDED_ADJUSTABLE_DPI):
+                cache[sensor] = self._read_extended_dpi_ranges(sensor)
+            else:
+                cache[sensor] = parse_dpi_ranges(self._call(ADJUSTABLE_DPI, 1, [sensor])[1:])
+        return list(cache[sensor])
+
     def dpi_range(self, sensor=0):
-        """(min, max, step) from the sensor's DPI list."""
-        return parse_dpi_list(self._call(ADJUSTABLE_DPI, 1, [sensor])[1:])
+        """(min, max, step) summary from the sensor's DPI list."""
+        return dpi_range_summary(self.dpi_ranges(sensor))
 
     def get_dpi(self, sensor=0):
+        if self._has_feature(EXTENDED_ADJUSTABLE_DPI):
+            r = self._call(EXTENDED_ADJUSTABLE_DPI, 5, [sensor])
+            return int.from_bytes(r[1:3], "big") or int.from_bytes(r[3:5], "big")
         r = self._call(ADJUSTABLE_DPI, 2, [sensor])
-        return int.from_bytes(r[1:3], "big")
+        return int.from_bytes(r[1:3], "big") or int.from_bytes(r[3:5], "big")
 
-    def set_dpi(self, dpi, sensor=0):
+    def set_dpi(self, dpi, sensor=0, dpi_y=None):
         """Temporary in onboard mode: the next profile or DPI change overrides it."""
+        if self._has_feature(EXTENDED_ADJUSTABLE_DPI):
+            caps = self._extended_dpi_caps(sensor)
+            y = (dpi if dpi_y is None else dpi_y) if (caps & 0x01) else 0
+            if caps & 0x02:
+                with self.exclusive():
+                    lod = self._call(EXTENDED_ADJUSTABLE_DPI, 5, [sensor])[9]
+                    self._call(EXTENDED_ADJUSTABLE_DPI, 6,
+                               bytes([sensor]) + dpi.to_bytes(2, "big") + y.to_bytes(2, "big") + bytes([lod]))
+            else:
+                self._call(EXTENDED_ADJUSTABLE_DPI, 6,
+                           bytes([sensor]) + dpi.to_bytes(2, "big") + y.to_bytes(2, "big") + b"\x00")
+            return
         self._call(ADJUSTABLE_DPI, 3, bytes([sensor]) + dpi.to_bytes(2, "big"))
 
     def report_intervals(self):
         """Supported report intervals in ms."""
+        if self._has_feature(EXTENDED_ADJUSTABLE_REPORT_RATE):
+            mask = int.from_bytes(self._call(EXTENDED_ADJUSTABLE_REPORT_RATE, 1)[:2], "big")
+            return sorted(ms for bit, ms in EXTENDED_RATE_TO_MS.items() if mask & (1 << bit))
         mask = self._call(REPORT_RATE, 0)[0]
         return [n + 1 for n in range(8) if mask & (1 << n)]
 
+    def report_rates_hz(self):
+        """Supported report rates in Hz, highest first."""
+        if self._has_feature(EXTENDED_ADJUSTABLE_REPORT_RATE):
+            mask = int.from_bytes(self._call(EXTENDED_ADJUSTABLE_REPORT_RATE, 1)[:2], "big")
+            return sorted((hz for bit, hz in enumerate(EXTENDED_REPORT_RATES_HZ) if mask & (1 << bit)), reverse=True)
+        return [1000 // ms for ms in self.report_intervals() if ms]
+
     def get_report_interval(self):
+        if self._has_feature(EXTENDED_ADJUSTABLE_REPORT_RATE):
+            idx = self._call(EXTENDED_ADJUSTABLE_REPORT_RATE, 2)[0]
+            if idx in EXTENDED_RATE_TO_MS:
+                return EXTENDED_RATE_TO_MS[idx]
+            if idx < len(EXTENDED_REPORT_RATES_HZ):
+                return 1000 / EXTENDED_REPORT_RATES_HZ[idx]
+            return None
         return self._call(REPORT_RATE, 1)[0]
 
+    def get_report_rate_hz(self):
+        """Current report rate in Hz, or None if unknown."""
+        if self._has_feature(EXTENDED_ADJUSTABLE_REPORT_RATE):
+            idx = self._call(EXTENDED_ADJUSTABLE_REPORT_RATE, 2)[0]
+            return EXTENDED_REPORT_RATES_HZ[idx] if idx < len(EXTENDED_REPORT_RATES_HZ) else None
+        ms = self.get_report_interval()
+        return 1000 // ms if ms else None
+
     def set_report_interval(self, ms):
+        if self._has_feature(EXTENDED_ADJUSTABLE_REPORT_RATE):
+            idx = MS_TO_EXTENDED_RATE.get(ms)
+            if idx is None:
+                raise ValueError(f"unsupported report interval {ms} ms")
+            self._call(EXTENDED_ADJUSTABLE_REPORT_RATE, 3, [idx])
+            return
         self._call(REPORT_RATE, 2, [ms])
 
     # ------------------------------------------------------------ LEDs

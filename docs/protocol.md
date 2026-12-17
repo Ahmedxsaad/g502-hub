@@ -360,6 +360,7 @@ Reply bytes, as read by libratbag (`hidpp20_onboard_profiles_info`, [`hidpp20.h`
 | 3 | G900, G502 X LIGHTSPEED (via receiver), G502 LIGHTSPEED c08d (same layout as 2: its dump in [#22](https://github.com/Ahmedxsaad/g502-hub/issues/22) decodes and re-encodes byte for byte, and its button test maps every slot to the HERO's) |
 | 4 | G915, G502 X wired c099 (same layout as 2 and 3: its dump in [#15](https://github.com/Ahmedxsaad/g502-hub/issues/15) decodes and re-encodes byte for byte) |
 | 5 | G502 X PLUS c095 (same layout as 2: its factory profile in [#19](https://github.com/Ahmedxsaad/g502-hub/issues/19) decodes and re-encodes byte for byte, apart from the CRC that ROM sectors don't carry) |
+| 10 (`0x0A`) | G502 X LIGHTSPEED c098/409f on newer firmware (`MPM 30.01.B0019`, `BL1 48.01.B0019`): `getDescription` `01 0A 01 05 02 0B 10 00 FF 0A 04`, 255-byte sectors, same layout as formats 1–5 (`tests/fixtures/onboard-c098-fmt10.json` ROM profiles decode and re-encode payload-exact) |
 
 libratbag refuses memory model ≠ 1 and macro format ≠ 1 ([L2213-2243](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L2213-L2243)).
 
@@ -477,7 +478,7 @@ The firmware does the same: with no valid user directory "the mouse runs its fac
 3. Verify each sector by reading it back.
 
 ### 3.6 Profile sector layout
-The layout is shared by profile formats 1 to 5. Field offsets are identical across formats and only the LED area differs.
+The layout is shared by profile formats 1 to 5 and 10. Field offsets are identical across formats and only the LED area differs.
 
 Field layout as read by libratbag (`hidpp20_internal_profile`, [`hidpp20.c` L1816-1842](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L1816-L1842)); beyond the table below it names bytes 28-31 power-save and power-off timeouts (u16 each) and byte 252 a custom animation index (G502 X Plus, G705).
 Solaar `OnboardProfile.from_bytes/to_bytes` ([`hidpp20.py` L1549-1598](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp20.py#L1549-L1598)) and cvuchener `Fields` ([`ProfileFormat.cpp` L33-74](https://github.com/cvuchener/hidpp/blob/474ac10db5673da8f2f1c8911414d394c0eb6d12/src/libhidpp/hidpp20/ProfileFormat.cpp#L33-L74)) agree on every field.
@@ -609,7 +610,7 @@ Evidence: the libratbag [#1473](https://github.com/libratbag/libratbag/issues/14
 | 9 | G8, front left | 7 |
 | 10 | G7, behind G8 | 6 |
 
-Its profile (format 3) also holds slots 11 and 12 = `90 10` scroll down and `90 11` scroll up; they're kept as they are. The X has no 0x8070/0x8071 (no RGB) and reports its battery through 0x1004. Its profiles decode and re-encode byte for byte (`tests/fixtures/onboard-c098-probe.json`).
+Its profile (format 3, or format 10 on newer `MPM 30.01.B0019` firmware which also uses 0x2202 and 0x8061) also holds slots 11 and 12 = `90 10` scroll down and `90 11` scroll up; they're kept as they are. The X has no 0x8070/0x8071 (no RGB) and reports its battery through 0x1004. Its profiles decode and re-encode byte for byte (`tests/fixtures/onboard-c098-probe.json`, `tests/fixtures/onboard-c098-fmt10.json`).
 
 ### 3.8 Macro memory format (macro format 1)
 Opcodes come from libratbag [`hidpp20.h` L826-875](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.h#L826-L875) and cvuchener [`hidpp20/MacroFormat.cpp`](https://github.com/cvuchener/hidpp/blob/474ac10db5673da8f2f1c8911414d394c0eb6d12/src/libhidpp/hidpp20/MacroFormat.cpp). cvuchener's is the complete encoder/decoder. **The instruction length is implied by `opcode & 0xE0`:** 0x00 means 1 byte, 0x20 means 2, 0x40 means 3, 0x60 means 5.
@@ -781,15 +782,17 @@ Sources: libratbag [`hidpp20.c` L1694-1777](https://github.com/libratbag/libratb
 
 **[C08B]** The list is `0x8B` = 1000 1011b, so 1, 2, 4 and 8 ms are supported. libratbag only exposes 125, 250, 500 and 1000 Hz and rounds 3, 5, 6 and 7 ms ([`driver-hidpp20.c` L821-883](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/driver-hidpp20.c#L821-L883)). Solaar's description says "May need Onboard Profiles set to Disable to be effective". In onboard mode the profile's byte 0 is authoritative. libratbag, when 0x8100 is present, never calls setReportRate and writes profile byte 0 instead ([L1052-1073](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/driver-hidpp20.c#L1052-L1073)).
 
-### 5.2 0x8061 Extended (not on c08b)
+### 5.2 0x8061 Extended (not on c08b; present on G502 X LIGHTSPEED `MPM 30.01.B0019`)
 Sources: Solaar `ExtendedReportRate` ([L625-653](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L625-L653)), OpenLogi [`extended_report_rate.rs`](https://github.com/AprilNEA/OpenLogi/blob/7aaa4f1408a998006f17c53945ef71fa8d3dd5c4/crates/openlogi-hidpp/src/feature/extended_report_rate.rs).
 
 | fn | Name | Request | Reply |
 |---|---|---|---|
-| 0 | getDeviceCapabilities | `connType` (0 wired, 1 gaming wireless) | rate mask in byte 1 |
-| 1 | getActualReportRateList | none | byte 1 mask: b0 125 Hz, b1 250, b2 500, b3 1000, b4 2000, b5 4000, b6 8000 |
-| 2 | getReportRate | `connType` | `rateIdx`: 0 = 125 Hz … 6 = 8 kHz |
+| 0 | getDeviceCapabilities | `connType` (0 wired, 1 gaming wireless) | 16-bit BE rate mask in bytes 0-1 |
+| 1 | getActualReportRateList | none | 16-bit BE mask in bytes 0-1: b0 125 Hz (8 ms), b1 250 Hz (4 ms), b2 500 Hz (2 ms), b3 1000 Hz (1 ms), b4 2000 Hz, b5 4000 Hz, b6 8000 Hz |
+| 2 | getReportRate | none or `connType` | `rateIdx`: 0 = 125 Hz (8 ms), 1 = 250 Hz (4 ms), 2 = 500 Hz (2 ms), 3 = 1000 Hz (1 ms), 4 = 2000 Hz, 5 = 4000 Hz, 6 = 8000 Hz |
 | 3 | setReportRate | `rateIdx` | |
+
+**[FAM]** Observed on G502 X LIGHTSPEED (`MPM 30.01.B0019`, 0x8061 v0): `getDeviceCapabilities(0)` and `getActualReportRateList()` return `00 0F 00…` (125/250/500/1000 Hz), and `getReportRate()` returns `03 00…` (1000 Hz / 1 ms).
 
 Event 0 is a "rate changed" broadcast.
 
@@ -818,17 +821,31 @@ r 11 FF 0A 3D 00 00 00 …          ack, no echo
 ```
 In onboard mode a setSensorDpi is temporary. The next profile load or DPI button press re-applies the profile's DPI table (Solaar docs, [capabilities.md §Onboard Profiles](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/docs/capabilities.md)). libratbag never calls setSensorDpi when 0x8100 exists. It edits profile bytes 3-12 instead.
 
-### 6.2 0x2202 Extended (not on c08b)
+### 6.2 0x2202 Extended (not on c08b; present on G502 X LIGHTSPEED `MPM 30.01.B0019`)
 Source: Solaar `ExtendedAdjustableDpi` ([L1088-1167](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/settings_templates.py#L1088-L1167)).
 
 | fn | byte3 | Name | Request | Reply |
 |---|---|---|---|---|
-| 1 | 0x1? | getSensorCapabilities | `sensor` | reply[2]: b0 = separate Y, b1 = LOD |
-| 2 | 0x2? | getSensorDpiRanges | `sensor, direction (0 X, 1 Y), page` | 3 header bytes, then the same BE16 list and range encoding as 0x2201, paged until `0000` |
-| 5 | 0x5? | getSensorDpiParameters | `sensor` | `sensor, dpiX, defX, dpiY, defY, lod` |
+| 0 | 0x0? | getSensorCount | none | `count` |
+| 1 | 0x1? | getSensorCapabilities | `sensor` | `sensor, levels, caps`: `reply[2]` b0 = separate Y, b1 = LOD |
+| 2 | 0x2? | getSensorDpiRanges | `sensor, direction (0 X, 1 Y), page` | 3 header bytes (`sensor, direction, page`), then 13 payload bytes of the same BE16 list/range stream as 0x2201, paged until `0000` |
+| 5 | 0x5? | getSensorDpiParameters | `sensor` | `sensor, dpiX BE16, defX BE16, dpiY BE16, defY BE16, lod` (if `dpiX == 0`, fall back to `defX`) |
 | 6 | 0x6? | setSensorDpiParameters | `sensor, dpiX BE16, dpiY BE16, lod` | |
 
-**[?]** The function 0 name is inferred.
+**Page boundary splitting.** Each `getSensorDpiRanges` reply carries 13 payload bytes (an odd count), so BE16 values — and even the `00 00` terminator — split across page boundaries. Concatenate the 13-byte payloads across pages before decoding BE16 entries, and only stop once a complete BE16 `0000` appears at an even offset.
+
+**[FAM]** Observed on G502 X LIGHTSPEED (`MPM 30.01.B0019`, 0x2202 v0):
+- `getSensorCount()` → `01 00…`
+- `getSensorCapabilities(0)` → `00 05 0D 00…` (separate Y supported, LOD not supported)
+- `getSensorDpiRanges(0, 0, 0..3)`:
+  ```
+  page 0: 00 00 00 | 00 64 E0 01 00 C8 E0 02 01 F4 E0 05 03
+  page 1: 00 00 01 | E8 E0 0A 07 D0 E0 14 13 88 E0 32 27 10
+  page 2: 00 00 02 | E0 64 4E 20 E0 7D 7D 00 E0 C8 AB E0 00
+  page 3: 00 00 03 | 00 00 00 00 00 00 00 00 00 00 00 00 00
+  ```
+  Decoding the concatenated payloads gives 9 piecewise ranges: 100–200 step 1, 200–500 step 2, 500–1000 step 5, 1000–2000 step 10, 2000–5000 step 20, 5000–10000 step 50, 10000–20000 step 100, 20000–32000 step 125, 32000–44000 step 200. Note `03 E8` (1000) splits across pages 0–1 and the `00 00` terminator splits across pages 2–3.
+- `getSensorDpiParameters(0)` → `00 06 40 06 40 06 40 FF FF 00…` (1600 X / default 1600 / 1600 Y / LOD 0).
 
 ---
 

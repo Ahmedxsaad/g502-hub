@@ -135,6 +135,8 @@ def test_a_rule_for_a_missing_slot_does_nothing():
 
 X = json.loads((Path(__file__).parent / "fixtures/onboard-c098-probe.json").read_text())
 X_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in X["sectors"].items()}
+X_FMT10 = json.loads((Path(__file__).parent / "fixtures/onboard-c098-fmt10.json").read_text())
+X_FMT10_SECTORS = {int(k, 16): bytes.fromhex(v) for k, v in X_FMT10["sectors"].items()}
 
 
 class FakeHidpp:
@@ -188,6 +190,135 @@ def test_x_memory_reads_and_writes_like_the_hero():
     assert profile.name == "PROFILE_NAME_DEFAULT" and profile.label is None
     # Its scroll wheel bindings sit after the 11 buttons and are kept
     assert [(b.function, b.arg) for b in profile.buttons[11:13]] == [(0x10, 0), (0x11, 0)]
+
+
+def test_x_format_10_rom_memory_reads_and_writes_like_the_hero():
+    """Newer G502 X LIGHTSPEED firmware (MPM 30.01.B0019) uses profile format 10 with the same layout."""
+    info = bytes.fromhex(X_FMT10["description"])
+    assert (info[1], info[3], info[4], info[5], int.from_bytes(info[7:9], "big")) == (10, 5, 2, 11, 255)
+    assert onboard.Directory.decode(X_FMT10_SECTORS[0x0000]) is None
+    rom_dir = onboard.Directory.decode(X_FMT10_SECTORS[0x0100])
+    assert [(e.sector, e.enabled) for e in rom_dir.entries] == [(0x0101, True), (0x0102, True)]
+    assert rom_dir.encode(255)[:-2] == X_FMT10_SECTORS[0x0100][:-2]
+    p1 = onboard.Profile.decode(X_FMT10_SECTORS[0x0101])
+    p2 = onboard.Profile.decode(X_FMT10_SECTORS[0x0102])
+    assert p1.encode()[:-2] == X_FMT10_SECTORS[0x0101][:-2]
+    assert p2.encode()[:-2] == X_FMT10_SECTORS[0x0102][:-2]
+    assert p1.report_rate_hz == 1000 and p2.report_rate_hz == 500
+    assert p1.dpi == [800, 1200, 1600, 2400, 3200] and p1.default_dpi_index == 2
+    pos = device.X_LIGHTSPEED.positions
+    assert p1.buttons[pos.index(4)] == onboard.MouseButton(mask=0x10)  # forward
+    assert p1.buttons[pos.index(5)] == onboard.Special(0x07, arg=0, reserved=0)  # sniper / dpi-shift
+    assert p2.buttons[pos.index(5)] == onboard.Special(0x0B, arg=0, reserved=0)  # gshift
+    assert p2.gshift[pos.index(2)].describe() == "key ctrl+t"
+    assert [(b.function, b.arg) for b in p2.buttons[11:13]] == [(0x10, 0), (0x11, 0)]
+
+
+class ExtendedHidpp(FakeHidpp):
+    """Fake G502 X LIGHTSPEED on MPM 30.01.B0019: 0x2202 ExtendedAdjustableDpi + 0x8061 ExtendedAdjustableReportRate."""
+
+    DPI_PAGES = [
+        bytes.fromhex("00 00 00 00 64 e0 01 00 c8 e0 02 01 f4 e0 05 03"),
+        bytes.fromhex("00 00 01 e8 e0 0a 07 d0 e0 14 13 88 e0 32 27 10"),
+        bytes.fromhex("00 00 02 e0 64 4e 20 e0 7d 7d 00 e0 c8 ab e0 00"),
+        bytes.fromhex("00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00"),
+    ]
+
+    def __init__(self, path, index=0xFF, *, dpi_caps=0x0D, dpi_params=None, rate_mask=0x000F, rate_idx=3):
+        super().__init__(path, index)
+        self.features = {0x0000: 0, 0x1004: 6, 0x2202: 7, 0x8100: 10, 0x8061: 12}
+        self.dpi_caps = dpi_caps
+        self.dpi_params = dpi_params or bytes.fromhex("00 06 40 06 40 06 40 ff ff 00")
+        self.rate_mask = rate_mask
+        self.rate_idx = rate_idx
+        self.calls = []
+
+    def request(self, idx, fn, params=b"", **kw):
+        params = bytes(params)
+        self.calls.append((idx, fn, params))
+        if idx == 7:  # 0x2202 ExtendedAdjustableDpi
+            if fn == 0:
+                return bytes([1]).ljust(16, b"\0")
+            if fn == 1:
+                return bytes([params[0], 5, self.dpi_caps]).ljust(16, b"\0")
+            if fn == 2:
+                return self.DPI_PAGES[params[2]]
+            if fn == 5:
+                return self.dpi_params.ljust(16, b"\0")
+            if fn == 6:
+                return bytes(16)
+        if idx == 12:  # 0x8061 ExtendedAdjustableReportRate
+            if fn == 0:
+                return self.rate_mask.to_bytes(2, "big").ljust(16, b"\0")
+            if fn == 1:
+                return self.rate_mask.to_bytes(2, "big").ljust(16, b"\0")
+            if fn == 2:
+                return bytes([self.rate_idx]).ljust(16, b"\0")
+            if fn == 3:
+                self.rate_idx = params[0]
+                return bytes(16)
+        return super().request(idx, fn, params, **kw)
+
+
+def test_extended_dpi_0x2202_ranges_get_and_set(monkeypatch):
+    fake = ExtendedHidpp("/dev/hidraw3")
+    monkeypatch.setattr(device, "Hidpp", lambda path, index=0xFF: fake)
+    dev = device.G502("/dev/hidraw3", 0xC098)
+    expected = [
+        (100, 200, 1), (200, 500, 2), (500, 1000, 5), (1000, 2000, 10),
+        (2000, 5000, 20), (5000, 10000, 50), (10000, 20000, 100),
+        (20000, 32000, 125), (32000, 44000, 200),
+    ]
+    assert dev.dpi_ranges() == expected
+    assert dev.dpi_range() == (100, 44000, 1)
+    # Cached: page reads ran only once across dpi_ranges() and dpi_range()
+    assert [c for c in fake.calls if c[:2] == (7, 2)] == [(7, 2, bytes([0, 0, p])) for p in range(4)]
+
+    assert dev.get_dpi() == 1600
+    # Fallback to defX when dpiX is 0
+    fake.dpi_params = bytes.fromhex("00 00 00 0c 80 00 00 ff ff 00")
+    assert dev.get_dpi() == 3200
+
+    # Separate Y supported (bit 0), LOD not supported (bit 1 clear): sends dpi for both X and Y, lod 0
+    fake.calls.clear()
+    dev.set_dpi(2400)
+    assert (7, 6, bytes([0]) + (2400).to_bytes(2, "big") + (2400).to_bytes(2, "big") + b"\x00") in fake.calls
+    assert not any(c[:2] == (7, 5) for c in fake.calls)  # no LOD read needed
+    dev.set_dpi(1600, dpi_y=2000)
+    assert (7, 6, bytes([0]) + (1600).to_bytes(2, "big") + (2000).to_bytes(2, "big") + b"\x00") in fake.calls
+
+    # When LOD is supported (bit 1) and separate Y is not (bit 0 clear): preserves current LOD and sends 0 for Y
+    lod_fake = ExtendedHidpp("/dev/hidraw3", dpi_caps=0x02,
+                             dpi_params=bytes.fromhex("00 06 40 06 40 00 00 00 00 02"))
+    monkeypatch.setattr(device, "Hidpp", lambda path, index=0xFF: lod_fake)
+    dev_lod = device.G502("/dev/hidraw3", 0xC098)
+    dev_lod.set_dpi(3200)
+    assert (7, 5, b"\x00") in lod_fake.calls
+    assert (7, 6, bytes([0]) + (3200).to_bytes(2, "big") + b"\x00\x00\x02") in lod_fake.calls
+
+
+def test_extended_report_rate_0x8061(monkeypatch):
+    fake = ExtendedHidpp("/dev/hidraw3", rate_mask=0x000F, rate_idx=3)
+    monkeypatch.setattr(device, "Hidpp", lambda path, index=0xFF: fake)
+    dev = device.G502("/dev/hidraw3", 0xC098)
+    assert dev.report_intervals() == [1, 2, 4, 8]
+    assert dev.report_rates_hz() == [1000, 500, 250, 125]
+    for idx, (ms, hz) in enumerate([(8, 125), (4, 250), (2, 500), (1, 1000)]):
+        fake.rate_idx = idx
+        assert dev.get_report_interval() == ms
+        assert dev.get_report_rate_hz() == hz
+        dev.set_report_interval(ms)
+        assert fake.calls[-1] == (12, 3, bytes([idx]))
+    with pytest.raises(ValueError, match="unsupported report interval"):
+        dev.set_report_interval(3)
+    # Sub-ms and unknown rates do not crash
+    fake.rate_mask = 0x007F
+    assert dev.report_intervals() == [1, 2, 4, 8]
+    assert dev.report_rates_hz() == [8000, 4000, 2000, 1000, 500, 250, 125]
+    fake.rate_idx = 4
+    assert dev.get_report_interval() == 0.5 and dev.get_report_rate_hz() == 2000
+    fake.rate_idx = 9
+    assert dev.get_report_interval() is None and dev.get_report_rate_hz() is None
 
 
 X_WIRED = json.loads((Path(__file__).parent / "fixtures/onboard-c099-probe.json").read_text())

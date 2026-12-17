@@ -27,19 +27,19 @@ _spec = importlib.util.spec_from_file_location("hidpp_probe", Path(__file__).wit
 probe = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(probe)
 
-KNOWN_FORMATS = {1, 2, 3, 4, 5}     # onboard profile layouts onboard.Profile reads and writes
+KNOWN_FORMATS = {1, 2, 3, 4, 5, 10}  # onboard profile layouts onboard.Profile reads and writes
 KNOWN_SECTOR_SIZES = {255, 256}  # HERO / X, Proteus Spectrum
 HERO_BUTTONS = 11                # the slots the app's pictures, names and pages know
 
 # What G502 Hub does with each feature, and what it means when the mouse lacks it
 FEATURES = [
-    (0x8100, "Onboard profiles", "required: everything the app edits lives in the mouse's profiles"),
-    (0x2201, "Adjustable DPI", "needed for the DPI range and live DPI changes"),
-    (0x8060, "Report rate", "without it the report rate buttons do nothing"),
-    (0x8110, "Mouse Button Spy", "without it: no macros run by the app, no toggles, no --buttons test"),
-    (0x8070, "RGB effects", "without it the Lighting page and live lighting are hidden (like the G502 X)"),
-    (0x1004, "Unified Battery", "wireless: the battery pill in the top bar"),
-    (0x0005, "Device name", "used to find the mouse behind a receiver"),
+    ((0x8100,), "Onboard profiles", "required: everything the app edits lives in the mouse's profiles"),
+    ((0x2201, 0x2202), "Adjustable DPI", "needed for the DPI range and live DPI changes"),
+    ((0x8060, 0x8061), "Report rate", "without it the report rate buttons do nothing"),
+    ((0x8110,), "Mouse Button Spy", "without it: no macros run by the app, no toggles, no --buttons test"),
+    ((0x8070,), "RGB effects", "without it the Lighting page and live lighting are hidden (like the G502 X)"),
+    ((0x1004,), "Unified Battery", "wireless: the battery pill in the top bar"),
+    ((0x0005,), "Device name", "used to find the mouse behind a receiver"),
 ]
 
 HEX_LINE = re.compile(r"^\s*([0-9a-f]{4})\s{2}((?:[0-9a-f]{2} ?)+)\s*$")
@@ -175,7 +175,8 @@ def triage(report, buttons=None):
     lines = []
     for dev in report["devices"]:
         lines.append(f"Mouse: {dev.get('name', '?')}  ({dev['where']}, node {dev['node_pid'] or 0:04x})")
-        for fid, label, meaning in FEATURES:
+        for fids, label, meaning in FEATURES:
+            fid = next((f for f in fids if f in dev["features"]), fids[0])
             has = fid in dev["features"]
             lines.append(f"  {'yes' if has else 'NO ':3}  0x{fid:04X} {label:<18} {'' if has else meaning}".rstrip())
         o = dev.get("onboard")

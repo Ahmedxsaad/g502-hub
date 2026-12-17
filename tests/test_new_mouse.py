@@ -98,3 +98,14 @@ def test_the_hero_answering_the_button_test_maps_to_itself():
     positions, _ = new_mouse.positions_from_buttons(11, new_mouse.parse_buttons(text)[2])
     assert tuple(positions) == device.HERO_POSITIONS
     assert len(probe.GUIDE_HERO_SLOTS) == len(probe.BUTTON_GUIDE)
+
+
+def test_triage_recognises_extended_dpi_report_rate_and_format_10():
+    text = (x_report()
+            .replace("0x2201    0  AdjustableDpi", "0x2202    0  ExtendedAdjustableDpi")
+            .replace("0x8060    0  AdjustableReportRate", "0x8061    0  ExtendedAdjustableReportRate")
+            .replace("profile format 3,", "profile format 10,"))
+    out = "\n".join(new_mouse.triage(new_mouse.parse_report(text)))
+    assert "yes  0x2202 Adjustable DPI" in out
+    assert "yes  0x8061 Report rate" in out
+    assert "profile format 10 (known)" in out

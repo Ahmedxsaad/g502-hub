@@ -8,7 +8,7 @@ from PySide6.QtGui import QKeyEvent  # noqa: E402
 from PySide6.QtCore import QEvent  # noqa: E402
 from PySide6.QtWidgets import QApplication, QPushButton, QWidget  # noqa: E402
 
-from g502hub.gui.pages.sensitivity import MARKER_GAP, DpiTrack  # noqa: E402
+from g502hub.gui.pages.sensitivity import MARKER_GAP, DpiSpinBox, DpiTrack, LevelRow, SensitivityPage  # noqa: E402
 from g502hub.gui.tour import PADDING, Step, Tour  # noqa: E402
 
 
@@ -108,3 +108,70 @@ def test_close_dpi_levels_are_drawn_apart(app):
     # The three close ones stay centred where they are, in DPI order
     assert spots[0] < spots[1] < spots[2]
     assert spots[1] == pytest.approx((track._x(1600) + track._x(1650) + track._x(1700)) / 3)
+
+
+def test_sensitivity_page_handles_piecewise_44k_dpi(app):
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+    from g502hub.device import valid_dpi
+    from g502hub.onboard import Unassigned
+
+    ranges = [
+        (100, 200, 1), (200, 500, 2), (500, 1000, 5), (1000, 2000, 10),
+        (2000, 5000, 20), (5000, 10000, 50), (10000, 20000, 100),
+        (20000, 32000, 125), (32000, 44000, 200),
+    ]
+    # Track scales ticks up to 44k and snaps drags to valid piecewise DPI values
+    track = DpiTrack()
+    track.resize(360, 96)
+    assert track._ticks() == [100, 400, 800, 1600, 3200, 6400, 12800, 25600]
+    track.set_ranges(ranges)
+    assert track._ticks()[-1] == 44000
+    track.levels = [(0, 150), (1, 1600), (2, 25625), (3, 44000)]
+    track.default, track.shift, track.active = 1, 0, 1
+    assert not track.grab().isNull()  # exercises paintEvent with 44k ticks and markers
+    assert track._dpi(track._track().left()) == 100
+    assert track._dpi(track._track().right()) == 44000
+    for frac in (0.0, 0.15, 0.3, 0.5, 0.75, 0.9, 1.0):
+        x = track._track().left() + track._track().width() * frac
+        assert valid_dpi(track._dpi(x), ranges)
+
+    # Spinbox steps cleanly across segment boundaries
+    spin = DpiSpinBox()
+    spin.set_ranges(ranges)
+    assert spin.minimum() == 100 and spin.maximum() == 44000
+    spin.setValue(200)
+    spin.stepBy(1)
+    assert spin.value() == 202
+    spin.stepBy(-2)
+    assert spin.value() == 199
+    spin.setValue(20000)
+    spin.stepBy(1)
+    assert spin.value() == 20125
+    spin.stepBy(-2)
+    assert spin.value() == 19900
+
+    # LevelRow snaps invalid typed values and emits valid ones
+    row = LevelRow()
+    emitted = []
+    row.changed.connect(lambda slot, dpi: emitted.append((slot, dpi)))
+    row.show_level(1, 0, 1600, ranges, True, False, True, True)
+    row.spin.setValue(25600)
+    assert row.spin.value() == 25625 and emitted[-1] == (0, 25625)
+    row.spin.setValue(44000)
+    assert row.spin.value() == 44000 and emitted[-1] == (0, 44000)
+
+    # SensitivityPage refreshes with 44k ranges and _add() snaps & clamps cleanly
+    profile = SimpleNamespace(
+        dpi=[800, 24000, 0, 0, 0], default_dpi_index=0, shift_dpi_index=0,
+        report_interval_ms=1, buttons=[Unassigned()] * 11,
+        dpi_levels=lambda: [(i, d) for i, d in enumerate(profile.dpi) if d not in (0, 0xFFFF)],
+    )
+    state = MagicMock(dpi_ranges=ranges, dpi_range=(100, 44000, 1), dpi_index=0)
+    state.profile.return_value = profile
+    state.edit.side_effect = lambda fn, **kw: fn(profile)
+    page = SensitivityPage(state, MagicMock(), MagicMock())
+    page.refresh()
+    assert page.track.hi == 44000 and page.rows[0].spin.maximum() == 44000
+    page._add()
+    assert profile.dpi[:3] == [800, 24000, 44000]
