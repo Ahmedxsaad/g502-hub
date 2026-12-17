@@ -78,6 +78,8 @@ class MemoryG502(G502):
         self.current, self.dpi_index, self.writes = backup["current_profile"], 0, []
         self.product_id, self.index = 0xC08B, 0xFF
         self._onboard_info = OnboardInfo(1, 2, 1, 5, 5, 11, 16, size, 0x0A, 0x01)
+        self._dpi_ranges, self._dpi_caps = {}, {}
+        self.hidpp = SimpleNamespace(index=0xFF, feature_index=lambda f: None, close=lambda: None)
 
     def battery(self):
         return None
@@ -304,7 +306,7 @@ def test_the_app_copies_them_when_it_connects(monkeypatch, tmp_path):
         name = lambda self: "G502 HERO Gaming Mouse"
         firmware = lambda self: []
         led_zones = lambda self: []
-        dpi_range = lambda self: (100, 25600, 50)
+        dpi_ranges = lambda self, sensor=0: [(100, 25600, 50)]
         report_intervals = lambda self: [1, 2, 4, 8]
     monkeypatch.setattr(state_mod, "G502", Mouse)
     mouse = state_mod.MouseState()
@@ -390,7 +392,7 @@ def test_format_10_factory_profiles_copy_and_cli_piecewise_dpi(monkeypatch, caps
 
     # Single-range 0x2201 error message keeps the explicit lo-hi step format
     hero = MemoryG502(BLANK)
-    hero.dpi_range = lambda sensor=0: (100, 25600, 50)
+    hero.dpi_ranges = lambda sensor=0: [(100, 25600, 50)]
     with pytest.raises(ValueError, match="DPI 825 must be 100-25600 in steps of 50"):
         cli.cmd_set(hero, SimpleNamespace(slot=1, rate=None, dpi="825",
                                           default=None, shift=None, name=None, default_name=False, angle_snapping=None))

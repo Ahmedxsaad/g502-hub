@@ -394,8 +394,7 @@ class G502:
         self.close()
 
     def _has_feature(self, feature_id):
-        hidpp = getattr(self, "hidpp", None)
-        return hidpp is not None and hidpp.feature_index(feature_id) is not None
+        return self.hidpp.feature_index(feature_id) is not None
 
     def _call(self, feature_id, function, params=b"", **kw):
         idx = self.hidpp.feature_index(feature_id)
@@ -621,10 +620,9 @@ class G502:
 
     def _extended_dpi_caps(self, sensor=0):
         """Capability byte of 0x2202 getSensorCapabilities (b0 separate Y, b1 LOD)."""
-        cache = self.__dict__.setdefault("_dpi_caps", {})
-        if sensor not in cache:
-            cache[sensor] = self._call(EXTENDED_ADJUSTABLE_DPI, 1, [sensor])[2]
-        return cache[sensor]
+        if sensor not in self._dpi_caps:
+            self._dpi_caps[sensor] = self._call(EXTENDED_ADJUSTABLE_DPI, 1, [sensor])[2]
+        return self._dpi_caps[sensor]
 
     @_exclusive
     def _read_extended_dpi_ranges(self, sensor=0, direction=0):
@@ -643,18 +641,13 @@ class G502:
         return parse_dpi_ranges(raw)
 
     def dpi_ranges(self, sensor=0):
-        """[(lo, hi, step), ...] from 0x2202 or 0x2201."""
-        custom_range = type(self).dpi_range is not G502.dpi_range or "dpi_range" in self.__dict__
-        custom_ranges = type(self).dpi_ranges is not G502.dpi_ranges or "dpi_ranges" in self.__dict__
-        if custom_range and not custom_ranges:
-            return [self.dpi_range() if sensor == 0 else self.dpi_range(sensor)]
-        cache = self.__dict__.setdefault("_dpi_ranges", {})
-        if sensor not in cache:
+        """[(lo, hi, step), ...] from 0x2202 or 0x2201, read once per connection."""
+        if sensor not in self._dpi_ranges:
             if self._has_feature(EXTENDED_ADJUSTABLE_DPI):
-                cache[sensor] = self._read_extended_dpi_ranges(sensor)
+                self._dpi_ranges[sensor] = self._read_extended_dpi_ranges(sensor)
             else:
-                cache[sensor] = parse_dpi_ranges(self._call(ADJUSTABLE_DPI, 1, [sensor])[1:])
-        return list(cache[sensor])
+                self._dpi_ranges[sensor] = parse_dpi_ranges(self._call(ADJUSTABLE_DPI, 1, [sensor])[1:])
+        return list(self._dpi_ranges[sensor])
 
     def dpi_range(self, sensor=0):
         """(min, max, step) summary from the sensor's DPI list."""
