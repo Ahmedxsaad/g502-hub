@@ -19,6 +19,8 @@ DAY = 24 * 3600
 ROOT = Path(g502hub.__file__).resolve().parent.parent
 # Where the install script keeps the app: a git clone of main
 SCRIPT_APP = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "g502-hub" / "app"
+# What dpkg lists for the .deb from a GitHub release (packaging/deb)
+DEB_LIST = Path("/var/lib/dpkg/info/g502-hub.list")
 
 
 @dataclass
@@ -50,9 +52,10 @@ def fetch_latest():
 
 def install_kind(root=ROOT):
     """How this copy got here, which decides how it's updated: "script" (the install script's
-    clone), "source" (another checkout) or "package" (pacman, the AUR, pip)."""
+    clone), "source" (another checkout), "deb" (the .deb from a release) or "package" (pacman,
+    the AUR, pip)."""
     if not (root / "pyproject.toml").exists():
-        return "package"
+        return "deb" if DEB_LIST.exists() and root == Path("/usr/lib/python3/dist-packages") else "package"
     if (root / ".git").exists() and root == SCRIPT_APP.resolve():
         return "script"
     return "source"

@@ -1,7 +1,8 @@
 # G502 Hub
 
 **An unofficial G HUB alternative for Logitech G502 mice, on Linux:** the G502 HERO,
-G502 Proteus Spectrum and G502 X LIGHTSPEED.
+G502 Proteus Spectrum, G502 Proteus Core, G502 LIGHTSPEED, G502 X LIGHTSPEED, G502 X and
+G502 X PLUS.
 [g502hub.ahmedxsaad.me](https://g502hub.ahmedxsaad.me)
 
 DPI levels and sniper, lighting with live screen, audio and game effects,
@@ -13,10 +14,15 @@ no root.
 
 ## Supported mice
 
-| G502 HERO | G502 Proteus Spectrum | G502 X LIGHTSPEED |
-|:---:|:---:|:---:|
-| [![G502 Hub with a G502 HERO](docs/screenshots/models/g502-hero.webp)](docs/screenshots/models/g502-hero.webp) | [![G502 Hub with a G502 Proteus Spectrum](docs/screenshots/models/g502-proteus-spectrum.webp)](docs/screenshots/models/g502-proteus-spectrum.webp) | [![G502 Hub with a G502 X LIGHTSPEED](docs/screenshots/models/g502-x-lightspeed.webp)](docs/screenshots/models/g502-x-lightspeed.webp) |
-| Wired (`046d:c08b`). 5 profiles, DPI lights and logo. | Wired (`046d:c332`). 3 profiles, DPI lights and logo. It has the HERO's shape, so the app shows the HERO's photo. | On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
+| | |
+|---|---|
+| <a href="docs/screenshots/models/g502-hero.webp"><img src="docs/screenshots/models/g502-hero.webp" width="320" alt="G502 Hub with a G502 HERO"></a> | **G502 HERO**<br>Wired (`046d:c08b`). 5 profiles, DPI lights and logo. |
+| <a href="docs/screenshots/models/g502-proteus-spectrum.webp"><img src="docs/screenshots/models/g502-proteus-spectrum.webp" width="320" alt="G502 Hub with a G502 Proteus Spectrum"></a> | **G502 Proteus Spectrum**<br>Wired (`046d:c332`). 3 profiles, DPI lights and logo. It has the HERO's shape, so the app shows the HERO's photo. |
+| <a href="docs/screenshots/models/g502-proteus-core.webp"><img src="docs/screenshots/models/g502-proteus-core.webp" width="320" alt="G502 Hub with a G502 Proteus Core"></a> | **G502 Proteus Core**<br>The first G502, wired (`046d:c07d`). 3 profiles. Its lights aren't supported yet (it uses an older lighting feature). The app shows the HERO's photo, which has the same shape. |
+| <a href="docs/screenshots/models/g502-lightspeed.webp"><img src="docs/screenshots/models/g502-lightspeed.webp" width="320" alt="G502 Hub with a G502 LIGHTSPEED"></a> | **G502 LIGHTSPEED**<br>On its cable (`046d:c08d`) or its LIGHTSPEED receiver. 5 profiles, the battery level, DPI lights and logo. The app shows the HERO's photo, which has the same shape. |
+| <a href="docs/screenshots/models/g502-x-lightspeed.webp"><img src="docs/screenshots/models/g502-x-lightspeed.webp" width="320" alt="G502 Hub with a G502 X LIGHTSPEED"></a> | **G502 X LIGHTSPEED**<br>On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
+| <a href="docs/screenshots/models/g502-x.webp"><img src="docs/screenshots/models/g502-x.webp" width="320" alt="G502 Hub with a G502 X"></a> | **G502 X**<br>Wired (`046d:c099`). 5 profiles; it has no lights. The app shows the X LIGHTSPEED's photo, which has the same shape. |
+| <a href="docs/screenshots/models/g502-x-plus.webp"><img src="docs/screenshots/models/g502-x-plus.webp" width="320" alt="G502 Hub with a G502 X PLUS"></a> | **G502 X PLUS**<br>On its cable (`046d:c095`) or its LIGHTSPEED receiver. 5 profiles and the battery level. Its lights aren't supported yet (they use a newer lighting feature). The app shows the X LIGHTSPEED's photo, which has the same shape. |
 
 Want another Logitech mouse supported? [Here's how to help](docs/get-your-mouse-supported.md):
 two read-only commands, an issue, and trying a test version.
@@ -32,6 +38,17 @@ It installs the dependencies with your package manager, puts the app in
 to the mouse, and adds **G502 Hub** to your applications menu. Uninstall with
 `curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh -s -- --uninstall`.
 
+On Ubuntu 26.04 and later, you can install a real Debian package instead:
+download `g502-hub_<version>-1_all.deb` from the
+[latest release](https://github.com/Ahmedxsaad/g502-hub/releases/latest), then
+
+```sh
+sudo apt install ./g502-hub_*_all.deb
+```
+
+apt fetches everything it needs, the permission rule included. Earlier Ubuntu
+versions don't package PySide6, so neither this nor the installer works there.
+
 On Arch, EndeavourOS, Manjaro and CachyOS you can build a real pacman
 package instead, from the PKGBUILD in [`packaging/aur`](packaging/aur):
 
@@ -43,8 +60,14 @@ makepkg -si
 It's also on the AUR as [`g502-hub`](https://aur.archlinux.org/packages/g502-hub)
 (`yay -S g502-hub`), built from that same PKGBUILD for each release.
 
-Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). Fedora and
-Debian/Ubuntu package names in the installer are best effort; reports welcome.
+On openSUSE Tumbleweed and Fedora 45, [throttlemeister](https://github.com/throttlemeister)
+builds RPM packages from each release tag on the
+[openSUSE Build Service](https://build.opensuse.org/package/show/home:throttlemeister/g502-hub):
+download one there, or add the repository to get updates.
+
+Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). The installer and
+the Debian package are tested on Ubuntu 26.04. Fedora package names in the
+installer are best effort; reports welcome.
 
 Close Piper / ratbagd while using G502 Hub: ratbagd overwrites the mouse's
 G-Shift layer whenever it saves.
@@ -70,9 +93,9 @@ shows the new DPI when you change it.
 
 **Assignments**: all 11 buttons, on the primary layer and the G-Shift layer:
 mouse buttons, scrolling, DPI and profile controls, any key combination
-(labelled for your keyboard layout), media keys. A key or mouse button can
-also be a toggle: press once to hold it down, again to let go (the app does
-this one, so it needs G502 Hub running).
+(labelled for your keyboard layout), F13 to F24, media keys. A key or mouse
+button can also be a toggle: press once to hold it down, again to let go (the
+app does this one, so it needs G502 Hub running).
 
 **Macros**: record them by typing or build them step by step (keys, text,
 waits, clicks, scrolling, media keys), with how long each key or click is
@@ -140,8 +163,11 @@ protocol G HUB uses.
 ## FAQ
 
 **Which G502 models?** The wired G502 HERO (USB `046d:c08b`), the G502
-Proteus Spectrum (`046d:c332`) and the G502 X LIGHTSPEED, on its cable
-(`046d:c098`), through its receiver or through a POWERPLAY mousepad. For
+Proteus Spectrum (`046d:c332`), the first G502 (Proteus Core, `046d:c07d`), the wireless G502
+LIGHTSPEED, on its cable (`046d:c08d`) or through its receiver, the G502 X LIGHTSPEED, on its cable
+(`046d:c098`), through its receiver or through a POWERPLAY mousepad, the
+wired-only G502 X (`046d:c099`) and the G502 X PLUS, on its cable (`046d:c095`) or
+through its receiver. For
 another model, follow [docs/get-your-mouse-supported.md](docs/get-your-mouse-supported.md):
 two read-only commands, then an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml).
 Adding a model needs someone with it to help test; how the code side works is in

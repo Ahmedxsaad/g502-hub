@@ -5,6 +5,7 @@ Function numbers and payloads come from docs/protocol.md.
 
 import fcntl
 import functools
+import glob
 import os
 import time
 from contextlib import contextmanager
@@ -21,8 +22,8 @@ HERO_POSITIONS = tuple(range(11))
 class Model:
     """A supported mouse: everything about it the app needs, in one place.
 
-    `name` is how the app shows it and what it answers to DeviceName (0x0005), which is how it's
-    found behind a receiver. `device_id` is what profile files record: one per model, however
+    `name` is how the app shows it. `device_name` is what it answers to DeviceName (0x0005), which
+    is how it's found behind a receiver, when that isn't `name`. `device_id` is what profile files record: one per model, however
     it's connected (its cable's id). `positions[slot]` is where button slot `slot` sits on the
     mouse, as the G502 HERO's slot number for that spot (its names and its place on the photo).
     `photo` picks its picture in gui/photo.py PHOTOS.
@@ -38,6 +39,12 @@ class Model:
     cable: tuple = ()
     nodes: tuple = ()
     receivers: tuple = ()
+    device_name: str = None
+
+    @property
+    def answers_to(self):
+        """Its DeviceName (0x0005)."""
+        return self.device_name or self.name
 
     @property
     def slug(self):
@@ -48,13 +55,32 @@ class Model:
 HERO = Model("G502 HERO", "046d:c08b", cable=(0xC08B,))
 # Keeps its profiles like the HERO (format 2), in 3 slots of 256-byte sectors (#7)
 PROTEUS_SPECTRUM = Model("G502 Proteus Spectrum", "046d:c332", cable=(0xC332,))
-# Profile format 3, no RGB, a battery. Same buttons in the same places, numbered differently:
-# forward and sniper swap, the wheel tilts come before G9 and the two left buttons last (#6).
+# The G502 X family: the HERO's buttons in the same places, numbered differently. Forward and
+# sniper swap, the wheel tilts come before G9 and the two left buttons last (#6).
+X_POSITIONS = (0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6)
+# Profile format 3, no RGB, a battery.
 # Pairs with its own LIGHTSPEED receiver and the one built into the POWERPLAY mousepad (#14).
-X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=(0, 1, 2, 3, 5, 4, 10, 9, 8, 7, 6), photo="x",
+X_LIGHTSPEED = Model("G502 X LIGHTSPEED", "046d:c098", positions=X_POSITIONS, photo="x",
                      cable=(0xC098,), nodes=(0x409F,), receivers=(0xC547, 0xC53A))
+# The wired-only G502 X: profile format 4, laid out like 2 and 3. No RGB, no battery. Its
+# button test matches the X LIGHTSPEED's (#15).
+X_WIRED = Model("G502 X", "046d:c099", positions=X_POSITIONS, photo="x", cable=(0xC099,))
+# The first G502 ("Tunable FPS Gaming Mouse G502"): the HERO's shape and button order, profile
+# format 1 (same layout) in 3 slots of 256-byte sectors. Its lights use 0x1300 LED Control,
+# which the app doesn't speak, so it has no Lighting page (#16).
+PROTEUS_CORE = Model("G502 Proteus Core", "046d:c07d", cable=(0xC07D,))
+# The G502 X PLUS: the X LIGHTSPEED with lights, on the same receivers. Profile format 5, laid
+# out like the others. Its lights use 0x8071 RGB Effects, which the app doesn't speak yet, so
+# it has no Lighting page (#19).
+X_PLUS = Model("G502 X PLUS", "046d:c095", positions=X_POSITIONS, photo="x",
+               cable=(0xC095,), nodes=(0x4099,), receivers=(0xC547, 0xC53A))
+# The G502 LIGHTSPEED, the wireless HERO: its shape, its buttons in its order, its two light
+# zones. Profile format 3, like the X LIGHTSPEED. Its battery is 0x1001 Battery Voltage: the app
+# shows the level Linux reads from it (#22).
+LIGHTSPEED = Model("G502 LIGHTSPEED", "046d:c08d", cable=(0xC08D,), nodes=(0x407F,), receivers=(0xC53A,),
+                   device_name="G502 LIGHTSPEED Wireless Gaming Mouse")
 
-ALL_MODELS = (HERO, PROTEUS_SPECTRUM, X_LIGHTSPEED)
+ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, LIGHTSPEED, X_LIGHTSPEED, X_WIRED, X_PLUS)
 # By the product id of the hidraw node: the mouse on its cable, or the node the kernel gives
 # it behind its receiver. Cables come first: find_mouse() tries them in this order.
 MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_MODELS for pid in m.nodes}
@@ -62,15 +88,16 @@ MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_
 RECEIVERS = {}
 for _m in ALL_MODELS:
     for _r in _m.receivers:
-        RECEIVERS.setdefault(_r, {})[_m.name] = _m
+        RECEIVERS.setdefault(_r, {})[_m.answers_to] = _m
 
 ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, REPORT_RATE = 0x2201, 0x8060
 COLOR_LED_EFFECTS, ONBOARD_PROFILES, BUTTON_SPY = 0x8070, 0x8100, 0x8110
-UNIFIED_BATTERY = 0x1004
+BATTERY_VOLTAGE, UNIFIED_BATTERY = 0x1001, 0x1004
 
 MODE_ONBOARD, MODE_HOST = 1, 2
 ROM = 0x0100  # memory type 1 = read-only factory profiles
+SYS_CLASS = "/sys/class"  # tests point this at a made-up tree
 
 
 class DeviceNotFound(Exception):
@@ -87,6 +114,10 @@ class DeviceAsleep(DeviceNotFound):
 
 class NoPermission(DeviceNotFound):
     """The mouse is there but this user may not open it (the udev rule is missing)."""
+
+
+class WriteRejected(IOError):
+    """The sector the mouse received didn't match its CRC, so it arrived damaged."""
 
 
 def _exclusive(method):
@@ -156,6 +187,26 @@ def find_mouse():
     raise DeviceNotFound("No supported G502 found (is it plugged in?)")
 
 
+def kernel_battery(path, nodes=()):
+    """(percent, charging) of the battery hid-logitech-hidpp reads for the mouse on this hidraw
+    node, or None. Its power supply hangs off the node's HID device; opened through a receiver,
+    off the receiver's child whose product id is one of `nodes`."""
+    hid = os.path.realpath(f"{SYS_CLASS}/hidraw/{os.path.basename(path)}/device")
+    supplies = sorted(glob.glob(f"{hid}/power_supply/*"))
+    for node in nodes:
+        supplies += sorted(glob.glob(f"{hid}/*:{VID:04X}:{node:04X}.*/power_supply/*"))
+    for supply in supplies:
+        try:
+            with open(f"{supply}/capacity") as f:
+                percent = int(f.read())
+            with open(f"{supply}/status") as f:
+                status = f.read().strip()
+        except (OSError, ValueError):
+            continue
+        return percent, status == "Charging"
+    return None
+
+
 def paired_index(path, names):
     """The device index of the first mouse behind this receiver whose name is in `names`."""
     try:
@@ -186,6 +237,8 @@ def _read_name(call):
 
 
 class G502:
+    _paired_name = None  # through a receiver several models pair with: what the mouse calls itself
+
     def __init__(self, path=None, product_id=0xC08B, index=CORDED):
         if path is None:
             path, product_id, index = find_mouse()
@@ -205,13 +258,19 @@ class G502:
             except (HidppError, TimeoutError):
                 self.hidpp.close()
                 raise DeviceAsleep(self.model) from None
+            if len(RECEIVERS.get(product_id, ())) > 1:
+                try:
+                    self._paired_name = self.name()
+                except (HidppError, TimeoutError):
+                    pass
 
     @property
     def info(self):
         """The Model: through a receiver, the mouse paired to it."""
         if self.product_id in MODELS:
             return MODELS[self.product_id]
-        return next(iter(RECEIVERS.get(self.product_id, {"": HERO}).values()))
+        paired = RECEIVERS.get(self.product_id, {"": HERO})
+        return paired.get(self._paired_name) or next(iter(paired.values()))
 
     @property
     def model(self):
@@ -367,6 +426,10 @@ class G502:
         Refuses ROM and out-of-range sectors. A sector with a bad CRC (such as
         an erased one) is only written with allow_bad_crc: the firmware stores
         it, answers HARDWARE_ERROR and then ignores the sector.
+
+        If the write still fails after its retries, the sector's old contents
+        are written back, so a failed save doesn't leave a profile the mouse
+        refuses to load (#15).
         """
         info = self.onboard_info()
         if sector >= ROM or sector >= info.sector_count:
@@ -376,13 +439,27 @@ class G502:
         sealed = onboard.crc_ok(data)
         if not sealed and not allow_bad_crc:
             raise ValueError("refusing to write a sector with a bad CRC")
-        # A whole-sector write is safe to repeat, so a busy or silent mouse gets two more tries
+        old = self.read_sector(sector)
+        try:
+            self._write_verified(sector, data)
+        except (OSError, HidppError) as e:
+            try:
+                self._write_verified(sector, old)
+            except (OSError, HidppError):
+                raise IOError(f"{e}. Putting the old contents back failed too: restore a backup from "
+                              "~/.local/share/g502-hub/backups (g502hub restore FILE)") from e
+            raise IOError(f"{e}. Nothing changed: the old contents are back") from e
+
+    def _write_verified(self, sector, data):
+        # A whole-sector write is safe to repeat, so a busy or silent mouse, or one that got
+        # the sector damaged, gets two more tries
+        sealed = onboard.crc_ok(data)
         for attempt in range(3):
             try:
                 self._write_once(sector, data, sealed)
                 break
-            except (TimeoutError, HidppError) as e:
-                if attempt == 2 or (isinstance(e, HidppError) and e.code != ERR_BUSY):
+            except (TimeoutError, HidppError, WriteRejected) as e:
+                if attempt == 2 or (isinstance(e, HidppError) and not e.means(ERR_BUSY)):
                     raise
                 time.sleep(0.05)
         if self.read_sector(sector) != bytes(data):
@@ -396,10 +473,10 @@ class G502:
         try:
             self._call(ONBOARD_PROFILES, 8, retries=0)
         except HidppError as e:
-            if e.code != ERR_HARDWARE:
+            if not e.means(ERR_HARDWARE):
                 raise
             if sealed:
-                raise IOError(f"mouse rejected the CRC of sector 0x{sector:04X}") from e
+                raise WriteRejected(f"sector 0x{sector:04X} arrived damaged at the mouse") from e
 
     def user_directory(self):
         """The user profile directory, or None while the mouse still runs its factory profiles."""
@@ -494,11 +571,16 @@ class G502:
     # ------------------------------------------------------------ battery
 
     def battery(self):
-        """(percent, charging) from 0x1004 Unified Battery, or None for a mouse without one."""
-        if self.hidpp.feature_index(UNIFIED_BATTERY) is None:
-            return None
-        r = self._call(UNIFIED_BATTERY, 1)  # getStatus: charge %, level, charging status, external power
-        return r[0], r[2] in (1, 2)  # 1 charging, 2 charging slowly; 3 full, 0 discharging
+        """(percent, charging), or None for a mouse without a battery (or whose level Linux hasn't read).
+
+        From 0x1004 Unified Battery. 0x1001 Battery Voltage only gives a voltage, and the kernel
+        driver already turns that into a percentage, so for those mice the app shows the kernel's."""
+        if self.hidpp.feature_index(UNIFIED_BATTERY) is not None:
+            r = self._call(UNIFIED_BATTERY, 1)  # getStatus: charge %, level, charging status, external power
+            return r[0], r[2] in (1, 2)  # 1 charging, 2 charging slowly; 3 full, 0 discharging
+        if self.hidpp.feature_index(BATTERY_VOLTAGE) is not None:
+            return kernel_battery(self.path, self.info.nodes if self.product_id in RECEIVERS else ())
+        return None
 
     # ------------------------------------------------------------ button spy
 

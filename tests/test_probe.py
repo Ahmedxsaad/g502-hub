@@ -16,9 +16,12 @@ SPY = 6  # feature index of 0x8110 in FEATURES
 FEATURES = [0x0000, 0x0001, 0x0003, 0x0005, 0x2201, 0x8060, 0x8110, 0x8100, 0x1004, 0x1E00]
 HIDDEN = {0x1E00: 0x40}  # feature type flags
 NAME = b"G502 X LS"
+# Its onboard memory: the mode, the current profile, and sectors a test sets (others read as
+# their own number, repeated)
+ONBOARD = {"mode": 1, "current": 1, "sectors": {}}
 
 
-def mouse(feature, function, params, calls):
+def mouse(feature, function, params, calls, listed):
     """A G502 X LIGHTSPEED-like mouse: the reply payload to one request."""
     fid = FEATURES[feature]
     calls.append((fid, function))
@@ -30,7 +33,7 @@ def mouse(feature, function, params, calls):
     if fid == 0x0001:
         if function == 0:
             return bytes([len(FEATURES) - 1])
-        f = FEATURES[params[0]]
+        f = listed[params[0]]
         return f.to_bytes(2, "big") + bytes([HIDDEN.get(f, 0), 0])
     if fid == 0x0003:
         return bytes([1]) if function == 0 else bytes([0]) + b"MPM" + bytes([0x30, 0x00, 0x00, 0x14])
@@ -48,9 +51,14 @@ def mouse(feature, function, params, calls):
     if fid == 0x8100:
         if function == 0:
             return bytes.fromhex("01 03 01 05 02 0b 10 00 ff 0a 04")
+        if function == 2:
+            return bytes([ONBOARD["mode"]])
         if function == 4:
-            return bytes([0, 1])
+            return ONBOARD["current"].to_bytes(2, "big")
         if function == 5:
+            sector, offset = int.from_bytes(params[:2], "big"), int.from_bytes(params[2:4], "big")
+            if sector in ONBOARD["sectors"]:
+                return ONBOARD["sectors"][sector][offset:offset + 16]
             return bytes([params[1]] * 16)
         return bytes([1])
     raise AssertionError(f"unexpected request {fid:#06x} fn {function}")
@@ -62,9 +70,10 @@ class FakeNode(threading.Thread):
     Indexes not in devices don't answer at all.
     """
 
-    def __init__(self, devices, silent=(), slow=()):
+    def __init__(self, devices, silent=(), slow=(), duplicate=False, listed=FEATURES):
         super().__init__(daemon=True)
         self.devices, self.calls = devices, []
+        self.duplicate, self.listed = duplicate, listed
         self.silent, self.slow = set(silent), set(slow)  # feature ids that never answer / drop the first request
         self.ours, self.theirs = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
         self.start()
@@ -80,12 +89,16 @@ class FakeNode(threading.Thread):
                 self.slow.discard(fid)
                 continue
             if answer == "mouse":
-                reply = bytes([0x11, index, feature, func_sw]) + mouse(feature, func_sw >> 4, msg[4:], self.calls)
+                payload = mouse(feature, func_sw >> 4, msg[4:], self.calls, self.listed)
+                reply = bytes([0x11, index, feature, func_sw]) + payload
             elif answer is not None:  # a receiver's HID++ 1.0 error
                 reply = bytes([0x10, index, 0x8F, feature, func_sw, answer, 0])
             else:
                 continue
-            self.ours.send(reply.ljust(20 if reply[0] == 0x11 else 7, b"\0"))
+            packet = reply.ljust(20 if reply[0] == 0x11 else 7, b"\0")
+            self.ours.send(packet)
+            if self.duplicate:
+                self.ours.send(packet)
 
     def spy(self, index, mask):
         self.ours.send(bytes([0x11, index, SPY, 0x00]) + mask.to_bytes(2, "big") + bytes(14))
@@ -110,6 +123,36 @@ def test_scan_goes_through_every_receiver_slot():
                       (6, "error 0x08 (unknown device)")]
 
 
+@pytest.mark.parametrize("client", ["app", "probe"])
+def test_duplicate_replies_do_not_shift_feature_indexes(client, monkeypatch):
+    from g502hub import hidpp
+
+    node = FakeNode({0xFF: "mouse"}, duplicate=True)
+    if client == "app":
+        with monkeypatch.context() as patch:
+            patch.setattr(hidpp.os, "open", lambda path, flags: os.dup(node.theirs.fileno()))
+            dev = hidpp.Hidpp("fake")
+    else:
+        dev = node.device()
+    try:
+        for index, fid in enumerate(FEATURES[1:], 1):
+            assert dev.request(1, 1, [index])[:2] == fid.to_bytes(2, "big")
+    finally:
+        dev.close()
+
+
+def test_a_wrong_onboard_index_never_sends_profile_requests_to_button_spy():
+    listed = FEATURES.copy()
+    onboard = FEATURES.index(0x8100)
+    listed[SPY], listed[onboard] = listed[onboard], listed[SPY]
+    node = FakeNode({0xFF: "mouse"}, listed=listed)
+    result = probe.probe(node.device(), dump=True)
+    assert all(fid not in (0x8110, 0x8100) for fid, fn in node.calls)
+    assert "0x8100" in result["onboard_error"]
+    assert "0x8110" in result["details"]["Button spy"]
+    assert result["name"] == "G502 X LS"
+
+
 def test_probe_reads_details_without_writing():
     node = FakeNode({1: "mouse"})
     result = probe.probe(node.device(index=1), dump=True)
@@ -130,6 +173,27 @@ def test_probe_reads_details_without_writing():
     text = "\n".join(probe.describe(result))
     assert "Firmware: main       MPM 30.00 build 0014" in text
     assert "  9  0x1E00    0  EnableHiddenFeatures [hidden]" in text
+
+
+@pytest.mark.parametrize("directory, sector", [
+    ("0001 01ff ffff", 0x0001),             # the G203's (#17): one profile, enabled
+    ("0001 0000 0002 0100 ffff", 0x0002),   # the first enabled one
+    ("0003 0000 ffff", 0x0003),             # none enabled: the first one
+    ("ffff", 0x0101),                       # erased: the first factory profile
+])
+def test_in_host_mode_the_report_dumps_a_profile_the_directory_lists(monkeypatch, directory, sector):
+    """In host mode the current profile is sector 0, the directory (#17)."""
+    monkeypatch.setitem(ONBOARD, "mode", 2)
+    monkeypatch.setitem(ONBOARD, "current", 0)
+    monkeypatch.setitem(ONBOARD, "sectors", {0: bytes.fromhex(directory).ljust(255, b"\xff")})
+    node = FakeNode({0xFF: "mouse"})
+    result = probe.probe(node.device(), dump=True)
+    o = result["onboard"]
+    assert (o["mode"], o["active_sector"], o["profile_sector"]) == ("host", 0, sector)
+    assert bytes.fromhex(o["active_profile"]) == bytes([sector & 0xFF]) * 255
+    text = probe.describe(result)
+    assert f"  profile in sector 0x{sector:04X}:" in text and "  active profile:" not in text
+    assert {fn for fid, fn in node.calls if fid == 0x8100} <= {0, 2, 4, 5}
 
 
 def test_a_slow_reply_gets_a_second_chance():

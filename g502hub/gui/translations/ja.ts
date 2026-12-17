@@ -52,297 +52,307 @@
 <context>
     <name>AssignmentsPage</name>
     <message>
-        <location filename="../pages/assignments.py" line="22"/>
+        <location filename="../pages/assignments.py" line="25"/>
         <source>Copy</source>
         <translation>コピー</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="23"/>
+        <location filename="../pages/assignments.py" line="26"/>
         <source>Paste</source>
         <translation>貼り付け</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="24"/>
+        <location filename="../pages/assignments.py" line="27"/>
         <source>Cut</source>
         <translation>切り取り</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="25"/>
+        <location filename="../pages/assignments.py" line="28"/>
         <source>Undo</source>
         <translation>元に戻す</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="26"/>
+        <location filename="../pages/assignments.py" line="29"/>
         <source>Redo</source>
         <translation>やり直し</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="27"/>
+        <location filename="../pages/assignments.py" line="30"/>
         <source>Select all</source>
         <translation>すべて選択</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="28"/>
+        <location filename="../pages/assignments.py" line="31"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="29"/>
+        <location filename="../pages/assignments.py" line="32"/>
         <source>Find</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="30"/>
+        <location filename="../pages/assignments.py" line="33"/>
         <source>New tab</source>
         <translation>新しいタブ</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="31"/>
+        <location filename="../pages/assignments.py" line="34"/>
         <source>Close tab</source>
         <translation>タブを閉じる</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="32"/>
+        <location filename="../pages/assignments.py" line="35"/>
         <source>Reopen tab</source>
         <translation>閉じたタブを開く</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="33"/>
+        <location filename="../pages/assignments.py" line="36"/>
         <source>Next tab</source>
         <translation>次のタブ</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="34"/>
+        <location filename="../pages/assignments.py" line="37"/>
         <source>Previous tab</source>
         <translation>前のタブ</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="35"/>
+        <location filename="../pages/assignments.py" line="38"/>
         <source>Switch window</source>
         <translation>ウィンドウの切り替え</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="36"/>
+        <location filename="../pages/assignments.py" line="39"/>
         <source>Show desktop</source>
         <translation>デスクトップを表示</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="37"/>
+        <location filename="../pages/assignments.py" line="40"/>
         <source>Lock screen</source>
         <translation>画面をロック</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="38"/>
+        <location filename="../pages/assignments.py" line="41"/>
         <source>Screenshot</source>
         <translation>スクリーンショット</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="39"/>
+        <location filename="../pages/assignments.py" line="42"/>
         <source>Escape</source>
         <translation>Esc</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="40"/>
+        <location filename="../pages/assignments.py" line="43"/>
         <source>Enter</source>
         <translation>Enter</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="41"/>
+        <location filename="../pages/assignments.py" line="44"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="57"/>
+        <location filename="../pages/assignments.py" line="60"/>
         <source>ASSIGNMENTS</source>
         <translation>割り当て</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="65"/>
+        <location filename="../pages/assignments.py" line="68"/>
         <source>Assignments</source>
         <translation>割り当て</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="68"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Primary</source>
         <translation>通常</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="68"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="82"/>
+        <location filename="../pages/assignments.py" line="85"/>
         <source>Restore default</source>
         <translation>デフォルトに戻す</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="85"/>
+        <location filename="../pages/assignments.py" line="88"/>
         <source>Disable</source>
         <translation>無効にする</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="90"/>
+        <location filename="../pages/assignments.py" line="93"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>トグル: 1回押すと押したままになり、もう一度押すと離します</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Commands</source>
         <translation>コマンド</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Keys</source>
         <translation>キー</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Media</source>
         <translation>メディア</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="98"/>
+        <location filename="../pages/assignments.py" line="101"/>
         <source>Macros</source>
         <translation>マクロ</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="105"/>
+        <location filename="../pages/assignments.py" line="108"/>
         <source>Mouse</source>
         <translation>マウス</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="106"/>
+        <location filename="../pages/assignments.py" line="109"/>
         <source>Left click</source>
         <translation>左クリック</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="107"/>
+        <location filename="../pages/assignments.py" line="110"/>
         <source>Right click</source>
         <translation>右クリック</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="108"/>
+        <location filename="../pages/assignments.py" line="111"/>
         <source>Middle click</source>
         <translation>中クリック</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="109"/>
+        <location filename="../pages/assignments.py" line="112"/>
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="110"/>
+        <location filename="../pages/assignments.py" line="113"/>
         <source>Forward</source>
         <translation>進む</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="112"/>
+        <location filename="../pages/assignments.py" line="115"/>
         <source>Scroll</source>
         <translation>スクロール</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="113"/>
+        <location filename="../pages/assignments.py" line="116"/>
         <source>Scroll left</source>
         <translation>左スクロール</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="114"/>
+        <location filename="../pages/assignments.py" line="117"/>
         <source>Scroll right</source>
         <translation>右スクロール</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="115"/>
+        <location filename="../pages/assignments.py" line="118"/>
         <source>Scroll up</source>
         <translation>上スクロール</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="116"/>
+        <location filename="../pages/assignments.py" line="119"/>
         <source>Scroll down</source>
         <translation>下スクロール</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="118"/>
+        <location filename="../pages/assignments.py" line="121"/>
         <source>Sensitivity</source>
         <translation>感度</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="119"/>
+        <location filename="../pages/assignments.py" line="122"/>
         <source>DPI up</source>
         <translation>DPIアップ</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="120"/>
+        <location filename="../pages/assignments.py" line="123"/>
         <source>DPI down</source>
         <translation>DPIダウン</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="121"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>DPI cycle</source>
         <translation>DPIサイクル</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="122"/>
+        <location filename="../pages/assignments.py" line="125"/>
         <source>DPI default</source>
         <translation>DPIデフォルト</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="126"/>
         <source>DPI shift (sniper)</source>
         <translation>DPIシフト</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="125"/>
+        <location filename="../pages/assignments.py" line="128"/>
         <source>Profiles</source>
         <translation>プロファイル</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="126"/>
+        <location filename="../pages/assignments.py" line="129"/>
         <source>Next profile</source>
         <translation>次のプロファイル</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="127"/>
+        <location filename="../pages/assignments.py" line="130"/>
         <source>Previous profile</source>
         <translation>前のプロファイル</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="128"/>
+        <location filename="../pages/assignments.py" line="131"/>
         <source>Cycle profiles</source>
         <translation>プロファイルサイクル</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="130"/>
+        <location filename="../pages/assignments.py" line="133"/>
         <source>Layers</source>
         <translation>レイヤー</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="131"/>
+        <location filename="../pages/assignments.py" line="134"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift（ホールド）</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="153"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Press a key or combination</source>
         <translation>キーまたは組み合わせを押してください</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="157"/>
+        <location filename="../pages/assignments.py" line="160"/>
+        <source>Keys most keyboards don&apos;t have</source>
+        <translation>ほとんどのキーボードにないキー</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="165"/>
+        <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
+        <translation>Linux では一部のキーに別の役割があります。F20 はマイクのミュート、F21～F23 はタッチパッドの操作です。通常のキーとして使うには、デスクトップのキーボードオプションで「Use F13-F24 as usual function keys」をオンにしてください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="168"/>
         <source>Common shortcuts</source>
         <translation>よく使うショートカット</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="189"/>
+        <location filename="../pages/assignments.py" line="200"/>
         <source>Make a macro…</source>
         <translation>マクロを作成…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="221"/>
+        <location filename="../pages/assignments.py" line="232"/>
         <source>Remove left click?</source>
         <translation>左クリックを解除しますか？</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="222"/>
+        <location filename="../pages/assignments.py" line="233"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -351,64 +361,64 @@ Continue?</source>
 続行しますか？</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="257"/>
+        <location filename="../pages/assignments.py" line="268"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action}（トグル）、アプリで実行</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="260"/>
-        <location filename="../pages/assignments.py" line="275"/>
+        <location filename="../pages/assignments.py" line="271"/>
+        <location filename="../pages/assignments.py" line="286"/>
         <source>saved on the mouse</source>
         <translation>マウスに保存</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="260"/>
-        <location filename="../pages/assignments.py" line="275"/>
+        <location filename="../pages/assignments.py" line="271"/>
+        <location filename="../pages/assignments.py" line="286"/>
         <source>run by the app</source>
         <translation>アプリで実行</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="267"/>
+        <location filename="../pages/assignments.py" line="278"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>マクロを{button}に割り当てられませんでした: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="281"/>
+        <location filename="../pages/assignments.py" line="292"/>
         <source>Pick a macro for this button.</source>
         <translation>このボタンに割り当てるマクロを選んでください。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="282"/>
+        <location filename="../pages/assignments.py" line="293"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>マクロはまだありません。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="304"/>
+        <location filename="../pages/assignments.py" line="315"/>
         <source>G-Shift layer: </source>
         <translation>G-Shiftレイヤー: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="312"/>
+        <location filename="../pages/assignments.py" line="323"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>いつでもクリックできるよう、G1はトグルにできません。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="314"/>
+        <location filename="../pages/assignments.py" line="325"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>先にこのボタンにキーまたはマウスボタンを割り当ててください。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="317"/>
+        <location filename="../pages/assignments.py" line="328"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>トグルはG502 Hubが行うため、アプリが起動していない間はこのボタンは機能しません。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="327"/>
+        <location filename="../pages/assignments.py" line="338"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>通常レイヤーにはまだG-Shiftが割り当てられたボタンがありません。このレイヤーを使うには、いずれかのボタン（G6がおすすめ）をG-Shiftに設定してください。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="330"/>
+        <location filename="../pages/assignments.py" line="341"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>G-Shiftボタンを押している間は、各ボタンが代わりにこの動作をします。</translation>
     </message>
@@ -1972,78 +1982,78 @@ G-Shiftタブでは、すべてのボタンに2つ目の動作を設定できま
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="165"/>
+        <location filename="../state.py" line="175"/>
         <source>Looking for the mouse…</source>
         <translation>マウスを探しています…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="173"/>
+        <location filename="../state.py" line="183"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>マウスは接続されていますが、このユーザーにはまだアクセス権限がありません。</translation>
     </message>
     <message>
-        <location filename="../state.py" line="178"/>
+        <location filename="../state.py" line="188"/>
         <source>Could not read the mouse: {error}</source>
         <translation>マウスを読み取れませんでした: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="182"/>
+        <location filename="../state.py" line="192"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>対応するG502が見つかりません（接続されていますか？）</translation>
     </message>
     <message>
-        <location filename="../state.py" line="183"/>
-        <location filename="../state.py" line="249"/>
+        <location filename="../state.py" line="193"/>
+        <location filename="../state.py" line="259"/>
         <source>Mouse disconnected</source>
         <translation>マウスが切断されました</translation>
     </message>
     <message>
-        <location filename="../state.py" line="196"/>
+        <location filename="../state.py" line="206"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>工場出荷時のプロファイルをマウスのメモリにコピーしました。これで編集できます</translation>
     </message>
     <message>
-        <location filename="../state.py" line="197"/>
+        <location filename="../state.py" line="207"/>
         <source>Ready</source>
         <translation>準備完了</translation>
     </message>
     <message>
-        <location filename="../state.py" line="200"/>
+        <location filename="../state.py" line="210"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>{model}がスリープ中か、範囲外にあります。マウスを動かして復帰させてください。</translation>
     </message>
     <message>
-        <location filename="../state.py" line="275"/>
+        <location filename="../state.py" line="285"/>
         <source>Unsaved changes…</source>
         <translation>未保存の変更があります…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="303"/>
+        <location filename="../state.py" line="313"/>
         <source>Saving failed: {error}</source>
         <translation>保存に失敗しました: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="306"/>
+        <location filename="../state.py" line="316"/>
         <source>Saved to mouse</source>
         <translation>マウスに保存しました</translation>
     </message>
     <message>
-        <location filename="../state.py" line="308"/>
+        <location filename="../state.py" line="318"/>
         <source>Saving to mouse…</source>
         <translation>マウスに保存しています…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="327"/>
+        <location filename="../state.py" line="337"/>
         <source>Could not switch profile: {error}</source>
         <translation>プロファイルを切り替えられませんでした: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="339"/>
+        <location filename="../state.py" line="349"/>
         <source>At least one profile has to stay included</source>
         <translation>プロファイルは少なくとも1つ含める必要があります</translation>
     </message>
     <message>
-        <location filename="../state.py" line="435"/>
+        <location filename="../state.py" line="445"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>マクロ用メモリを解放できませんでした: {error}</translation>
     </message>
@@ -2777,7 +2787,7 @@ Runtime &amp; sandbox
     </message>
     <message>
         <location filename="../pages/settings.py" line="114"/>
-        <location filename="../pages/settings.py" line="239"/>
+        <location filename="../pages/settings.py" line="241"/>
         <source>Allow access (asks for your password)</source>
         <translation>アクセスを許可（パスワードが必要）</translation>
     </message>
@@ -2808,7 +2818,7 @@ Runtime &amp; sandbox
     </message>
     <message>
         <location filename="../pages/settings.py" line="160"/>
-        <location filename="../pages/settings.py" line="214"/>
+        <location filename="../pages/settings.py" line="216"/>
         <source>Restart G502 Hub?</source>
         <translation>G502 Hubを再起動しますか？</translation>
     </message>
@@ -2849,136 +2859,141 @@ Runtime &amp; sandbox
     </message>
     <message>
         <location filename="../pages/settings.py" line="180"/>
+        <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
+        <translation>「新機能」から新しい .deb をダウンロードし、前回と同じ方法でインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="182"/>
         <source>Run git pull in {path} to update.</source>
         <translation>アップデートするには、{path}でgit pullを実行してください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="182"/>
+        <location filename="../pages/settings.py" line="184"/>
         <source>Couldn&apos;t check for updates: {error}</source>
         <translation>アップデートを確認できませんでした: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="184"/>
+        <location filename="../pages/settings.py" line="186"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version}は最新バージョンです。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="186"/>
+        <location filename="../pages/settings.py" line="188"/>
         <source>You have G502 Hub {version}.</source>
         <translation>現在のバージョンはG502 Hub {version}です。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="189"/>
+        <location filename="../pages/settings.py" line="191"/>
         <source>Restart now</source>
         <translation>今すぐ再起動</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="191"/>
+        <location filename="../pages/settings.py" line="193"/>
         <source>Update now</source>
         <translation>今すぐアップデート</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="193"/>
+        <location filename="../pages/settings.py" line="195"/>
         <source>Check now</source>
         <translation>今すぐ確認</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="215"/>
+        <location filename="../pages/settings.py" line="217"/>
         <source>G502 Hub {version} is installed. Restart now to use it?</source>
         <translation>G502 Hub {version}をインストールしました。今すぐ再起動して使用しますか？</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="222"/>
+        <location filename="../pages/settings.py" line="224"/>
         <source>Logitech&apos;s product photo of the {model}. It&apos;s their image, so G502 Hub doesn&apos;t include it: it was downloaded from logitechg.com the first time the app saw this mouse, and is kept in {path}.</source>
         <translation>Logitechによる{model}の製品写真です。Logitechの画像のため、G502 Hubには含まれていません。アプリがこのマウスを初めて検出したときにlogitechg.comからダウンロードされ、{path}に保存されています。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="227"/>
+        <location filename="../pages/settings.py" line="229"/>
         <source>Downloading…</source>
         <translation>ダウンロードしています…</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="227"/>
+        <location filename="../pages/settings.py" line="229"/>
         <source>Download it again</source>
         <translation>再ダウンロード</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="233"/>
+        <location filename="../pages/settings.py" line="235"/>
         <source>Your user can configure the mouse without root.</source>
         <translation>このユーザーはroot権限なしでマウスを設定できます。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="234"/>
+        <location filename="../pages/settings.py" line="236"/>
         <source>The permission rule is from an older version. Update it so macros run by the app can always type.</source>
         <translation>権限ルールが古いバージョンのものです。アプリで実行するマクロが常に入力できるよう、ルールを更新してください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="236"/>
+        <location filename="../pages/settings.py" line="238"/>
         <source>The permission rule isn&apos;t installed, so the app can&apos;t open the mouse.</source>
         <translation>権限ルールがインストールされていないため、アプリからマウスにアクセスできません。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="238"/>
+        <location filename="../pages/settings.py" line="240"/>
         <source>Update the rule (asks for your password)</source>
         <translation>ルールを更新（パスワードが必要）</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="253"/>
+        <location filename="../pages/settings.py" line="255"/>
         <source>CS2 and Dota 2 live lighting: neither game is installed.</source>
         <translation>CS2とDota 2の連動ライティング: どちらのゲームもインストールされていません。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="259"/>
+        <location filename="../pages/settings.py" line="261"/>
         <source>✓ set up</source>
         <translation>✓ 設定済み</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="259"/>
+        <location filename="../pages/settings.py" line="261"/>
         <source>not set up</source>
         <translation>未設定</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="262"/>
+        <location filename="../pages/settings.py" line="264"/>
         <source>CS2 and Dota 2 live lighting: {state}.</source>
         <translation>CS2とDota 2の連動ライティング: {state}。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="266"/>
         <source>Remove CS2 / Dota 2 setup</source>
         <translation>CS2 / Dota 2の設定を解除</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="266"/>
         <source>Set up CS2 / Dota 2 lighting</source>
         <translation>CS2 / Dota 2のライティングを設定</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="276"/>
+        <location filename="../pages/settings.py" line="278"/>
         <source>Couldn&apos;t change the game config: {error}</source>
         <translation>ゲームの設定ファイルを変更できませんでした: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="289"/>
+        <location filename="../pages/settings.py" line="291"/>
         <source>Not available: {error}</source>
         <translation>利用できません: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="292"/>
+        <location filename="../pages/settings.py" line="294"/>
         <source>No Proton games found yet. Run a Windows game through Steam once, then come back here.</source>
         <translation>Protonゲームがまだ見つかりません。SteamでWindowsゲームを一度起動してから、もう一度ここを開いてください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="297"/>
+        <location filename="../pages/settings.py" line="299"/>
         <source>The bridge DLL isn&apos;t built in this copy yet: install lld (sudo pacman -S lld) and run bridge/logitechled/build.sh.</source>
         <translation>このコピーにはブリッジDLLがまだビルドされていません。lldをインストール（sudo pacman -S lld）してから、bridge/logitechled/build.shを実行してください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="304"/>
+        <location filename="../pages/settings.py" line="306"/>
         <source>Turn off</source>
         <translation>オフにする</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="304"/>
+        <location filename="../pages/settings.py" line="306"/>
         <source>Turn on</source>
         <translation>オンにする</translation>
     </message>

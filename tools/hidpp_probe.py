@@ -21,7 +21,7 @@ from pathlib import Path
 
 SHORT, LONG = 0x10, 0x11
 SIZES = {SHORT: 7, LONG: 20}
-SW_ID = 0x0A  # arbitrary, echoed back so we can match replies to requests
+FREE_SW_IDS = (0x6, 0x2, 0x3, 0x4, 0x5, 0x9, 0xA, 0xC, 0xE, 0xF)
 CORDED = 0xFF
 REPORT_FILE = "g502-hub-report.md"
 BUTTONS_FILE = "g502-hub-buttons.md"
@@ -127,6 +127,8 @@ def node_driver(path):
 
 
 class Device:
+    _sw_index = os.getpid() % len(FREE_SW_IDS)
+
     def __init__(self, path, index=CORDED, fd=None):
         self.path = path
         self.fd = os.open(path, os.O_RDWR) if fd is None else fd
@@ -143,7 +145,8 @@ class Device:
         timeout = timeout or self.timeout
         params = bytes(params)
         report = SHORT if len(params) <= 3 else LONG
-        func_sw = (function << 4) | SW_ID
+        func_sw = (function << 4) | FREE_SW_IDS[self._sw_index]
+        self._sw_index = (self._sw_index + 1) % len(FREE_SW_IDS)
         msg = bytes([report, self.index, feature_index, func_sw]) + params
         for attempt in range(retries + 1):
             os.write(self.fd, msg.ljust(SIZES[report], b"\0"))
@@ -248,7 +251,9 @@ def read_onboard(dev, idx, dump):
     """0x8100 Onboard Profiles: how the memory is laid out, the mode and the active profile.
 
     Only its read functions are used: 0 getDescription, 2 getMode, 4 getCurrentProfile and,
-    with dump, 5 memoryRead for the profile directory and the active profile.
+    with dump, 5 memoryRead for the profile directory and the active profile. In host mode
+    there is no active profile (it answers sector 0), so the first one the directory lists is
+    read instead, or the first factory one if the directory is erased (#17).
     """
     r = dev.request(idx, 0)
     mode = dev.request(idx, 2)[0]
@@ -259,9 +264,26 @@ def read_onboard(dev, idx, dump):
             "mode": {1: "onboard", 2: "host"}.get(mode, mode),
             "active_sector": int.from_bytes(dev.request(idx, 4)[:2], "big")}
     if dump and info["sector_size"] >= 16:
-        for name, sector in (("directory", 0x0000), ("active_profile", info["active_sector"])):
-            info[name] = read_sector(dev, idx, sector, info["sector_size"]).hex()
+        directory = read_sector(dev, idx, 0x0000, info["sector_size"])
+        info["directory"] = directory.hex()
+        sector = info["active_sector"] or first_profile(directory)
+        if sector != info["active_sector"]:
+            info["profile_sector"] = sector
+        info["active_profile"] = read_sector(dev, idx, sector, info["sector_size"]).hex()
     return info
+
+
+def first_profile(directory):
+    """The first enabled profile sector a profile directory lists (4 bytes an entry, up to FF FF),
+    else its first one, else the first factory profile (0x0101)."""
+    entries = []
+    for off in range(0, len(directory) - 3, 4):
+        sector = int.from_bytes(directory[off:off + 2], "big")
+        if sector == 0xFFFF:
+            break
+        entries.append((sector, directory[off + 2]))
+    enabled = [sector for sector, on in entries if on == 1]
+    return (enabled or [sector for sector, _ in entries] or [0x0101])[0]
 
 
 def dpi_list(payload):
@@ -273,6 +295,17 @@ def dpi_list(payload):
             break
         parts.append(f"… step {v & 0x1FFF} …" if v >> 13 == 0b111 else str(v))
     return " ".join(parts)
+
+
+class FeatureMismatch(Exception):
+    pass
+
+
+def checked_index(dev, ids, fid):
+    index = dev.feature_index(fid)
+    if index != ids[fid]:
+        raise FeatureMismatch(f"feature 0x{fid:04X} listed at {ids[fid]}, Root returned {index}")
+    return index
 
 
 def read_details(dev, ids):
@@ -319,8 +352,8 @@ def read_details(dev, ids):
     for fid, label, reader in readers:
         if fid in ids and label not in out:
             try:
-                out[label] = reader(ids[fid])
-            except (HidppError, TimeoutError, IndexError) as e:
+                out[label] = reader(checked_index(dev, ids, fid))
+            except (HidppError, TimeoutError, FeatureMismatch, IndexError) as e:
                 out[label] = f"couldn't read it ({e})"
     return out
 
@@ -347,18 +380,18 @@ def probe(dev, dump=False):
         """One read that fails is noted, and the others still run."""
         try:
             result[key] = read()
-        except (HidppError, TimeoutError) as e:
+        except (HidppError, TimeoutError, FeatureMismatch) as e:
             result.setdefault("errors", []).append(f"{key}: {e}")
 
     if 0x0005 in ids:
-        attempt("name", lambda: read_name(dev, ids[0x0005]))
+        attempt("name", lambda: read_name(dev, checked_index(dev, ids, 0x0005)))
     if 0x0003 in ids:
-        attempt("firmware", lambda: read_firmware(dev, ids[0x0003]))
+        attempt("firmware", lambda: read_firmware(dev, checked_index(dev, ids, 0x0003)))
     attempt("details", lambda: read_details(dev, ids))
     if 0x8100 in ids:
         try:
-            result["onboard"] = read_onboard(dev, ids[0x8100], dump)
-        except (HidppError, TimeoutError) as e:
+            result["onboard"] = read_onboard(dev, checked_index(dev, ids, 0x8100), dump)
+        except (HidppError, TimeoutError, FeatureMismatch) as e:
             result["onboard_error"] = str(e)
     return result
 
@@ -389,7 +422,10 @@ def describe(result):
         for name in ("directory", "active_profile"):
             if name in o:
                 data = bytes.fromhex(o[name])
-                lines.append(f"  {name.replace('_', ' ')}:")
+                if name == "active_profile" and "profile_sector" in o:
+                    lines.append(f"  profile in sector 0x{o['profile_sector']:04X}:")
+                else:
+                    lines.append(f"  {name.replace('_', ' ')}:")
                 lines += [f"    {off:04x}  {data[off:off + 16].hex(' ')}" for off in range(0, len(data), 16)]
     return lines
 

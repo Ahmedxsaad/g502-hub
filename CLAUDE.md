@@ -1,7 +1,10 @@
 # G502 Hub: notes for Claude
 
 An unofficial G HUB replacement for Logitech G502 mice on Linux: the G502 HERO (046d:c08b), the
-Proteus Spectrum (c332) and the G502 X LIGHTSPEED (c098 on its cable, 409f behind a receiver).
+Proteus Spectrum (c332), the first G502 or Proteus Core (c07d), the G502 LIGHTSPEED (c08d on its
+cable, 407f behind a receiver), the G502 X LIGHTSPEED (c098 on its
+cable, 409f behind a receiver), the wired G502 X (c099) and the G502 X PLUS (c095 on its cable,
+4099 behind a receiver).
 Python ≥ 3.11 (developed on 3.14) and PySide6. It talks HID++ 2.0 straight over `/dev/hidraw*`
 and edits the mouse's onboard memory, so most settings work on any computer, even without the app.
 Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-3.0-or-later.
@@ -77,6 +80,7 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
 
 ```sh
 python3 -m g502hub.gui                          # the app (one instance; a second one raises the window)
+G502HUB_TRACE=1 python3 -m g502hub.gui          # same, printing every HID++ report on stderr
 python3 -m g502hub info                         # the CLI (g502hub --help)
 QT_QPA_PLATFORM=offscreen python3 -m pytest -q  # tests
 tools/update-translations.sh                    # lupdate + lrelease for every language
@@ -86,6 +90,7 @@ QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (reads
 QT_QPA_PLATFORM=offscreen tools/screenshots.py --models  # one picture per model, simulated from tests/fixtures
 sh bridge/logitechled/build.sh                  # LogitechLed.dll (clang, llvm, lld)
 sh tools/deploy-site.sh                         # publish website/ + install.sh (Cloudflare)
+sh packaging/deb/build.sh                       # dist/g502-hub_<version>-1_all.deb (on Ubuntu 26.04+; CI does it)
 ```
 
 **Release X.Y.Z**
@@ -95,6 +100,8 @@ sh tools/deploy-site.sh                         # publish website/ + install.sh 
 4. Check that the AUR package builds cleanly (in an archlinux container).
 5. `gh release create vX.Y.Z --verify-tag --title "G502 Hub X.Y.Z" --notes-file …`.
 6. `sh tools/deploy-site.sh`.
+7. Publishing the release starts the "Debian package" workflow, which builds the `.deb` on
+   Ubuntu 26.04, installs and tests it, and attaches it to the release. Check it's there.
 
 The app's update check reads GitHub's `releases/latest`. The AUR package is maintained by
 someone else, who syncs `packaging/aur` from release tags. `tools/check-aur.sh` (CI every 15
@@ -142,7 +149,7 @@ minutes) checks that every AUR commit matches the tag byte for byte.
 
 ```
 g502hub/hidpp.py         HID++ 2.0 transport: framing, replies by feature/function/sw id, node scan
-g502hub/device.py        Model/ALL_MODELS (everything per mouse), find_mouse, G502 (onboard, DPI, rate, LEDs, battery, spy)
+g502hub/device.py        Model/ALL_MODELS (everything per mouse), find_mouse, G502 (onboard, DPI, rate, LEDs, battery, spy); kernel_battery (0x1001 mice: the level in /sys/class/power_supply)
 g502hub/udev.py          the permission rule, made from ALL_MODELS
 g502hub/onboard.py       codecs: Profile (formats 2 and 3), Directory, Binding, LedEffect, CRC
 g502hub/macro.py         onboard macro codec (format 1); macros.py: the user's macros, app playback
@@ -170,7 +177,7 @@ bridge/logitechled/      LogitechLed.dll stand-in (freestanding C) for Proton ga
 docs/                    protocol.md (wire reference), hardware-notes.md, adding-a-mouse.md,
                          get-your-mouse-supported.md (for owners), ghub-features.md
 website/                 the site (static); install.sh is served from it too
-packaging/               aur/PKGBUILD + .SRCINFO, the .desktop file; udev/: the permission rule
+packaging/               aur/PKGBUILD + .SRCINFO, deb/ (the .deb: build.sh, control, test.sh), the .desktop file; udev/: the permission rule
 tests/fixtures/          real onboard dumps: HERO (full, blank), Proteus, X
 ```
 

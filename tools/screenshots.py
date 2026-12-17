@@ -68,8 +68,10 @@ class FixtureMouse(device.G502):
         self._onboard_info = device.OnboardInfo(*r[:7], int.from_bytes(r[7:9], "big"), r[9], r[10])
         size = self._onboard_info.sector_size
         self.sectors = {int(k, 16): bytes.fromhex(v) for k, v in dump["sectors"].items()}
-        first = self.sectors[1]
-        for entry in onboard.Directory.decode(self.sectors[0]).entries:
+        # A mouse G HUB never set up runs its factory profile, and the app copies it over (#19)
+        first = self.sectors.get(1) or onboard.seal(self.sectors[device.ROM + 1])
+        directory = onboard.Directory.decode(self.sectors[0])
+        for entry in directory.entries if directory else ():
             self.sectors.setdefault(entry.sector, first)
         if device.ROM not in self.sectors:
             rom = [onboard.DirEntry(device.ROM + n + 1, True) for n in range(self._onboard_info.rom_profile_count)]
@@ -77,11 +79,21 @@ class FixtureMouse(device.G502):
             self.sectors.update({e.sector: first for e in rom})
         self.blank = b"\xff" * size
         effects = {0x00: 0, 0x01: 1, 0x03: 2, 0x0A: 3}
-        lights = bool(PHOTOS[MODEL.photo].leds)
+        # RGB (0x8070), from the owner's report when the fixture has its features
+        lights = "0x8070" in dump["features"] if "features" in dump else bool(PHOTOS[MODEL.photo].leds)
         self.zones = [device.LedZone(0, 1, effects), device.LedZone(1, 2, effects)] if lights else []
+        # A battery level, made up, where the app would show one (0x1004, or 0x1001 through the kernel)
+        features = set(dump.get("features", ()))
+        self.has_battery = bool(features & {"0x1004", "0x1001"} if features else MODEL.receivers)
         self.product_id = (MODEL.cable or MODEL.nodes)[0]
-        self.index, self.path, self.current, self.dpi_index = 0xFF, "/dev/null", 1, 1
+        profile = onboard.Profile.decode(first)  # it starts at its default DPI level
+        levels = [n for n, _ in profile.dpi_levels()]
+        self.dpi_index = profile.default_dpi_index if profile.default_dpi_index in levels else levels[0]
+        self.index, self.path, self.current = 0xFF, "/dev/null", 1
         self.hidpp = SimpleNamespace(index=0xFF, feature_index=lambda f: None, close=lambda: None, path="/dev/null")
+        if directory is None:  # copied already, as the app does on first use, so the picture shows no notice
+            self.current = device.ROM + 1
+            self.init_user_profiles()
 
     def exclusive(self, timeout=10.0):
         from contextlib import nullcontext
@@ -115,7 +127,7 @@ class FixtureMouse(device.G502):
         pass
 
     def battery(self):
-        return (80, False) if MODEL.receivers else None  # made up, like the demo activity
+        return (80, False) if self.has_battery else None  # made up, like the demo activity
 
     def get_mode(self):
         return device.MODE_ONBOARD

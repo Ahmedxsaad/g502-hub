@@ -8,8 +8,9 @@ model with tests built from the owner's data, then have the owner try a test bra
 ## 1. Is it a candidate?
 
 G502 Hub edits the mouse's onboard memory, so the mouse must speak HID++ 2.0 and have
-**0x8100 Onboard Profiles** in a layout `onboard.Profile` knows (formats 2 and 3 today: the
-HERO and Proteus use 2, the X uses 3, same byte layout). Everything else is optional and
+**0x8100 Onboard Profiles** in a layout `onboard.Profile` knows (formats 1 to 5 today: the
+Proteus Core uses 1, the HERO and Proteus Spectrum 2, the G502 LIGHTSPEED and X LIGHTSPEED 3,
+the wired X 4 and the X PLUS 5, same byte layout). Everything else is optional and
 the app adapts:
 
 | Feature | Without it |
@@ -18,7 +19,7 @@ the app adapts:
 | 0x8060 Report rate | report rate buttons do nothing |
 | 0x8110 Mouse Button Spy | no macros run by the app, no toggles, no `--buttons` test |
 | 0x8070 RGB effects | Lighting page and live lighting hidden (the X) |
-| 0x1004 Unified Battery | no battery pill |
+| 0x1004 Unified Battery | no battery pill, unless it has 0x1001 Battery Voltage and the kernel's hid-logitech-hidpp reads that (the app shows the kernel's level) |
 
 A mouse with another profile format, more or fewer than 11 buttons, or no onboard memory is
 real work (codec, pictures, pages), not just a new `Model`.

@@ -2,6 +2,7 @@
 
 import shutil
 import subprocess
+import sys
 import threading
 import time
 
@@ -285,7 +286,7 @@ def private_bus(tmp_path):
 def fake_portal(address, mode, tmp_path):
     script = tmp_path / "fake_portal.py"
     script.write_text(FAKE_PORTAL)
-    proc = subprocess.Popen(["python3", str(script), mode, address], stdout=subprocess.PIPE, text=True)
+    proc = subprocess.Popen([sys.executable, str(script), mode, address], stdout=subprocess.PIPE, text=True)
     assert proc.stdout.readline().strip() == "READY"
     lines = []
     threading.Thread(target=lambda: [lines.append(l.strip()) for l in proc.stdout], daemon=True).start()
