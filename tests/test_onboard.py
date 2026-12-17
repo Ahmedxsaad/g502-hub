@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from g502hub import macro, onboard
-from g502hub.device import parse_dpi_list
+from g502hub.device import parse_dpi_list, parse_dpi_ranges, snap_dpi, step_dpi, valid_dpi
 from g502hub.onboard import (Binding, Consumer, Directory, Key, LedEffect, MouseButton,
                              Profile, Special, Unassigned)
 
@@ -143,6 +143,61 @@ def test_rom_directory_parses():
 
 def test_dpi_list_range():
     assert parse_dpi_list(bytes.fromhex("0064e0326400" + "00" * 9)) == (100, 25600, 50)
+    assert parse_dpi_ranges(bytes.fromhex("0064e0326400" + "00" * 9)) == [(100, 25600, 50)]
+
+
+# Real 0x2202 getSensorDpiRanges pages from G502 X LIGHTSPEED (MPM 30.01.B0019):
+# 3-byte header [sensor, dir, page] + 13 payload bytes; 03 E8 (1000) and 00 00 split across pages.
+X_EXTENDED_DPI_PAGES = [
+    bytes.fromhex("00 00 00 00 64 e0 01 00 c8 e0 02 01 f4 e0 05 03"),
+    bytes.fromhex("00 00 01 e8 e0 0a 07 d0 e0 14 13 88 e0 32 27 10"),
+    bytes.fromhex("00 00 02 e0 64 4e 20 e0 7d 7d 00 e0 c8 ab e0 00"),
+    bytes.fromhex("00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00"),
+]
+X_EXTENDED_DPI_RANGES = [
+    (100, 200, 1), (200, 500, 2), (500, 1000, 5), (1000, 2000, 10),
+    (2000, 5000, 20), (5000, 10000, 50), (10000, 20000, 100),
+    (20000, 32000, 125), (32000, 44000, 200),
+]
+
+
+def test_piecewise_and_discrete_dpi_ranges():
+    payload = b"".join(page[3:16] for page in X_EXTENDED_DPI_PAGES)
+    ranges = parse_dpi_ranges(payload)
+    assert ranges == X_EXTENDED_DPI_RANGES
+    assert parse_dpi_list(payload) == (100, 44000, 1)
+    # Discrete DPI list (no 0xE000 markers) and mixed discrete + range
+    assert parse_dpi_ranges(bytes.fromhex("0190 0320 0640 0000")) == [(400, 400, 1), (800, 800, 1), (1600, 1600, 1)]
+    assert parse_dpi_ranges(bytes.fromhex("0064 00c8 e032 03e8 07d0 0000")) == [
+        (100, 100, 1), (200, 1000, 50), (2000, 2000, 1),
+    ]
+
+
+def test_valid_snap_and_step_dpi():
+    for v in (100, 150, 200, 202, 500, 800, 1600, 20000, 20125, 25500, 25625, 32000, 32200, 44000):
+        assert valid_dpi(v, X_EXTENDED_DPI_RANGES), v
+        assert snap_dpi(v, X_EXTENDED_DPI_RANGES) == v
+    for v in (99, 201, 502, 1005, 20050, 25600, 32100, 44200):
+        assert not valid_dpi(v, X_EXTENDED_DPI_RANGES), v
+    assert snap_dpi(50, X_EXTENDED_DPI_RANGES) == 100
+    assert snap_dpi(201.4, X_EXTENDED_DPI_RANGES) == 202
+    assert snap_dpi(503, X_EXTENDED_DPI_RANGES) == 505
+    assert snap_dpi(25600, X_EXTENDED_DPI_RANGES) == 25625
+    assert snap_dpi(50000, X_EXTENDED_DPI_RANGES) == 44000
+    # Stepping across piecewise segment boundaries
+    assert step_dpi(200, 1, X_EXTENDED_DPI_RANGES) == 202
+    assert step_dpi(200, -1, X_EXTENDED_DPI_RANGES) == 199
+    assert step_dpi(20000, 1, X_EXTENDED_DPI_RANGES) == 20125
+    assert step_dpi(20000, -1, X_EXTENDED_DPI_RANGES) == 19900
+    assert step_dpi(32000, 1, X_EXTENDED_DPI_RANGES) == 32200
+    assert step_dpi(32000, -1, X_EXTENDED_DPI_RANGES) == 31875
+    assert step_dpi(44000, 1, X_EXTENDED_DPI_RANGES) == 44000
+    assert step_dpi(100, -1, X_EXTENDED_DPI_RANGES) == 100
+    assert step_dpi(198, 3, X_EXTENDED_DPI_RANGES) == 202
+    # Discrete stepping and snapping
+    discrete = [(400, 400, 1), (800, 800, 1), (1600, 1600, 1)]
+    assert snap_dpi(900, discrete) == 800 and snap_dpi(1300, discrete) == 1600
+    assert step_dpi(800, 1, discrete) == 1600 and step_dpi(800, -1, discrete) == 400
 
 
 def test_macro_round_trip_across_a_jump():

@@ -6,7 +6,7 @@ import time
 
 from . import backup, keys, onboard
 from .buttons import HERO_BUTTONS
-from .device import MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502
+from .device import MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502, snap_dpi, valid_dpi
 from .hidpp import HidppError
 
 # Physical buttons in the G502 HERO's onboard slot / spy bit order (docs/protocol.md §3.7).
@@ -16,12 +16,26 @@ BUTTON_ALIASES = {"left": "g1", "right": "g2", "middle": "g3", "back": "g4",
                   "forward": "g5", "sniper": "g6"}
 FEATURE_NAMES = {
     0x0000: "Root", 0x0001: "FeatureSet", 0x0003: "DeviceFwVersion",
-    0x0005: "DeviceName", 0x00C2: "DfuControlSigned", 0x1300: "LedControl",
-    0x1802: "DeviceReset", 0x1806: "ConfigurableDeviceProperties",
-    0x1E00: "EnableHiddenFeatures", 0x2201: "AdjustableDpi",
-    0x8060: "AdjustableReportRate", 0x8070: "ColorLedEffects",
+    0x0005: "DeviceName", 0x0020: "ConfigChange", 0x00C2: "DfuControlSigned",
+    0x00C3: "DfuControl", 0x1000: "BatteryStatus", 0x1001: "BatteryVoltage",
+    0x1004: "UnifiedBattery", 0x1300: "LedControl", 0x1802: "DeviceReset",
+    0x1806: "ConfigurableDeviceProperties", 0x1D4B: "WirelessDeviceStatus",
+    0x1E00: "EnableHiddenFeatures", 0x2121: "HiResWheel",
+    0x2201: "AdjustableDpi", 0x2202: "ExtendedAdjustableDpi",
+    0x8060: "AdjustableReportRate", 0x8061: "ExtendedAdjustableReportRate",
+    0x8070: "ColorLedEffects", 0x8071: "RgbEffects", 0x8090: "ModeStatus",
     0x8100: "OnboardProfiles", 0x8110: "MouseButtonSpy",
 }
+
+
+def format_dpi_ranges(ranges):
+    """Readable summary of one or more (lo, hi, step) DPI segments."""
+    if len(ranges) == 1:
+        lo, hi, step = ranges[0]
+        return str(lo) if lo == hi else f"{lo}-{hi} step {step}"
+    if all(lo == hi for lo, hi, _ in ranges):
+        return ", ".join(str(lo) for lo, _, _ in ranges)
+    return ", ".join(str(lo) if lo == hi else f"{lo}-{hi} step {step}" for lo, hi, step in ranges)
 
 
 def button_slot(name, positions=tuple(range(len(BUTTONS)))):
@@ -53,7 +67,8 @@ def slot_sector(dev, slot):
 
 
 def zone_label(dev, zone):
-    return f"{dev.led_zones()[zone].name} (zone {zone})"
+    zones = dev.led_zones()
+    return f"{zones[zone].name} (zone {zone})" if zone < len(zones) else f"zone {zone}"
 
 
 class Session:
@@ -109,10 +124,10 @@ def cmd_info(dev, args):
         cur = dev.get_current_profile()
         print(f"  active profile: {'ROM ' if cur >= ROM else ''}slot {cur & 0xFF}, "
               f"DPI index {dev.get_current_dpi_index()}")
-    print(f"  live DPI: {dev.get_dpi()}, report rate: {1000 // dev.get_report_interval()} Hz")
-    lo, hi, step = dev.dpi_range()
-    print(f"  DPI range: {lo}-{hi} step {step}; report rates: "
-          f"{', '.join(str(1000 // ms) for ms in dev.report_intervals())} Hz")
+    rate_hz = dev.get_report_rate_hz()
+    print(f"  live DPI: {dev.get_dpi()}, report rate: {f'{rate_hz} Hz' if rate_hz else '?'}")
+    rates = ", ".join(str(hz) for hz in dev.report_rates_hz())
+    print(f"  DPI range: {format_dpi_ranges(dev.dpi_ranges())}; report rates: {rates} Hz")
     print(f"  onboard: {info.profile_count} profiles, {info.button_count} buttons, "
           f"{info.sector_count} sectors x {info.sector_size} B, profile format {info.profile_format}, "
           f"G-Shift {'yes' if info.has_gshift else 'no'}")
@@ -155,10 +170,11 @@ def cmd_show(dev, args):
     print(f"\n  {'button':<22}{'normal':<26}G-Shift layer")
     for i in range(len(dev.info.positions)):
         print(f"  {button_label(dev, i):<22}{p.buttons[i].describe():<26}{p.gshift[i].describe()}")
-    print()
-    for z, (led, alt) in enumerate(zip(p.leds, p.alt_leds)):
-        extra = "" if alt.encode() == led.encode() else f"   (alt block: {alt.describe()})"
-        print(f"  lighting {zone_label(dev, z)}: {led.describe()}{extra}")
+    if dev.led_zones():
+        print()
+        for z, (led, alt) in enumerate(zip(p.leds, p.alt_leds)):
+            extra = "" if alt.encode() == led.encode() else f"   (alt block: {alt.describe()})"
+            print(f"  lighting {zone_label(dev, z)}: {led.describe()}{extra}")
     if args.raw:
         print()
         for off in range(0, len(p.raw), 16):
@@ -186,18 +202,23 @@ def cmd_activate(dev, args):
 
 def cmd_set(dev, args):
     def change(p):
-        if args.rate:
-            if 1000 % args.rate or 1000 // args.rate not in dev.report_intervals():
-                raise ValueError("rate must be 125, 250, 500 or 1000")
+        if args.rate is not None:
+            intervals = dev.report_intervals()
+            if args.rate <= 0 or 1000 % args.rate or 1000 // args.rate not in intervals:
+                valid = ", ".join(str(1000 // ms) for ms in reversed(intervals))
+                raise ValueError(f"rate must be one of {valid} Hz")
             p.report_interval_ms = 1000 // args.rate
         if args.dpi:
-            lo, hi, step = dev.dpi_range()
+            ranges = dev.dpi_ranges()
             values = [int(v) for v in args.dpi.split(",")]
             if not 1 <= len(values) <= 5:
                 raise ValueError("give 1 to 5 DPI values")
             for v in values:
-                if not lo <= v <= hi or v % step:
-                    raise ValueError(f"DPI {v} must be {lo}-{hi} in steps of {step}")
+                if not valid_dpi(v, ranges):
+                    if len(ranges) == 1:
+                        lo, hi, step = ranges[0]
+                        raise ValueError(f"DPI {v} must be {lo}-{hi} in steps of {step}")
+                    raise ValueError(f"DPI {v} is not supported by this sensor (nearest valid: {snap_dpi(v, ranges)})")
             p.dpi = values + [0] * (5 - len(values))
             p.default_dpi_index = min(p.default_dpi_index, len(values) - 1)
             p.shift_dpi_index = min(p.shift_dpi_index, len(values) - 1)

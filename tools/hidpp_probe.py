@@ -286,15 +286,23 @@ def first_profile(directory):
     return (enabled or [sector for sector, _ in entries] or [0x0101])[0]
 
 
-def dpi_list(payload):
-    """A 0x2201 DPI list as text. 0xE000|step between two values means every step in between."""
+EXTENDED_REPORT_RATES_HZ = (125, 250, 500, 1000, 2000, 4000, 8000)
+
+
+def _dpi_entries(data):
+    """BE16 DPI stream as text. 0xE000|step between two values means every step in between."""
     parts = []
-    for i in range(1, len(payload) - 1, 2):
-        v = int.from_bytes(payload[i:i + 2], "big")
+    for i in range(0, len(data) - 1, 2):
+        v = int.from_bytes(data[i:i + 2], "big")
         if v == 0:
             break
         parts.append(f"… step {v & 0x1FFF} …" if v >> 13 == 0b111 else str(v))
     return " ".join(parts)
+
+
+def dpi_list(payload):
+    """A 0x2201 DPI list as text. 0xE000|step between two values means every step in between."""
+    return _dpi_entries(payload[1:])
 
 
 class FeatureMismatch(Exception):
@@ -310,6 +318,34 @@ def checked_index(dev, ids, fid):
 
 def read_details(dev, ids):
     """DPI, report rate, lighting zones, spy buttons and battery, as text, from get functions only."""
+    def extended_dpi(i):
+        sensors = []
+        for s in range(dev.request(i, 0)[0]):  # getSensorCount
+            caps = dev.request(i, 1, [s])  # getSensorCapabilities
+            raw = bytearray()
+            for page in range(32):
+                try:
+                    r = dev.request(i, 2, [s, 0, page])  # getSensorDpiRanges (X)
+                except HidppError as e:
+                    if page > 0 and e.code in (0x02, 0x03):
+                        break
+                    raise
+                raw += r[3:16]  # 3-byte header + 13 payload bytes; entries can split across pages
+                if any(raw[o] == 0 and raw[o + 1] == 0 for o in range(0, len(raw) - 1, 2)):
+                    break
+            now = dev.request(i, 5, [s])  # getSensorDpiParameters: sensor, dpiX, defX, dpiY, defY, lod
+            dpi_x, def_x = int.from_bytes(now[1:3], "big"), int.from_bytes(now[3:5], "big")
+            dpi_y, def_y = int.from_bytes(now[5:7], "big"), int.from_bytes(now[7:9], "big")
+            extra = []
+            if caps[2] & 0x01:
+                extra.append(f"Y {dpi_y}" + (f" (default {def_y})" if def_y not in (0, 0xFFFF) else ""))
+            if caps[2] & 0x02:
+                extra.append(f"LOD {now[9]}")
+            tail = (", " + ", ".join(extra)) if extra else ""
+            sensors.append(f"sensor {s}: {_dpi_entries(raw)}; now {dpi_x}, default {def_x}{tail} "
+                           f"(caps {caps[1:4].hex(' ')})")
+        return "; ".join(sensors)
+
     def dpi(i):
         sensors = []
         for s in range(dev.request(i, 0)[0]):  # getSensorCount
@@ -317,6 +353,13 @@ def read_details(dev, ids):
             sensors.append(f"sensor {s}: {dpi_list(dev.request(i, 1, [s]))}; now "
                            f"{int.from_bytes(now[1:3], 'big')}, default {int.from_bytes(now[3:5], 'big')}")
         return "; ".join(sensors)
+
+    def extended_report_rate(i):
+        mask = int.from_bytes(dev.request(i, 1)[:2], "big")  # getActualReportRateList
+        rates = ", ".join(str(hz) for bit, hz in enumerate(EXTENDED_REPORT_RATES_HZ) if mask & (1 << bit))
+        idx = dev.request(i, 2)[0]  # getReportRate
+        cur = f"{EXTENDED_REPORT_RATES_HZ[idx]} Hz" if idx < len(EXTENDED_REPORT_RATES_HZ) else f"index {idx}"
+        return f"{rates} Hz; now {cur} (mask 0x{mask:04X})"
 
     def report_rate(i):
         mask = dev.request(i, 0)[0]  # getReportRateList, bit n = n+1 ms
@@ -345,7 +388,8 @@ def read_details(dev, ids):
         st = dev.request(i, 0)  # getBatteryLevelStatus: level %, next level, status
         return f"{st[0]} % (status {st[:3].hex(' ')})"
 
-    readers = [(0x2201, "DPI", dpi), (0x8060, "Report rate", report_rate),
+    readers = [(0x2202, "DPI", extended_dpi), (0x2201, "DPI", dpi),
+               (0x8061, "Report rate", extended_report_rate), (0x8060, "Report rate", report_rate),
                (0x8070, "Lighting", lighting), (0x8110, "Button spy", spy),
                (0x1004, "Battery", unified_battery), (0x1000, "Battery", battery_status)]
     out = {}

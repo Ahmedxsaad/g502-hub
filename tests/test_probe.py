@@ -320,3 +320,65 @@ def test_app_running(monkeypatch, tmp_path, args, running):
 def test_group_answers():
     assert probe.group_answers([(0xFF, "no answer"), (2, "x"), (3, "x"), (4, "y"), (6, "y")]) == \
         "0xFF: no answer, 2-3: x, 4: y, 6: y"
+
+
+def test_probe_has_no_g502hub_imports():
+    source = (Path(__file__).parent.parent / "tools" / "hidpp_probe.py").read_text()
+    assert "import g502hub" not in source and "from g502hub" not in source
+
+
+def test_probe_reads_extended_dpi_and_report_rate_without_writing(monkeypatch):
+    """G502 X LIGHTSPEED MPM 30.01.B0019: 0x2202 (split across 13-byte pages), 0x8061, format 10."""
+    ext_features = [0x0000, 0x0001, 0x0003, 0x0005, 0x2202, 0x8061, 0x8110, 0x8100, 0x1004, 0x1E00]
+    dpi_pages = [
+        bytes.fromhex("00 00 00 00 64 e0 01 00 c8 e0 02 01 f4 e0 05 03"),
+        bytes.fromhex("00 00 01 e8 e0 0a 07 d0 e0 14 13 88 e0 32 27 10"),
+        bytes.fromhex("00 00 02 e0 64 4e 20 e0 7d 7d 00 e0 c8 ab e0 00"),
+        bytes.fromhex("00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00"),
+    ]
+    orig_mouse = mouse
+
+    def ext_mouse(feature, function, params, calls, listed):
+        fid = ext_features[feature]
+        if fid == 0x2202:
+            calls.append((fid, function))
+            if function == 0:
+                return bytes([1])
+            if function == 1:
+                return bytes.fromhex("00 05 0d 00")
+            if function == 2:
+                return dpi_pages[params[2]]
+            if function == 5:
+                return bytes.fromhex("00 06 40 06 40 06 40 ff ff 00")
+            raise AssertionError(f"unexpected write/call on 0x2202 fn {function}")
+        if fid == 0x8061:
+            calls.append((fid, function))
+            if function == 1:
+                return bytes.fromhex("00 0f")
+            if function == 2:
+                return bytes([3])
+            raise AssertionError(f"unexpected write/call on 0x8061 fn {function}")
+        if fid == 0x8100 and function == 0:
+            calls.append((fid, function))
+            return bytes.fromhex("01 0a 01 05 02 0b 10 00 ff 0a 04")
+        return orig_mouse(feature, function, params, calls, listed)
+
+    import sys
+    mod = sys.modules[__name__]
+    monkeypatch.setattr(mod, "FEATURES", ext_features)
+    monkeypatch.setattr(mod, "mouse", ext_mouse)
+    node = FakeNode({1: "mouse"}, listed=ext_features)
+    result = probe.probe(node.device(index=1), dump=True)
+    assert result["details"]["DPI"] == (
+        "sensor 0: 100 … step 1 … 200 … step 2 … 500 … step 5 … 1000 … step 10 … "
+        "2000 … step 20 … 5000 … step 50 … 10000 … step 100 … 20000 … step 125 … "
+        "32000 … step 200 … 44000; now 1600, default 1600, Y 1600 (caps 05 0d 00)"
+    )
+    assert result["details"]["Report rate"] == "125, 250, 500, 1000 Hz; now 1000 Hz (mask 0x000F)"
+    assert result["onboard"]["profile_format"] == 10
+    assert {fn for fid, fn in node.calls if fid == 0x2202} == {0, 1, 2, 5}
+    assert {fn for fid, fn in node.calls if fid == 0x8061} == {1, 2}
+    assert all(fid != 0x1E00 for fid, _ in node.calls)
+    text = "\n".join(probe.describe(result))
+    assert "DPI: sensor 0: 100 … step 1 …" in text and "… step 200 … 44000" in text
+    assert "Report rate: 125, 250, 500, 1000 Hz; now 1000 Hz (mask 0x000F)" in text
