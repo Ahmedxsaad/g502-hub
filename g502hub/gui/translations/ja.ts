@@ -1428,6 +1428,29 @@ Continue?</source>
     </message>
 </context>
 <context>
+    <name>LuaEngine</name>
+    <message>
+        <location filename="../lua_engine.py" line="165"/>
+        <source>Panic: script stopped and all virtual keys released.</source>
+        <translation>緊急停止: スクリプトを停止し、すべての仮想キーを解放しました。</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="211"/>
+        <source>lupa (Lua 5.3 runtime) is not installed.</source>
+        <translation>lupa (Lua 5.3 ランタイム) がインストールされていません。</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="225"/>
+        <source>Slot {slot}</source>
+        <translation>スロット {slot}</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="226"/>
+        <source>Script loaded for {name} (slot {slot}).</source>
+        <translation>{name} (スロット {slot}) 用のスクリプトを読み込みました。</translation>
+    </message>
+</context>
+<context>
     <name>MacroCard</name>
     <message>
         <location filename="../pages/macros.py" line="88"/>
@@ -1729,92 +1752,92 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="203"/>
+        <location filename="../app.py" line="206"/>
         <source>ONBOARD MEMORY</source>
         <translation>オンボードメモリ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="210"/>
+        <location filename="../app.py" line="213"/>
         <source>Active onboard profile</source>
         <translation>使用中のオンボードプロファイル</translation>
     </message>
     <message>
-        <location filename="../app.py" line="226"/>
+        <location filename="../app.py" line="229"/>
         <source>Current DPI on the mouse</source>
         <translation>マウスの現在のDPI</translation>
     </message>
     <message>
-        <location filename="../app.py" line="235"/>
+        <location filename="../app.py" line="238"/>
         <source>Show the tour</source>
         <translation>ツアーを表示</translation>
     </message>
     <message>
-        <location filename="../app.py" line="280"/>
+        <location filename="../app.py" line="283"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="320"/>
+        <location filename="../app.py" line="324"/>
         <source>NO MOUSE CONNECTED</source>
         <translation>マウス未接続</translation>
     </message>
     <message>
-        <location filename="../app.py" line="350"/>
+        <location filename="../app.py" line="354"/>
         <source>{percent} % · charging</source>
         <translation>{percent}% · 充電中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="351"/>
+        <location filename="../app.py" line="355"/>
         <source>{percent} %</source>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../app.py" line="355"/>
+        <location filename="../app.py" line="359"/>
         <source>Battery</source>
         <translation>バッテリー</translation>
     </message>
     <message>
-        <location filename="../app.py" line="380"/>
+        <location filename="../app.py" line="384"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>プロファイル{n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="381"/>
+        <location filename="../app.py" line="385"/>
         <source>PROFILE {n}</source>
         <translation>プロファイル{n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="386"/>
+        <location filename="../app.py" line="390"/>
         <source>ONBOARD MEMORY  ·  SLOT {slot}</source>
         <translation>オンボードメモリ  ·  スロット{slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="390"/>
+        <location filename="../app.py" line="394"/>
         <source>{dpi} DPI   ·   LEVEL {level}/{total}</source>
         <translation>{dpi} DPI   ·   レベル{level}/{total}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="397"/>
+        <location filename="../app.py" line="401"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd（Piper）が実行中のため、G-Shiftレイヤーが上書きされる可能性があります。Piperを閉じるか、ratbagdを停止してください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="413"/>
         <source>Profile {slot}</source>
         <translation>プロファイル{slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="410"/>
+        <location filename="../app.py" line="414"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  スロット{slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="439"/>
+        <location filename="../app.py" line="443"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hubへようこそ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="440"/>
+        <location filename="../app.py" line="444"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1823,7 +1846,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 変更内容はマウス本体に保存されるので、このアプリがなくても、どのコンピューターでもそのまま使えます。この短いツアーで、各機能の場所をご紹介します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="444"/>
+        <location filename="../app.py" line="448"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1832,32 +1855,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 変更内容はマウス本体に保存されるので、このアプリがなくても、どのコンピューターでもそのまま使えます。この短いツアーで、各機能の場所をご紹介します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="447"/>
+        <location filename="../app.py" line="451"/>
         <source>Profiles</source>
         <translation>プロファイル</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="452"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>マウスには{n}個のプロファイルがあります。ここに表示されているのが使用中のプロファイルです。ここで別のプロファイルを選ぶか、マウスのG9を押して切り替えます。どのページでも、ここに表示されているプロファイルを編集します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="457"/>
         <source>Lighting</source>
         <translation>ライティング</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="458"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPIライトとロゴの色とエフェクトを設定し、マウスに保存します。ライブエフェクトは、アプリの実行中に画面や音楽、ゲームに合わせて変化します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="458"/>
+        <location filename="../app.py" line="462"/>
         <source>Buttons</source>
         <translation>ボタン</translation>
     </message>
     <message>
-        <location filename="../app.py" line="459"/>
+        <location filename="../app.py" line="463"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -1866,92 +1889,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shiftタブでは、すべてのボタンに2つ目の動作を設定できます。G-Shiftに設定したボタンを押している間は、こちらの動作になります。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="463"/>
+        <location filename="../app.py" line="467"/>
         <source>Sensitivity</source>
         <translation>感度</translation>
     </message>
     <message>
-        <location filename="../app.py" line="464"/>
+        <location filename="../app.py" line="468"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>DPIレベルは最大5つです。G8とG7でレベルを上下し、G6を押している間はスナイパーレベルになります。使用中のレベルは上部のバーに表示されます。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="467"/>
+        <location filename="../app.py" line="471"/>
         <source>Onboard profiles</source>
         <translation>オンボードプロファイル</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="472"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>プロファイルごとに名前を付けたり、G9のサイクルから外したり、別のスロットにコピーしたり、ファイルに保存したり、リセットしたりできます。マウスのメモリのバックアップは左側にあります。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="471"/>
+        <location filename="../app.py" line="475"/>
         <source>Macros</source>
         <translation>マクロ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="472"/>
+        <location filename="../app.py" line="476"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>キー、クリック、スクロール、待機を記録して、マクロをボタンに割り当てます。マウスに保存したマクロはどこでも使えます。G502 Hubで実行するマクロは、テキスト入力や、ボタンを押している間の繰り返しもできます。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="476"/>
+        <location filename="../app.py" line="480"/>
         <source>Games &amp; apps</source>
         <translation>ゲーム&amp;アプリ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="477"/>
+        <location filename="../app.py" line="481"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>ゲーム、アプリ、動画が前面にある間、ルールでライティングを変えたりプロファイルを切り替えたりし、なくなると元に戻します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="479"/>
+        <location filename="../app.py" line="483"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>ゲーム、アプリ、動画が前面にある間、ルールでプロファイルを切り替え、なくなると元に戻します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="482"/>
+        <location filename="../app.py" line="486"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../app.py" line="483"/>
+        <location filename="../app.py" line="487"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>G502 Hubの自動起動、トレイへの常駐、言語の変更、アップデートの取得を設定できます。上部の「?」ボタンで、このツアーをもう一度表示できます。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="510"/>
+        <location filename="../app.py" line="514"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hubを開く</translation>
     </message>
     <message>
-        <location filename="../app.py" line="512"/>
+        <location filename="../app.py" line="516"/>
         <source>Live lighting</source>
         <translation>ライブエフェクト</translation>
     </message>
     <message>
-        <location filename="../app.py" line="516"/>
+        <location filename="../app.py" line="520"/>
         <source>Quit</source>
         <translation>終了</translation>
     </message>
     <message>
-        <location filename="../app.py" line="539"/>
+        <location filename="../app.py" line="543"/>
         <source>Live lighting: {effect}</source>
         <translation>ライブエフェクト: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="540"/>
+        <location filename="../app.py" line="544"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} オン</translation>
     </message>
     <message>
-        <location filename="../app.py" line="555"/>
+        <location filename="../app.py" line="560"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>G502 Hub {version}が公開されました。設定からアップデートしてください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="579"/>
+        <location filename="../app.py" line="584"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hubはトレイで動作し続けます。終了するにはトレイメニューを使ってください。</translation>
     </message>
@@ -2092,22 +2115,22 @@ G-Shiftタブでは、すべてのボタンに2つ目の動作を設定できま
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="49"/>
+        <location filename="../app.py" line="51"/>
         <source>Connect your G502</source>
         <translation>G502を接続してください</translation>
     </message>
     <message>
-        <location filename="../app.py" line="53"/>
+        <location filename="../app.py" line="55"/>
         <source>Looking for the mouse…</source>
         <translation>マウスを探しています…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="58"/>
+        <location filename="../app.py" line="60"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>ケーブルまたはレシーバーを接続してください。ワイヤレスマウスは、少し動かさないと復帰しないことがあります。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="64"/>
+        <location filename="../app.py" line="66"/>
         <source>Allow access (asks for your password)</source>
         <translation>アクセスを許可（パスワードが必要）</translation>
     </message>
@@ -2276,6 +2299,353 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
 </context>
 <context>
+    <name>ScriptsPage</name>
+    <message>
+        <location filename="../pages/scripts.py" line="25"/>
+        <source>Log every event</source>
+        <translation>すべてのイベントをログに記録</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="35"/>
+        <source>Sniper DPI while G6 is held</source>
+        <translation>G6 を押している間スナイパー DPI</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="48"/>
+        <source>Back = Copy, Shift + Back = Paste</source>
+        <translation>戻る = コピー、Shift + 戻る = 貼り付け</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="63"/>
+        <source>G7 / G8 step DPI stages</source>
+        <translation>G7 / G8 で DPI 段階を切り替え</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="77"/>
+        <source>Observe buttons, modifiers &amp; timing</source>
+        <translation>ボタン、修飾キー、タイミングを監視</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="114"/>
+        <source>OnEvent(event, arg, family)   called for every event below
+  PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
+  MOUSE_BUTTON_PRESSED / MOUSE_BUTTON_RELEASED   arg = 1..11, family = &quot;mouse&quot;
+  G502 button numbers (OnEvent):
+    1 G1 Left · 2 G2 Right · 3 G3 Middle · 4 G4 Back · 5 G5 Forward
+    6 G6 Sniper · 7 G7 · 8 G8 · 9 G9 · 10 Tilt right · 11 Tilt left
+  Button 1 (Left click) only arrives after EnablePrimaryMouseButtonEvents(true).
+  Buttons keep their onboard action unless set to Disabled on Assignments.
+
+Logging &amp; time
+  OutputLogMessage(fmt, ...)    string.format-style, shown in the log below
+  OutputDebugMessage(fmt, ...)  alias of OutputLogMessage
+  ClearLog()
+  Sleep(ms)                     blocks this script only (cancelled on stop)
+  GetRunningTime()              ms since this script loaded
+  GetDate([fmt])                strftime-style timestamp
+
+Mouse
+  PressMouseButton(n) · ReleaseMouseButton(n) · PressAndReleaseMouseButton(n)
+    G HUB button numbers: 1 left · 2 middle · 3 right · 4 back · 5 forward
+  IsMouseButtonPressed(n)
+    1 left · 2 middle · 3 right · 4 back · 5 forward · 6..11 G6..G11
+  MoveMouseWheel(clicks)        negative scrolls down
+  MoveMouseRelative(dx, dy)
+  MoveMouseTo(x, y)             0..65535 across the display layout
+  GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
+  EnablePrimaryMouseButtonEvents(true|false)
+
+Keyboard
+  PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
+  IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
+  Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
+             enter escape tab space backspace delete insert home end pageup
+             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+
+Macros &amp; M-keys
+  PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  AbortMacro()
+  GetMKeyState() · SetMKeyState(1..3)
+
+G502 Hub extras (not in G HUB)
+  SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
+  SetProfile(slot_or_name)      slot 1..5 or profile name
+  RunCommand(&quot;sh command&quot;)
+
+Runtime &amp; sandbox
+  Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
+  Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
+  limit; runaway loops stop cleanly on profile switch, edit or Stop.</source>
+        <translation>OnEvent(event, arg, family)   called for every event below
+  PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
+  MOUSE_BUTTON_PRESSED / MOUSE_BUTTON_RELEASED   arg = 1..11, family = &quot;mouse&quot;
+  G502 button numbers (OnEvent):
+    1 G1 Left · 2 G2 Right · 3 G3 Middle · 4 G4 Back · 5 G5 Forward
+    6 G6 Sniper · 7 G7 · 8 G8 · 9 G9 · 10 Tilt right · 11 Tilt left
+  Button 1 (Left click) only arrives after EnablePrimaryMouseButtonEvents(true).
+  Buttons keep their onboard action unless set to Disabled on Assignments.
+
+Logging &amp; time
+  OutputLogMessage(fmt, ...)    string.format-style, shown in the log below
+  OutputDebugMessage(fmt, ...)  alias of OutputLogMessage
+  ClearLog()
+  Sleep(ms)                     blocks this script only (cancelled on stop)
+  GetRunningTime()              ms since this script loaded
+  GetDate([fmt])                strftime-style timestamp
+
+Mouse
+  PressMouseButton(n) · ReleaseMouseButton(n) · PressAndReleaseMouseButton(n)
+    G HUB button numbers: 1 left · 2 middle · 3 right · 4 back · 5 forward
+  IsMouseButtonPressed(n)
+    1 left · 2 middle · 3 right · 4 back · 5 forward · 6..11 G6..G11
+  MoveMouseWheel(clicks)        negative scrolls down
+  MoveMouseRelative(dx, dy)
+  MoveMouseTo(x, y)             0..65535 across the display layout
+  GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
+  EnablePrimaryMouseButtonEvents(true|false)
+
+Keyboard
+  PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
+  IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
+  Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
+             enter escape tab space backspace delete insert home end pageup
+             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+
+Macros &amp; M-keys
+  PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  AbortMacro()
+  GetMKeyState() · SetMKeyState(1..3)
+
+G502 Hub extras (not in G HUB)
+  SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
+  SetProfile(slot_or_name)      slot 1..5 or profile name
+  RunCommand(&quot;sh command&quot;)
+
+Runtime &amp; sandbox
+  Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
+  Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
+  limit; runaway loops stop cleanly on profile switch, edit or Stop.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="353"/>
+        <source>SCRIPTS</source>
+        <translation>スクリプト</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="366"/>
+        <source>Lua scripts</source>
+        <translation>Lua スクリプト</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="370"/>
+        <source>G HUB-style Lua 5.3 scripts, one per onboard profile slot. Scripts always run in G502 Hub (not saved on the mouse) and switch automatically with your active profile while the app is running.</source>
+        <translation>G HUB スタイルの Lua 5.3 スクリプト（オンボードプロファイルスロットごとに1つ）。スクリプトは常に G502 Hub 上で実行され（マウスには保存されません）、アプリ起動中はアクティブなプロファイルに合わせて自動的に切り替わります。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="376"/>
+        <source>Profile slot</source>
+        <translation>プロファイルスロット</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="381"/>
+        <source>Enable Lua script for this profile</source>
+        <translation>このプロファイルで Lua スクリプトを有効にする</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="386"/>
+        <source>Apply &amp; reload</source>
+        <translation>適用して再読み込み</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="390"/>
+        <source>Stop &amp; release</source>
+        <translation>停止して解放</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="391"/>
+        <source>Stop the running script and release any virtual keys it held</source>
+        <translation>実行中のスクリプトを停止し、保持されている仮想キーを解放します</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="397"/>
+        <source>Status</source>
+        <translation>ステータス</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="408"/>
+        <source>Tools</source>
+        <translation>ツール</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="410"/>
+        <source>Insert example…</source>
+        <translation>サンプルを挿入…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="416"/>
+        <source>Import from .lua / .xml…</source>
+        <translation>.lua / .xml からインポート…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="420"/>
+        <source>API reference…</source>
+        <translation>API リファレンス…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="425"/>
+        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Assignments.</source>
+        <translation>ヒント: スクリプトが監視している間も、ボタンは通常のオンボード動作を維持します。Lua のみをトリガーしたい場合は、割り当てで「無効」に設定してください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="446"/>
+        <location filename="../pages/scripts.py" line="590"/>
+        <source>Ln {line}, Col {col}</source>
+        <translation>行 {line}, 列 {col}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="455"/>
+        <source>-- Define OnEvent(event, arg, family) here, or pick an example on the left.</source>
+        <translation>-- ここに OnEvent(event, arg, family) を定義するか、左側からサンプルを選択してください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="466"/>
+        <source>Script log</source>
+        <translation>スクリプトログ</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="468"/>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="511"/>
+        <source>Profile {n}</source>
+        <translation>プロファイル {n}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="512"/>
+        <source>active</source>
+        <translation>有効</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="513"/>
+        <source>Slot {slot}: {name}{active}</source>
+        <translation>スロット {slot}: {name}{active}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="596"/>
+        <source>Import Lua script</source>
+        <translation>Lua スクリプトをインポート</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="598"/>
+        <source>Lua &amp; Logitech XML (*.lua *.xml);;All files (*)</source>
+        <translation>Lua &amp; Logitech XML (*.lua *.xml);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="605"/>
+        <source>Couldn&apos;t import script: {error}</source>
+        <translation>スクリプトをインポートできませんでした: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="610"/>
+        <source>Replace current script?</source>
+        <translation>現在のスクリプトを置き換えますか？</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="611"/>
+        <source>Replace the script in this slot with the imported one?</source>
+        <translation>このスロットのスクリプトをインポートしたもので置き換えますか？</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="617"/>
+        <source>Imported Lua script from {name}</source>
+        <translation>{name} から Lua スクリプトをインポートしました</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="641"/>
+        <source>lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.</source>
+        <translation>lupa (Lua 5.3 ランタイム) がインストールされていません。python-lupa または pip install lupa をインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="642"/>
+        <source>Lua runtime missing</source>
+        <translation>Lua ランタイムがありません</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="645"/>
+        <source>Syntax error</source>
+        <translation>構文エラー</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="648"/>
+        <source>Load error</source>
+        <translation>読み込みエラー</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="649"/>
+        <source>✗ Script failed to load: {error}</source>
+        <translation>✗ スクリプトの読み込みに失敗しました: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="651"/>
+        <source>Empty</source>
+        <translation>空</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="652"/>
+        <source>No script yet. Pick an example or define OnEvent(event, arg).</source>
+        <translation>スクリプトがまだありません。サンプルを選ぶか OnEvent(event, arg) を定義してください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="654"/>
+        <source>Syntax OK (disabled)</source>
+        <translation>構文 OK (無効)</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="655"/>
+        <source>✓ Syntax OK. Disabled — tick the checkbox above to enable it.</source>
+        <translation>✓ 構文 OK。無効です — 上のチェックボックスをオンにして有効化してください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="657"/>
+        <source>Running</source>
+        <translation>実行中</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="658"/>
+        <source>✓ Running for this active profile slot.</source>
+        <translation>✓ このアクティブなプロファイルスロットで実行中です。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="660"/>
+        <source>Syntax OK</source>
+        <translation>構文 OK</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="661"/>
+        <source>✓ Syntax OK. Will run automatically when this profile slot is active.</source>
+        <translation>✓ 構文 OK。このプロファイルスロットがアクティブになると自動実行されます。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="665"/>
+        <source>Note: IsModifierPressed() needs read access to /dev/input/event* (input group).</source>
+        <translation>注意: IsModifierPressed() には /dev/input/event* への読み取り権限 (input グループ) が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="680"/>
+        <source>Lua API reference</source>
+        <translation>Lua API リファレンス</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="692"/>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
     <name>SensitivityPage</name>
     <message>
         <location filename="../pages/sensitivity.py" line="191"/>
@@ -2372,8 +2742,8 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
     <message>
         <location filename="../pages/settings.py" line="69"/>
-        <source>Game rules, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
-        <translation>ゲームのルール、アプリで実行するマクロ、ライブエフェクト、DPIポップアップは、G502 Hubの実行中のみ動作します。マウスに保存した設定は常に動作します。</translation>
+        <source>Game rules, Lua scripts, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
+        <translation>ゲームルール、Lua スクリプト、アプリ実行マクロ、ライブライティング、DPI ポップアップは G502 Hub の起動中のみ動作します。マウス本体に保存された設定はどちらでも機能します。</translation>
     </message>
     <message>
         <location filename="../pages/settings.py" line="73"/>

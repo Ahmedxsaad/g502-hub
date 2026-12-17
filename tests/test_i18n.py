@@ -8,6 +8,7 @@ from g502hub.gui import i18n, labels
 from g502hub.gui.i18n import AVAILABLE_LANGUAGES, reset_translation, setup_translation
 from g502hub.gui.pages import settings as settings_page
 from g502hub.gui.pages.about import AboutPage
+from g502hub.gui.pages.scripts import ScriptsPage
 from g502hub.gui.pages.settings import SettingsPage
 from g502hub.onboard import MouseButton
 
@@ -35,6 +36,13 @@ def test_chinese_translation_loading():
         assert about.title == "关于"
         settings_page = SettingsPage(*args)
         assert settings_page.title == "系统设置"
+        lua_mock = MagicMock(available=True, running=False, error=None, keyboard_error=None)
+        lua_mock.get.return_value = MagicMock(enabled=False, source="")
+        lua_mock.log_tail.return_value = []
+        scripts_page = ScriptsPage(*args, lua_mock)
+        assert scripts_page.title == "Lua 脚本"
+        assert scripts_page.enable_chk.text() == "为此配置槽位启用 Lua 脚本"
+        assert scripts_page.import_btn.text() == "导入脚本（.lua / .xml）…"
 
         from g502hub.gui.app import Placeholder
         placeholder = Placeholder()
@@ -57,6 +65,13 @@ def test_english_fallback():
         args = (MagicMock(), MagicMock(), MagicMock())
         about = AboutPage(*args)
         assert about.title == "ABOUT"
+        lua_mock = MagicMock(available=True, running=False, error=None, keyboard_error=None)
+        lua_mock.get.return_value = MagicMock(enabled=False, source="")
+        lua_mock.log_tail.return_value = []
+        scripts_page = ScriptsPage(*args, lua_mock)
+        assert scripts_page.title == "SCRIPTS"
+        assert scripts_page.enable_chk.text() == "Enable Lua script for this profile"
+        assert scripts_page.import_btn.text() == "Import from .lua / .xml…"
 
         from g502hub.gui.app import Placeholder
         placeholder = Placeholder()

@@ -54,6 +54,8 @@ your package manager and are not included in this repository.
 | dbus-fast | MIT |
 | libxkbcommon | MIT |
 | PipeWire / libpulse (`parec`) | MIT / LGPL-2.1-or-later |
+| lupa (Lua 5.3 runtime, optional for Lua scripting) | MIT |
+| pxmouse (Lua sandbox & G HUB API inspiration/code) | MIT |
 
 The website serves its own copies of the Big Shoulders Display, Instrument Sans
 and JetBrains Mono fonts, all under the SIL Open Font License (the license

@@ -242,6 +242,18 @@ class MacroPlayer:
         except Exception as e:
             self.error = str(e)
 
+    def stop(self, key, wait=0.5):
+        """Cancel a single running macro by its key."""
+        try:
+            with self._lock:
+                run = self._runs.get(key)
+            if run is not None:
+                run.cancel.set()
+                if wait > 0:
+                    run.join(wait)
+        except Exception as e:
+            self.error = str(e)
+
     def stop_all(self, wait=1.0):
         try:
             with self._lock:

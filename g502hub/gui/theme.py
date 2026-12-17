@@ -153,7 +153,23 @@ QLabel#TourTitle {{ font-size: 18px; font-weight: 600; }}
 QLabel#TourBody {{ color: #c3c6cc; font-size: 13px; line-height: 140%; }}
 
 QToolTip {{ background: {RAISED}; color: {TEXT}; border: 1px solid {BORDER}; padding: 4px; }}
-QMessageBox {{ background: {PANEL}; }}
+QMessageBox, QDialog {{ background: {PANEL}; }}
+
+QPlainTextEdit#CodeEditor, QPlainTextEdit#LogView {{
+    background: {BG};
+    color: {TEXT};
+    border: 1px solid {BORDER};
+    border-radius: 6px;
+    font-family: "JetBrains Mono", "Fira Code", "Noto Sans Mono", "DejaVu Sans Mono", monospace;
+    font-size: 13px;
+    selection-background-color: {ACCENT_DIM};
+}}
+QPlainTextEdit#CodeEditor:focus {{ border: 1px solid {ACCENT}; }}
+QPlainTextEdit#LogView {{
+    background: {PANEL};
+    font-size: 12px;
+    padding: 6px 8px;
+}}
 """
 
 
@@ -225,6 +241,15 @@ def _icon_path(name):
         p.lineTo(22, 13.5)
         p.lineTo(15, 18)
         p.closeSubpath()
+    elif name == "scripts":  # code brackets < / >
+        p.moveTo(8, 7)
+        p.lineTo(3, 12)
+        p.lineTo(8, 17)
+        p.moveTo(16, 7)
+        p.lineTo(21, 12)
+        p.lineTo(16, 17)
+        p.moveTo(14, 5.5)
+        p.lineTo(10, 18.5)
     elif name == "about":  # i in a circle
         p.addEllipse(QPointF(12, 12), 9, 9)
         p.moveTo(12, 10.5)
