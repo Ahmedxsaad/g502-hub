@@ -1,5 +1,7 @@
 """Tests for Lua 5.3 scripting sandbox, key mapping, storage, LuaEngine and ScriptsPage."""
 
+import subprocess
+import sys
 import threading
 import time
 from types import SimpleNamespace
@@ -7,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from g502hub import lua_keys, scripts, settings
-from g502hub.effects import luaenv
+from g502hub.effects import kbdmon, luaenv
 from g502hub.effects.luaenv import LuaScript, ScriptError, ScriptHost, check_syntax
 from g502hub.effects.sink import RecordingSink, TrackedSink
 
@@ -29,7 +31,7 @@ class FakeHost(ScriptHost):
         self.macros = []
         self.aborted = 0
         self.mouse_state = set()  # button numbers (1..11)
-        self.key_state = set()    # evdev keycodes
+        self.key_state = set()    # modifier evdev keycodes
         self.primary = None
         self.profile = None
 
@@ -45,7 +47,6 @@ class FakeHost(ScriptHost):
     def dpi_op(self, op, value=None): self.dpi.append((op, value))
     def get_dpi(self): return 800
     def set_profile(self, target): self.profile = target
-    def spawn(self, cmd): self.sink.spawn(cmd)
 
 
 @pytest.fixture
@@ -67,7 +68,7 @@ def runner(host):
         s.stop()
 
 
-# ------------------------------------------------------------ storage & keys
+# ------------------------------------------------------------ storage, keys & optional deps
 
 
 def test_scripts_storage_roundtrip_and_tolerance():
@@ -120,7 +121,7 @@ def test_import_lua_and_lgs_xml(tmp_path):
         scripts.import_file(bad_xml)
 
 
-def test_lua_keys_mapping():
+def test_lua_keys_mapping_and_modifiers_only():
     assert lua_keys.lgs_button(1) == "BTN_LEFT"
     assert lua_keys.lgs_button(2) == "BTN_MIDDLE"
     assert lua_keys.lgs_button(3) == "BTN_RIGHT"
@@ -141,8 +142,59 @@ def test_lua_keys_mapping():
     assert lua_keys.key_code("lctrl") == lua_keys.key_code("ctrl")
     assert lua_keys.key_code("a") == lua_keys.key_code("KEY_A")
     assert lua_keys.key_code("f12") == lua_keys.key_code("KEY_F12")
+    assert lua_keys.key_code("f13") == lua_keys.key_code("KEY_F13")
     with pytest.raises(lua_keys.LuaKeyError):
         lua_keys.key_code("definitely_not_a_key")
+
+    # modifier_codes accepts only modifiers, never typing keys
+    assert lua_keys.modifier_codes("shift") == (
+        lua_keys.EVDEV_CODES["KEY_LEFTSHIFT"],
+        lua_keys.EVDEV_CODES["KEY_RIGHTSHIFT"],
+    )
+    assert lua_keys.modifier_codes("LCTRL") == (lua_keys.EVDEV_CODES["KEY_LEFTCTRL"],)
+    for non_mod in ("a", "1", "space", "enter", "f1", "capslock"):
+        with pytest.raises(lua_keys.LuaKeyError, match="unknown modifier"):
+            lua_keys.modifier_codes(non_mod)
+
+
+def test_evdev_codes_match_python_evdev():
+    ecodes = pytest.importorskip("evdev").ecodes
+    for name, code in lua_keys.EVDEV_CODES.items():
+        assert getattr(ecodes, name) == code
+
+
+def test_keyboard_monitor_tracks_only_modifiers(monkeypatch):
+    """KeyboardMonitor must never record non-modifier keys even if the keyboard emits them."""
+    mon = kbdmon.KeyboardMonitor()
+    a_code = lua_keys.key_code("a")
+    enter_code = lua_keys.key_code("enter")
+    lshift_code = lua_keys.key_code("lshift")
+
+    assert a_code not in lua_keys.ALL_MODIFIER_CODES
+    assert enter_code not in lua_keys.ALL_MODIFIER_CODES
+    assert lshift_code in lua_keys.ALL_MODIFIER_CODES
+
+    class FakeDev:
+        path = "/dev/input/fake0"
+        name = "Fake Keyboard"
+        fd = 999
+
+        def capabilities(self):
+            return {kbdmon.EV_KEY: [a_code, enter_code, lshift_code]}
+
+        def active_keys(self):
+            return [a_code, enter_code, lshift_code]
+
+        def close(self):
+            pass
+
+    fake_evdev = SimpleNamespace(InputDevice=lambda _p: FakeDev(), list_devices=lambda: ["/dev/input/fake0"])
+    monkeypatch.setitem(sys.modules, "evdev", fake_evdev)
+    monkeypatch.setattr(kbdmon.os, "set_blocking", lambda _fd, _b: None)
+    mon._scan()
+    assert mon._pressed == {lshift_code}
+    assert mon.is_pressed(lshift_code) is True
+    assert mon.is_pressed(a_code) is False
 
 
 def test_tracked_sink_refcounts_and_releases_all():
@@ -156,6 +208,36 @@ def test_tracked_sink_refcounts_and_releases_all():
     assert rec.down_set() == {("key", 30), ("btn", 272)}
     ts.release_all()
     assert rec.down_set() == set()
+
+
+def test_all_modules_import_without_evdev_or_lupa():
+    """G502 Hub must start cleanly when neither python-evdev nor python-lupa is installed."""
+    code = """
+import importlib, importlib.abc, pkgutil, sys
+
+class BlockOptional(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path, target=None):
+        if fullname.split(".")[0] in ("evdev", "lupa"):
+            raise ModuleNotFoundError(f"blocked {fullname}")
+        return None
+
+sys.meta_path.insert(0, BlockOptional())
+import g502hub
+names = [m.name for m in pkgutil.walk_packages(g502hub.__path__, "g502hub.") if not m.name.endswith("__main__")]
+for name in names:
+    importlib.import_module(name)
+from g502hub.effects import luaenv
+assert luaenv.lua_available() is False
+assert "not installed" in luaenv.check_syntax("x = 1")
+"""
+    res = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        env={"PATH": "", "QT_QPA_PLATFORM": "offscreen", "PYTHONPATH": "."},
+        check=False,
+    )
+    assert res.returncode == 0, res.stderr
 
 
 # ------------------------------------------------------------ Lua 5.3 runtime
@@ -197,10 +279,11 @@ def test_state_queries_and_mkey_and_extensions(host, runner):
       function OnEvent()
         SetMKeyState(2)
         local x, y = GetMousePosition()
-        OutputLogMessage("%s %s %s %s %s %d %d %d %d",
+        OutputLogMessage("%s %s %s %s %s %s %d %d %d %d",
           tostring(IsMouseButtonPressed(4)), tostring(IsMouseButtonPressed(6)),
           tostring(IsMouseButtonPressed(5)), tostring(IsModifierPressed("shift")),
-          tostring(IsKeyLockOn("capslock")), x, y, GetDPI(), GetMKeyState())
+          tostring(IsKeyLockOn("capslock")), tostring(RunCommand),
+          x, y, GetDPI(), GetMKeyState())
         MoveMouseRelative(3, -4)
         MoveMouseWheel(-1)
         MoveMouseTo(100, 200)
@@ -208,15 +291,46 @@ def test_state_queries_and_mkey_and_extensions(host, runner):
         NextDPI()
         SetDPI(1600)
         SetProfile(2)
-        RunCommand("echo ok")
       end''')
     assert host.primary is True
     s.fire("E")
-    assert wait_for(lambda: host.profile == 2 and len(host.sink.ops()) == 4)
-    assert host.logs[0] == "true true false true true 1000 2000 800 2"
-    assert host.sink.ops() == [("rel", 3, -4), ("wheel", -1), ("abs", 100, 200), ("spawn", "echo ok")]
+    assert wait_for(lambda: host.profile == 2 and len(host.sink.ops()) == 3)
+    assert host.logs[0] == "true true false true true nil 1000 2000 800 2"
+    assert host.sink.ops() == [("rel", 3, -4), ("wheel", -1), ("abs", 100, 200)]
     assert host.macros == ["spam"]
     assert host.dpi == [("next", None), ("set", 1600)]
+
+
+@pytestmark_lua
+def test_is_modifier_pressed_rejects_non_modifiers(host, runner):
+    host.key_state.add(lua_keys.key_code("a"))
+    s = runner('''function OnEvent()
+        local ok, err = pcall(IsModifierPressed, "a")
+        OutputLogMessage("%s %s", tostring(ok), tostring(err))
+      end''')
+    s.fire("E")
+    assert wait_for(lambda: len(host.logs) == 1)
+    assert host.logs[0].startswith("false ") and "unknown modifier" in host.logs[0]
+
+
+@pytestmark_lua
+def test_sleep_globals_and_attribute_escape_blocked(host, runner):
+    """Regression test: Sleep.__globals__ and all Python attribute access must fail."""
+    with pytest.raises(ScriptError):
+        LuaScript("local g = Sleep.__globals__", host)
+
+    s = runner('''function OnEvent()
+        local ok1 = pcall(function() return Sleep.__globals__ end)
+        local ok2 = pcall(function() return Sleep["__globals__"] end)
+        local ok3 = pcall(function() return ClearLog.__self__ end)
+        local ok4 = pcall(function() Sleep.x = 1 end)
+        OutputLogMessage("%s %s %s %s %s %s %s",
+          tostring(ok1), tostring(ok2), tostring(ok3), tostring(ok4),
+          tostring(python), tostring(RunCommand), tostring(getmetatable(Sleep)))
+      end''')
+    s.fire("E")
+    assert wait_for(lambda: len(host.logs) == 1)
+    assert host.logs[0] == "false false false false nil nil false"
 
 
 @pytestmark_lua
@@ -281,13 +395,10 @@ def test_top_level_infinite_loop_times_out(host, monkeypatch):
 # ------------------------------------------------------------ LuaEngine & GUI
 
 
-@pytestmark_lua
-def test_lua_engine_lifecycle_and_spy_dispatch(monkeypatch, tmp_path):
+def _make_qt_harness(monkeypatch, tmp_path):
     pytest.importorskip("PySide6")
     from PySide6.QtCore import QObject, Signal
     from PySide6.QtWidgets import QApplication
-    from g502hub.gui.lua_engine import LuaEngine
-    from g502hub.gui.pages.scripts import ScriptsPage
 
     app = QApplication.instance() or QApplication([])
     monkeypatch.setattr(settings, "PATH", tmp_path / "settings.json")
@@ -296,6 +407,7 @@ def test_lua_engine_lifecycle_and_spy_dispatch(monkeypatch, tmp_path):
         loaded = Signal()
         activeChanged = Signal()
         connectedChanged = Signal(bool)
+        status = Signal(str, str)
 
         def __init__(self):
             super().__init__()
@@ -345,49 +457,133 @@ def test_lua_engine_lifecycle_and_spy_dispatch(monkeypatch, tmp_path):
         def abort_lua_macros(self):
             self.aborted += 1
 
-    state = FakeState()
-    macros = FakeMacroEngine()
+    return app, FakeState(), FakeMacroEngine()
+
+
+@pytestmark_lua
+def test_lua_engine_lifecycle_spy_and_lazy_kbdmon(monkeypatch, tmp_path):
+    from g502hub.gui.lua_engine import LuaEngine
+    from g502hub.gui.pages.scripts import ScriptsPage
+
+    app, state, macros = _make_qt_harness(monkeypatch, tmp_path)
+
+    class FakeKbdMon:
+        def __init__(self):
+            self.started = False
+            self.start_calls = 0
+            self.error = None
+            self.pressed = {lua_keys.key_code("lshift")}
+
+        def start(self):
+            self.start_calls += 1
+            self.started = True
+
+        def stop(self):
+            self.started = False
+
+        def is_pressed(self, code):
+            return code in self.pressed
+
     rec_sink = RecordingSink()
     engine = LuaEngine(state, macros, sink=rec_sink, enable_kbdmon=False)
+    fake_kbd = FakeKbdMon()
+    engine._kbdmon = fake_kbd
     try:
-        # Initially idle: no spy listener registered
+        # Initially idle: no spy listener registered and keyboard monitor not started
         engine.sync()
         assert macros.listeners == []
         assert not engine.running
+        assert fake_kbd.start_calls == 0
 
-        # Enable script on slot 1
+        # Enable script on slot 1 (does not call IsModifierPressed/IsKeyLockOn yet)
         src = '''function OnEvent(event, arg)
             OutputLogMessage("%s:%d", event, arg)
             if event == "MOUSE_BUTTON_PRESSED" and arg == 6 then
                 SetDPI(400)
+            elseif event == "MOUSE_BUTTON_PRESSED" and arg == 7 then
+                OutputLogMessage("shift=%s", tostring(IsModifierPressed("shift")))
             end
         end'''
         engine.set_script(1, enabled=True, source=src)
         assert engine.running and engine.running_slot == 1
         assert len(macros.listeners) == 1
-        assert wait_for(lambda: any("PROFILE_ACTIVATED:0" in l for l in engine.log_tail()))
+        assert wait_for(lambda: (app.processEvents(), any("PROFILE_ACTIVATED:0" in l for l in engine.log_tail()))[1])
+        # Keyboard reader MUST NOT have started yet!
+        assert fake_kbd.start_calls == 0 and not fake_kbd.started
 
         # Primary button (bit 0 = G1) ignored until EnablePrimaryMouseButtonEvents(true)
         macros.spy_mask = 1 << 0
         macros.listeners[0](0, 1 << 0)
-        # G6 (bit 5 -> arg 6) delivered
+        # G6 (bit 5 -> arg 6) delivered, still no keyboard query
         macros.spy_mask = 1 << 5
         macros.listeners[0](1 << 0, 1 << 5)
         assert wait_for(lambda: any("MOUSE_BUTTON_PRESSED:6" in l for l in engine.log_tail()))
         assert not any("MOUSE_BUTTON_PRESSED:1" in l for l in engine.log_tail())
-        # Process queued Qt signal for SetDPI(400)
         assert wait_for(lambda: (app.processEvents(), 400 in state.previewed_dpi)[1])
+        assert fake_kbd.start_calls == 0
 
-        # Verify ScriptsPage mounts cleanly and reflects active slot & editor
+        # G7 (bit 6 -> arg 7) calls IsModifierPressed("shift") -> starts keyboard reader lazily
+        macros.spy_mask = 1 << 6
+        macros.listeners[0](1 << 5, 1 << 6)
+        assert wait_for(lambda: any("shift=true" in l for l in engine.log_tail()))
+        assert fake_kbd.start_calls == 1 and fake_kbd.started
+
+        # Verify ScriptsPage mounts cleanly and only reloads on Apply (never while typing)
         page = ScriptsPage(state, SimpleNamespace(), SimpleNamespace(), engine)
         assert page.editor.toPlainText() == src
         assert page.enable_chk.isChecked()
-        assert page.syntax_label.text() != ""
 
-        # Switch to slot 2 (no script enabled) -> PROFILE_DEACTIVATED fires and spy detaches
+        # Typing an infinite loop in the editor must NOT save or reload the running script
+        page.editor.setPlainText("while true do end")
+        page._on_syntax_timer()
+        app.processEvents()
+        assert engine.get(1).source == src
+        assert page._has_unapplied()
+
+        # Applying a new valid script saves and reloads
+        src2 = 'function OnEvent(e) if e == "PROFILE_ACTIVATED" then OutputLogMessage("v2-ready") end end'
+        page.editor.setPlainText(src2)
+        assert engine.get(1).source == src  # still old until Apply
+        page.reload_btn.click()
+        assert engine.get(1).source == src2
+        assert not page._has_unapplied()
+        assert wait_for(lambda: (app.processEvents(), any("v2-ready" in l for l in engine.log_tail()))[1])
+
+        # Switch to slot 2 (no script enabled) -> PROFILE_DEACTIVATED fires, spy & kbdmon stop
         state.activate(2)
         app.processEvents()
-        assert wait_for(lambda: any("PROFILE_DEACTIVATED:0" in l for l in engine.log_tail()))
+        assert not engine.running
+        assert macros.listeners == []
+        assert wait_for(lambda: not fake_kbd.started)
+
+        # IsKeyLockOn on slot 2 also starts the keyboard reader lazily on first call
+        engine.set_script(
+            2,
+            enabled=True,
+            source='function OnEvent(e) if e == "PROFILE_ACTIVATED" then IsKeyLockOn("capslock") end end',
+        )
+        assert wait_for(lambda: fake_kbd.started and fake_kbd.start_calls == 2)
+    finally:
+        engine.shutdown()
+
+
+@pytestmark_lua
+def test_async_load_never_blocks_gui_thread_on_infinite_loop(monkeypatch, tmp_path):
+    from g502hub.gui.lua_engine import LuaEngine
+
+    monkeypatch.setattr(luaenv, "LOAD_TIMEOUT", 0.35)
+    app, state, macros = _make_qt_harness(monkeypatch, tmp_path)
+    engine = LuaEngine(state, macros, sink=RecordingSink(), enable_kbdmon=False)
+    try:
+        t0 = time.monotonic()
+        engine.set_script(1, enabled=True, source="while true do end")
+        elapsed = time.monotonic() - t0
+        # sync() must return immediately on the Qt thread rather than waiting LOAD_TIMEOUT
+        assert elapsed < 0.15
+        assert wait_for(
+            lambda: (app.processEvents(), engine.error is not None and "did not finish loading" in engine.error)[1],
+            timeout=2.0,
+        )
         assert not engine.running
         assert macros.listeners == []
     finally:

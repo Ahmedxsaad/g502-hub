@@ -12,8 +12,8 @@ jobs:
       - name: Install dependencies
         run: >
           pacman -Syu --noconfirm --needed git python python-pytest pyside6 python-numpy
-          python-gobject python-dbus-fast python-evdev python-lupa gst-plugins-base
-          gst-plugin-pipewire libpulse dbus clang llvm lld
+          python-gobject python-dbus-fast python-lupa gst-plugins-base gst-plugin-pipewire
+          libpulse dbus clang llvm lld
       - uses: actions/checkout@v7
       - name: Build the LIGHTSYNC bridge DLLs
         run: sh bridge/logitechled/build.sh

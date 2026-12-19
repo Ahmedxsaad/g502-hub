@@ -1430,22 +1430,22 @@ Fortfahren?</translation>
 <context>
     <name>LuaEngine</name>
     <message>
-        <location filename="../lua_engine.py" line="165"/>
+        <location filename="../lua_engine.py" line="176"/>
         <source>Panic: script stopped and all virtual keys released.</source>
         <translation>Panik: Skript gestoppt und alle virtuellen Tasten losgelassen.</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="211"/>
+        <location filename="../lua_engine.py" line="226"/>
         <source>lupa (Lua 5.3 runtime) is not installed.</source>
         <translation>lupa (Lua-5.3-Laufzeit) ist nicht installiert.</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="225"/>
+        <location filename="../lua_engine.py" line="254"/>
         <source>Slot {slot}</source>
         <translation>Platz {slot}</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="226"/>
+        <location filename="../lua_engine.py" line="255"/>
         <source>Script loaded for {name} (slot {slot}).</source>
         <translation>Skript für {name} (Platz {slot}) geladen.</translation>
     </message>
@@ -2371,12 +2371,11 @@ Macros &amp; M-keys
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
   SetProfile(slot_or_name)      slot 1..5 or profile name
-  RunCommand(&quot;sh command&quot;)
 
 Runtime &amp; sandbox
   Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
   Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
-  limit; runaway loops stop cleanly on profile switch, edit or Stop.</source>
+  limit; runaway loops stop cleanly on profile switch, Apply or Stop.</source>
         <translation>OnEvent(event, arg, family)   called for every event below
   PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
   MOUSE_BUTTON_PRESSED / MOUSE_BUTTON_RELEASED   arg = 1..11, family = &quot;mouse&quot;
@@ -2421,226 +2420,245 @@ Macros &amp; M-keys
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
   SetProfile(slot_or_name)      slot 1..5 or profile name
-  RunCommand(&quot;sh command&quot;)
 
 Runtime &amp; sandbox
   Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
   Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
-  limit; runaway loops stop cleanly on profile switch, edit or Stop.</translation>
+  limit; runaway loops stop cleanly on profile switch, Apply or Stop.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="353"/>
+        <location filename="../pages/scripts.py" line="352"/>
         <source>SCRIPTS</source>
         <translation>SKRIPTE</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="366"/>
+        <location filename="../pages/scripts.py" line="367"/>
         <source>Lua scripts</source>
         <translation>Lua-Skripte</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="370"/>
+        <location filename="../pages/scripts.py" line="371"/>
         <source>G HUB-style Lua 5.3 scripts, one per onboard profile slot. Scripts always run in G502 Hub (not saved on the mouse) and switch automatically with your active profile while the app is running.</source>
         <translation>Lua-5.3-Skripte im G-HUB-Stil, eines pro integriertem Profilplatz. Skripte laufen immer in G502 Hub (nicht auf der Maus gespeichert) und wechseln automatisch mit dem aktiven Profil, solange die App läuft.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="376"/>
+        <location filename="../pages/scripts.py" line="377"/>
         <source>Profile slot</source>
         <translation>Profilplatz</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="381"/>
+        <location filename="../pages/scripts.py" line="382"/>
         <source>Enable Lua script for this profile</source>
         <translation>Lua-Skript für dieses Profil aktivieren</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="386"/>
+        <location filename="../pages/scripts.py" line="387"/>
         <source>Apply &amp; reload</source>
         <translation>Anwenden &amp; neu laden</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="390"/>
+        <location filename="../pages/scripts.py" line="391"/>
         <source>Stop &amp; release</source>
         <translation>Stoppen &amp; freigeben</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="391"/>
+        <location filename="../pages/scripts.py" line="392"/>
         <source>Stop the running script and release any virtual keys it held</source>
         <translation>Laufendes Skript stoppen und gehaltene virtuelle Tasten freigeben</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="397"/>
+        <location filename="../pages/scripts.py" line="398"/>
         <source>Status</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="408"/>
+        <location filename="../pages/scripts.py" line="409"/>
         <source>Tools</source>
         <translation>Werkzeuge</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="410"/>
+        <location filename="../pages/scripts.py" line="411"/>
         <source>Insert example…</source>
         <translation>Beispiel einfügen…</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="416"/>
+        <location filename="../pages/scripts.py" line="417"/>
         <source>Import from .lua / .xml…</source>
         <translation>Aus .lua / .xml importieren…</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="420"/>
+        <location filename="../pages/scripts.py" line="421"/>
         <source>API reference…</source>
         <translation>API-Referenz…</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="425"/>
+        <location filename="../pages/scripts.py" line="426"/>
         <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Assignments.</source>
         <translation>Tipp: Tasten behalten ihre normale integrierte Aktion, während ein Skript sie beobachtet. Soll eine Taste nur Lua auslösen, stelle sie unter Zuweisungen auf Deaktiviert.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="446"/>
-        <location filename="../pages/scripts.py" line="590"/>
+        <location filename="../pages/scripts.py" line="447"/>
+        <location filename="../pages/scripts.py" line="600"/>
         <source>Ln {line}, Col {col}</source>
         <translation>Z {line}, Sp {col}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="455"/>
+        <location filename="../pages/scripts.py" line="456"/>
         <source>-- Define OnEvent(event, arg, family) here, or pick an example on the left.</source>
         <translation>-- Definiere OnEvent(event, arg, family) hier oder wähle links ein Beispiel.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="466"/>
+        <location filename="../pages/scripts.py" line="467"/>
         <source>Script log</source>
         <translation>Skriptprotokoll</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="468"/>
+        <location filename="../pages/scripts.py" line="469"/>
         <source>Clear</source>
         <translation>Leeren</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="511"/>
+        <location filename="../pages/scripts.py" line="512"/>
         <source>Profile {n}</source>
         <translation>Profil {n}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="512"/>
+        <location filename="../pages/scripts.py" line="513"/>
         <source>active</source>
         <translation>aktiv</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="513"/>
+        <location filename="../pages/scripts.py" line="514"/>
         <source>Slot {slot}: {name}{active}</source>
         <translation>Platz {slot}: {name}{active}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="596"/>
+        <location filename="../pages/scripts.py" line="606"/>
         <source>Import Lua script</source>
         <translation>Lua-Skript importieren</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="598"/>
+        <location filename="../pages/scripts.py" line="608"/>
         <source>Lua &amp; Logitech XML (*.lua *.xml);;All files (*)</source>
         <translation>Lua &amp; Logitech XML (*.lua *.xml);;Alle Dateien (*)</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="605"/>
+        <location filename="../pages/scripts.py" line="615"/>
         <source>Couldn&apos;t import script: {error}</source>
         <translation>Skript konnte nicht importiert werden: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="610"/>
+        <location filename="../pages/scripts.py" line="620"/>
         <source>Replace current script?</source>
         <translation>Aktuelles Skript ersetzen?</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="611"/>
+        <location filename="../pages/scripts.py" line="621"/>
         <source>Replace the script in this slot with the imported one?</source>
         <translation>Das Skript in diesem Platz durch das importierte ersetzen?</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="617"/>
+        <location filename="../pages/scripts.py" line="629"/>
         <source>Imported Lua script from {name}</source>
         <translation>Lua-Skript aus {name} importiert</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="641"/>
+        <location filename="../pages/scripts.py" line="655"/>
         <source>lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.</source>
         <translation>lupa (Lua-5.3-Laufzeit) ist nicht installiert. Installiere python-lupa oder pip install lupa.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="642"/>
+        <location filename="../pages/scripts.py" line="656"/>
         <source>Lua runtime missing</source>
         <translation>Lua-Laufzeit fehlt</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="645"/>
+        <location filename="../pages/scripts.py" line="659"/>
         <source>Syntax error</source>
         <translation>Syntaxfehler</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="648"/>
+        <location filename="../pages/scripts.py" line="662"/>
+        <source>Unapplied changes</source>
+        <translation>Ungespeicherte Änderungen</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="663"/>
+        <source>✓ Syntax OK. Click Apply &amp; reload to save and run.</source>
+        <translation>✓ Syntax OK. Klicke auf „Anwenden &amp; neu laden“, um zu speichern und zu starten.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="665"/>
+        <source>Loading…</source>
+        <translation>Wird geladen…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="666"/>
+        <source>Loading script…</source>
+        <translation>Skript wird geladen…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="668"/>
         <source>Load error</source>
         <translation>Ladefehler</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="649"/>
+        <location filename="../pages/scripts.py" line="669"/>
         <source>✗ Script failed to load: {error}</source>
         <translation>✗ Skript konnte nicht geladen werden: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="651"/>
+        <location filename="../pages/scripts.py" line="671"/>
         <source>Empty</source>
         <translation>Leer</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="652"/>
+        <location filename="../pages/scripts.py" line="672"/>
         <source>No script yet. Pick an example or define OnEvent(event, arg).</source>
         <translation>Noch kein Skript. Wähle ein Beispiel oder definiere OnEvent(event, arg).</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="654"/>
+        <location filename="../pages/scripts.py" line="674"/>
         <source>Syntax OK (disabled)</source>
         <translation>Syntax OK (deaktiviert)</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="655"/>
+        <location filename="../pages/scripts.py" line="675"/>
         <source>✓ Syntax OK. Disabled — tick the checkbox above to enable it.</source>
         <translation>✓ Syntax OK. Deaktiviert — aktiviere das Kontrollkästchen oben.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="657"/>
+        <location filename="../pages/scripts.py" line="677"/>
         <source>Running</source>
         <translation>Läuft</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="658"/>
+        <location filename="../pages/scripts.py" line="678"/>
         <source>✓ Running for this active profile slot.</source>
         <translation>✓ Läuft für diesen aktiven Profilplatz.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="660"/>
+        <location filename="../pages/scripts.py" line="680"/>
         <source>Syntax OK</source>
         <translation>Syntax OK</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="661"/>
+        <location filename="../pages/scripts.py" line="681"/>
         <source>✓ Syntax OK. Will run automatically when this profile slot is active.</source>
         <translation>✓ Syntax OK. Läuft automatisch, wenn dieser Profilplatz aktiv ist.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="665"/>
+        <location filename="../pages/scripts.py" line="685"/>
         <source>Note: IsModifierPressed() needs read access to /dev/input/event* (input group).</source>
         <translation>Hinweis: IsModifierPressed() benötigt Lesezugriff auf /dev/input/event* (Gruppe input).</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="680"/>
+        <location filename="../pages/scripts.py" line="700"/>
         <source>Lua API reference</source>
         <translation>Lua-API-Referenz</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="692"/>
+        <location filename="../pages/scripts.py" line="712"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>

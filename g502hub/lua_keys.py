@@ -1,13 +1,48 @@
 """Key and mouse-button naming for G HUB-compatible Lua scripts.
 
 Bridges G HUB / LGS Lua names (e.g. "lshift", "pageup", "a", "KEY_F13", and
-mouse button numbers) to Linux evdev key codes.
+mouse button numbers) to Linux evdev key codes (input-event-codes.h) without
+requiring python-evdev at import time.
 
 Adapted from pxmouse (MIT license, https://github.com/Gianlz/pxmouse) and
 extended for the 11-button Logitech G502 HERO.
 """
 
-from evdev import ecodes as e
+# Linux input-event-codes.h constants (ABI-stable kernel numbers).
+EVDEV_CODES = {
+    "BTN_LEFT": 0x110, "BTN_RIGHT": 0x111, "BTN_MIDDLE": 0x112, "BTN_SIDE": 0x113,
+    "BTN_EXTRA": 0x114, "BTN_FORWARD": 0x115, "BTN_BACK": 0x116, "BTN_TASK": 0x117,
+    "KEY_ESC": 1, "KEY_1": 2, "KEY_2": 3, "KEY_3": 4, "KEY_4": 5, "KEY_5": 6,
+    "KEY_6": 7, "KEY_7": 8, "KEY_8": 9, "KEY_9": 10, "KEY_0": 11,
+    "KEY_MINUS": 12, "KEY_EQUAL": 13, "KEY_BACKSPACE": 14, "KEY_TAB": 15,
+    "KEY_Q": 16, "KEY_W": 17, "KEY_E": 18, "KEY_R": 19, "KEY_T": 20,
+    "KEY_Y": 21, "KEY_U": 22, "KEY_I": 23, "KEY_O": 24, "KEY_P": 25,
+    "KEY_LEFTBRACE": 26, "KEY_RIGHTBRACE": 27, "KEY_ENTER": 28, "KEY_LEFTCTRL": 29,
+    "KEY_A": 30, "KEY_S": 31, "KEY_D": 32, "KEY_F": 33, "KEY_G": 34,
+    "KEY_H": 35, "KEY_J": 36, "KEY_K": 37, "KEY_L": 38, "KEY_SEMICOLON": 39,
+    "KEY_APOSTROPHE": 40, "KEY_GRAVE": 41, "KEY_LEFTSHIFT": 42, "KEY_BACKSLASH": 43,
+    "KEY_Z": 44, "KEY_X": 45, "KEY_C": 46, "KEY_V": 47, "KEY_B": 48,
+    "KEY_N": 49, "KEY_M": 50, "KEY_COMMA": 51, "KEY_DOT": 52, "KEY_SLASH": 53,
+    "KEY_RIGHTSHIFT": 54, "KEY_KPASTERISK": 55, "KEY_LEFTALT": 56, "KEY_SPACE": 57,
+    "KEY_CAPSLOCK": 58,
+    "KEY_F1": 59, "KEY_F2": 60, "KEY_F3": 61, "KEY_F4": 62, "KEY_F5": 63,
+    "KEY_F6": 64, "KEY_F7": 65, "KEY_F8": 66, "KEY_F9": 67, "KEY_F10": 68,
+    "KEY_NUMLOCK": 69, "KEY_SCROLLLOCK": 70,
+    "KEY_KP7": 71, "KEY_KP8": 72, "KEY_KP9": 73, "KEY_KPMINUS": 74,
+    "KEY_KP4": 75, "KEY_KP5": 76, "KEY_KP6": 77, "KEY_KPPLUS": 78,
+    "KEY_KP1": 79, "KEY_KP2": 80, "KEY_KP3": 81, "KEY_KP0": 82, "KEY_KPDOT": 83,
+    "KEY_102ND": 86, "KEY_F11": 87, "KEY_F12": 88,
+    "KEY_KPENTER": 96, "KEY_RIGHTCTRL": 97, "KEY_KPSLASH": 98, "KEY_SYSRQ": 99,
+    "KEY_RIGHTALT": 100, "KEY_HOME": 102, "KEY_UP": 103, "KEY_PAGEUP": 104,
+    "KEY_LEFT": 105, "KEY_RIGHT": 106, "KEY_END": 107, "KEY_DOWN": 108,
+    "KEY_PAGEDOWN": 109, "KEY_INSERT": 110, "KEY_DELETE": 111,
+    "KEY_MUTE": 113, "KEY_VOLUMEDOWN": 114, "KEY_VOLUMEUP": 115, "KEY_PAUSE": 119,
+    "KEY_LEFTMETA": 125, "KEY_RIGHTMETA": 126, "KEY_COMPOSE": 127,
+    "KEY_NEXTSONG": 163, "KEY_PLAYPAUSE": 164, "KEY_PREVIOUSSONG": 165, "KEY_STOPCD": 166,
+    "KEY_F13": 183, "KEY_F14": 184, "KEY_F15": 185, "KEY_F16": 186,
+    "KEY_F17": 187, "KEY_F18": 188, "KEY_F19": 189, "KEY_F20": 190,
+    "KEY_F21": 191, "KEY_F22": 192, "KEY_F23": 193, "KEY_F24": 194,
+}
 
 # G HUB / LGS synthetic mouse buttons for PressMouseButton / ReleaseMouseButton:
 # 1 left, 2 middle, 3 right, 4 back (X1), 5 forward (X2).
@@ -20,7 +55,7 @@ MOUSE_BUTTONS = [
 ]
 BTN_BY_LGS = {n: name for name, _l, n in MOUSE_BUTTONS}
 LGS_BY_BTN = {name: n for name, _l, n in MOUSE_BUTTONS}
-BTN_CODE = {name: getattr(e, name) for name, _l, _n in MOUSE_BUTTONS}
+BTN_CODE = {name: EVDEV_CODES[name] for name, _l, _n in MOUSE_BUTTONS}
 BTN_NAME_BY_CODE = {c: n for n, c in BTN_CODE.items()}
 
 # Mapping from IsMouseButtonPressed(n) argument to G502 ButtonSpy physical bit (0..10).
@@ -53,7 +88,7 @@ _ALIASES = {
     "shift": "KEY_LEFTSHIFT", "lshift": "KEY_LEFTSHIFT", "rshift": "KEY_RIGHTSHIFT",
     "alt": "KEY_LEFTALT", "lalt": "KEY_LEFTALT", "ralt": "KEY_RIGHTALT", "altgr": "KEY_RIGHTALT",
     "super": "KEY_LEFTMETA", "win": "KEY_LEFTMETA", "meta": "KEY_LEFTMETA", "lgui": "KEY_LEFTMETA",
-    "rgui": "KEY_RIGHTMETA", "cmd": "KEY_LEFTMETA",
+    "rgui": "KEY_RIGHTMETA", "cmd": "KEY_LEFTMETA", "gui": "KEY_LEFTMETA",
     "enter": "KEY_ENTER", "return": "KEY_ENTER", "esc": "KEY_ESC", "escape": "KEY_ESC",
     "space": "KEY_SPACE", "spacebar": "KEY_SPACE", "tab": "KEY_TAB", "backspace": "KEY_BACKSPACE",
     "delete": "KEY_DELETE", "del": "KEY_DELETE", "insert": "KEY_INSERT", "ins": "KEY_INSERT",
@@ -76,23 +111,34 @@ for _i in range(10):
     _ALIASES[str(_i)] = f"KEY_{_i}"
 
 MODIFIER_CODES = {
-    "ctrl": (e.KEY_LEFTCTRL, e.KEY_RIGHTCTRL),
-    "lctrl": (e.KEY_LEFTCTRL,),
-    "rctrl": (e.KEY_RIGHTCTRL,),
-    "shift": (e.KEY_LEFTSHIFT, e.KEY_RIGHTSHIFT),
-    "lshift": (e.KEY_LEFTSHIFT,),
-    "rshift": (e.KEY_RIGHTSHIFT,),
-    "alt": (e.KEY_LEFTALT, e.KEY_RIGHTALT),
-    "lalt": (e.KEY_LEFTALT,),
-    "ralt": (e.KEY_RIGHTALT,),
-    "gui": (e.KEY_LEFTMETA, e.KEY_RIGHTMETA),
-    "lgui": (e.KEY_LEFTMETA,),
-    "rgui": (e.KEY_RIGHTMETA,),
+    "ctrl": (EVDEV_CODES["KEY_LEFTCTRL"], EVDEV_CODES["KEY_RIGHTCTRL"]),
+    "lctrl": (EVDEV_CODES["KEY_LEFTCTRL"],),
+    "rctrl": (EVDEV_CODES["KEY_RIGHTCTRL"],),
+    "shift": (EVDEV_CODES["KEY_LEFTSHIFT"], EVDEV_CODES["KEY_RIGHTSHIFT"]),
+    "lshift": (EVDEV_CODES["KEY_LEFTSHIFT"],),
+    "rshift": (EVDEV_CODES["KEY_RIGHTSHIFT"],),
+    "alt": (EVDEV_CODES["KEY_LEFTALT"], EVDEV_CODES["KEY_RIGHTALT"]),
+    "lalt": (EVDEV_CODES["KEY_LEFTALT"],),
+    "ralt": (EVDEV_CODES["KEY_RIGHTALT"],),
+    "gui": (EVDEV_CODES["KEY_LEFTMETA"], EVDEV_CODES["KEY_RIGHTMETA"]),
+    "lgui": (EVDEV_CODES["KEY_LEFTMETA"],),
+    "rgui": (EVDEV_CODES["KEY_RIGHTMETA"],),
 }
+ALL_MODIFIER_CODES = frozenset(c for codes in MODIFIER_CODES.values() for c in codes)
 
 
 class LuaKeyError(ValueError):
-    """Raised when a Lua script passes an unknown key or mouse button."""
+    """Raised when a Lua script passes an unknown key, modifier, or mouse button."""
+
+
+def _lookup_evdev_name(ev_name: str):
+    if ev_name in EVDEV_CODES:
+        return EVDEV_CODES[ev_name]
+    try:
+        from evdev import ecodes
+    except ImportError:
+        return None
+    return getattr(ecodes, ev_name, None)
 
 
 def key_code(name: str) -> int:
@@ -100,14 +146,32 @@ def key_code(name: str) -> int:
     n = str(name).strip()
     low = n.lower()
     if low in _ALIASES:
-        return getattr(e, _ALIASES[low])
-    if n.upper().startswith(("KEY_", "BTN_")) and hasattr(e, n.upper()):
-        return getattr(e, n.upper())
+        return EVDEV_CODES[_ALIASES[low]]
+    up = n.upper()
+    if up.startswith(("KEY_", "BTN_")):
+        code = _lookup_evdev_name(up)
+        if code is not None:
+            return code
     if len(low) == 1 and low.isalpha():
-        return getattr(e, f"KEY_{low.upper()}")
-    if low.startswith("f") and low[1:].isdigit() and hasattr(e, f"KEY_{low.upper()}"):
-        return getattr(e, f"KEY_{low.upper()}")
+        return EVDEV_CODES[f"KEY_{low.upper()}"]
+    if low.startswith("f") and low[1:].isdigit():
+        code = _lookup_evdev_name(f"KEY_{low.upper()}")
+        if code is not None:
+            return code
     raise LuaKeyError(f"unknown key: {name!r}")
+
+
+def modifier_codes(name: str) -> tuple[int, ...]:
+    """Resolve a G HUB modifier name ('shift', 'lctrl', 'alt', 'gui', ...) to evdev codes.
+
+    Only modifier keys are accepted (matching G HUB's IsModifierPressed).
+    """
+    n = str(name).strip().lower()
+    if n in MODIFIER_CODES:
+        return MODIFIER_CODES[n]
+    raise LuaKeyError(
+        f"unknown modifier {name!r} (expected shift, lshift, rshift, ctrl, lctrl, rctrl, alt, lalt, ralt, gui, lgui, rgui)"
+    )
 
 
 def lgs_button(n) -> str:

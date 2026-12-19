@@ -1,7 +1,7 @@
 """SCRIPTS page: per-slot G HUB-compatible Lua 5.3 editor, live syntax check, log and API reference.
 
 Inspired by pxmouse (MIT license, https://github.com/Gianlz/pxmouse), built with PySide6
-for G502 Hub's dark G HUB-style layout and bilingual EN/ZH translation system.
+for G502 Hub's dark G HUB-style layout and multi-language translation system.
 """
 
 import re
@@ -9,14 +9,14 @@ import re
 from PySide6.QtCore import QCoreApplication, QRect, QSize, Qt, QTimer, QT_TRANSLATE_NOOP
 from PySide6.QtGui import (QColor, QFont, QPainter, QSyntaxHighlighter, QTextCharFormat,
                            QTextCursor, QTextFormat)
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFileDialog, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QComboBox, QDialog, QFileDialog, QHBoxLayout, QLabel,
                                QMessageBox, QPlainTextEdit, QPushButton, QSplitter, QTextEdit,
                                QVBoxLayout, QWidget)
 
 from ... import scripts
 from ...effects import luaenv
 from .. import theme
-from ..widgets import Card, heading, muted
+from ..widgets import Card, CheckBox, ElideButton, heading, muted
 from . import Page
 
 # Example scripts: (translatable label, lua source)
@@ -157,12 +157,11 @@ Macros & M-keys
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
   SetProfile(slot_or_name)      slot 1..5 or profile name
-  RunCommand("sh command")
 
 Runtime & sandbox
   Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
   Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
-  limit; runaway loops stop cleanly on profile switch, edit or Stop.""",
+  limit; runaway loops stop cleanly on profile switch, Apply or Stop.""",
     )
 
 
@@ -185,7 +184,7 @@ class LuaHighlighter(QSyntaxHighlighter):
         "MoveMouseTo", "GetMousePosition", "EnablePrimaryMouseButtonEvents",
         "PressKey", "ReleaseKey", "PressAndReleaseKey", "IsModifierPressed",
         "IsKeyLockOn", "PlayMacro", "AbortMacro", "GetMKeyState", "SetMKeyState",
-        "SetDPI", "NextDPI", "PrevDPI", "GetDPI", "SetProfile", "RunCommand",
+        "SetDPI", "NextDPI", "PrevDPI", "GetDPI", "SetProfile",
     )
 
     def __init__(self, doc):
@@ -358,9 +357,11 @@ class ScriptsPage(Page):
         self._slot = 1
         self._building = False
         self._syntax_error = None
+        self._drafts = {}  # slot -> unapplied editor text
 
-        self._save_timer = QTimer(self.panel, singleShot=True, interval=600)
-        self._save_timer.timeout.connect(self._commit_source)
+        # Typing only refreshes the live syntax indicator; saving & reloading happen on Apply.
+        self._syntax_timer = QTimer(self.panel, singleShot=True, interval=250)
+        self._syntax_timer.timeout.connect(self._on_syntax_timer)
 
         # ---- Left side panel ---------------------------------------------------
         title = QLabel(self.tr("Lua scripts"))
@@ -378,16 +379,16 @@ class ScriptsPage(Page):
         self.slot_box.currentIndexChanged.connect(self._on_slot_picked)
         self.layout.addWidget(self.slot_box)
 
-        self.enable_chk = QCheckBox(self.tr("Enable Lua script for this profile"))
+        self.enable_chk = CheckBox(self.tr("Enable Lua script for this profile"))
         self.enable_chk.toggled.connect(self._on_enable_toggled)
         self.layout.addWidget(self.enable_chk)
 
         btn_row = QHBoxLayout()
-        self.reload_btn = QPushButton(self.tr("Apply & reload"))
+        self.reload_btn = ElideButton(self.tr("Apply & reload"))
         self.reload_btn.setObjectName("Primary")
         self.reload_btn.clicked.connect(self._apply_and_reload)
         btn_row.addWidget(self.reload_btn)
-        self.panic_btn = QPushButton(self.tr("Stop & release"))
+        self.panic_btn = ElideButton(self.tr("Stop & release"))
         self.panic_btn.setToolTip(self.tr("Stop the running script and release any virtual keys it held"))
         self.panic_btn.clicked.connect(self.engine.panic)
         btn_row.addWidget(self.panic_btn)
@@ -413,11 +414,11 @@ class ScriptsPage(Page):
         self.example_box.currentIndexChanged.connect(self._on_example_picked)
         self.layout.addWidget(self.example_box)
 
-        self.import_btn = QPushButton(self.tr("Import from .lua / .xml…"))
+        self.import_btn = ElideButton(self.tr("Import from .lua / .xml…"))
         self.import_btn.clicked.connect(self._import_script)
         self.layout.addWidget(self.import_btn)
 
-        self.ref_btn = QPushButton(self.tr("API reference…"))
+        self.ref_btn = ElideButton(self.tr("API reference…"))
         self.ref_btn.clicked.connect(self._show_reference)
         self.layout.addWidget(self.ref_btn)
 
@@ -524,47 +525,54 @@ class ScriptsPage(Page):
     def _load_slot(self, slot: int):
         self._slot = int(slot)
         sc = self.engine.get(self._slot)
+        shown = self._drafts.get(self._slot, sc.source)
         self._building = True
         self.enable_chk.setChecked(sc.enabled)
-        if self.editor.toPlainText() != sc.source:
-            self.editor.setPlainText(sc.source)
+        if self.editor.toPlainText() != shown:
+            self.editor.setPlainText(shown)
         self.editor_header.setText(self._slot_title(self._slot))
         self._building = False
-        self._check_syntax()
+        self._check_syntax(shown)
         self._update_status()
 
     def _on_slot_picked(self, index: int):
         if self._building or index < 0:
             return
-        self._commit_source()
         slot = self.slot_box.itemData(index)
         if slot is not None:
             self._load_slot(int(slot))
 
     # ------------------------------------------------------------ editing
 
+    def _has_unapplied(self) -> bool:
+        return self._slot in self._drafts and self._drafts[self._slot] != self.engine.get(self._slot).source
+
     def _on_enable_toggled(self, on: bool):
         if self._building:
             return
-        self._save_timer.stop()
-        self.engine.set_script(self._slot, enabled=on, source=self.editor.toPlainText(), apply_now=True)
+        # Never execute unapplied draft text while toggling; Apply saves & reloads drafts.
+        apply_now = (not on) or (not self._has_unapplied())
+        self.engine.set_script(self._slot, enabled=on, apply_now=apply_now)
         self._update_status()
 
     def _on_text_changed(self):
         if self._building:
             return
-        self._save_timer.start()
-
-    def _commit_source(self):
-        self._save_timer.stop()
         src = self.editor.toPlainText()
-        self._check_syntax(src)
-        self.engine.set_script(self._slot, source=src, apply_now=True)
+        if src == self.engine.get(self._slot).source:
+            self._drafts.pop(self._slot, None)
+        else:
+            self._drafts[self._slot] = src
+        self._syntax_timer.start()
+
+    def _on_syntax_timer(self):
+        self._check_syntax()
         self._update_status()
 
     def _apply_and_reload(self):
-        self._save_timer.stop()
+        self._syntax_timer.stop()
         src = self.editor.toPlainText()
+        self._drafts.pop(self._slot, None)
         self._check_syntax(src)
         self.engine.set_script(self._slot, enabled=self.enable_chk.isChecked(), source=src, apply_now=False)
         if self._slot == self.state.active_slot:
@@ -579,7 +587,9 @@ class ScriptsPage(Page):
             cur = self.editor.toPlainText()
             new_src = text if not cur.strip() else cur.rstrip() + "\n\n" + text
             self.editor.setPlainText(new_src)
-            self._commit_source()
+            self._syntax_timer.stop()
+            self._check_syntax(new_src)
+            self._update_status()
         self._building = True
         self.example_box.setCurrentIndex(0)
         self._building = False
@@ -613,7 +623,9 @@ class ScriptsPage(Page):
             if ans != QMessageBox.StandardButton.Yes:
                 return
         self.editor.setPlainText(code)
-        self._commit_source()
+        self._syntax_timer.stop()
+        self._check_syntax(code)
+        self._update_status()
         self.state.status.emit("ok", self.tr("Imported Lua script from {name}").format(name=path.rsplit("/", 1)[-1]))
 
     # ------------------------------------------------------------ syntax & status
@@ -621,7 +633,7 @@ class ScriptsPage(Page):
     def _check_syntax(self, src=None):
         if src is None:
             src = self.editor.toPlainText()
-        if not src.strip():
+        if not src.strip() or not self.engine.available:
             self._syntax_error = None
         else:
             self._syntax_error = luaenv.check_syntax(src)
@@ -636,6 +648,8 @@ class ScriptsPage(Page):
         sc = self.engine.get(self._slot)
         src = self.editor.toPlainText()
         is_active = self._slot == self.state.active_slot
+        unapplied = self._has_unapplied()
+        loading = bool(getattr(self.engine, "loading", False))
 
         if not self.engine.available:
             msg = self.tr("lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.")
@@ -644,6 +658,12 @@ class ScriptsPage(Page):
         elif self._syntax_error:
             self._set_syntax_badge("error", self.tr("Syntax error"))
             self.runtime_status.setText(f"✗ {self._syntax_error}")
+        elif unapplied:
+            self._set_syntax_badge("info", self.tr("Unapplied changes"))
+            self.runtime_status.setText(self.tr("✓ Syntax OK. Click Apply & reload to save and run."))
+        elif is_active and loading:
+            self._set_syntax_badge("info", self.tr("Loading…"))
+            self.runtime_status.setText(self.tr("Loading script…"))
         elif is_active and self.engine.error:
             self._set_syntax_badge("error", self.tr("Load error"))
             self.runtime_status.setText(self.tr("✗ Script failed to load: {error}").format(error=self.engine.error))

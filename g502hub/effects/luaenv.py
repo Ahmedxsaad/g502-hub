@@ -15,11 +15,11 @@ API (G HUB / LGS compatible):
     MoveMouseWheel, MoveMouseRelative, MoveMouseTo, GetMousePosition,
     EnablePrimaryMouseButtonEvents, PlayMacro, AbortMacro, GetMKeyState, SetMKeyState.
 Extensions (G502 Hub / pxmouse):
-    SetDPI, NextDPI, PrevDPI, GetDPI, SetProfile, RunCommand.
+    SetDPI, NextDPI, PrevDPI, GetDPI, SetProfile.
 
 Everything runs on ONE worker thread per script (events are queued and handled in order).
 Runaway loops are killed by an instruction-count hook; pcall/xpcall cannot swallow abort.
-Memory is capped at 64 MB.
+Memory is capped at 64 MB, and attribute access on Python objects is denied.
 
 Adapted from pxmouse (MIT license, https://github.com/Gianlz/pxmouse).
 """
@@ -42,6 +42,11 @@ class ScriptError(Exception):
 
 class _Aborted(Exception):
     pass
+
+
+def _deny_attribute_access(_obj, _attr_name, _is_setting):
+    """Refuse all attribute/item access on Python objects from Lua (e.g. Sleep.__globals__)."""
+    raise AttributeError("attribute access is disabled in the Lua sandbox")
 
 
 def lua_available() -> bool:
@@ -70,13 +75,14 @@ class ScriptHost:
     def dpi_op(self, op: str, value=None): ...
     def get_dpi(self) -> int: return 0
     def set_profile(self, slot_or_name): ...
-    def spawn(self, cmd: str): ...
 
 
 _PRELUDE = r"""
 local _pcall, _xpcall, _error, _pack, _unpack = pcall, xpcall, error, table.pack, table.unpack
 local _fmt, _tostring, _load = string.format, tostring, load
 local aborted, logfn = __aborted, __log
+local _py_mt = getmetatable(__aborted)
+if _py_mt then _py_mt.__metatable = false end
 pcall = function(f, ...)
   local r = _pack(_pcall(f, ...))
   if aborted() then _error("script aborted", 0) end
@@ -95,7 +101,7 @@ OutputDebugMessage = OutputLogMessage
 load = function(s, name, mode, ...) return _load(s, name, "t", ...) end  -- text only
 local _os = os
 os = { time = _os.time, date = _os.date, clock = _os.clock, difftime = _os.difftime }
-io, package, require, dofile, loadfile, debug = nil, nil, nil, nil, nil, nil
+io, package, require, dofile, loadfile, debug, python = nil, nil, nil, nil, nil, nil, nil
 __aborted, __log = nil, nil
 """
 
@@ -114,20 +120,27 @@ def check_syntax(source: str):
         from lupa.lua53 import LuaRuntime
     except ImportError:
         return "lupa (Lua 5.3 runtime) is not installed"
-    lua = LuaRuntime(unpack_returned_tuples=True, register_eval=False, register_builtins=False)
+    lua = LuaRuntime(
+        unpack_returned_tuples=True, register_eval=False, register_builtins=False,
+        attribute_filter=_deny_attribute_access,
+    )
     fn, err = _compile(lua, source)
     return None if fn else err
 
 
 class LuaScript:
-    def __init__(self, source: str, host: ScriptHost, name: str = "script"):
+    def __init__(self, source: str, host: ScriptHost, name: str = "script", *,
+                 wait: bool = True, on_loaded=None):
         self.source = source
         self.host = host
         self.name = name
+        self._on_loaded = on_loaded
         self.abort = threading.Event()
         self._q = queue.Queue(maxsize=512)
         self._ready = threading.Event()
         self._load_error = None
+        self._timed_out = False
+        self.loading = True
         self._held_keys, self._held_btns = set(), set()
         self._inflight = 0
         self._inflight_lock = threading.Lock()
@@ -136,13 +149,11 @@ class LuaScript:
         self.stopped = False
         self.thread = threading.Thread(target=self._worker, name=f"lua-{name}", daemon=True)
         self.thread.start()
-        if not self._ready.wait(LOAD_TIMEOUT):
-            self.abort.set()
-            self.stopped = True
-            raise ScriptError(f"script did not finish loading within {LOAD_TIMEOUT:g} s (infinite loop at top level?)")
-        if self._load_error:
-            self.stop()
-            raise ScriptError(self._load_error)
+        if wait:
+            self._ready.wait()
+            if self._load_error:
+                self.stop()
+                raise ScriptError(self._load_error)
 
     # ---- public ----------------------------------------------------------------
 
@@ -165,8 +176,6 @@ class LuaScript:
             return self._inflight == 0
 
     def stop(self, wait: float = 2.0):
-        if self.stopped:
-            return
         self.stopped = True
         self.abort.set()
         self.host.abort_macros()
@@ -174,56 +183,115 @@ class LuaScript:
             self._q.put_nowait(None)
         except queue.Full:
             pass
-        if threading.current_thread() is not self.thread:
+        if wait > 0 and threading.current_thread() is not self.thread:
             self.thread.join(wait)
-        sink = self.host.sink
-        if sink:
-            for c in sorted(self._held_btns):
-                sink.button(c, False)
-            for c in reversed(sorted(self._held_keys)):
-                sink.key(c, False)
-        self._held_btns.clear()
-        self._held_keys.clear()
 
     # ---- worker ----------------------------------------------------------------
 
+    def _on_load_timeout(self):
+        if self.loading and not self.abort.is_set():
+            self._timed_out = True
+            self.abort.set()
+
+    def _notify_loaded(self, error):
+        cb = self._on_loaded
+        if cb is not None:
+            try:
+                cb(error)
+            except Exception:  # noqa: BLE001
+                pass
+
+    def _release_held(self):
+        sink = self.host.sink
+        if sink:
+            for c in sorted(self._held_btns):
+                try:
+                    sink.button(c, False)
+                except Exception:  # noqa: BLE001
+                    pass
+            for c in reversed(sorted(self._held_keys)):
+                try:
+                    sink.key(c, False)
+                except Exception:  # noqa: BLE001
+                    pass
+        self._held_btns.clear()
+        self._held_keys.clear()
+
     def _worker(self):
         try:
-            from lupa.lua53 import LuaError, LuaRuntime
-            self._LuaError = LuaError
-            self.lua = LuaRuntime(
-                unpack_returned_tuples=True, register_eval=False, register_builtins=False,
-                max_memory=MAX_MEMORY,
-            )
-            self._install()
-            fn, err = _compile(self.lua, self.source)
-            if not fn:
-                raise ScriptError(err)
-            self._ready_after_chunk = fn
-        except ScriptError as e:
-            self._load_error = str(e)
-            self._ready.set()
-            return
-        except Exception as e:  # noqa: BLE001
-            self._load_error = f"cannot start Lua: {e}"
-            self._ready.set()
-            return
-        try:
-            self._ready_after_chunk()
-        except Exception as e:  # noqa: BLE001
-            self._load_error = self._fmt_err(e)
-            self._ready.set()
-            return
-        self._ready.set()
-        while True:
-            item = self._q.get()
-            if item is None or self.abort.is_set():
-                break
             try:
-                self._dispatch(*item)
+                from lupa.lua53 import LuaError, LuaRuntime
+                self._LuaError = LuaError
+                self.lua = LuaRuntime(
+                    unpack_returned_tuples=True, register_eval=False, register_builtins=False,
+                    max_memory=MAX_MEMORY, attribute_filter=_deny_attribute_access,
+                )
+                self._install()
+                fn, err = _compile(self.lua, self.source)
+                if not fn:
+                    raise ScriptError(err)
+            except ScriptError as e:
+                self._load_error = str(e)
+                self.stopped = True
+                self.loading = False
+                self._ready.set()
+                self._notify_loaded(self._load_error)
+                return
+            except Exception as e:  # noqa: BLE001
+                self._load_error = f"cannot start Lua: {e}"
+                self.stopped = True
+                self.loading = False
+                self._ready.set()
+                self._notify_loaded(self._load_error)
+                return
+
+            timer = threading.Timer(LOAD_TIMEOUT, self._on_load_timeout)
+            timer.daemon = True
+            timer.start()
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001
+                if self._timed_out:
+                    self._load_error = (
+                        f"script did not finish loading within {LOAD_TIMEOUT:g} s "
+                        f"(infinite loop at top level?)"
+                    )
+                elif self.abort.is_set():
+                    self._load_error = "script aborted"
+                else:
+                    self._load_error = self._fmt_err(e)
             finally:
-                with self._inflight_lock:
-                    self._inflight -= 1
+                timer.cancel()
+
+            if self._timed_out and self._load_error is None:
+                self._load_error = (
+                    f"script did not finish loading within {LOAD_TIMEOUT:g} s "
+                    f"(infinite loop at top level?)"
+                )
+
+            self.loading = False
+            if self._load_error is not None or self.abort.is_set():
+                if self._load_error is None:
+                    self._load_error = "script aborted"
+                self.stopped = True
+                self._ready.set()
+                self._notify_loaded(self._load_error)
+                return
+
+            self._ready.set()
+            self._notify_loaded(None)
+
+            while True:
+                item = self._q.get()
+                if item is None or self.abort.is_set():
+                    break
+                try:
+                    self._dispatch(*item)
+                finally:
+                    with self._inflight_lock:
+                        self._inflight -= 1
+        finally:
+            self._release_held()
 
     def _dispatch(self, event, arg, family):
         try:
@@ -300,10 +368,7 @@ class LuaScript:
             release_key(*names)
 
         def is_modifier(name):
-            n = str(name).lower()
-            if n in lua_keys.MODIFIER_CODES:
-                return any(host.key_pressed(c) for c in lua_keys.MODIFIER_CODES[n])
-            return host.key_pressed(lua_keys.key_code(n))
+            return any(host.key_pressed(c) for c in lua_keys.modifier_codes(name))
 
         def mouse_pressed(n):
             lua_keys.spy_bit_for_query(n)  # validate button number
@@ -348,7 +413,6 @@ class LuaScript:
             "PrevDPI": lambda: host.dpi_op("prev"),
             "GetDPI": lambda: int(host.get_dpi() or 0),
             "SetProfile": lambda target: host.set_profile(target),
-            "RunCommand": lambda cmd: host.spawn(str(cmd)),
         }
         for k, v in api.items():
             g[k] = v

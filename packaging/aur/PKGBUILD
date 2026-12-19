@@ -2,17 +2,17 @@
 pkgname=g502-hub
 pkgver=0.8.1
 pkgrel=1
-pkgdesc="Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, Lua scripts, profiles and game rules"
+pkgdesc="Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, profiles and game rules"
 arch=('any')
-url="https://github.com/svohoyzvozyvs/g502-hub"
+url="https://github.com/Ahmedxsaad/g502-hub"
 license=('GPL-3.0-or-later')
 depends=('python' 'pyside6' 'python-numpy' 'python-gobject' 'python-dbus-fast' 'python-evdev'
-         'python-lupa' 'libxkbcommon' 'gstreamer' 'gst-plugins-base' 'gst-plugin-pipewire' 'libpulse')
+         'libxkbcommon' 'gstreamer' 'gst-plugins-base' 'gst-plugin-pipewire' 'libpulse')
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel'
              'clang' 'llvm' 'lld')
 checkdepends=('python-pytest')
 optdepends=('steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games')
-source=("$pkgname::git+$url.git#branch=main")
+source=("$pkgname::git+$url.git#tag=v$pkgver")
 sha256sums=('SKIP')
 
 build() {
@@ -24,7 +24,7 @@ build() {
 check() {
     cd "$pkgname"
     # The parts that need no mouse, desktop session or D-Bus
-    QT_QPA_PLATFORM=offscreen python -m pytest -q tests/test_onboard.py tests/test_lightfx.py tests/test_rules.py tests/test_sharing.py tests/test_lua.py
+    python -m pytest -q tests/test_onboard.py tests/test_lightfx.py tests/test_rules.py tests/test_sharing.py
 }
 
 package() {

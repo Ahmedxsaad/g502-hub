@@ -1,7 +1,8 @@
-"""Read-only keyboard monitor for Lua IsModifierPressed() and LED lock queries.
+"""Read-only keyboard modifier monitor for Lua IsModifierPressed() and LED lock queries.
 
-Never grabs any input device; only observes EV_KEY events on keyboards so
-Lua scripts can query modifier/key state globally under Wayland and X11.
+Never grabs any input device; only observes EV_KEY events for modifier keys on
+attached keyboards so Lua scripts can query modifier state under Wayland and X11
+without ever tracking non-modifier keys. Started lazily on first query.
 
 Adapted from pxmouse (MIT license, https://github.com/Gianlz/pxmouse).
 """
@@ -12,11 +13,17 @@ import threading
 import time
 from pathlib import Path
 
+from ..lua_keys import ALL_MODIFIER_CODES, EVDEV_CODES
+
+EV_KEY = 0x01
+KEY_A = EVDEV_CODES["KEY_A"]
+LOCK_LEDS = frozenset({"capslock", "numlock", "scrolllock"})
+
 
 def lock_on(name: str) -> bool:
     """Return True if a keyboard lock LED ('capslock', 'numlock', 'scrolllock') is lit."""
     target = str(name).strip().lower()
-    if not target:
+    if target not in LOCK_LEDS:
         return False
     for p in Path("/sys/class/leds").glob(f"*::{target}"):
         try:
@@ -28,39 +35,53 @@ def lock_on(name: str) -> bool:
 
 
 class KeyboardMonitor:
-    """Tracks currently pressed evdev key codes across attached keyboards."""
+    """Tracks currently pressed modifier evdev key codes across attached keyboards."""
 
     def __init__(self, ignore_prefixes=("G502 Hub", "pxmouse")):
         self.ignore_prefixes = tuple(ignore_prefixes)
         self._lock = threading.Lock()
+        self._start_lock = threading.Lock()
         self._pressed = set()
         self._devs = {}   # fd -> InputDevice
         self._seen = set()
         self._halt = threading.Event()
+        self._ready = threading.Event()
         self._thread = None
         self.available = False
         self.error = None
 
+    @property
+    def started(self) -> bool:
+        return self._thread is not None and self._thread.is_alive()
+
     def start(self):
-        if self._thread is not None and self._thread.is_alive():
-            return
-        self._halt.clear()
-        self._thread = threading.Thread(target=self._run, name="lua-kbdmon", daemon=True)
-        self._thread.start()
+        with self._start_lock:
+            if self._thread is not None and self._thread.is_alive():
+                return
+            self._halt.clear()
+            self._ready.clear()
+            self._thread = threading.Thread(target=self._run, name="lua-kbdmon", daemon=True)
+            self._thread.start()
+        self._ready.wait(0.5)
 
     def stop(self, wait: float = 1.0):
-        self._halt.set()
-        t = self._thread
-        if t is not None and t.is_alive():
-            t.join(wait)
-        self._thread = None
-        self._close_all()
-        with self._lock:
-            self._pressed.clear()
+        with self._start_lock:
+            self._halt.set()
+            t = self._thread
+            if t is not None and t.is_alive():
+                t.join(wait)
+            self._thread = None
+            self._ready.clear()
+            self._close_all()
+            with self._lock:
+                self._pressed.clear()
 
     def is_pressed(self, code: int) -> bool:
+        code = int(code)
+        if code not in ALL_MODIFIER_CODES:
+            return False
         with self._lock:
-            return int(code) in self._pressed
+            return code in self._pressed
 
     def _close_all(self):
         for dev in list(self._devs.values()):
@@ -73,7 +94,7 @@ class KeyboardMonitor:
 
     def _scan(self):
         try:
-            from evdev import InputDevice, ecodes as e, list_devices
+            from evdev import InputDevice, list_devices
         except ImportError as exc:
             self.available = False
             self.error = str(exc)
@@ -100,13 +121,13 @@ class KeyboardMonitor:
             except OSError:
                 continue
             try:
-                caps = dev.capabilities().get(e.EV_KEY, [])
-                if dev.name.startswith(self.ignore_prefixes) or e.KEY_A not in caps:
+                caps = dev.capabilities().get(EV_KEY, [])
+                if dev.name.startswith(self.ignore_prefixes) or KEY_A not in caps:
                     dev.close()
                     continue
                 os.set_blocking(dev.fd, False)
                 self._devs[dev.fd] = dev
-                active = [c for c in dev.active_keys() if c < 249]
+                active = [c for c in dev.active_keys() if c in ALL_MODIFIER_CODES]
                 if active:
                     with self._lock:
                         self._pressed.update(active)
@@ -123,8 +144,9 @@ class KeyboardMonitor:
             self.error = None
 
     def _run(self):
-        from evdev import ecodes as e
-        last_scan = 0.0
+        self._scan()
+        self._ready.set()
+        last_scan = time.monotonic()
         while not self._halt.is_set():
             now = time.monotonic()
             if now - last_scan > 2.0:
@@ -144,7 +166,7 @@ class KeyboardMonitor:
                     continue
                 try:
                     for ev in dev.read():
-                        if ev.type == e.EV_KEY and ev.value in (0, 1) and ev.code < 249:
+                        if ev.type == EV_KEY and ev.value in (0, 1) and ev.code in ALL_MODIFIER_CODES:
                             with self._lock:
                                 if ev.value:
                                     self._pressed.add(ev.code)

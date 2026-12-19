@@ -3,7 +3,7 @@
 Unlike onboard macros, Logitech mice have no Lua runtime in firmware: Lua scripts
 always run in G502 Hub (including while minimized to the tray). Mouse buttons are
 observed via Mouse Button Spy (0x8110) shared with MacroEngine, keyboard modifiers
-via a read-only KeyboardMonitor, and synthetic input is emitted via /dev/uinput.
+via a lazy read-only KeyboardMonitor, and synthetic input is emitted via /dev/uinput.
 """
 
 import json
@@ -17,7 +17,7 @@ from PySide6.QtCore import QObject, Qt, Signal, Slot
 
 from .. import lua_keys, scripts, settings
 from ..effects.kbdmon import KeyboardMonitor, lock_on as led_lock_on
-from ..effects.luaenv import LuaScript, ScriptError, ScriptHost, lua_available
+from ..effects.luaenv import LuaScript, ScriptHost, lua_available
 from ..effects.sink import TrackedSink, UInputSink
 
 MAX_LOGS = 500
@@ -74,6 +74,7 @@ class LuaEngine(QObject, ScriptHost):
 
     _dpi_req = Signal(str, object)
     _profile_req = Signal(object)
+    _load_done = Signal(int, int, object)
 
     def __init__(self, state, macro_engine, sink=None, enable_kbdmon=True):
         QObject.__init__(self)
@@ -86,6 +87,7 @@ class LuaEngine(QObject, ScriptHost):
         self._script = None
         self._running_slot = None
         self._running_sig = None
+        self._gen = 0
         self.error = None
         self._primary_events = False
         self._spy_registered = False
@@ -97,6 +99,7 @@ class LuaEngine(QObject, ScriptHost):
 
         self._dpi_req.connect(self._handle_dpi, Qt.ConnectionType.QueuedConnection)
         self._profile_req.connect(self._handle_profile, Qt.ConnectionType.QueuedConnection)
+        self._load_done.connect(self._on_load_done, Qt.ConnectionType.QueuedConnection)
 
         state.loaded.connect(self._on_state_update)
         state.activeChanged.connect(self._on_state_update)
@@ -109,6 +112,10 @@ class LuaEngine(QObject, ScriptHost):
         return lua_available()
 
     @property
+    def loading(self) -> bool:
+        return self._script is not None and self._script.loading and not self._script.stopped
+
+    @property
     def running(self) -> bool:
         return self._script is not None and not self._script.stopped
 
@@ -119,6 +126,10 @@ class LuaEngine(QObject, ScriptHost):
     @property
     def keyboard_error(self):
         return self._kbdmon.error if self._kbdmon is not None else None
+
+    @property
+    def keyboard_started(self) -> bool:
+        return self._kbdmon is not None and self._kbdmon.started
 
     def get(self, slot: int) -> scripts.ProfileScript:
         return self.scripts.setdefault(int(slot), scripts.ProfileScript())
@@ -149,17 +160,17 @@ class LuaEngine(QObject, ScriptHost):
             return list(self._logs[-n:])
 
     def reload_active(self):
-        """Force-restart the active slot's script (e.g. after fixing an error)."""
+        """Force-restart the active slot's script (e.g. when Apply is clicked)."""
         self.sync(force=True)
 
     def stop_script(self):
         """Stop the currently running script and release any keys/buttons it held."""
-        self._stop_active(fire_deactivated=True)
+        self._stop_active(fire_deactivated=True, wait=False)
         self.statusChanged.emit()
 
     def panic(self):
         """Emergency stop: halt script, abort Lua macros, release every synthetic key/button."""
-        self._stop_active(fire_deactivated=False)
+        self._stop_active(fire_deactivated=False, wait=False)
         self.macros.abort_lua_macros()
         self.sink.release_all()
         self.log(self.tr("Panic: script stopped and all virtual keys released."))
@@ -182,13 +193,17 @@ class LuaEngine(QObject, ScriptHost):
             self._refresh_cached_dpi()
             self.sync()
         else:
-            self._stop_active(fire_deactivated=True)
+            self._stop_active(fire_deactivated=True, wait=False)
             self.statusChanged.emit()
 
     def sync(self, force: bool = False):
-        """Ensure the running Lua script matches the currently active onboard profile slot."""
+        """Ensure the running Lua script matches the currently active onboard profile slot.
+
+        Never blocks the GUI thread: script compilation and top-level execution run on
+        the script's worker thread and report completion via _load_done.
+        """
         if not self.state.connected or not self.state.active_slot:
-            self._stop_active(fire_deactivated=True)
+            self._stop_active(fire_deactivated=True, wait=False)
             self.statusChanged.emit()
             return
 
@@ -200,7 +215,7 @@ class LuaEngine(QObject, ScriptHost):
             if self.running or (not sig[0] and self.error is None):
                 return
 
-        self._stop_active(fire_deactivated=True)
+        self._stop_active(fire_deactivated=True, wait=False)
         self.error = None
 
         if not sig[0]:
@@ -213,23 +228,37 @@ class LuaEngine(QObject, ScriptHost):
             self.statusChanged.emit()
             return
 
+        self._gen += 1
+        gen = self._gen
+        self._primary_events = False
         self._ensure_monitors(True)
-        try:
-            self._primary_events = False
-            script = LuaScript(sc.source, self, name=f"slot-{slot}")
-            self._script = script
-            self._running_slot = slot
-            self._running_sig = sig
-            script.fire("PROFILE_ACTIVATED", 0, "mouse")
+        script = LuaScript(
+            sc.source,
+            self,
+            name=f"slot-{slot}",
+            wait=False,
+            on_loaded=lambda err, g=gen, s=slot: self._load_done.emit(g, s, err),
+        )
+        self._script = script
+        self._running_slot = slot
+        self._running_sig = sig
+        script.fire("PROFILE_ACTIVATED", 0, "mouse")
+        self.statusChanged.emit()
+
+    @Slot(int, int, object)
+    def _on_load_done(self, gen: int, slot: int, err):
+        if gen != self._gen:
+            return
+        if err is None:
             profile = self.state.profile(slot)
             pname = profile.name if (profile and profile.name) else self.tr("Slot {slot}").format(slot=slot)
             self.log(self.tr("Script loaded for {name} (slot {slot}).").format(name=pname, slot=slot))
-        except ScriptError as ex:
-            self.error = str(ex)
-            self._running_slot = slot
-            self._running_sig = sig
+        else:
+            self._script = None
+            self.error = str(err)
+            self._primary_events = False
             self._ensure_monitors(False)
-            self.log(f"script error: {ex}")
+            self.log(f"script error: {err}")
         self.statusChanged.emit()
 
     def _ensure_monitors(self, active: bool):
@@ -237,33 +266,54 @@ class LuaEngine(QObject, ScriptHost):
             if not self._spy_registered:
                 self._spy_registered = True
                 self.macros.add_spy_listener(self._on_spy_change)
-            if self._kbdmon is not None:
-                self._kbdmon.start()
         else:
             if self._spy_registered:
                 self._spy_registered = False
                 self.macros.remove_spy_listener(self._on_spy_change)
-            if self._kbdmon is not None:
-                self._kbdmon.stop()
+            if self._kbdmon is not None and self._kbdmon.started:
+                threading.Thread(target=self._kbdmon.stop, name="lua-kbdmon-stop", daemon=True).start()
 
-    def _stop_active(self, fire_deactivated: bool = True):
+    def _ensure_kbdmon(self):
+        """Start the read-only keyboard modifier monitor lazily on first modifier/lock query."""
+        if self._kbdmon is not None and not self._kbdmon.started:
+            prev_err = self._kbdmon.error
+            self._kbdmon.start()
+            if self._kbdmon.error != prev_err:
+                self.statusChanged.emit()
+
+    def _stop_active(self, fire_deactivated: bool = True, wait: bool = False):
+        self._gen += 1
         sc = self._script
-        if sc is not None:
-            if fire_deactivated and not sc.stopped:
-                sc.fire("PROFILE_DEACTIVATED", 0, "mouse")
-                deadline = time.monotonic() + 0.4
-                while not sc.idle() and time.monotonic() < deadline:
-                    time.sleep(0.01)
-            sc.stop()
-            self._script = None
+        self._script = None
         self._running_slot = None
         self._running_sig = None
         self._primary_events = False
         self._ensure_monitors(False)
-        self.sink.release_all()
+        if sc is None:
+            if wait:
+                self.sink.release_all()
+            return
+
+        def retire():
+            if fire_deactivated and not sc.loading and not sc.stopped:
+                sc.fire("PROFILE_DEACTIVATED", 0, "mouse")
+                deadline = time.monotonic() + 0.4
+                while not sc.idle() and time.monotonic() < deadline:
+                    time.sleep(0.01)
+            sc.stop(wait=2.0)
+
+        if wait:
+            retire()
+            self.sink.release_all()
+        else:
+            if not fire_deactivated or sc.loading:
+                sc.abort.set()
+            threading.Thread(target=retire, name="lua-stop", daemon=True).start()
 
     def shutdown(self):
-        self._stop_active(fire_deactivated=True)
+        self._stop_active(fire_deactivated=True, wait=True)
+        if self._kbdmon is not None and self._kbdmon.started:
+            self._kbdmon.stop()
         if self._own_sink and hasattr(self._raw_sink, "close"):
             self._raw_sink.close()
 
@@ -304,9 +354,13 @@ class LuaEngine(QObject, ScriptHost):
         return bool(self.macros.spy_mask & (1 << bit))
 
     def key_pressed(self, code: int) -> bool:
-        return self._kbdmon.is_pressed(code) if self._kbdmon is not None else False
+        if self._kbdmon is None:
+            return False
+        self._ensure_kbdmon()
+        return self._kbdmon.is_pressed(code)
 
     def lock_on(self, name: str) -> bool:
+        self._ensure_kbdmon()
         return led_lock_on(name)
 
     def cursor_pos(self):
@@ -338,9 +392,6 @@ class LuaEngine(QObject, ScriptHost):
 
     def set_profile(self, slot_or_name):
         self._profile_req.emit(slot_or_name)
-
-    def spawn(self, cmd: str):
-        self.sink.spawn(cmd)
 
     # ------------------------------------------------------------ Qt-thread device ops
 

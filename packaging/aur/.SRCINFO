@@ -1,8 +1,8 @@
 pkgbase = g502-hub
-	pkgdesc = Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, Lua scripts, profiles and game rules
+	pkgdesc = Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, profiles and game rules
 	pkgver = 0.8.1
 	pkgrel = 1
-	url = https://github.com/svohoyzvozyvs/g502-hub
+	url = https://github.com/Ahmedxsaad/g502-hub
 	arch = any
 	license = GPL-3.0-or-later
 	checkdepends = python-pytest
@@ -20,14 +20,13 @@ pkgbase = g502-hub
 	depends = python-gobject
 	depends = python-dbus-fast
 	depends = python-evdev
-	depends = python-lupa
 	depends = libxkbcommon
 	depends = gstreamer
 	depends = gst-plugins-base
 	depends = gst-plugin-pipewire
 	depends = libpulse
 	optdepends = steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games
-	source = g502-hub::git+https://github.com/svohoyzvozyvs/g502-hub.git#branch=main
+	source = g502-hub::git+https://github.com/Ahmedxsaad/g502-hub.git#tag=v0.8.1
 	sha256sums = SKIP
 
 pkgname = g502-hub

@@ -3,13 +3,16 @@
 Adapted from pxmouse (MIT license, https://github.com/Gianlz/pxmouse).
 """
 
-import os
-import subprocess
 import threading
 import time
-from pathlib import Path
 
-SPAWN_MIN_INTERVAL = 0.1  # prevent a runaway script from fork-bombing the session
+from ..lua_keys import EVDEV_CODES
+
+EV_KEY, EV_REL, EV_ABS = 0x01, 0x02, 0x03
+REL_X, REL_Y, REL_HWHEEL, REL_WHEEL = 0x00, 0x01, 0x06, 0x08
+REL_WHEEL_HI_RES, REL_HWHEEL_HI_RES = 0x0B, 0x0C
+ABS_X, ABS_Y = 0x00, 0x01
+INPUT_PROP_POINTER = 0x00
 
 
 class Sink:
@@ -18,7 +21,6 @@ class Sink:
     def rel(self, dx: int, dy: int): raise NotImplementedError
     def wheel(self, clicks: int): raise NotImplementedError
     def abs_to(self, x: int, y: int): raise NotImplementedError  # 0..65535 across the layout
-    def spawn(self, cmd: str): raise NotImplementedError
 
 
 class RecordingSink(Sink):
@@ -38,7 +40,6 @@ class RecordingSink(Sink):
     def rel(self, dx, dy): self._add("rel", dx, dy)
     def wheel(self, clicks): self._add("wheel", clicks)
     def abs_to(self, x, y): self._add("abs", x, y)
-    def spawn(self, cmd): self._add("spawn", cmd)
 
     def ops(self):
         with self._lock:
@@ -61,31 +62,29 @@ class TrackedSink(Sink):
         self._held = {}  # ("key"|"btn", code) -> count
         self._lock = threading.Lock()
 
-    def _track(self, kind, code, down):
+    def _emit_tracked(self, kind, fn, code, down):
         k = (kind, code)
         with self._lock:
             n = self._held.get(k, 0)
             if down:
+                if n == 0:
+                    fn(code, True)
                 self._held[k] = n + 1
-                return n == 0
-            if n <= 1:
+            elif n > 1:
+                self._held[k] = n - 1
+            elif n == 1:
                 self._held.pop(k, None)
-                return n == 1
-            self._held[k] = n - 1
-            return False
+                fn(code, False)
 
     def key(self, code, down):
-        if self._track("key", code, down):
-            self.inner.key(code, down)
+        self._emit_tracked("key", self.inner.key, code, down)
 
     def button(self, code, down):
-        if self._track("btn", code, down):
-            self.inner.button(code, down)
+        self._emit_tracked("btn", self.inner.button, code, down)
 
     def rel(self, dx, dy): self.inner.rel(dx, dy)
     def wheel(self, clicks): self.inner.wheel(clicks)
     def abs_to(self, x, y): self.inner.abs_to(x, y)
-    def spawn(self, cmd): self.inner.spawn(cmd)
 
     def held(self):
         with self._lock:
@@ -95,13 +94,17 @@ class TrackedSink(Sink):
         with self._lock:
             held, self._held = sorted(self._held), {}
         for kind, code in reversed(held):
-            (self.inner.key if kind == "key" else self.inner.button)(code, False)
+            try:
+                (self.inner.key if kind == "key" else self.inner.button)(code, False)
+            except Exception:  # noqa: BLE001
+                pass
 
 
 class UInputSink(Sink):
     """Synthetic keyboard + mouse (+ lazy absolute pointer) on /dev/uinput.
 
-    Devices are created lazily on first emission so idle apps never touch /dev/uinput.
+    Devices are created lazily on first emission so idle apps never touch /dev/uinput
+    and python-evdev stays optional until synthetic input is emitted.
     """
 
     NAME = "G502 Hub Lua virtual input"
@@ -111,19 +114,22 @@ class UInputSink(Sink):
         self._ui = None
         self._abs = None
         self._lock = threading.Lock()
-        self._last_spawn = 0.0
 
     def _ensure_ui(self):
         if self._ui is None:
-            from evdev import UInput, ecodes as e
+            try:
+                from evdev import UInput
+            except ImportError as exc:
+                raise RuntimeError("python-evdev is not installed") from exc
             key_codes = list(range(1, 249)) + [
-                e.BTN_LEFT, e.BTN_RIGHT, e.BTN_MIDDLE, e.BTN_SIDE, e.BTN_EXTRA,
-                e.BTN_FORWARD, e.BTN_BACK, e.BTN_TASK,
+                EVDEV_CODES["BTN_LEFT"], EVDEV_CODES["BTN_RIGHT"], EVDEV_CODES["BTN_MIDDLE"],
+                EVDEV_CODES["BTN_SIDE"], EVDEV_CODES["BTN_EXTRA"], EVDEV_CODES["BTN_FORWARD"],
+                EVDEV_CODES["BTN_BACK"], EVDEV_CODES["BTN_TASK"],
             ]
             caps = {
-                e.EV_KEY: key_codes,
-                e.EV_REL: [e.REL_X, e.REL_Y, e.REL_WHEEL, e.REL_HWHEEL,
-                           e.REL_WHEEL_HI_RES, e.REL_HWHEEL_HI_RES],
+                EV_KEY: key_codes,
+                EV_REL: [REL_X, REL_Y, REL_WHEEL, REL_HWHEEL,
+                         REL_WHEEL_HI_RES, REL_HWHEEL_HI_RES],
             }
             self._ui = UInput(caps, name=self.NAME, vendor=0x0001, product=0x0001, version=1)
         return self._ui
@@ -136,57 +142,41 @@ class UInputSink(Sink):
             ui.syn()
 
     def key(self, code, down):
-        from evdev import ecodes as e
-        self._emit((e.EV_KEY, int(code), 1 if down else 0))
+        self._emit((EV_KEY, int(code), 1 if down else 0))
 
     def button(self, code, down):
-        from evdev import ecodes as e
-        self._emit((e.EV_KEY, int(code), 1 if down else 0))
+        self._emit((EV_KEY, int(code), 1 if down else 0))
 
     def rel(self, dx, dy):
-        from evdev import ecodes as e
         evs = []
         if dx:
-            evs.append((e.EV_REL, e.REL_X, int(dx)))
+            evs.append((EV_REL, REL_X, int(dx)))
         if dy:
-            evs.append((e.EV_REL, e.REL_Y, int(dy)))
+            evs.append((EV_REL, REL_Y, int(dy)))
         if evs:
             self._emit(*evs)
 
     def wheel(self, clicks):
-        from evdev import ecodes as e
         if clicks:
             c = int(clicks)
-            self._emit((e.EV_REL, e.REL_WHEEL, c), (e.EV_REL, e.REL_WHEEL_HI_RES, 120 * c))
+            self._emit((EV_REL, REL_WHEEL, c), (EV_REL, REL_WHEEL_HI_RES, 120 * c))
 
     def abs_to(self, x, y):
-        from evdev import AbsInfo, UInput, ecodes as e
+        try:
+            from evdev import AbsInfo, UInput
+        except ImportError as exc:
+            raise RuntimeError("python-evdev is not installed") from exc
         with self._lock:
             if self._abs is None:
                 ai = AbsInfo(value=0, min=0, max=65535, fuzz=0, flat=0, resolution=0)
                 self._abs = UInput(
-                    {e.EV_KEY: [e.BTN_LEFT], e.EV_ABS: [(e.ABS_X, ai), (e.ABS_Y, ai)]},
+                    {EV_KEY: [EVDEV_CODES["BTN_LEFT"]], EV_ABS: [(ABS_X, ai), (ABS_Y, ai)]},
                     name=self.ABS_NAME, vendor=0x0001, product=0x0002,
-                    input_props=[e.INPUT_PROP_POINTER],
+                    input_props=[INPUT_PROP_POINTER],
                 )
-            self._abs.write(e.EV_ABS, e.ABS_X, max(0, min(65535, int(x))))
-            self._abs.write(e.EV_ABS, e.ABS_Y, max(0, min(65535, int(y))))
+            self._abs.write(EV_ABS, ABS_X, max(0, min(65535, int(x))))
+            self._abs.write(EV_ABS, ABS_Y, max(0, min(65535, int(y))))
             self._abs.syn()
-
-    def spawn(self, cmd):
-        now = time.monotonic()
-        if now - self._last_spawn < SPAWN_MIN_INTERVAL:
-            return
-        self._last_spawn = now
-        env = dict(os.environ)
-        rt = Path(env.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
-        env.setdefault("XDG_RUNTIME_DIR", str(rt))
-        proc = subprocess.Popen(
-            ["sh", "-c", cmd], env=env,
-            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            start_new_session=True,
-        )
-        threading.Thread(target=proc.wait, name="lua-reap", daemon=True).start()
 
     def close(self):
         with self._lock:
