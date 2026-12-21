@@ -52,114 +52,109 @@
 <context>
     <name>AssignmentsPage</name>
     <message>
-        <location filename="../pages/assignments.py" line="25"/>
+        <location filename="../pages/assignments.py" line="27"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="26"/>
+        <location filename="../pages/assignments.py" line="28"/>
         <source>Paste</source>
         <translation>Coller</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="27"/>
+        <location filename="../pages/assignments.py" line="29"/>
         <source>Cut</source>
         <translation>Couper</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="28"/>
+        <location filename="../pages/assignments.py" line="30"/>
         <source>Undo</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="29"/>
+        <location filename="../pages/assignments.py" line="31"/>
         <source>Redo</source>
         <translation>Rétablir</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="30"/>
+        <location filename="../pages/assignments.py" line="32"/>
         <source>Select all</source>
         <translation>Tout sélectionner</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="31"/>
+        <location filename="../pages/assignments.py" line="33"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="32"/>
+        <location filename="../pages/assignments.py" line="34"/>
         <source>Find</source>
         <translation>Rechercher</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="33"/>
+        <location filename="../pages/assignments.py" line="35"/>
         <source>New tab</source>
         <translation>Nouvel onglet</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="34"/>
+        <location filename="../pages/assignments.py" line="36"/>
         <source>Close tab</source>
         <translation>Fermer l&apos;onglet</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="35"/>
+        <location filename="../pages/assignments.py" line="37"/>
         <source>Reopen tab</source>
         <translation>Rouvrir l&apos;onglet</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="36"/>
+        <location filename="../pages/assignments.py" line="38"/>
         <source>Next tab</source>
         <translation>Onglet suivant</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="37"/>
+        <location filename="../pages/assignments.py" line="39"/>
         <source>Previous tab</source>
         <translation>Onglet précédent</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="38"/>
+        <location filename="../pages/assignments.py" line="40"/>
         <source>Switch window</source>
         <translation>Changer de fenêtre</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="39"/>
+        <location filename="../pages/assignments.py" line="41"/>
         <source>Show desktop</source>
         <translation>Afficher le bureau</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="40"/>
+        <location filename="../pages/assignments.py" line="42"/>
         <source>Lock screen</source>
         <translation>Verrouiller l&apos;écran</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="41"/>
+        <location filename="../pages/assignments.py" line="43"/>
         <source>Screenshot</source>
         <translation>Capture d&apos;écran</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="42"/>
+        <location filename="../pages/assignments.py" line="44"/>
         <source>Escape</source>
         <translation>Échap</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="43"/>
+        <location filename="../pages/assignments.py" line="45"/>
         <source>Enter</source>
         <translation>Entrée</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="44"/>
+        <location filename="../pages/assignments.py" line="46"/>
         <source>Delete</source>
         <translation>Suppr</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="60"/>
+        <location filename="../pages/assignments.py" line="62"/>
         <source>BUTTONS</source>
         <translation>BOUTONS</translation>
-    </message>
-    <message>
-        <location filename="../pages/assignments.py" line="68"/>
-        <source>Assignments</source>
-        <translation>Affectation des boutons</translation>
     </message>
     <message>
         <location filename="../pages/assignments.py" line="71"/>
@@ -172,187 +167,207 @@
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="85"/>
+        <location filename="../pages/assignments.py" line="107"/>
+        <source>Reset</source>
+        <translation>Réinitialiser</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="110"/>
         <source>Restore default</source>
         <translation>Rétablir par défaut</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="88"/>
+        <location filename="../pages/assignments.py" line="113"/>
         <source>Disable</source>
         <translation>Désactiver</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="93"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>Bascule&#xa0;: appuyer une fois pour maintenir enfoncé, à nouveau pour relâcher</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="101"/>
+        <location filename="../pages/assignments.py" line="144"/>
+        <source>Search every action</source>
+        <translation>Rechercher une action</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="149"/>
         <source>Commands</source>
         <translation>Commandes</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="101"/>
+        <location filename="../pages/assignments.py" line="149"/>
         <source>Keys</source>
         <translation>Touches</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="101"/>
+        <location filename="../pages/assignments.py" line="149"/>
         <source>Media</source>
         <translation>Multimédia</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="101"/>
+        <location filename="../pages/assignments.py" line="150"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="108"/>
+        <location filename="../pages/assignments.py" line="156"/>
+        <source>Nothing matches that.</source>
+        <translation>Aucun résultat.</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="162"/>
         <source>Mouse</source>
         <translation>Souris</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="109"/>
+        <location filename="../pages/assignments.py" line="163"/>
         <source>Left click</source>
         <translation>Clic gauche</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="110"/>
+        <location filename="../pages/assignments.py" line="164"/>
         <source>Right click</source>
         <translation>Clic droit</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="111"/>
+        <location filename="../pages/assignments.py" line="165"/>
         <source>Middle click</source>
         <translation>Clic milieu</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="112"/>
+        <location filename="../pages/assignments.py" line="166"/>
         <source>Back</source>
         <translation>Précédent</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="113"/>
+        <location filename="../pages/assignments.py" line="167"/>
         <source>Forward</source>
         <translation>Suivant</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="115"/>
+        <location filename="../pages/assignments.py" line="169"/>
         <source>Scroll</source>
         <translation>Défilement</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="116"/>
+        <location filename="../pages/assignments.py" line="170"/>
         <source>Scroll left</source>
         <translation>Défiler à gauche</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="117"/>
+        <location filename="../pages/assignments.py" line="171"/>
         <source>Scroll right</source>
         <translation>Défiler à droite</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="118"/>
+        <location filename="../pages/assignments.py" line="172"/>
         <source>Scroll up</source>
         <translation>Défiler vers le haut</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="119"/>
+        <location filename="../pages/assignments.py" line="173"/>
         <source>Scroll down</source>
         <translation>Défiler vers le bas</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="121"/>
+        <location filename="../pages/assignments.py" line="175"/>
         <source>Sensitivity</source>
         <translation>Sensibilité</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="122"/>
+        <location filename="../pages/assignments.py" line="176"/>
         <source>DPI up</source>
         <translation>Augmenter les DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="177"/>
         <source>DPI down</source>
         <translation>Diminuer les DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="124"/>
+        <location filename="../pages/assignments.py" line="178"/>
         <source>DPI cycle</source>
         <translation>Cycle des DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="125"/>
+        <location filename="../pages/assignments.py" line="179"/>
         <source>DPI default</source>
         <translation>DPI par défaut</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="126"/>
+        <location filename="../pages/assignments.py" line="180"/>
         <source>DPI shift (sniper)</source>
         <translation>Décalage DPI (sniper)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="128"/>
+        <location filename="../pages/assignments.py" line="182"/>
         <source>Profiles</source>
         <translation>Profils</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="129"/>
+        <location filename="../pages/assignments.py" line="183"/>
         <source>Next profile</source>
         <translation>Profil suivant</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="130"/>
+        <location filename="../pages/assignments.py" line="184"/>
         <source>Previous profile</source>
         <translation>Profil précédent</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="131"/>
+        <location filename="../pages/assignments.py" line="185"/>
         <source>Cycle profiles</source>
         <translation>Cycle des profils</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="133"/>
+        <location filename="../pages/assignments.py" line="187"/>
         <source>Layers</source>
         <translation>Couches</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="134"/>
+        <location filename="../pages/assignments.py" line="188"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift (maintenir)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
-        <source>Press a key or combination</source>
-        <translation>Appuyez sur une touche ou une combinaison</translation>
-    </message>
-    <message>
-        <location filename="../pages/assignments.py" line="160"/>
+        <location filename="../pages/assignments.py" line="231"/>
         <source>Keys most keyboards don&apos;t have</source>
         <translation>Touches absentes de la plupart des claviers</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="165"/>
+        <location filename="../pages/assignments.py" line="239"/>
         <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
         <translation>Linux donne un autre rôle à certaines d&apos;entre elles : F20 coupe le micro, F21 à F23 contrôlent le pavé tactile. Pour les utiliser comme des touches normales, activez « Utiliser F13-F24 comme touches de fonctions de base » dans les options de clavier de votre bureau.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="168"/>
+        <location filename="../pages/assignments.py" line="216"/>
         <source>Common shortcuts</source>
         <translation>Raccourcis courants</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="200"/>
+        <location filename="../pages/assignments.py" line="70"/>
+        <source>Buttons</source>
+        <translation>Boutons</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="70"/>
+        <source>Pick a button on the mouse, then choose what it does.</source>
+        <translation>Choisis un bouton sur la souris, puis ce qu&apos;il fait.</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="266"/>
         <source>Make a macro…</source>
         <translation>Créer une macro…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="232"/>
+        <location filename="../pages/assignments.py" line="321"/>
         <source>Remove left click?</source>
         <translation>Retirer le clic gauche&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="233"/>
+        <location filename="../pages/assignments.py" line="322"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -361,64 +376,64 @@ Continue?</source>
 Continuer&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="268"/>
+        <location filename="../pages/assignments.py" line="357"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action} (bascule), via l&apos;application</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="271"/>
-        <location filename="../pages/assignments.py" line="286"/>
+        <location filename="../pages/assignments.py" line="360"/>
+        <location filename="../pages/assignments.py" line="375"/>
         <source>saved on the mouse</source>
         <translation>enregistrée sur la souris</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="271"/>
-        <location filename="../pages/assignments.py" line="286"/>
+        <location filename="../pages/assignments.py" line="360"/>
+        <location filename="../pages/assignments.py" line="375"/>
         <source>run by the app</source>
         <translation>exécutée par l&apos;application</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="278"/>
+        <location filename="../pages/assignments.py" line="367"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>Impossible d&apos;affecter la macro à {button}&#xa0;: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="292"/>
+        <location filename="../pages/assignments.py" line="381"/>
         <source>Pick a macro for this button.</source>
         <translation>Choisissez une macro pour ce bouton.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="293"/>
+        <location filename="../pages/assignments.py" line="382"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>Vous n&apos;avez encore aucune macro.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="315"/>
+        <location filename="../pages/assignments.py" line="404"/>
         <source>G-Shift layer: </source>
         <translation>Couche G-Shift&#xa0;: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="323"/>
+        <location filename="../pages/assignments.py" line="426"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>G1 ne peut pas basculer, pour que vous puissiez toujours cliquer.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="325"/>
+        <location filename="../pages/assignments.py" line="428"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>Affectez d&apos;abord une touche ou un bouton de souris à ce bouton.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="328"/>
+        <location filename="../pages/assignments.py" line="431"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>C&apos;est G502 Hub qui gère la bascule&#xa0;: ce bouton ne fait donc rien quand l&apos;application n&apos;est pas lancée.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="338"/>
+        <location filename="../pages/assignments.py" line="441"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>Aucun bouton n&apos;est encore affecté à G-Shift sur la couche principale. Affectez-en un (G6 convient bien) pour utiliser cette couche.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="341"/>
+        <location filename="../pages/assignments.py" line="444"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>Tant que le bouton G-Shift est maintenu, les boutons font ceci à la place.</translation>
     </message>
@@ -484,22 +499,22 @@ Continuer&#xa0;?</translation>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="447"/>
+        <location filename="../widgets.py" line="449"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>Couleur hexadécimale, p. ex. #14b4ff</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="469"/>
+        <location filename="../widgets.py" line="471"/>
         <source>My colors</source>
         <translation>Mes couleurs</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="485"/>
+        <location filename="../widgets.py" line="487"/>
         <source>right-click to remove</source>
         <translation>clic droit pour supprimer</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="504"/>
+        <location filename="../widgets.py" line="506"/>
         <source>Save the current color</source>
         <translation>Enregistrer la couleur actuelle</translation>
     </message>
@@ -859,13 +874,13 @@ Continuer&#xa0;?</translation>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="580"/>
-        <location filename="../widgets.py" line="590"/>
+        <location filename="../widgets.py" line="584"/>
+        <location filename="../widgets.py" line="594"/>
         <source>Click, then press a key combination</source>
         <translation>Cliquez, puis appuyez sur une combinaison de touches</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="590"/>
+        <location filename="../widgets.py" line="594"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>Appuyez sur les touches… (Échap pour annuler)</translation>
     </message>

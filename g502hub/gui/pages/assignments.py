@@ -1,14 +1,16 @@
 """ASSIGNMENTS page: what each button does, on the primary and G-Shift layers."""
 
-from PySide6.QtCore import QT_TRANSLATE_NOOP
-from PySide6.QtWidgets import (QHBoxLayout, QLabel, QMessageBox, QPushButton, QStackedWidget,
-                               QVBoxLayout, QWidget)
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
+from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton,
+                               QStackedWidget, QVBoxLayout, QWidget)
 
 from ... import keys
+from ...buttons import HERO_BUTTONS
 from ...onboard import SPECIAL_CODES, Consumer, Disabled, Key, MouseButton, Special, Unassigned
-from .. import labels
+from .. import labels, theme
 from ..macro_engine import toggleable
-from ..widgets import Card, CheckBox, ChoiceList, KeyCapture, Segmented, heading, muted
+from ..widgets import (ActionList, Card, ChoiceList, KeyCapture, LinkButton, SegmentBar, Segmented, Switch,
+                       heading, key_chips, muted, page_heading)
 from . import Page
 
 LEFT_CLICK = MouseButton(0x0001)
@@ -65,44 +67,103 @@ class AssignmentsPage(Page):
         self.open_macros = None  # set by the window: show the Macros page
         self.slot = 5  # G6
         self.layer = 0
-        title = QLabel(self.tr("Assignments"))
-        title.setObjectName("Title")
-        self.layout.addWidget(title)
+        page_heading(self.layout, self.tr("Buttons"), self.tr("Pick a button on the mouse, then choose what it does."))
         self.layer_tabs = Segmented([self.tr("Primary"), self.tr("G-Shift")])
         self.layer_tabs.changed.connect(self._layer_changed)
         self.layout.addWidget(self.layer_tabs)
         self.gshift_hint = muted("", "Faint")
         self.layout.addWidget(self.gshift_hint)
 
+        # the button picked on the mouse, and what it does
         current = Card()
-        self.button_name = QLabel()
-        self.button_name.setObjectName("Title")
-        current.body.addWidget(self.button_name)
+        current.body.setContentsMargins(14, 14, 14, 14)
+        current.body.setSpacing(12)
+        top = QHBoxLayout()
+        top.setSpacing(14)
+        self.keycap = QLabel()
+        self.keycap.setObjectName("Keycap")
+        self.keycap.setFixedSize(48, 48)
+        self.keycap.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        top.addWidget(self.keycap)
+        texts = QVBoxLayout()
+        texts.setSpacing(4)
         self.current = QLabel()
-        self.current.setObjectName("Muted")
-        current.body.addWidget(self.current)
-        row = QHBoxLayout()
-        self.default_btn = QPushButton(self.tr("Restore default"))
+        self.current.setObjectName("CardTitle")
+        self.current.setWordWrap(True)  # a long action never widens the panel
+        self.current.setMinimumWidth(60)
+        texts.addWidget(self.current)
+        self.detail = QStackedWidget()  # the keys of a shortcut, or the button's name
+        self.button_name = QLabel()
+        self.button_name.setObjectName("Muted")
+        self.button_name.setMinimumWidth(40)
+        self.detail.addWidget(self.button_name)
+        self.detail_keys = QWidget()
+        QHBoxLayout(self.detail_keys).setContentsMargins(0, 0, 0, 0)
+        self.detail.addWidget(self.detail_keys)
+        self.detail.setFixedHeight(22)
+        self.detail.setMinimumWidth(40)
+        texts.addWidget(self.detail)
+        top.addLayout(texts, 1)
+        self.default_btn = QPushButton(self.tr("Reset"))
+        self.default_btn.setObjectName("Quiet")
+        self.default_btn.setIcon(theme.icon("undo"))
+        self.default_btn.setToolTip(self.tr("Restore default"))
         self.default_btn.clicked.connect(self._restore_default)
-        row.addWidget(self.default_btn)
+        top.addWidget(self.default_btn)
         self.disable_btn = QPushButton(self.tr("Disable"))
+        self.disable_btn.setObjectName("Quiet")
+        self.disable_btn.setIcon(theme.icon("off"))
         self.disable_btn.clicked.connect(lambda: self._assign(self._off_binding(), toggle=False))
-        row.addWidget(self.disable_btn)
-        row.addStretch()
-        current.body.addLayout(row)
-        self.toggle = CheckBox(self.tr("Toggle: press once to hold it down, again to let go"))
+        top.addWidget(self.disable_btn)
+        current.body.addLayout(top)
+        # 376 px for the keycap, the action and both buttons: where a language's labels don't fit
+        # beside a short title, the buttons show their icons and say what they do on hover
+        room = 376 - 28 - 48 - 14 - 110 - 2 * top.spacing()
+        if self.default_btn.sizeHint().width() + self.disable_btn.sizeHint().width() > room:
+            for b, tip in ((self.default_btn, self.tr("Restore default")), (self.disable_btn, self.tr("Disable"))):
+                b.setText("")
+                b.setToolTip(tip)
+        line = QFrame()
+        line.setFixedHeight(1)
+        line.setStyleSheet(f"background: {theme.LINE};")
+        current.body.addWidget(line)
+        toggle_row = QHBoxLayout()
+        self.toggle_label = QLabel(self.tr("Toggle: press once to hold it down, again to let go"))
+        self.toggle_label.setObjectName("Muted")
+        self.toggle_label.setWordWrap(True)
+        toggle_row.addWidget(self.toggle_label, 1)
+        self.toggle = Switch()
         self.toggle.toggled.connect(self._toggle_changed)
-        current.body.addWidget(self.toggle)
+        toggle_row.addWidget(self.toggle)
+        current.body.addLayout(toggle_row)
         self.toggle_hint = muted("", "Faint")
         self.toggle_hint.setWordWrap(True)
         current.body.addWidget(self.toggle_hint)
         self.layout.addWidget(current)
 
-        self.categories = Segmented([self.tr("Commands"), self.tr("Keys"), self.tr("Media"), self.tr("Macros")])
-        self.layout.addWidget(self.categories)
+        # everything a button can do: search it, or browse four kinds
+        find = QWidget()
+        fcol = QVBoxLayout(find)
+        fcol.setContentsMargins(0, 0, 0, 0)
+        fcol.setSpacing(12)
+        self.search = QLineEdit()
+        self.search.setObjectName("Search")
+        self.search.setPlaceholderText(self.tr("Search every action"))
+        self.search.setClearButtonEnabled(True)
+        self.search.addAction(theme.icon("search", color=theme.FAINT), QLineEdit.ActionPosition.LeadingPosition)
+        self.search.textChanged.connect(self._search)
+        fcol.addWidget(self.search)
+        self.categories = SegmentBar([(0, self.tr("Commands")), (1, self.tr("Keys")), (2, self.tr("Media")),
+                                      (3, self.tr("Macros"))], height=36)
+        self.categories.set_value(0)
+        fcol.addWidget(self.categories)
         self.stack = QStackedWidget()
         self.categories.changed.connect(self.stack.setCurrentIndex)
-        self.layout.addWidget(self.stack)
+        fcol.addWidget(self.stack)
+        self.no_match = muted(self.tr("Nothing matches that."), "Faint")
+        self.no_match.hide()
+        fcol.addWidget(self.no_match)
+        self.layout.addWidget(find)
 
         command_groups = [
             (self.tr("Mouse"), [
@@ -136,74 +197,109 @@ class AssignmentsPage(Page):
         ]
 
         self.choice_lists = []
+        self.groups = []  # (caption, list) to hide a caption when a search leaves its list empty
         commands = QWidget()
         col = QVBoxLayout(commands)
-        col.setContentsMargins(0, 4, 0, 0)
-        col.setSpacing(10)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(4)
         for name, choices in command_groups:
-            col.addWidget(heading(name))
-            lst = ChoiceList(choices, columns=2)
+            caption = self._caption(name)
+            col.addWidget(caption)
+            lst = ActionList(choices)
             lst.changed.connect(self._assign)
             self.choice_lists.append(lst)
+            self.groups.append((caption, lst, 0))
             col.addWidget(lst)
         col.addStretch()
         self.stack.addWidget(commands)
 
         keys_page = QWidget()
         col = QVBoxLayout(keys_page)
-        col.setContentsMargins(0, 4, 0, 0)
-        col.setSpacing(10)
-        col.addWidget(heading(self.tr("Press a key or combination")))
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(8)
         self.capture = KeyCapture()
         self.capture.captured.connect(lambda mods, usage: self._assign(Key(mods, usage)))
         col.addWidget(self.capture)
-        col.addWidget(heading(self.tr("Keys most keyboards don't have")))
-        lst = ChoiceList([(Key(0, keys.KEYS[k]), self.keylabels.key(keys.KEYS[k])) for k in EXTRA_KEYS], columns=4)
-        lst.changed.connect(self._assign)
-        self.choice_lists.append(lst)
-        col.addWidget(lst)
-        col.addWidget(muted(self.tr("Linux gives some of these another job: F20 mutes the microphone, F21 to F23 "
-                                    "control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual "
-                                    "function keys” in your desktop's keyboard options."), "Faint"))
-        col.addWidget(heading(self.tr("Common shortcuts")))
-        shortcuts = []
-        for label, mods, char in SHORTCUTS:
+        caption = self._caption(self.tr("Common shortcuts"))
+        col.addWidget(caption)
+        shortcuts, hints = [], {}
+        self.shortcut_names = {}
+        for i, (label, mods, char) in enumerate(SHORTCUTS):
             usage = keys.KEYS[char[1:]] if char.startswith("@") else self.keylabels.usage_for(char)
             binding = Key(mods, usage)
-            shortcuts.append((binding, f"{self.tr(label)}   ·   {self.keylabels.combo(mods, usage)}"))
-        lst = ChoiceList(shortcuts, columns=1)
+            shortcuts.append((binding, self.tr(label)))
+            hints[i] = self.keylabels.combo(mods, usage)
+            self.shortcut_names[binding.encode()] = self.tr(label)
+        lst = ActionList(shortcuts, hints)
         lst.changed.connect(self._assign)
         self.choice_lists.append(lst)
+        self.groups.append((caption, lst, 1))
         col.addWidget(lst)
+        self.extra_caption = self._caption(self.tr("Keys most keyboards don't have"))
+        col.addWidget(self.extra_caption)
+        lst = ChoiceList([(Key(0, keys.KEYS[k]), self.keylabels.key(keys.KEYS[k])) for k in EXTRA_KEYS], columns=6,
+                         kind="KeyChip")
+        lst.changed.connect(self._assign)
+        self.choice_lists.append(lst)
+        self.extra_keys = lst
+        col.addWidget(lst)
+        self.extra_note = muted(self.tr("Linux gives some of these another job: F20 mutes the microphone, F21 to F23 "
+                                        "control the touchpad. To use them as plain keys, turn on “Use F13-F24 as "
+                                        "usual function keys” in your desktop's keyboard options."), "Faint")
+        col.addWidget(self.extra_note)
         col.addStretch()
         self.stack.addWidget(keys_page)
 
         media = QWidget()
         col = QVBoxLayout(media)
-        col.setContentsMargins(0, 4, 0, 0)
-        lst = ChoiceList([(Consumer(keys.CONSUMER[m]), labels.CONSUMER_LABELS[m]) for m in MEDIA], columns=2)
+        col.setContentsMargins(0, 0, 0, 0)
+        lst = ActionList([(Consumer(keys.CONSUMER[m]), labels.CONSUMER_LABELS[m]) for m in MEDIA])
         lst.changed.connect(self._assign)
         self.choice_lists.append(lst)
+        self.groups.append((None, lst, 2))
         col.addWidget(lst)
         col.addStretch()
         self.stack.addWidget(media)
 
         macro_page = QWidget()
         col = QVBoxLayout(macro_page)
-        col.setContentsMargins(0, 4, 0, 0)
+        col.setContentsMargins(0, 0, 0, 0)
         col.setSpacing(10)
         self.macro_hint = muted("", "Faint")
         col.addWidget(self.macro_hint)
         self.macro_holder = QVBoxLayout()
         col.addLayout(self.macro_holder)
         self.macro_list = None
-        make = QPushButton(self.tr("Make a macro…"))
+        make = LinkButton(self.tr("Make a macro…"))
         make.clicked.connect(lambda: self.open_macros and self.open_macros())
         col.addWidget(make)
         col.addStretch()
         self.stack.addWidget(macro_page)
         engine.changed.connect(self.refresh)
         self.layout.addStretch()
+
+    def _caption(self, text):
+        label = heading(text)
+        label.setContentsMargins(12, 10, 0, 4)
+        return label
+
+    def _search(self, text):
+        """Filter every list; show the first kind that still has something."""
+        first, total = None, 0
+        for caption, lst, page in self.groups:
+            shown = lst.filter(text)
+            total += shown
+            if caption is not None:
+                caption.setVisible(shown > 0)
+            if shown and first is None:
+                first = page
+        searching = bool(text.strip())
+        for w in (self.extra_caption, self.extra_keys, self.extra_note):
+            w.setVisible(not searching)
+        if searching and first is not None and self.stack.currentIndex() != first:
+            self.stack.setCurrentIndex(first)
+            self.categories.set_value(first)
+        self.no_match.setVisible(searching and total == 0)
 
     def _bindings(self, profile):
         return profile.gshift if self.layer else profile.buttons
@@ -284,8 +380,8 @@ class AssignmentsPage(Page):
         if self.macro_list is not None:
             self.macro_list.deleteLater()
         where = {"mouse": self.tr("saved on the mouse"), "app": self.tr("run by the app")}
-        choices = [(m.id, f"{m.name}   ·   {where.get(m.target, m.target)}") for m in self.engine.macros]
-        self.macro_list = ChoiceList(choices, columns=1)
+        choices = [(m.id, m.name) for m in self.engine.macros]
+        self.macro_list = ActionList(choices, {i: where.get(m.target, m.target) for i, m in enumerate(self.engine.macros)})
         self.macro_list.changed.connect(self._assign_macro)
         self.macro_list.set_value(current.id if current else None)
         self.macro_holder.addWidget(self.macro_list)
@@ -315,6 +411,20 @@ class AssignmentsPage(Page):
         prefix = self.tr("G-Shift layer: ") if self.layer else ""
         self.current.setText(prefix + self._describe(self.slot, current))
         self._show_macros(macro)
+        position = self.state.positions[self.slot] if self.slot < len(self.state.positions) else self.slot
+        self.keycap.setText(HERO_BUTTONS[position].badge if position < len(HERO_BUTTONS) else str(self.slot + 1))
+        name = self.shortcut_names.get(current.encode()) if isinstance(current, Key) and held is None else None
+        if name:
+            self.current.setText(prefix + name)
+            layout = self.detail_keys.layout()
+            while layout.count():
+                item = layout.takeAt(0)
+                if item.widget():
+                    item.widget().deleteLater()
+            layout.addWidget(key_chips(labels.binding(current, self.keylabels)))
+            self.detail.setCurrentWidget(self.detail_keys)
+        else:
+            self.detail.setCurrentWidget(self.button_name)
         self.toggle.blockSignals(True)
         self.toggle.setChecked(held is not None)
         self.toggle.blockSignals(False)

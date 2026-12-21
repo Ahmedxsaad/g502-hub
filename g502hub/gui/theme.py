@@ -82,7 +82,7 @@ QPushButton#Link:disabled {{ color: {FAINT}; }}
 
 #SegmentBar {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 12px; }}
 QPushButton#SegmentCell {{
-    background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 0 8px;
+    background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 0 2px;
     color: {MUTED}; font-weight: 500;
 }}
 QPushButton#SegmentCell:hover {{ color: {TEXT}; }}
@@ -103,6 +103,31 @@ QSpinBox#LevelDpi:hover {{ border: 1px solid {BORDER}; }}
 QSpinBox#LevelDpi:focus {{ border: 1px solid {ACCENT}; background: {SURFACE}; }}
 QToolButton#More {{ background: transparent; border: none; border-radius: 8px; color: {MUTED}; font-size: 16px; font-weight: 700; }}
 QToolButton#More:hover {{ background: {HOVER}; color: {TEXT}; }}
+
+#Tabs {{ border-bottom: 1px solid {LINE}; }}
+QLabel#KeyCap {{
+    background: {RAISED}; border: 1px solid {BORDER}; border-radius: 6px; padding: 1px 7px;
+    font-size: 11px; font-weight: 600; min-height: 18px;
+}}
+QLabel#Keycap {{
+    background: {ACCENT}; color: {INK}; border-radius: 13px; font-size: 15px; font-weight: 800;
+}}
+QLabel#CardTitle {{ font-size: 16px; font-weight: 600; }}
+QPushButton#Quiet {{ background: transparent; border: none; color: {MUTED}; padding: 6px 8px; font-weight: 600; }}
+QPushButton#Quiet:hover {{ color: {TEXT}; }}
+QPushButton#Quiet:disabled {{ color: #4a5161; }}
+QPushButton#KeyCapture {{
+    background: #0c1a24; border: 1px dashed #1f6c94; border-radius: 12px; text-align: left; padding: 0 14px;
+    font-weight: 500; color: {TEXT};
+}}
+QPushButton#KeyCapture:hover {{ border-color: {ACCENT}; }}
+QPushButton#KeyCapture:checked {{ border: 1px solid {ACCENT}; background: {ACCENT_SOFT}; color: {ACCENT}; }}
+QPushButton#KeyChip {{
+    background: {RAISED}; border: 1px solid {BORDER}; border-radius: 7px; padding: 3px 6px; font-size: 12px;
+    font-weight: 600;
+}}
+QPushButton#KeyChip:checked {{ background: {ACCENT_SOFT}; border: 1px solid {ACCENT}; }}
+QLineEdit#Search {{ padding-left: 6px; min-height: 26px; }}
 
 QPushButton#Choice {{
     background: {SURFACE}; text-align: left; padding: 10px 12px; border-radius: 10px; font-weight: 500;
@@ -137,8 +162,9 @@ QScrollArea {{ background: transparent; border: none; }}
 QScrollArea > #qt_scrollarea_viewport, QScrollArea > #qt_scrollarea_viewport > QWidget {{
     background: transparent;
 }}
-QScrollBar:vertical {{ background: transparent; width: 8px; }}
-QScrollBar::handle:vertical {{ background: {BORDER}; border-radius: 4px; min-height: 24px; }}
+QScrollBar:vertical {{ background: transparent; width: 6px; }}
+QScrollBar::handle:vertical {{ background: {HOVER}; border-radius: 3px; min-height: 24px; }}
+QScrollBar::handle:vertical:hover {{ background: {BORDER}; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ height: 0; }}
 
 QCheckBox::indicator {{
@@ -335,6 +361,30 @@ def _icon_path(name):
         p.lineTo(7.5, 20)
         p.lineTo(16.5, 20)
         p.lineTo(17.5, 6.5)
+    elif name == "search":
+        p.addEllipse(QPointF(10.8, 10.8), 6.8, 6.8)
+        p.moveTo(15.6, 15.6)
+        p.lineTo(20.2, 20.2)
+    elif name == "undo":
+        p.moveTo(9, 14)
+        p.lineTo(4, 9)
+        p.lineTo(9, 4)
+        p.moveTo(4, 9)
+        p.lineTo(14.5, 9)
+        p.cubicTo(18, 9, 20.5, 11.5, 20.5, 14.5)
+        p.cubicTo(20.5, 17.5, 18, 20, 14.5, 20)
+        p.lineTo(11, 20)
+    elif name == "off":  # a circle with a slash
+        p.addEllipse(QPointF(12, 12), 8.5, 8.5)
+        p.moveTo(6, 18)
+        p.lineTo(18, 6)
+    elif name == "keyboard":
+        p.addRoundedRect(QRectF(2.5, 6, 19, 12), 2.5, 2.5)
+        for x in (6, 9.5, 13, 16.5):
+            p.moveTo(x, 10)
+            p.lineTo(x + 0.01, 10)
+        p.moveTo(7.5, 14.5)
+        p.lineTo(16.5, 14.5)
     elif name == "chevron":
         p.moveTo(7, 9.5)
         p.lineTo(12, 14.5)

@@ -5,8 +5,8 @@ from math import atan2, cos, hypot, pi, sin
 
 import numpy as np
 from PySide6.QtCore import QPointF, QRect, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QConicalGradient, QImage, QLinearGradient, QPainter, QPen
-from PySide6.QtWidgets import (QButtonGroup, QCheckBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
+from PySide6.QtGui import QColor, QConicalGradient, QFont, QFontMetrics, QImage, QLinearGradient, QPainter, QPen
+from PySide6.QtWidgets import (QAbstractButton, QButtonGroup, QCheckBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QSizePolicy, QSlider, QSpinBox, QStyle,
                                QStyleOptionButton, QStylePainter, QVBoxLayout, QWidget)
 
@@ -17,6 +17,7 @@ from . import theme
 def heading(text):
     label = QLabel(text.upper())
     label.setObjectName("Heading")
+    label.setWordWrap(True)  # a long translation wraps rather than widening its panel
     return label
 
 
@@ -153,12 +154,14 @@ class CheckBox(QCheckBox):
 
 
 class Segmented(QWidget):
-    """A row of exclusive tab-like buttons."""
+    """A row of exclusive tab-like buttons over a hairline."""
 
     changed = Signal(int)
 
     def __init__(self, labels, parent=None):
         super().__init__(parent)
+        self.setObjectName("Tabs")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
         row.setSpacing(4)
@@ -231,7 +234,7 @@ class ChoiceList(QWidget):
 
     changed = Signal(object)
 
-    def __init__(self, choices, columns=1, parent=None):
+    def __init__(self, choices, columns=1, parent=None, kind="Choice"):
         super().__init__(parent)
         grid = QGridLayout(self)
         grid.setContentsMargins(0, 0, 0, 0)
@@ -240,7 +243,7 @@ class ChoiceList(QWidget):
         self.values = []
         for i, (value, label) in enumerate(choices):
             b = ElideButton(label)
-            b.setObjectName("Choice")
+            b.setObjectName(kind)
             b.setCheckable(True)
             b.setCursor(Qt.CursorShape.PointingHandCursor)
             self.group.addButton(b, i)
@@ -577,6 +580,8 @@ class KeyCapture(QPushButton):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setObjectName("KeyCapture")
+        self.setIcon(theme.icon("keyboard", color=theme.ACCENT, active=theme.ACCENT))
         self.setText(self.tr("Click, then press a key combination"))
         self.setCheckable(True)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -727,3 +732,140 @@ class LinkButton(QPushButton):
         super().__init__(text, parent)
         self.setObjectName("Link")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
+
+
+class Switch(QAbstractButton):
+    """An on/off switch, lit when on. Checkable like a check box."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setCheckable(True)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFixedSize(38, 22)
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        on, enabled = self.isChecked(), self.isEnabled()
+        p.setOpacity(1 if enabled else 0.45)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(theme.ACCENT if on else theme.BORDER))
+        p.drawRoundedRect(QRectF(self.rect()), 11, 11)
+        p.setBrush(QColor("#ffffff" if on else theme.MUTED))
+        x = self.width() - 19 if on else 3
+        if self.layoutDirection() == Qt.LayoutDirection.RightToLeft:
+            x = self.width() - 16 - x
+        p.drawEllipse(QRectF(x, 3, 16, 16))
+
+
+class ActionRow(QAbstractButton):
+    """One thing a button can do: its name, maybe its keys at the right, a check when chosen."""
+
+    def __init__(self, text, hint="", parent=None):
+        super().__init__(parent)
+        self.setText(text)
+        self.hint = hint
+        self.setCheckable(True)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFixedHeight(38)
+        self._hover = False
+
+    def sizeHint(self):
+        return QSize(200, 38)
+
+    def enterEvent(self, e):
+        self._hover = True
+        self.update()
+
+    def leaveEvent(self, e):
+        self._hover = False
+        self.update()
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        on = self.isChecked()
+        r = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+        if on:
+            c = QColor(theme.ACCENT)
+            c.setAlphaF(0.10)
+            p.setBrush(c)
+            c.setAlphaF(0.35)
+            p.setPen(QPen(c, 1))
+            p.drawRoundedRect(r, 10, 10)
+        elif self._hover:
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(QColor(theme.SURFACE))
+            p.drawRoundedRect(r, 10, 10)
+        f = theme.font(14, QFont.Weight.DemiBold if on else QFont.Weight.Normal)
+        p.setFont(f)
+        p.setPen(QColor(theme.TEXT))
+        right = 40 if on else 12
+        hint_w = 0
+        if self.hint:
+            hf = theme.font(12, QFont.Weight.Medium)
+            hint_w = QFontMetrics(hf).horizontalAdvance(self.hint) + 12
+        room = self.width() - 12 - right - hint_w
+        text = QFontMetrics(f).elidedText(self.text(), Qt.TextElideMode.ElideRight, int(room))
+        side = Qt.AlignmentFlag.AlignRight if rtl else Qt.AlignmentFlag.AlignLeft
+        far = Qt.AlignmentFlag.AlignLeft if rtl else Qt.AlignmentFlag.AlignRight
+        flags = Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignAbsolute
+        p.drawText(QRectF(12, 0, self.width() - 24, self.height()), flags | side, text)
+        if self.hint:
+            p.setFont(theme.font(12, QFont.Weight.Medium))
+            p.setPen(QColor(theme.FAINT))
+            p.drawText(QRectF(12, 0, self.width() - 12 - right, self.height()), flags | far, self.hint)
+        if on:
+            p.setPen(QPen(QColor(theme.ACCENT), 2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
+            x = 14 if rtl else self.width() - 26
+            mid = self.height() / 2
+            p.drawPolyline([QPointF(x, mid), QPointF(x + 4, mid + 4), QPointF(x + 11, mid - 4)])
+
+
+class ActionList(QWidget):
+    """Exclusive rows of things a button can do. Same interface as ChoiceList; `hints` puts a
+    short text (a key combination) at the right of each row."""
+
+    changed = Signal(object)
+
+    def __init__(self, choices, hints=None, parent=None):
+        super().__init__(parent)
+        col = QVBoxLayout(self)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(0)
+        self.group = QButtonGroup(self)
+        self.values = []
+        for i, (value, label) in enumerate(choices):
+            b = ActionRow(label, (hints or {}).get(i, ""))
+            self.group.addButton(b, i)
+            self.values.append(value)
+            col.addWidget(b)
+        self.group.idClicked.connect(lambda i: self.changed.emit(self.values[i]))
+
+    value = ChoiceList.value
+    set_value = ChoiceList.set_value
+
+    def filter(self, text):
+        """Show only the rows whose name or keys contain `text`; how many are left."""
+        text = text.casefold().strip()
+        shown = 0
+        for b in self.group.buttons():
+            match = not text or text in b.text().casefold() or text in getattr(b, "hint", "").casefold()
+            b.setVisible(match)
+            shown += match
+        return shown
+
+
+def key_chips(combo):
+    """"Ctrl+Shift+T" as small key caps."""
+    w = QWidget()
+    row = QHBoxLayout(w)
+    row.setContentsMargins(0, 0, 0, 0)
+    row.setSpacing(4)
+    for part in [k.strip() for k in combo.replace(" + ", "+").split("+") if k.strip()] or [combo]:
+        k = QLabel(part)
+        k.setObjectName("KeyCap")
+        row.addWidget(k)
+    row.addStretch()
+    return w
