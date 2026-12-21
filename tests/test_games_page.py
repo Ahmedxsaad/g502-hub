@@ -54,3 +54,17 @@ def test_a_new_rule_has_nothing_to_delete(app):
     page, _ = page_with([])
     page.edit(Rule("New rule", "media", ""), new=True)
     assert page.delete_btn.isHidden()
+
+
+def test_rules_are_described_in_the_window_language(app):
+    from g502hub.gui import labels
+    from g502hub.rules import ANY_GAME, Rule
+    assert labels.rule_trigger(Rule("a", "game", ANY_GAME)) == "While any game is running"
+    assert labels.rule_trigger(Rule("a", "game", "570"), {"570": "Dota 2"}) == "While Dota 2 is running"
+    assert labels.rule_trigger(Rule("a", "game", "42")) == "While Steam app 42 is running"
+    assert labels.rule_trigger(Rule("a", "media", "youtube")) == "While playing media contains “youtube”"
+    assert labels.rule_action(Rule("a", "media", "x", lighting="color", color="#ff0000", slot=2)) == \
+        "Color #ff0000, profile slot 2"
+    assert labels.rule_action(Rule("a", "media", "x", slot=3)) == "Profile slot 3"
+    assert labels.rule_action(Rule("a", "media", "x", lighting="audio")) == "Audio visualizer"
+    assert labels.rule_action(Rule("a", "media", "x")) == "Nothing yet"

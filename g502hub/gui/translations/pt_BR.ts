@@ -34,221 +34,221 @@
         <translation>Um projeto não oficial e independente. Não é afiliado, endossado nem apoiado pela Logitech. Logitech, Logitech G, G HUB, LIGHTSYNC, HERO e G502 são marcas registradas da Logitech Europe S.A.; Counter-Strike 2, Dota 2 e Steam são marcas registradas da Valve Corporation. A foto do mouse é da Logitech e é baixada de logitechg.com na primeira execução.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="87"/>
+        <location filename="../pages/about.py" line="92"/>
         <source>ABOUT</source>
         <translation>SOBRE</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="106"/>
+        <location filename="../pages/about.py" line="111"/>
         <source>Free software under the GNU GPL v3 or later.</source>
         <translation>Software livre sob a GNU GPL v3 ou posterior.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="133"/>
+        <location filename="../pages/about.py" line="137"/>
         <source>Version {version}</source>
         <translation>Versão {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="191"/>
-        <location filename="../pages/about.py" line="241"/>
+        <location filename="../pages/about.py" line="195"/>
+        <location filename="../pages/about.py" line="245"/>
         <source>Updates</source>
         <translation>Atualizações</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="213"/>
+        <location filename="../pages/about.py" line="217"/>
         <source>Release notes</source>
         <translation>Notas da versão</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="224"/>
+        <location filename="../pages/about.py" line="228"/>
         <source>Check for updates once a day</source>
         <translation>Verificar atualizações uma vez por dia</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="228"/>
+        <location filename="../pages/about.py" line="232"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>Consulta o GitHub para saber a versão mais recente. Nada mais é enviado.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="243"/>
+        <location filename="../pages/about.py" line="247"/>
         <source>Checking for updates…</source>
         <translation>Verificando atualizações…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="244"/>
+        <location filename="../pages/about.py" line="248"/>
         <source>Checking…</source>
         <translation>Verificando…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="246"/>
+        <location filename="../pages/about.py" line="250"/>
         <source>Updating…</source>
         <translation>Atualizando…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="249"/>
+        <location filename="../pages/about.py" line="253"/>
         <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
         <translation>O G502 Hub {version} foi instalado. Reinicie o G502 Hub para usá-lo.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="250"/>
+        <location filename="../pages/about.py" line="254"/>
         <source>Ready to restart</source>
         <translation>Pronto para reiniciar</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="252"/>
+        <location filename="../pages/about.py" line="256"/>
         <source>Couldn&apos;t update: {error}</source>
         <translation>Não foi possível atualizar: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="253"/>
+        <location filename="../pages/about.py" line="257"/>
         <source>The update didn&apos;t go through</source>
         <translation>A atualização não foi concluída</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="255"/>
+        <location filename="../pages/about.py" line="259"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>O G502 Hub {version} foi lançado (você tem a {current}).</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="257"/>
+        <location filename="../pages/about.py" line="261"/>
         <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
         <translation>Atualize com seu gerenciador de pacotes ou auxiliar do AUR, ex.: yay -Syu.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="259"/>
+        <location filename="../pages/about.py" line="263"/>
         <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
         <translation>Baixe o novo .deb em “Novidades” e instale-o como o anterior.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="261"/>
+        <location filename="../pages/about.py" line="265"/>
         <source>Run git pull in {path} to update.</source>
         <translation>Execute git pull em {path} para atualizar.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="262"/>
-        <location filename="../pages/about.py" line="303"/>
+        <location filename="../pages/about.py" line="266"/>
+        <location filename="../pages/about.py" line="307"/>
         <source>{version} is out</source>
         <translation>A {version} saiu</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="264"/>
+        <location filename="../pages/about.py" line="268"/>
         <source>Couldn&apos;t check for updates: {error}</source>
         <translation>Não foi possível verificar atualizações: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="265"/>
+        <location filename="../pages/about.py" line="269"/>
         <source>Couldn&apos;t check</source>
         <translation>Não foi possível verificar</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="267"/>
+        <location filename="../pages/about.py" line="271"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>O G502 Hub {version} é a versão mais recente.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="268"/>
+        <location filename="../pages/about.py" line="272"/>
         <source>You&apos;re up to date</source>
         <translation>Você está atualizado</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="270"/>
+        <location filename="../pages/about.py" line="274"/>
         <source>You have G502 Hub {version}.</source>
         <translation>Você tem o G502 Hub {version}.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="275"/>
+        <location filename="../pages/about.py" line="279"/>
         <source>Checked today at {time}.</source>
         <translation>Verificado hoje às {time}.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="282"/>
+        <location filename="../pages/about.py" line="286"/>
         <source>Restart now</source>
         <translation>Reiniciar agora</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="284"/>
+        <location filename="../pages/about.py" line="288"/>
         <source>Update now</source>
         <translation>Atualizar agora</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="286"/>
+        <location filename="../pages/about.py" line="290"/>
         <source>Check now</source>
         <translation>Verificar agora</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="298"/>
+        <location filename="../pages/about.py" line="302"/>
         <source>New in {version}</source>
         <translation>Novidades da {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="304"/>
+        <location filename="../pages/about.py" line="308"/>
         <source>Up to date</source>
         <translation>Atualizado</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="328"/>
+        <location filename="../pages/about.py" line="332"/>
         <source>Restart G502 Hub?</source>
         <translation>Reiniciar o G502 Hub?</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="329"/>
+        <location filename="../pages/about.py" line="333"/>
         <source>G502 Hub {version} is installed. Restart now to use it?</source>
         <translation>O G502 Hub {version} foi instalado. Reiniciar agora para usá-lo?</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="336"/>
+        <location filename="../pages/about.py" line="340"/>
         <source>This computer</source>
         <translation>Este computador</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="344"/>
+        <location filename="../pages/about.py" line="348"/>
         <source>Copy for a bug report</source>
         <translation>Copiar para relatório de bug</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="358"/>
+        <location filename="../pages/about.py" line="362"/>
         <source>Kernel</source>
         <translation>Kernel</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="361"/>
+        <location filename="../pages/about.py" line="365"/>
         <source>Desktop</source>
         <translation>Área de trabalho</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="364"/>
-        <location filename="../pages/about.py" line="367"/>
+        <location filename="../pages/about.py" line="368"/>
+        <location filename="../pages/about.py" line="371"/>
         <source>Mouse</source>
         <translation>Mouse</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="365"/>
+        <location filename="../pages/about.py" line="369"/>
         <source>Firmware</source>
         <translation>Firmware</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="367"/>
-        <location filename="../pages/about.py" line="377"/>
+        <location filename="../pages/about.py" line="371"/>
+        <location filename="../pages/about.py" line="381"/>
         <source>Mouse not connected</source>
         <translation>Mouse não conectado</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="400"/>
+        <location filename="../pages/about.py" line="404"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Copiado. Cole no seu relatório de bug.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="405"/>
+        <location filename="../pages/about.py" line="409"/>
         <source>Credits</source>
         <translation>Créditos</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="408"/>
+        <location filename="../pages/about.py" line="412"/>
         <source>Made by</source>
         <translation>Criado por</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="421"/>
+        <location filename="../pages/about.py" line="425"/>
         <source>Built on the work of</source>
         <translation>Baseado no trabalho de</translation>
     </message>
@@ -804,237 +804,237 @@ Continuar?</translation>
         <translation>Prontas</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="210"/>
+        <location filename="../pages/games.py" line="211"/>
         <source>Blank rule</source>
         <translation>Regra em branco</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="210"/>
-        <location filename="../pages/games.py" line="343"/>
+        <location filename="../pages/games.py" line="211"/>
+        <location filename="../pages/games.py" line="344"/>
         <source>New rule</source>
         <translation>Nova regra</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="222"/>
+        <location filename="../pages/games.py" line="223"/>
         <source>No rules yet. Try YouTube from the ready-made ones.</source>
         <translation>Nenhuma regra ainda. Experimente a do YouTube entre as prontas.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="227"/>
+        <location filename="../pages/games.py" line="228"/>
         <source>Not watching yet.</source>
         <translation>Monitoramento ainda não iniciado.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="235"/>
+        <location filename="../pages/games.py" line="236"/>
         <source>Looking…</source>
         <translation>Procurando…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="244"/>
-        <location filename="../pages/games.py" line="250"/>
+        <location filename="../pages/games.py" line="245"/>
+        <location filename="../pages/games.py" line="251"/>
         <source>Game: {name}</source>
         <translation>Jogo: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="248"/>
+        <location filename="../pages/games.py" line="249"/>
         <source>In front: {app}{sub}</source>
         <translation>Em primeiro plano: {app}{sub}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="240"/>
-        <location filename="../pages/games.py" line="252"/>
+        <location filename="../pages/games.py" line="241"/>
+        <location filename="../pages/games.py" line="253"/>
         <source>(untitled)</source>
         <translation>(sem título)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="252"/>
+        <location filename="../pages/games.py" line="253"/>
         <source>Playing: {title} · {player}</source>
         <translation>Tocando: {title} · {player}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="254"/>
+        <location filename="../pages/games.py" line="255"/>
         <source>Rule: {name}</source>
         <translation>Regra: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="254"/>
+        <location filename="../pages/games.py" line="255"/>
         <source>No rule matches</source>
         <translation>Nenhuma regra corresponde</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="273"/>
-        <location filename="../pages/games.py" line="412"/>
+        <location filename="../pages/games.py" line="274"/>
+        <location filename="../pages/games.py" line="413"/>
         <source>Rule</source>
         <translation>Regra</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="277"/>
+        <location filename="../pages/games.py" line="278"/>
         <source>Name</source>
         <translation>Nome</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="282"/>
+        <location filename="../pages/games.py" line="283"/>
         <source>When</source>
         <translation>Quando</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="301"/>
+        <location filename="../pages/games.py" line="302"/>
         <source>Lighting</source>
         <translation>Iluminação</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="302"/>
-        <location filename="../pages/games.py" line="317"/>
+        <location filename="../pages/games.py" line="303"/>
+        <location filename="../pages/games.py" line="318"/>
         <source>Don&apos;t change</source>
         <translation>Não alterar</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="308"/>
+        <location filename="../pages/games.py" line="309"/>
         <source>Breathing speed</source>
         <translation>Velocidade da respiração</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="314"/>
+        <location filename="../pages/games.py" line="315"/>
         <source>Profile slot</source>
         <translation>Slot de perfil</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="315"/>
+        <location filename="../pages/games.py" line="316"/>
         <source>Switch to an onboard profile (its DPI levels, buttons and report rate) while the rule matches.</source>
         <translation>Muda para um perfil integrado (com seus níveis de DPI, botões e taxa de relatório) enquanto a regra corresponder.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="317"/>
+        <location filename="../pages/games.py" line="318"/>
         <source>Slot {n}</source>
         <translation>Slot {n}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="333"/>
+        <location filename="../pages/games.py" line="334"/>
         <source>Save rule</source>
         <translation>Salvar regra</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="329"/>
+        <location filename="../pages/games.py" line="330"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="241"/>
+        <location filename="../pages/games.py" line="242"/>
         <source>Playing in {player}</source>
         <translation>Tocando no {player}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="323"/>
+        <location filename="../pages/games.py" line="324"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="343"/>
+        <location filename="../pages/games.py" line="344"/>
         <source>Edit rule</source>
         <translation>Editar regra</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="347"/>
+        <location filename="../pages/games.py" line="348"/>
         <source>Any game</source>
         <translation>Qualquer jogo</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="371"/>
+        <location filename="../pages/games.py" line="372"/>
         <source>Window class, e.g. firefox, mpv, org.kde.dolphin</source>
         <translation>Classe da janela, ex.: firefox, mpv, org.kde.dolphin</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="373"/>
+        <location filename="../pages/games.py" line="374"/>
         <source>Matches the app exactly.</source>
         <translation>Corresponde exatamente ao app.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="375"/>
+        <location filename="../pages/games.py" line="376"/>
         <source>Text in the window title, e.g. YouTube</source>
         <translation>Texto no título da janela, ex.: YouTube</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="377"/>
+        <location filename="../pages/games.py" line="378"/>
         <source>Matches any window title containing this text, upper or lower case.</source>
         <translation>Corresponde a qualquer título de janela que contenha este texto, em maiúsculas ou minúsculas.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="379"/>
+        <location filename="../pages/games.py" line="380"/>
         <source>Text in the title, artist or page, e.g. youtube or One Piece</source>
         <translation>Texto no título, artista ou página, ex.: youtube ou One Piece</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="381"/>
+        <location filename="../pages/games.py" line="382"/>
         <source>Matches while something is playing (browsers, mpv, VLC, Spotify, anime apps…) and its title, artist or web address contains this text.</source>
         <translation>Corresponde enquanto algo estiver tocando (navegadores, mpv, VLC, Spotify, apps de anime…) e o título, artista ou endereço web contiver este texto.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="385"/>
+        <location filename="../pages/games.py" line="386"/>
         <source>Steam and Proton games are found automatically, including non-Steam games added to Steam.</source>
         <translation>Jogos da Steam e do Proton são encontrados automaticamente, incluindo jogos de fora da Steam adicionados à Steam.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="388"/>
+        <location filename="../pages/games.py" line="389"/>
         <source>Recently seen…</source>
         <translation>Vistos recentemente…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="398"/>
+        <location filename="../pages/games.py" line="399"/>
         <source>Takes two colors from the game&apos;s cover art in your Steam library.</source>
         <translation>Usa duas cores da capa do jogo na sua biblioteca da Steam.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="399"/>
+        <location filename="../pages/games.py" line="400"/>
         <source>Lets the game drive the lights: live events in CS2 and Dota 2, and Proton games with Logitech lighting once the LIGHTSYNC bridge is on (Settings). Other games get their cover art colors.</source>
         <translation>Deixa o jogo controlar as luzes: eventos ao vivo no CS2 e no Dota 2, e jogos do Proton com iluminação Logitech quando a ponte LIGHTSYNC está ativada (Ajustes). Os outros jogos usam as cores da capa.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="402"/>
+        <location filename="../pages/games.py" line="403"/>
         <source>Uses your Screen sampler settings from Lightsync.</source>
         <translation>Usa suas configurações de Amostragem de tela do Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="403"/>
+        <location filename="../pages/games.py" line="404"/>
         <source>Uses your Audio visualizer settings from Lightsync.</source>
         <translation>Usa suas configurações de Visualizador de áudio do Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="404"/>
+        <location filename="../pages/games.py" line="405"/>
         <source>Uses your Color wave settings from Lightsync.</source>
         <translation>Usa suas configurações de Onda de cores do Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="405"/>
+        <location filename="../pages/games.py" line="406"/>
         <source>Uses your DPI colors from Lightsync.</source>
         <translation>Usa suas Cores de DPI do Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="420"/>
+        <location filename="../pages/games.py" line="421"/>
         <source>Type what to look for first.</source>
         <translation>Primeiro, digite o que procurar.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="423"/>
+        <location filename="../pages/games.py" line="424"/>
         <source>Pick a profile slot for this rule to switch to.</source>
         <translation>Escolha o slot de perfil para o qual esta regra vai mudar.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="442"/>
+        <location filename="../pages/games.py" line="443"/>
         <source>Rule “{name}” deleted</source>
         <translation>Regra “{name}” excluída</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="463"/>
+        <location filename="../pages/games.py" line="464"/>
         <source>Make the mouse react to what you&apos;re doing: a game, an app, a YouTube video or an anime. The first rule that matches wins; when none does, your normal lighting and profile come back.</source>
         <translation>Faça o mouse reagir ao que você está fazendo: um jogo, um app, um vídeo do YouTube ou um anime. Vale a primeira regra que corresponder; quando nenhuma corresponde, sua iluminação e seu perfil normais voltam.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="466"/>
+        <location filename="../pages/games.py" line="467"/>
         <source>Switch the mouse&apos;s profile for what you&apos;re doing: a game, an app, a YouTube video or an anime. The first rule that matches wins; when none does, your normal profile comes back.</source>
         <translation>Troque o perfil do mouse conforme o que você está fazendo: um jogo, um app, um vídeo do YouTube ou um anime. Vale a primeira regra que corresponder; quando nenhuma corresponde, seu perfil normal volta.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="476"/>
+        <location filename="../pages/games.py" line="477"/>
         <source>Slot {value}</source>
         <translation>Slot {value}</translation>
     </message>
@@ -1172,16 +1172,19 @@ Continuar?</translation>
     </message>
     <message>
         <location filename="../labels.py" line="22"/>
+        <location filename="../labels.py" line="130"/>
         <source>Left click</source>
         <translation>Clique esquerdo</translation>
     </message>
     <message>
         <location filename="../labels.py" line="23"/>
+        <location filename="../labels.py" line="131"/>
         <source>Right click</source>
         <translation>Clique direito</translation>
     </message>
     <message>
         <location filename="../labels.py" line="24"/>
+        <location filename="../labels.py" line="132"/>
         <source>Middle click</source>
         <translation>Clique do meio</translation>
     </message>
@@ -1404,6 +1407,208 @@ Continuar?</translation>
         <location filename="../labels.py" line="112"/>
         <source>Not set</source>
         <translation>Não atribuído</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="120"/>
+        <source>plays once</source>
+        <translation>executa uma vez</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="121"/>
+        <source>repeats while held</source>
+        <translation>repete enquanto pressionado</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="122"/>
+        <source>toggles on and off</source>
+        <translation>liga e desliga</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="123"/>
+        <source>plays on press, while held and on release</source>
+        <translation>ao pressionar, enquanto pressionado e ao soltar</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="126"/>
+        <source>run by the app</source>
+        <translation>executada pelo app</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="127"/>
+        <source>stored in the mouse</source>
+        <translation>salva no mouse</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="133"/>
+        <source>Back click</source>
+        <translation>Clique de voltar</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="134"/>
+        <source>Forward click</source>
+        <translation>Clique de avançar</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="137"/>
+        <source>the left button</source>
+        <translation>o botão esquerdo</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="138"/>
+        <source>the right button</source>
+        <translation>o botão direito</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="139"/>
+        <source>the middle button</source>
+        <translation>o botão do meio</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="140"/>
+        <source>the back button</source>
+        <translation>o botão voltar</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="141"/>
+        <source>the forward button</source>
+        <translation>o botão avançar</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="151"/>
+        <source>{seconds} s</source>
+        <translation>{seconds} s</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="152"/>
+        <source>{ms} ms</source>
+        <translation>{ms} ms</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="160"/>
+        <source>{counts} steps</source>
+        <translation>{counts} passos</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="162"/>
+        <source>1 step</source>
+        <translation>1 passo</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="164"/>
+        <source>{count} steps</source>
+        <translation>{count} passos</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="175"/>
+        <location filename="../labels.py" line="189"/>
+        <source>Hold {key}</source>
+        <translation>Segurar {key}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="177"/>
+        <location filename="../labels.py" line="191"/>
+        <source>Release {key}</source>
+        <translation>Soltar {key}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="179"/>
+        <source>Press {key} for {time}</source>
+        <translation>Pressionar {key} por {time}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="180"/>
+        <source>Press {key}</source>
+        <translation>Pressionar {key}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="182"/>
+        <source>Type “{text}”</source>
+        <translation>Digitar “{text}”</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="184"/>
+        <source>Wait {time}</source>
+        <translation>Esperar {time}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="187"/>
+        <source>{action} for {time}</source>
+        <translation>{action} por {time}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="195"/>
+        <source>Scroll up {amount}</source>
+        <translation>Rolar {amount} para cima</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="195"/>
+        <source>Scroll down {amount}</source>
+        <translation>Rolar {amount} para baixo</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="197"/>
+        <source>Scroll right {amount}</source>
+        <translation>Rolar {amount} para a direita</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="197"/>
+        <source>Scroll left {amount}</source>
+        <translation>Rolar {amount} para a esquerda</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="200"/>
+        <source>Move the pointer {dx}, {dy}</source>
+        <translation>Mover o ponteiro {dx}, {dy}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="213"/>
+        <source>While any game is running</source>
+        <translation>Enquanto qualquer jogo estiver rodando</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="214"/>
+        <source>Steam app {id}</source>
+        <translation>App da Steam {id}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="215"/>
+        <source>While {name} is running</source>
+        <translation>Enquanto {name} estiver rodando</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="217"/>
+        <source>While {app} is in front</source>
+        <translation>Enquanto {app} estiver em primeiro plano</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="219"/>
+        <source>While a window title contains “{text}”</source>
+        <translation>Enquanto o título de uma janela contiver “{text}”</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="220"/>
+        <source>While playing media contains “{text}”</source>
+        <translation>Enquanto a mídia em reprodução contiver “{text}”</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="231"/>
+        <source>{lighting}, profile slot {slot}</source>
+        <translation>{lighting}, slot de perfil {slot}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="233"/>
+        <source>Profile slot {slot}</source>
+        <translation>Slot de perfil {slot}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="234"/>
+        <source>Nothing yet</source>
+        <translation>Nada ainda</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="237"/>
+        <source>Any Steam game</source>
+        <translation>Qualquer jogo da Steam</translation>
     </message>
 </context>
 <context>
@@ -2793,12 +2998,12 @@ Formato de perfil {format}, {sectors} × {size} B de memória integrada</transla
 <context>
     <name>RulesEngine</name>
     <message>
-        <location filename="../rules_engine.py" line="114"/>
+        <location filename="../rules_engine.py" line="115"/>
         <source>Rule “{name}”: {action}</source>
         <translation>Regra “{name}”: {action}</translation>
     </message>
     <message>
-        <location filename="../rules_engine.py" line="116"/>
+        <location filename="../rules_engine.py" line="117"/>
         <source>Rule “{name}” ended</source>
         <translation>Regra “{name}” encerrada</translation>
     </message>

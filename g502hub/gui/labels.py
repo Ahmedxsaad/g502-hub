@@ -2,7 +2,7 @@
 
 from PySide6.QtCore import QCoreApplication, QT_TRANSLATE_NOOP
 
-from .. import onboard
+from .. import keys, onboard
 
 BUTTON_NAMES = [
     QT_TRANSLATE_NOOP("Labels", "G1 · Left click"),
@@ -111,3 +111,132 @@ def binding(b, keylabels):
     if isinstance(b, onboard.Unassigned):
         return QCoreApplication.translate("Labels", "Not set")
     return b.describe()
+
+
+# ---------------------------------------------------------------- macros, in words
+# (macros.py describes them in English for the command line; the window says it here)
+
+MACRO_MODES = {
+    "once": QT_TRANSLATE_NOOP("Labels", "plays once"),
+    "while-held": QT_TRANSLATE_NOOP("Labels", "repeats while held"),
+    "toggle": QT_TRANSLATE_NOOP("Labels", "toggles on and off"),
+    "sequence": QT_TRANSLATE_NOOP("Labels", "plays on press, while held and on release"),
+}
+MACRO_TARGETS = {
+    "app": QT_TRANSLATE_NOOP("Labels", "run by the app"),
+    "mouse": QT_TRANSLATE_NOOP("Labels", "stored in the mouse"),
+}
+STEP_CLICKS = {
+    "left": QT_TRANSLATE_NOOP("Labels", "Left click"),
+    "right": QT_TRANSLATE_NOOP("Labels", "Right click"),
+    "middle": QT_TRANSLATE_NOOP("Labels", "Middle click"),
+    "back": QT_TRANSLATE_NOOP("Labels", "Back click"),
+    "forward": QT_TRANSLATE_NOOP("Labels", "Forward click"),
+}
+STEP_BUTTONS = {
+    "left": QT_TRANSLATE_NOOP("Labels", "the left button"),
+    "right": QT_TRANSLATE_NOOP("Labels", "the right button"),
+    "middle": QT_TRANSLATE_NOOP("Labels", "the middle button"),
+    "back": QT_TRANSLATE_NOOP("Labels", "the back button"),
+    "forward": QT_TRANSLATE_NOOP("Labels", "the forward button"),
+}
+
+
+def _tr(text):
+    return QCoreApplication.translate("Labels", text)
+
+
+def duration(ms):
+    if ms >= 1000:
+        return QCoreApplication.translate("Labels", "{seconds} s").format(seconds=f"{ms / 1000:g}")
+    return QCoreApplication.translate("Labels", "{ms} ms").format(ms=ms)
+
+
+def macro_summary(macro):
+    """"4 steps · plays once · stored in the mouse", in the window's language."""
+    counts = [len(p) for p in macro.parts()] if macro.mode == "sequence" else [len(macro.steps)]
+    n = sum(counts)
+    if len(counts) > 1:
+        count = QCoreApplication.translate("Labels", "{counts} steps").format(counts=" + ".join(map(str, counts)))
+    elif n == 1:
+        count = QCoreApplication.translate("Labels", "1 step")
+    else:
+        count = QCoreApplication.translate("Labels", "{count} steps").format(count=n)
+    return " · ".join((count, _tr(MACRO_MODES[macro.mode]), _tr(MACRO_TARGETS[macro.target])))
+
+
+def step_text(step, key_name):
+    """One macro step in words: "Press Ctrl + S", "Wait 30 ms"."""
+    a, kind = step.args, step.kind
+    if kind in ("key", "key-down", "key-up"):
+        from ..macros import parse_combo
+        key = key_name(*parse_combo(a["combo"]))
+        if kind == "key-down":
+            return QCoreApplication.translate("Labels", "Hold {key}").format(key=key)
+        if kind == "key-up":
+            return QCoreApplication.translate("Labels", "Release {key}").format(key=key)
+        if step.hold_ms:
+            return QCoreApplication.translate("Labels", "Press {key} for {time}").format(key=key, time=duration(step.hold_ms))
+        return QCoreApplication.translate("Labels", "Press {key}").format(key=key)
+    if kind == "text":
+        return QCoreApplication.translate("Labels", "Type “{text}”").format(text=a["text"])
+    if kind == "delay":
+        return QCoreApplication.translate("Labels", "Wait {time}").format(time=duration(a["ms"]))
+    if kind == "click":
+        click = _tr(STEP_CLICKS[a["button"]])
+        return QCoreApplication.translate("Labels", "{action} for {time}").format(action=click, time=duration(step.hold_ms)) if step.hold_ms else click
+    if kind == "button-down":
+        return QCoreApplication.translate("Labels", "Hold {key}").format(key=_tr(STEP_BUTTONS[a["button"]]))
+    if kind == "button-up":
+        return QCoreApplication.translate("Labels", "Release {key}").format(key=_tr(STEP_BUTTONS[a["button"]]))
+    if kind in ("scroll", "hscroll"):
+        n = a["amount"]
+        if kind == "scroll":
+            text = QCoreApplication.translate("Labels", "Scroll up {amount}") if n >= 0 else QCoreApplication.translate("Labels", "Scroll down {amount}")
+        else:
+            text = QCoreApplication.translate("Labels", "Scroll right {amount}") if n >= 0 else QCoreApplication.translate("Labels", "Scroll left {amount}")
+        return text.format(amount=abs(n))
+    if kind == "move":
+        return QCoreApplication.translate("Labels", "Move the pointer {dx}, {dy}").format(dx=a["dx"], dy=a["dy"])
+    from ..macros import parse_media
+    name = keys.consumer_name(parse_media(a["key"]))
+    return _tr(CONSUMER_LABELS[name]) if name in CONSUMER_LABELS else step.describe()
+
+
+# ---------------------------------------------------------------- Games & apps rules, in words
+
+def rule_trigger(rule, game_names=None):
+    """"While Dota 2 is running", in the window's language."""
+    from ..rules import ANY_GAME
+    if rule.trigger == "game":
+        if rule.value == ANY_GAME:
+            return QCoreApplication.translate("Labels", "While any game is running")
+        name = (game_names or {}).get(rule.value) or QCoreApplication.translate("Labels", "Steam app {id}").format(id=rule.value)
+        return QCoreApplication.translate("Labels", "While {name} is running").format(name=name)
+    if rule.trigger == "app":
+        return QCoreApplication.translate("Labels", "While {app} is in front").format(app=rule.value)
+    if rule.trigger == "title":
+        return QCoreApplication.translate("Labels", "While a window title contains “{text}”").format(text=rule.value)
+    return QCoreApplication.translate("Labels", "While playing media contains “{text}”").format(text=rule.value)
+
+
+def rule_action(rule):
+    """"Color #ff0000, profile slot 2", in the window's language."""
+    from ..rules import LIGHTING
+    light = None
+    if rule.lighting:
+        name = QCoreApplication.translate("GamesPage", LIGHTING[rule.lighting])
+        light = f"{name} {rule.color}" if rule.lighting in ("color", "breathing") else name
+    if light and rule.slot:
+        return QCoreApplication.translate("Labels", "{lighting}, profile slot {slot}").format(lighting=light, slot=rule.slot)
+    if rule.slot:
+        return QCoreApplication.translate("Labels", "Profile slot {slot}").format(slot=rule.slot)
+    return light or QCoreApplication.translate("Labels", "Nothing yet")
+
+
+TEMPLATE_NAMES = {"Any Steam game": QT_TRANSLATE_NOOP("Labels", "Any Steam game")}
+
+
+def template_name(rule):
+    """A ready-made rule's name (brands stay as they are)."""
+    return _tr(TEMPLATE_NAMES[rule.name]) if rule.name in TEMPLATE_NAMES else rule.name

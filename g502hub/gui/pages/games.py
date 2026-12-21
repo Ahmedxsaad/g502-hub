@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit
 
 from ... import context, rules
 from ...rules import LIGHTING, TRIGGERS, Rule
-from .. import theme
+from .. import labels, theme
 from ..chrome import Menu
 from ..widgets import ColorPicker, Dropdown, SliderRow, Switch, Switcher, heading, muted, page_heading
 from . import Page
@@ -46,7 +46,7 @@ class RuleCard(QFrame):
             title.addWidget(badge)
         title.addStretch()
         texts.addLayout(title)
-        trigger = muted(rule.describe_trigger(game_names))
+        trigger = muted(labels.rule_trigger(rule, game_names))
         texts.addWidget(trigger)
         action = QHBoxLayout()
         action.setSpacing(6)
@@ -55,7 +55,7 @@ class RuleCard(QFrame):
             dot.setFixedSize(8, 8)
             dot.setStyleSheet(f"background: {rule.color}; border-radius: 4px;")
             action.addWidget(dot, 0, Qt.AlignmentFlag.AlignVCenter)
-        action.addWidget(muted(rule.describe_action(), "Faint"), 1)
+        action.addWidget(muted(labels.rule_action(rule), "Faint"), 1)
         texts.addLayout(action)
         row.addLayout(texts, 1)
         on = Switch()
@@ -118,14 +118,14 @@ class GamesPage(Page):
         head = QHBoxLayout()
         title = QLabel(self.tr("Games & apps"))
         title.setObjectName("Title")
-        head.addWidget(title)
-        head.addStretch()
+        title.setWordWrap(True)  # a long title wraps rather than widen the column
+        head.addWidget(title, 1)
         self.add_btn = QPushButton(self.tr("+  Add rule"))
         self.add_btn.setObjectName("Primary")
         self.add_menu = QMenu(self.add_btn)
         self.add_menu.aboutToShow.connect(self._fill_add_menu)
         self.add_btn.setMenu(self.add_menu)
-        head.addWidget(self.add_btn)
+        head.addWidget(self.add_btn, 0, Qt.AlignmentFlag.AlignTop)
         col.addLayout(head)
         self.intro = QLabel()
         self.intro.setObjectName("Lead")
@@ -204,8 +204,9 @@ class GamesPage(Page):
                 sub.addAction(text, lambda r=rule: self.edit(r, new=True))
         m.addSection(self.tr("Ready-made"))
         for template in rules.TEMPLATES:
-            m.addAction(f"{template.name}  ·  {template.describe_action()}",
-                        lambda t=template: self.edit(replace(t, id=rules.new_id()), new=True))
+            m.addAction(f"{labels.template_name(template)}  ·  {labels.rule_action(template)}",
+                        lambda t=template: self.edit(replace(t, id=rules.new_id(), name=labels.template_name(t)),
+                                                     new=True))
         m.addSeparator()
         m.addAction(self.tr("Blank rule"), lambda: self.edit(Rule(self.tr("New rule"), "media", ""), new=True))
 

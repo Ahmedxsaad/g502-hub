@@ -89,3 +89,19 @@ def test_steps_can_be_put_in_another_order(app):
     page.steps.insertItem(0, item)
     page._dragged()
     assert [s.args["combo"] for s in page.editing.steps] == ["c", "b", "a"]
+
+
+def test_macros_and_steps_are_described_in_the_window_language(app):
+    from g502hub.gui import labels
+    from g502hub.macros import Macro, Step
+    steps = [Step("key", {"combo": "ctrl+s"}), Step("delay", {"ms": 1500}), Step("click", {"button": "left", "hold_ms": 150}),
+             Step("button-down", {"button": "back"}), Step("scroll", {"amount": -3}), Step("move", {"dx": 4, "dy": -2}),
+             Step("text", {"text": "gg"}), Step("media", {"key": "volume-up"}), Step("key", {"combo": "w", "hold_ms": 2000})]
+    name = lambda mods, usage: "Ctrl + S" if mods else "W"  # noqa: E731
+    assert [labels.step_text(s, name) for s in steps] == [
+        "Press Ctrl + S", "Wait 1.5 s", "Left click for 150 ms", "Hold the back button", "Scroll down 3",
+        "Move the pointer 4, -2", "Type “gg”", "Volume up", "Press W for 2 s"]
+    assert labels.macro_summary(Macro("m", steps[:2], target="mouse")) == "2 steps · plays once · stored in the mouse"
+    assert labels.macro_summary(Macro("m", steps[:1])) == "1 step · plays once · run by the app"
+    seq = Macro("m", steps[:2], mode="sequence", hold_steps=steps[:1], release_steps=steps[:2])
+    assert labels.macro_summary(seq).startswith("2 + 1 + 2 steps · plays on press")

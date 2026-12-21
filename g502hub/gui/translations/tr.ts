@@ -34,221 +34,221 @@
         <translation>Resmî olmayan, bağımsız bir proje. Logitech ile bağlantılı değildir; Logitech tarafından onaylanmamış veya desteklenmemektedir. Logitech, Logitech G, G HUB, LIGHTSYNC, HERO ve G502, Logitech Europe S.A.&apos;nın ticari markalarıdır; Counter-Strike 2, Dota 2 ve Steam, Valve Corporation&apos;ın ticari markalarıdır. Fare fotoğrafı Logitech&apos;e aittir ve ilk açılışta logitechg.com&apos;dan indirilir.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="87"/>
+        <location filename="../pages/about.py" line="92"/>
         <source>ABOUT</source>
         <translation>HAKKINDA</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="106"/>
+        <location filename="../pages/about.py" line="111"/>
         <source>Free software under the GNU GPL v3 or later.</source>
         <translation>GNU GPL v3 veya sonrası altında özgür yazılım.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="133"/>
+        <location filename="../pages/about.py" line="137"/>
         <source>Version {version}</source>
         <translation>Sürüm {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="191"/>
-        <location filename="../pages/about.py" line="241"/>
+        <location filename="../pages/about.py" line="195"/>
+        <location filename="../pages/about.py" line="245"/>
         <source>Updates</source>
         <translation>Güncellemeler</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="213"/>
+        <location filename="../pages/about.py" line="217"/>
         <source>Release notes</source>
         <translation>Sürüm notları</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="224"/>
+        <location filename="../pages/about.py" line="228"/>
         <source>Check for updates once a day</source>
         <translation>Güncellemeleri günde bir kez denetle</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="228"/>
+        <location filename="../pages/about.py" line="232"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>En son sürümü GitHub&apos;a sorar. Başka hiçbir şey gönderilmez.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="243"/>
+        <location filename="../pages/about.py" line="247"/>
         <source>Checking for updates…</source>
         <translation>Güncellemeler denetleniyor…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="244"/>
+        <location filename="../pages/about.py" line="248"/>
         <source>Checking…</source>
         <translation>Denetleniyor…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="246"/>
+        <location filename="../pages/about.py" line="250"/>
         <source>Updating…</source>
         <translation>Güncelleniyor…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="249"/>
+        <location filename="../pages/about.py" line="253"/>
         <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
         <translation>G502 Hub {version} yüklendi. Kullanmak için G502 Hub&apos;ı yeniden başlatın.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="250"/>
+        <location filename="../pages/about.py" line="254"/>
         <source>Ready to restart</source>
         <translation>Yeniden başlatmaya hazır</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="252"/>
+        <location filename="../pages/about.py" line="256"/>
         <source>Couldn&apos;t update: {error}</source>
         <translation>Güncellenemedi: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="253"/>
+        <location filename="../pages/about.py" line="257"/>
         <source>The update didn&apos;t go through</source>
         <translation>Güncelleme tamamlanamadı</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="255"/>
+        <location filename="../pages/about.py" line="259"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>G502 Hub {version} çıktı (sizdeki: {current}).</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="257"/>
+        <location filename="../pages/about.py" line="261"/>
         <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
         <translation>Paket yöneticiniz veya AUR yardımcınızla güncelleyin, ör. yay -Syu.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="259"/>
+        <location filename="../pages/about.py" line="263"/>
         <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
         <translation>Yeni .deb dosyasını “Yenilikler” bölümünden indirip öncekini kurduğunuz gibi kurun.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="261"/>
+        <location filename="../pages/about.py" line="265"/>
         <source>Run git pull in {path} to update.</source>
         <translation>Güncellemek için {path} içinde git pull çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="262"/>
-        <location filename="../pages/about.py" line="303"/>
+        <location filename="../pages/about.py" line="266"/>
+        <location filename="../pages/about.py" line="307"/>
         <source>{version} is out</source>
         <translation>{version} çıktı</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="264"/>
+        <location filename="../pages/about.py" line="268"/>
         <source>Couldn&apos;t check for updates: {error}</source>
         <translation>Güncellemeler denetlenemedi: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="265"/>
+        <location filename="../pages/about.py" line="269"/>
         <source>Couldn&apos;t check</source>
         <translation>Denetlenemedi</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="267"/>
+        <location filename="../pages/about.py" line="271"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version} en son sürüm.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="268"/>
+        <location filename="../pages/about.py" line="272"/>
         <source>You&apos;re up to date</source>
         <translation>Güncelsiniz</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="270"/>
+        <location filename="../pages/about.py" line="274"/>
         <source>You have G502 Hub {version}.</source>
         <translation>G502 Hub {version} sürümünü kullanıyorsunuz.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="275"/>
+        <location filename="../pages/about.py" line="279"/>
         <source>Checked today at {time}.</source>
         <translation>Bugün {time} itibarıyla denetlendi.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="282"/>
+        <location filename="../pages/about.py" line="286"/>
         <source>Restart now</source>
         <translation>Yeniden başlat</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="284"/>
+        <location filename="../pages/about.py" line="288"/>
         <source>Update now</source>
         <translation>Güncelle</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="286"/>
+        <location filename="../pages/about.py" line="290"/>
         <source>Check now</source>
         <translation>Denetle</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="298"/>
+        <location filename="../pages/about.py" line="302"/>
         <source>New in {version}</source>
         <translation>{version} sürümündeki yenilikler</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="304"/>
+        <location filename="../pages/about.py" line="308"/>
         <source>Up to date</source>
         <translation>Güncel</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="328"/>
+        <location filename="../pages/about.py" line="332"/>
         <source>Restart G502 Hub?</source>
         <translation>G502 Hub yeniden başlatılsın mı?</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="329"/>
+        <location filename="../pages/about.py" line="333"/>
         <source>G502 Hub {version} is installed. Restart now to use it?</source>
         <translation>G502 Hub {version} yüklendi. Kullanmak için şimdi yeniden başlatılsın mı?</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="336"/>
+        <location filename="../pages/about.py" line="340"/>
         <source>This computer</source>
         <translation>Bu bilgisayar</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="344"/>
+        <location filename="../pages/about.py" line="348"/>
         <source>Copy for a bug report</source>
         <translation>Hata raporu için kopyala</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="358"/>
+        <location filename="../pages/about.py" line="362"/>
         <source>Kernel</source>
         <translation>Çekirdek</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="361"/>
+        <location filename="../pages/about.py" line="365"/>
         <source>Desktop</source>
         <translation>Masaüstü</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="364"/>
-        <location filename="../pages/about.py" line="367"/>
+        <location filename="../pages/about.py" line="368"/>
+        <location filename="../pages/about.py" line="371"/>
         <source>Mouse</source>
         <translation>Fare</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="365"/>
+        <location filename="../pages/about.py" line="369"/>
         <source>Firmware</source>
         <translation>Üretici yazılımı</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="367"/>
-        <location filename="../pages/about.py" line="377"/>
+        <location filename="../pages/about.py" line="371"/>
+        <location filename="../pages/about.py" line="381"/>
         <source>Mouse not connected</source>
         <translation>Fare bağlı değil</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="400"/>
+        <location filename="../pages/about.py" line="404"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Kopyalandı. Hata raporunuza yapıştırın.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="405"/>
+        <location filename="../pages/about.py" line="409"/>
         <source>Credits</source>
         <translation>Emeği geçenler</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="408"/>
+        <location filename="../pages/about.py" line="412"/>
         <source>Made by</source>
         <translation>Geliştiren</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="421"/>
+        <location filename="../pages/about.py" line="425"/>
         <source>Built on the work of</source>
         <translation>Temel alınan çalışmalar</translation>
     </message>
@@ -804,237 +804,237 @@ Devam edilsin mi?</translation>
         <translation>Hazır</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="210"/>
+        <location filename="../pages/games.py" line="211"/>
         <source>Blank rule</source>
         <translation>Boş kural</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="210"/>
-        <location filename="../pages/games.py" line="343"/>
+        <location filename="../pages/games.py" line="211"/>
+        <location filename="../pages/games.py" line="344"/>
         <source>New rule</source>
         <translation>Yeni kural</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="222"/>
+        <location filename="../pages/games.py" line="223"/>
         <source>No rules yet. Try YouTube from the ready-made ones.</source>
         <translation>Henüz kural yok. Hazır kurallardan YouTube&apos;u deneyin.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="227"/>
+        <location filename="../pages/games.py" line="228"/>
         <source>Not watching yet.</source>
         <translation>Henüz izlenmiyor.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="235"/>
+        <location filename="../pages/games.py" line="236"/>
         <source>Looking…</source>
         <translation>Aranıyor…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="244"/>
-        <location filename="../pages/games.py" line="250"/>
+        <location filename="../pages/games.py" line="245"/>
+        <location filename="../pages/games.py" line="251"/>
         <source>Game: {name}</source>
         <translation>Oyun: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="248"/>
+        <location filename="../pages/games.py" line="249"/>
         <source>In front: {app}{sub}</source>
         <translation>Önde: {app}{sub}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="240"/>
-        <location filename="../pages/games.py" line="252"/>
+        <location filename="../pages/games.py" line="241"/>
+        <location filename="../pages/games.py" line="253"/>
         <source>(untitled)</source>
         <translation>(adsız)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="252"/>
+        <location filename="../pages/games.py" line="253"/>
         <source>Playing: {title} · {player}</source>
         <translation>Oynatılıyor: {title} · {player}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="254"/>
+        <location filename="../pages/games.py" line="255"/>
         <source>Rule: {name}</source>
         <translation>Kural: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="254"/>
+        <location filename="../pages/games.py" line="255"/>
         <source>No rule matches</source>
         <translation>Eşleşen kural yok</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="273"/>
-        <location filename="../pages/games.py" line="412"/>
+        <location filename="../pages/games.py" line="274"/>
+        <location filename="../pages/games.py" line="413"/>
         <source>Rule</source>
         <translation>Kural</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="277"/>
+        <location filename="../pages/games.py" line="278"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="282"/>
+        <location filename="../pages/games.py" line="283"/>
         <source>When</source>
         <translation>Ne zaman</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="301"/>
+        <location filename="../pages/games.py" line="302"/>
         <source>Lighting</source>
         <translation>Aydınlatma</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="302"/>
-        <location filename="../pages/games.py" line="317"/>
+        <location filename="../pages/games.py" line="303"/>
+        <location filename="../pages/games.py" line="318"/>
         <source>Don&apos;t change</source>
         <translation>Değiştirme</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="308"/>
+        <location filename="../pages/games.py" line="309"/>
         <source>Breathing speed</source>
         <translation>Nefes alma hızı</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="314"/>
+        <location filename="../pages/games.py" line="315"/>
         <source>Profile slot</source>
         <translation>Profil yuvası</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="315"/>
+        <location filename="../pages/games.py" line="316"/>
         <source>Switch to an onboard profile (its DPI levels, buttons and report rate) while the rule matches.</source>
         <translation>Kural eşleştiği sürece bir dahili profile (DPI seviyeleri, düğmeleri ve raporlama hızıyla birlikte) geçer.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="317"/>
+        <location filename="../pages/games.py" line="318"/>
         <source>Slot {n}</source>
         <translation>Yuva {n}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="333"/>
+        <location filename="../pages/games.py" line="334"/>
         <source>Save rule</source>
         <translation>Kuralı kaydet</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="329"/>
+        <location filename="../pages/games.py" line="330"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="241"/>
+        <location filename="../pages/games.py" line="242"/>
         <source>Playing in {player}</source>
         <translation>{player} içinde çalıyor</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="323"/>
+        <location filename="../pages/games.py" line="324"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="343"/>
+        <location filename="../pages/games.py" line="344"/>
         <source>Edit rule</source>
         <translation>Kuralı düzenle</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="347"/>
+        <location filename="../pages/games.py" line="348"/>
         <source>Any game</source>
         <translation>Herhangi bir oyun</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="371"/>
+        <location filename="../pages/games.py" line="372"/>
         <source>Window class, e.g. firefox, mpv, org.kde.dolphin</source>
         <translation>Pencere sınıfı, ör. firefox, mpv, org.kde.dolphin</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="373"/>
+        <location filename="../pages/games.py" line="374"/>
         <source>Matches the app exactly.</source>
         <translation>Uygulamayla tam olarak eşleşir.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="375"/>
+        <location filename="../pages/games.py" line="376"/>
         <source>Text in the window title, e.g. YouTube</source>
         <translation>Pencere başlığındaki metin, ör. YouTube</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="377"/>
+        <location filename="../pages/games.py" line="378"/>
         <source>Matches any window title containing this text, upper or lower case.</source>
         <translation>Bu metni içeren tüm pencere başlıklarıyla eşleşir; büyük/küçük harf fark etmez.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="379"/>
+        <location filename="../pages/games.py" line="380"/>
         <source>Text in the title, artist or page, e.g. youtube or One Piece</source>
         <translation>Başlık, sanatçı veya sayfadaki metin, ör. youtube veya One Piece</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="381"/>
+        <location filename="../pages/games.py" line="382"/>
         <source>Matches while something is playing (browsers, mpv, VLC, Spotify, anime apps…) and its title, artist or web address contains this text.</source>
         <translation>Bir şey oynatılırken (tarayıcılar, mpv, VLC, Spotify, anime uygulamaları…) başlığı, sanatçısı veya web adresi bu metni içeriyorsa eşleşir.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="385"/>
+        <location filename="../pages/games.py" line="386"/>
         <source>Steam and Proton games are found automatically, including non-Steam games added to Steam.</source>
         <translation>Steam ve Proton oyunları, Steam&apos;e eklenen Steam dışı oyunlar dahil, otomatik olarak bulunur.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="388"/>
+        <location filename="../pages/games.py" line="389"/>
         <source>Recently seen…</source>
         <translation>Son görülenler…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="398"/>
+        <location filename="../pages/games.py" line="399"/>
         <source>Takes two colors from the game&apos;s cover art in your Steam library.</source>
         <translation>Steam kitaplığınızdaki oyunun kapak resminden iki renk alır.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="399"/>
+        <location filename="../pages/games.py" line="400"/>
         <source>Lets the game drive the lights: live events in CS2 and Dota 2, and Proton games with Logitech lighting once the LIGHTSYNC bridge is on (Settings). Other games get their cover art colors.</source>
         <translation>Işıkları oyun yönetir: CS2 ve Dota 2&apos;de canlı olaylar, LIGHTSYNC köprüsü açıkken (Ayarlar) Logitech aydınlatmalı Proton oyunları. Diğer oyunlar kendi kapak resmi renklerini alır.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="402"/>
+        <location filename="../pages/games.py" line="403"/>
         <source>Uses your Screen sampler settings from Lightsync.</source>
         <translation>Lightsync&apos;teki Ekran renkleri ayarlarınızı kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="403"/>
+        <location filename="../pages/games.py" line="404"/>
         <source>Uses your Audio visualizer settings from Lightsync.</source>
         <translation>Lightsync&apos;teki Ses görselleştirici ayarlarınızı kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="404"/>
+        <location filename="../pages/games.py" line="405"/>
         <source>Uses your Color wave settings from Lightsync.</source>
         <translation>Lightsync&apos;teki Renk dalgası ayarlarınızı kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="405"/>
+        <location filename="../pages/games.py" line="406"/>
         <source>Uses your DPI colors from Lightsync.</source>
         <translation>Lightsync&apos;teki DPI renklerinizi kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="420"/>
+        <location filename="../pages/games.py" line="421"/>
         <source>Type what to look for first.</source>
         <translation>Önce ne aranacağını yazın.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="423"/>
+        <location filename="../pages/games.py" line="424"/>
         <source>Pick a profile slot for this rule to switch to.</source>
         <translation>Bu kuralın geçeceği profil yuvasını seçin.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="442"/>
+        <location filename="../pages/games.py" line="443"/>
         <source>Rule “{name}” deleted</source>
         <translation>“{name}” kuralı silindi</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="463"/>
+        <location filename="../pages/games.py" line="464"/>
         <source>Make the mouse react to what you&apos;re doing: a game, an app, a YouTube video or an anime. The first rule that matches wins; when none does, your normal lighting and profile come back.</source>
         <translation>Fare, ne yaptığınıza tepki versin: bir oyun, bir uygulama, bir YouTube videosu veya bir anime. Eşleşen ilk kural geçerli olur; hiçbiri eşleşmezse normal aydınlatmanız ve profiliniz geri gelir.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="466"/>
+        <location filename="../pages/games.py" line="467"/>
         <source>Switch the mouse&apos;s profile for what you&apos;re doing: a game, an app, a YouTube video or an anime. The first rule that matches wins; when none does, your normal profile comes back.</source>
         <translation>Farenin profili, ne yaptığınıza göre değişsin: bir oyun, bir uygulama, bir YouTube videosu veya bir anime. Eşleşen ilk kural geçerli olur; hiçbiri eşleşmezse normal profiliniz geri gelir.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="476"/>
+        <location filename="../pages/games.py" line="477"/>
         <source>Slot {value}</source>
         <translation>Yuva {value}</translation>
     </message>
@@ -1172,16 +1172,19 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <location filename="../labels.py" line="22"/>
+        <location filename="../labels.py" line="130"/>
         <source>Left click</source>
         <translation>Sol tık</translation>
     </message>
     <message>
         <location filename="../labels.py" line="23"/>
+        <location filename="../labels.py" line="131"/>
         <source>Right click</source>
         <translation>Sağ tık</translation>
     </message>
     <message>
         <location filename="../labels.py" line="24"/>
+        <location filename="../labels.py" line="132"/>
         <source>Middle click</source>
         <translation>Orta tık</translation>
     </message>
@@ -1404,6 +1407,208 @@ Devam edilsin mi?</translation>
         <location filename="../labels.py" line="112"/>
         <source>Not set</source>
         <translation>Atanmamış</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="120"/>
+        <source>plays once</source>
+        <translation>bir kez oynatılır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="121"/>
+        <source>repeats while held</source>
+        <translation>basılı tutulduğu sürece tekrarlanır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="122"/>
+        <source>toggles on and off</source>
+        <translation>açılıp kapanır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="123"/>
+        <source>plays on press, while held and on release</source>
+        <translation>basınca, basılı tutunca ve bırakınca</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="126"/>
+        <source>run by the app</source>
+        <translation>uygulama çalıştırır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="127"/>
+        <source>stored in the mouse</source>
+        <translation>farede kayıtlı</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="133"/>
+        <source>Back click</source>
+        <translation>Geri tıklaması</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="134"/>
+        <source>Forward click</source>
+        <translation>İleri tıklaması</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="137"/>
+        <source>the left button</source>
+        <translation>sol düğmeyi</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="138"/>
+        <source>the right button</source>
+        <translation>sağ düğmeyi</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="139"/>
+        <source>the middle button</source>
+        <translation>orta düğmeyi</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="140"/>
+        <source>the back button</source>
+        <translation>geri düğmesini</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="141"/>
+        <source>the forward button</source>
+        <translation>ileri düğmesini</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="151"/>
+        <source>{seconds} s</source>
+        <translation>{seconds} sn</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="152"/>
+        <source>{ms} ms</source>
+        <translation>{ms} ms</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="160"/>
+        <source>{counts} steps</source>
+        <translation>{counts} adım</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="162"/>
+        <source>1 step</source>
+        <translation>1 adım</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="164"/>
+        <source>{count} steps</source>
+        <translation>{count} adım</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="175"/>
+        <location filename="../labels.py" line="189"/>
+        <source>Hold {key}</source>
+        <translation>{key} basılı tut</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="177"/>
+        <location filename="../labels.py" line="191"/>
+        <source>Release {key}</source>
+        <translation>{key} bırak</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="179"/>
+        <source>Press {key} for {time}</source>
+        <translation>{key} tuşuna {time} bas</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="180"/>
+        <source>Press {key}</source>
+        <translation>{key} tuşuna bas</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="182"/>
+        <source>Type “{text}”</source>
+        <translation>“{text}” yaz</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="184"/>
+        <source>Wait {time}</source>
+        <translation>{time} bekle</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="187"/>
+        <source>{action} for {time}</source>
+        <translation>{action}, {time} boyunca</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="195"/>
+        <source>Scroll up {amount}</source>
+        <translation>{amount} yukarı kaydır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="195"/>
+        <source>Scroll down {amount}</source>
+        <translation>{amount} aşağı kaydır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="197"/>
+        <source>Scroll right {amount}</source>
+        <translation>{amount} sağa kaydır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="197"/>
+        <source>Scroll left {amount}</source>
+        <translation>{amount} sola kaydır</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="200"/>
+        <source>Move the pointer {dx}, {dy}</source>
+        <translation>İmleci {dx}, {dy} taşı</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="213"/>
+        <source>While any game is running</source>
+        <translation>Herhangi bir oyun çalışırken</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="214"/>
+        <source>Steam app {id}</source>
+        <translation>Steam uygulaması {id}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="215"/>
+        <source>While {name} is running</source>
+        <translation>{name} çalışırken</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="217"/>
+        <source>While {app} is in front</source>
+        <translation>{app} öndeyken</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="219"/>
+        <source>While a window title contains “{text}”</source>
+        <translation>Pencere başlığı “{text}” içerirken</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="220"/>
+        <source>While playing media contains “{text}”</source>
+        <translation>Oynatılan medya “{text}” içerirken</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="231"/>
+        <source>{lighting}, profile slot {slot}</source>
+        <translation>{lighting}, profil yuvası {slot}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="233"/>
+        <source>Profile slot {slot}</source>
+        <translation>Profil yuvası {slot}</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="234"/>
+        <source>Nothing yet</source>
+        <translation>Henüz bir şey yok</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="237"/>
+        <source>Any Steam game</source>
+        <translation>Herhangi bir Steam oyunu</translation>
     </message>
 </context>
 <context>
@@ -2793,12 +2998,12 @@ Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
 <context>
     <name>RulesEngine</name>
     <message>
-        <location filename="../rules_engine.py" line="114"/>
+        <location filename="../rules_engine.py" line="115"/>
         <source>Rule “{name}”: {action}</source>
         <translation>Kural “{name}”: {action}</translation>
     </message>
     <message>
-        <location filename="../rules_engine.py" line="116"/>
+        <location filename="../rules_engine.py" line="117"/>
         <source>Rule “{name}” ended</source>
         <translation>Kural “{name}” sona erdi</translation>
     </message>

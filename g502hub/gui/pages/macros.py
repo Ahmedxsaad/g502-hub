@@ -101,7 +101,7 @@ class MacroCard(QFrame):
         tag.setObjectName("MouseTag" if on_mouse else "AppTag")
         top.addWidget(tag)
         col.addLayout(top)
-        col.addWidget(muted(macro.describe()))
+        col.addWidget(muted(labels.macro_summary(macro)))
         uses = page.engine.uses(macro.id)
         where_parts = []
         for slot, layer, b in uses:
@@ -144,7 +144,7 @@ class StepRow(QWidget):
             mods, usage = macros.parse_combo(step.args["combo"])
             row.addWidget(key_chips(combo(mods, usage)), 1)
         else:
-            text = QLabel(step.describe(combo))
+            text = QLabel(labels.step_text(step, combo))
             text.setMinimumWidth(40)
             row.addWidget(text, 1)
         if step.kind in ("key", "click"):
@@ -243,12 +243,12 @@ class MacrosPage(Page):
         head = QHBoxLayout()
         title = QLabel(self.tr("Macros"))
         title.setObjectName("Title")
-        head.addWidget(title)
-        head.addStretch()
+        title.setWordWrap(True)  # a long title wraps rather than widen the column
+        head.addWidget(title, 1)
         new = QPushButton(self.tr("+  New macro"))
         new.setObjectName("Primary")
         new.clicked.connect(lambda: self.edit(Macro(self.tr("New macro"), []), new=True))
-        head.addWidget(new)
+        head.addWidget(new, 0, Qt.AlignmentFlag.AlignTop)
         col.addLayout(head)
         lead = QLabel(self.tr("Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, "
                               "scrolling and waits. Run by G502 Hub, it can also type text, repeat while you "
@@ -518,7 +518,7 @@ class MacrosPage(Page):
             item = QListWidgetItem()
             item.setData(Qt.ItemDataRole.UserRole, n - 1)
             item.setSizeHint(QSize(300, 46))
-            item.setToolTip(step.describe(self.keylabels.combo))
+            item.setToolTip(labels.step_text(step, self.keylabels.combo))
             self.steps.addItem(item)
             row = StepRow(n, step, self.keylabels.combo)
             row.removed.connect(lambda i=n - 1: (self.steps.setCurrentRow(i), self._remove()))

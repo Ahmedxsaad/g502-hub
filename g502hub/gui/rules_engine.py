@@ -3,6 +3,7 @@
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from .. import rules, settings
+from . import labels
 from ..rules import Rule
 
 TICK_MS = 300
@@ -111,7 +112,7 @@ class RulesEngine(QObject):
                 s.activate(self._slot_before)
             self._slot_before = None
         if rule:
-            s.status.emit("ok", self.tr("Rule “{name}”: {action}").format(name=rule.name, action=rule.describe_action()))
+            s.status.emit("ok", self.tr("Rule “{name}”: {action}").format(name=rule.name, action=labels.rule_action(rule)))
         elif before:
             s.status.emit("info", self.tr("Rule “{name}” ended").format(name=before.name))
         self.changed.emit()
