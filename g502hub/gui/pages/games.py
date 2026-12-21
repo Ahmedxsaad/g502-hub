@@ -177,8 +177,8 @@ class RuleCard(QFrame):
         page, rule = self.page, self.rule
         menu = Menu(self)
         menu.row(self.tr("Edit"), lambda: page.edit(rule), icon="macros")
-        menu.row(self.tr("Check this rule earlier"), lambda: page.engine.move(rule.id, -1), icon="chevron")
-        menu.row(self.tr("Check this rule later"), lambda: page.engine.move(rule.id, 1), icon="chevron")
+        menu.row(self.tr("Check this rule earlier"), lambda: page.engine.move(rule.id, -1), icon="chevron-up")
+        menu.row(self.tr("Check this rule later"), lambda: page.engine.move(rule.id, 1), icon="chevron-down")
         menu.addSeparator()
         menu.row(self.tr("Delete"), lambda: page.delete(rule), icon="trash", danger=True)
         menu.adjustSize()

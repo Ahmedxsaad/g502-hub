@@ -144,10 +144,10 @@ class SettingsPage(Page):
         col.addWidget(self.update_row)
         left.addWidget(general)
 
-        picture, col = section(self.tr("Mouse picture"), "monitor")
+        picture, col = section(self.tr("Mouse picture"), "image")
         self.picture_btn = QPushButton()
         self.picture_btn.setObjectName("Quiet")
-        self.picture_btn.setIcon(theme.icon("history"))
+        self.picture_btn.setIcon(theme.icon("download"))
         self.picture_btn.clicked.connect(self._toggle_photo)
         self.picture_row = setting(self.tr("Logitech's photo of your mouse"), "", self.picture_btn)
         self.picture = self.picture_row.detail

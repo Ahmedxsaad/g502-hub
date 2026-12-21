@@ -512,7 +512,36 @@ def _icon_path(name):
     return p
 
 
+# The design's icons: Lucide (assets/lucide, ISC licence), by the names the app uses for them
+LUCIDE = {
+    "sensitivity": "crosshair", "assignments": "mouse-pointer-click", "lighting": "sun", "profiles": "layers",
+    "macros": "list-video", "games": "gamepad-2", "settings": "settings", "about": "info",
+    "cable": "usb", "receiver": "radio-receiver", "powerplay": "zap", "unplugged": "unplug", "chevron": "chevron-down",
+    "shield": "shield-check", "history": "history", "folder": "folder-open", "copy": "copy", "play": "play",
+    "bug": "bug", "globe": "globe", "star": "star", "trash": "trash-2", "search": "search", "undo": "undo-2",
+    "off": "circle-off", "keyboard": "keyboard", "dot": "circle-dot", "pulse": "activity", "rainbow": "rainbow",
+    "monitor": "monitor", "audio": "audio-waveform", "waves": "waves", "gauge": "gauge", "code": "github",
+    "check": "check", "alert": "circle-alert", "help": "circle-help", "more": "ellipsis",
+}
+LUCIDE_DIR = Path(__file__).parent / "assets" / "lucide"
+_svg = {}
+
+
+def _lucide(name):
+    """The SVG text of a design icon (an app name from LUCIDE, or a Lucide name), or None."""
+    file = LUCIDE.get(name, name)
+    if file not in _svg:
+        try:
+            _svg[file] = (LUCIDE_DIR / f"{file}.svg").read_text()
+        except OSError:
+            _svg[file] = None
+    return _svg[file]
+
+
 def icon(name, color=MUTED, active=TEXT, size=24):
+    from PySide6.QtCore import QByteArray
+    from PySide6.QtSvg import QSvgRenderer
+    svg = _lucide(name)
     result = QIcon()
     for mode, c in ((QIcon.Mode.Normal, color), (QIcon.Mode.Active, active), (QIcon.Mode.Selected, active)):
         for state, cc in ((QIcon.State.Off, c), (QIcon.State.On, active)):
@@ -520,9 +549,13 @@ def icon(name, color=MUTED, active=TEXT, size=24):
             pix.fill(Qt.GlobalColor.transparent)
             painter = QPainter(pix)
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-            painter.scale(2 * size / 24, 2 * size / 24)
-            painter.setPen(QPen(QColor(cc), 1.6, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            painter.drawPath(_icon_path(name))
+            if svg is not None:
+                QSvgRenderer(QByteArray(svg.replace("currentColor", QColor(cc).name()).encode())).render(
+                    painter, QRectF(0, 0, size * 2, size * 2))
+            else:  # drawn here: the few the design has no Lucide icon for
+                painter.scale(2 * size / 24, 2 * size / 24)
+                painter.setPen(QPen(QColor(cc), 1.6, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+                painter.drawPath(_icon_path(name))
             painter.end()
             pix.setDevicePixelRatio(2)
             result.addPixmap(pix, mode, state)

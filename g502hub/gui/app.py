@@ -158,7 +158,7 @@ class Placeholder(QWidget):
         icon.setObjectName("WarnTile")
         icon.setFixedSize(40, 40)
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        icon.setPixmap(theme.icon("cable", color=theme.AMBER, active=theme.AMBER, size=18).pixmap(18, 18))
+        icon.setPixmap(theme.icon("plug-zap", color=theme.AMBER, active=theme.AMBER, size=18).pixmap(18, 18))
         row.addWidget(icon)
         texts = QVBoxLayout()
         texts.setSpacing(3)

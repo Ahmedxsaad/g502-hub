@@ -426,8 +426,8 @@ class AboutPage(Page):
         for label, url in about.author_links():
             link = LinkButton(label)
             link.setObjectName("PlainLink")
-            link.setIcon(theme.icon("code" if label.startswith("github.com") else "globe", color=theme.MUTED,
-                                    active=theme.TEXT))
+            kind = "code" if label.startswith("github.com") else "linkedin" if label == "LinkedIn" else "globe"
+            link.setIcon(theme.icon(kind, color=theme.MUTED, active=theme.TEXT))
             link.setToolTip(url)
             link.clicked.connect(lambda _=False, u=url: QDesktopServices.openUrl(QUrl(u)))
             col.addWidget(link)

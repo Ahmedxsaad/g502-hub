@@ -16,7 +16,7 @@ from .. import labels, theme
 from ..widgets import ChoiceList, Dropdown, KeyCapture, SegmentBar, Switcher, heading, key_chips, muted
 from . import Page
 
-STEP_ICONS = {"key": "keyboard", "key-down": "keyboard", "key-up": "keyboard", "text": "keyboard", "delay": "history",
+STEP_ICONS = {"key": "keyboard", "key-down": "keyboard", "key-up": "keyboard", "text": "keyboard", "delay": "timer",
               "click": "assignments", "button-down": "assignments", "button-up": "assignments", "scroll": "assignments",
               "hscroll": "assignments", "move": "assignments", "media": "audio"}
 

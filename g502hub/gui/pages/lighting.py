@@ -421,6 +421,8 @@ class LightingPage(Page):
             tile.update()
         self.live_name.setText(self.live_names[self.live.selected].upper())
         self.live_toggle.setText(self.tr("Turn off") if running else self.tr("Turn on"))
+        ink = theme.TEXT if running else theme.INK  # on the quiet button, then on the lit one
+        self.live_toggle.setIcon(theme.icon("power", color=ink, active=ink))
         self.live_toggle.setObjectName("" if running else "Primary")
         self.live_toggle.style().unpolish(self.live_toggle)
         self.live_toggle.style().polish(self.live_toggle)

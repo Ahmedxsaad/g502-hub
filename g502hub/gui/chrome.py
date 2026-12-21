@@ -447,11 +447,7 @@ class HelpButton(_Hover, QAbstractButton):
     def paintEvent(self, _):
         p = _painter(self)
         pill(p, self.rect(), theme.SURFACE, theme.ACCENT if self._hover else theme.BORDER)
-        p.setPen(QPen(QColor(theme.TEXT), 1.6))
-        p.setBrush(Qt.BrushStyle.NoBrush)
-        p.drawEllipse(QPointF(20, 20), 8.5, 8.5)
-        p.setFont(theme.font(11, QFont.Weight.Bold))
-        p.drawText(QRectF(0, 0, 40, 40), Qt.AlignmentFlag.AlignCenter, "?")
+        paint_icon(p, "help", QRectF(11, 11, 18, 18), theme.TEXT)
 
 
 # ------------------------------------------------------------------------------ menus

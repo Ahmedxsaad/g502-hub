@@ -247,7 +247,7 @@ class LevelRow(QFrame):
         unit.setObjectName("Faint")
         row.addWidget(unit)
         row.addStretch()
-        self.sniper_tag = Tag(self.tr("Sniper"), SNIPER_RED, "off", "#ff8a8e")
+        self.sniper_tag = Tag(self.tr("Sniper"), SNIPER_RED, "sensitivity", "#ff8a8e")
         row.addWidget(self.sniper_tag)
         self.default_tag = Tag(self.tr("Default"), theme.ACCENT, "star")
         row.addWidget(self.default_tag)
