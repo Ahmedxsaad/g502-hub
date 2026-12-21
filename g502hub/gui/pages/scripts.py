@@ -1,7 +1,6 @@
 """SCRIPTS page: per-slot G HUB-compatible Lua 5.3 editor, live syntax check, log and API reference.
 
-Inspired by pxmouse (MIT license, https://github.com/Gianlz/pxmouse), built with PySide6
-for G502 Hub's dark G HUB-style layout and multi-language translation system.
+Inspired by pxmouse (MIT license, https://github.com/Gianlz/pxmouse).
 """
 
 import re
@@ -9,14 +8,14 @@ import re
 from PySide6.QtCore import QCoreApplication, QRect, QSize, Qt, QTimer, QT_TRANSLATE_NOOP
 from PySide6.QtGui import (QColor, QFont, QPainter, QSyntaxHighlighter, QTextCharFormat,
                            QTextCursor, QTextFormat)
-from PySide6.QtWidgets import (QComboBox, QDialog, QFileDialog, QHBoxLayout, QLabel,
-                               QMessageBox, QPlainTextEdit, QPushButton, QSplitter, QTextEdit,
-                               QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel, QMessageBox, QPlainTextEdit,
+                               QPushButton, QScrollArea, QSplitter, QTextEdit, QVBoxLayout, QWidget)
 
 from ... import scripts
 from ...effects import luaenv
 from .. import theme
-from ..widgets import Card, CheckBox, ElideButton, heading, muted
+from ..chrome import Menu
+from ..widgets import ElideButton, ElideLabel, Switch, heading, muted
 from . import Page
 
 # Example scripts: (translatable label, lua source)
@@ -34,7 +33,7 @@ end
     (
         QT_TRANSLATE_NOOP("ScriptsPage", "Sniper DPI while G6 is held"),
         '''-- Hold G6 (arg = 6) for temporary 400 DPI; release to restore 1600 DPI.
--- Tip: set G6 to Disabled on Assignments if you don't want its onboard action too.
+-- Tip: set G6 to Disabled under Buttons if you don't want its onboard action too.
 function OnEvent(event, arg)
   if event == "MOUSE_BUTTON_PRESSED" and arg == 6 then
     SetDPI(400)
@@ -47,7 +46,7 @@ end
     (
         QT_TRANSLATE_NOOP("ScriptsPage", "Back = Copy, Shift + Back = Paste"),
         '''-- Press G4 (Back) to copy, or hold Shift + G4 to paste.
--- Tip: set G4 to Disabled on Assignments so it doesn't also navigate back.
+-- Tip: set G4 to Disabled under Buttons so it doesn't also navigate back.
 function OnEvent(event, arg)
   if event == "MOUSE_BUTTON_PRESSED" and arg == 4 then
     if IsModifierPressed("shift") then
@@ -120,7 +119,7 @@ def _api_reference_text() -> str:
     1 G1 Left · 2 G2 Right · 3 G3 Middle · 4 G4 Back · 5 G5 Forward
     6 G6 Sniper · 7 G7 · 8 G8 · 9 G9 · 10 Tilt right · 11 Tilt left
   Button 1 (Left click) only arrives after EnablePrimaryMouseButtonEvents(true).
-  Buttons keep their onboard action unless set to Disabled on Assignments.
+  Buttons keep their onboard action unless set to Disabled under Buttons.
 
 Logging & time
   OutputLogMessage(fmt, ...)    string.format-style, shown in the log below
@@ -299,7 +298,7 @@ class LuaCodeEditor(QPlainTextEdit):
 
     def paint_gutter(self, event):
         painter = QPainter(self._gutter)
-        painter.fillRect(event.rect(), QColor(theme.PANEL))
+        painter.fillRect(event.rect(), QColor(theme.BG))
         block = self.firstVisibleBlock()
         block_num = block.blockNumber()
         top = round(self.blockBoundingGeometry(block).translated(self.contentOffset()).top())
@@ -320,7 +319,7 @@ class LuaCodeEditor(QPlainTextEdit):
 
     def _highlight_current_line(self):
         sel = QTextEdit.ExtraSelection()
-        sel.format.setBackground(QColor("#181b20"))
+        sel.format.setBackground(QColor(theme.SURFACE))
         sel.format.setProperty(QTextFormat.Property.FullWidthSelection, True)
         sel.cursor = self.textCursor()
         sel.cursor.clearSelection()
@@ -344,8 +343,47 @@ class LuaCodeEditor(QPlainTextEdit):
 # ------------------------------------------------------------ Scripts page
 
 
+class SlotCard(QFrame):
+    """A profile in the list: its name, and whether it has a script and that script runs."""
+
+    def __init__(self, page, slot):
+        super().__init__()
+        self.setObjectName("MacroCard")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.page, self.slot = page, slot
+        row = QHBoxLayout(self)
+        row.setContentsMargins(16, 12, 14, 12)
+        row.setSpacing(10)
+        texts = QVBoxLayout()
+        texts.setSpacing(3)
+        self.name = ElideLabel()
+        self.name.setObjectName("CardTitle")
+        texts.addWidget(self.name)
+        self.sub = ElideLabel()
+        self.sub.setObjectName("Faint")
+        texts.addWidget(self.sub)
+        row.addLayout(texts, 1)
+        self.tag = QLabel()
+        self.tag.setObjectName("MouseTag")
+        row.addWidget(self.tag, 0, Qt.AlignmentFlag.AlignVCenter)
+
+    def show_slot(self, name, sub, tag, selected):
+        self.name.setText(name)
+        self.sub.setText(sub)
+        self.tag.setText(tag.upper())
+        self.tag.setVisible(bool(tag))
+        self.setProperty("selected", "true" if selected else "false")
+        self.style().unpolish(self)
+        self.style().polish(self)
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.MouseButton.LeftButton:
+            self.page.open_slot(self.slot)
+
+
 class ScriptsPage(Page):
     icon = "scripts"
+    full = True
 
     @property
     def title(self):
@@ -354,175 +392,200 @@ class ScriptsPage(Page):
     def __init__(self, state, view, keylabels, engine):
         super().__init__(state, view, keylabels)
         self.engine = engine
-        self._slot = 1
+        self._slot = state.active_slot or 1
         self._building = False
         self._syntax_error = None
         self._drafts = {}  # slot -> unapplied editor text
-
-        # Typing only refreshes the live syntax indicator; saving & reloading happen on Apply.
-        self._syntax_timer = QTimer(self.panel, singleShot=True, interval=250)
+        self._reference = None
+        self.center = QWidget()
+        row = QHBoxLayout(self.center)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(0)
+        left = QScrollArea()
+        left.setWidgetResizable(True)
+        left.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        left.setFixedWidth(372)
+        left.setWidget(self._list_page())
+        row.addWidget(left)
+        right = QVBoxLayout()
+        right.setContentsMargins(0, 12, 24, 24)
+        right.addWidget(self._editor_card())
+        row.addLayout(right, 1)
+        # Typing only checks the syntax; saving and running happen on Apply
+        self._syntax_timer = QTimer(self.center, singleShot=True, interval=250)
         self._syntax_timer.timeout.connect(self._on_syntax_timer)
+        self.editor.textChanged.connect(self._on_text_changed)
+        self.editor.cursorPositionChanged.connect(self._on_cursor_moved)
+        engine.statusChanged.connect(self._update_status)
+        engine.logAppended.connect(self._append_log)
+        engine.logCleared.connect(self.log_view.clear)
+        for line in engine.log_tail():
+            self.log_view.appendPlainText(line)
+        self.refresh()
 
-        # ---- Left side panel ---------------------------------------------------
+    # ------------------------------------------------------------ the two sides
+
+    def _list_page(self):
+        w = QWidget()
+        col = QVBoxLayout(w)
+        col.setContentsMargins(32, 16, 24, 24)
+        col.setSpacing(16)
         title = QLabel(self.tr("Lua scripts"))
         title.setObjectName("Title")
-        self.layout.addWidget(title)
-        self.layout.addWidget(muted(
-            self.tr("G HUB-style Lua 5.3 scripts, one per onboard profile slot. Scripts always run "
-                    "in G502 Hub (not saved on the mouse) and switch automatically with your active "
-                    "profile while the app is running."),
-            "Faint",
-        ))
+        title.setWordWrap(True)
+        col.addWidget(title)
+        lead = QLabel(self.tr("G HUB-style scripts, one per profile. G502 Hub runs the active profile's script "
+                              "while it's open or in the tray; nothing is saved on the mouse."))
+        lead.setObjectName("Muted")
+        lead.setWordWrap(True)
+        col.addWidget(lead)
+        self.cards_col = QVBoxLayout()
+        self.cards_col.setSpacing(8)
+        self.cards = []
+        col.addLayout(self.cards_col)
+        col.addWidget(muted(self.tr("Tip: buttons keep their normal onboard action while a script observes them. "
+                                    "To make a button trigger Lua only, set it to Disabled under Buttons."), "Faint"))
+        col.addStretch()
+        return w
 
-        self.layout.addWidget(heading(self.tr("Profile slot")))
-        self.slot_box = QComboBox()
-        self.slot_box.currentIndexChanged.connect(self._on_slot_picked)
-        self.layout.addWidget(self.slot_box)
-
-        self.enable_chk = CheckBox(self.tr("Enable Lua script for this profile"))
+    def _editor_card(self):
+        card = QFrame()
+        card.setObjectName("EditorCard")
+        col = QVBoxLayout(card)
+        col.setContentsMargins(24, 20, 24, 20)
+        col.setSpacing(12)
+        top = QHBoxLayout()
+        top.setSpacing(10)
+        self.editor_header = ElideLabel()
+        self.editor_header.setObjectName("CardTitle")
+        top.addWidget(self.editor_header, 1)
+        self.enable_label = QLabel(self.tr("Run with this profile"))
+        self.enable_label.setObjectName("Muted")
+        top.addWidget(self.enable_label)
+        self.enable_chk = Switch()
+        self.enable_chk.setAccessibleName(self.enable_label.text())
         self.enable_chk.toggled.connect(self._on_enable_toggled)
-        self.layout.addWidget(self.enable_chk)
+        top.addWidget(self.enable_chk)
+        col.addLayout(top)
 
-        btn_row = QHBoxLayout()
-        self.reload_btn = ElideButton(self.tr("Apply & reload"))
-        self.reload_btn.setObjectName("Primary")
-        self.reload_btn.clicked.connect(self._apply_and_reload)
-        btn_row.addWidget(self.reload_btn)
-        self.panic_btn = ElideButton(self.tr("Stop & release"))
-        self.panic_btn.setToolTip(self.tr("Stop the running script and release any virtual keys it held"))
-        self.panic_btn.clicked.connect(self.engine.panic)
-        btn_row.addWidget(self.panic_btn)
-        btn_row.addStretch()
-        self.layout.addLayout(btn_row)
-
-        self.layout.addWidget(heading(self.tr("Status")))
-        status_card = Card()
-        self.runtime_status = muted("")
-        self.runtime_status.setTextFormat(Qt.TextFormat.PlainText)
-        status_card.body.addWidget(self.runtime_status)
-        self.kbd_hint = muted("", "Faint")
-        self.kbd_hint.setTextFormat(Qt.TextFormat.PlainText)
-        self.kbd_hint.hide()
-        status_card.body.addWidget(self.kbd_hint)
-        self.layout.addWidget(status_card)
-
-        self.layout.addWidget(heading(self.tr("Tools")))
-        self.example_box = QComboBox()
-        self.example_box.addItem(self.tr("Insert example…"), None)
-        for label, src in EXAMPLES:
-            self.example_box.addItem(self.tr(label), src)
-        self.example_box.currentIndexChanged.connect(self._on_example_picked)
-        self.layout.addWidget(self.example_box)
-
+        tools = QHBoxLayout()
+        tools.setSpacing(8)
+        self.example_btn = ElideButton(self.tr("Insert example…"))
+        self.example_btn.setIcon(theme.icon("scripts"))
+        self.example_btn.clicked.connect(self._show_examples)
         self.import_btn = ElideButton(self.tr("Import from .lua / .xml…"))
+        self.import_btn.setIcon(theme.icon("file-up"))
         self.import_btn.clicked.connect(self._import_script)
-        self.layout.addWidget(self.import_btn)
-
         self.ref_btn = ElideButton(self.tr("API reference…"))
+        self.ref_btn.setIcon(theme.icon("about"))
         self.ref_btn.clicked.connect(self._show_reference)
-        self.layout.addWidget(self.ref_btn)
-
-        self.layout.addWidget(muted(
-            self.tr("Tip: buttons keep their normal onboard action while a script observes them. "
-                    "To make a button trigger Lua only, set it to Disabled under Assignments."),
-            "Faint",
-        ))
-        self.layout.addStretch()
-
-        # ---- Center stage: editor + live log ----------------------------------
-        self.center = QWidget()
-        c_col = QVBoxLayout(self.center)
-        c_col.setContentsMargins(20, 18, 20, 18)
-        c_col.setSpacing(10)
-
-        top_bar = QHBoxLayout()
-        self.editor_header = QLabel()
-        self.editor_header.setObjectName("Title")
-        top_bar.addWidget(self.editor_header)
-        top_bar.addStretch()
-        self.syntax_label = QLabel()
-        self.syntax_label.setObjectName("Status")
-        top_bar.addWidget(self.syntax_label)
-        top_bar.addSpacing(12)
-        self.cursor_label = muted(self.tr("Ln {line}, Col {col}").format(line=1, col=1), "Faint")
-        top_bar.addWidget(self.cursor_label)
-        c_col.addLayout(top_bar)
+        for b in (self.example_btn, self.import_btn, self.ref_btn):
+            tools.addWidget(b)
+        tools.addStretch()
+        self.cursor_label = QLabel()
+        self.cursor_label.setObjectName("Faint")
+        tools.addWidget(self.cursor_label)
+        col.addLayout(tools)
 
         splitter = QSplitter(Qt.Orientation.Vertical)
         splitter.setChildrenCollapsible(False)
-
         self.editor = LuaCodeEditor()
-        self.editor.setPlaceholderText(self.tr(
-            "-- Define OnEvent(event, arg, family) here, or pick an example on the left."
-        ))
-        self.editor.textChanged.connect(self._on_text_changed)
-        self.editor.cursorPositionChanged.connect(self._on_cursor_moved)
+        self.editor.setMinimumHeight(140)
+        self.editor.setPlaceholderText(self.tr("-- Define OnEvent(event, arg, family) here, or insert an example."))
         splitter.addWidget(self.editor)
-
         log_box = QWidget()
-        l_col = QVBoxLayout(log_box)
-        l_col.setContentsMargins(0, 6, 0, 0)
-        l_col.setSpacing(6)
-        log_bar = QHBoxLayout()
-        log_bar.addWidget(heading(self.tr("Script log")))
-        log_bar.addStretch()
-        clear_btn = QPushButton(self.tr("Clear"))
-        clear_btn.setObjectName("Flat")
-        clear_btn.clicked.connect(self.engine.clear_log)
-        log_bar.addWidget(clear_btn)
-        l_col.addLayout(log_bar)
-
+        lcol = QVBoxLayout(log_box)
+        lcol.setContentsMargins(0, 8, 0, 0)
+        lcol.setSpacing(6)
+        bar = QHBoxLayout()
+        bar.addWidget(heading(self.tr("Script log")), 1)
+        clear = QPushButton(self.tr("Clear"))
+        clear.setObjectName("Quiet")
+        clear.clicked.connect(self.engine.clear_log)
+        bar.addWidget(clear)
+        lcol.addLayout(bar)
         self.log_view = QPlainTextEdit()
         self.log_view.setObjectName("LogView")
         self.log_view.setReadOnly(True)
         self.log_view.setMaximumBlockCount(400)
-        l_col.addWidget(self.log_view, 1)
+        self.log_view.setMinimumHeight(56)
+        lcol.addWidget(self.log_view, 1)
         splitter.addWidget(log_box)
         splitter.setStretchFactor(0, 3)
         splitter.setStretchFactor(1, 1)
-        splitter.setSizes([460, 160])
+        splitter.setSizes([440, 150])
+        col.addWidget(splitter, 1)
 
-        c_col.addWidget(splitter, 1)
-
-        # ---- Engine signals ----------------------------------------------------
-        self.engine.statusChanged.connect(self._update_status)
-        self.engine.logAppended.connect(self._append_log)
-        self.engine.logCleared.connect(self.log_view.clear)
-
-        for line in self.engine.log_tail():
-            self.log_view.appendPlainText(line)
-        self._fill_slots()
-        self._load_slot(self._slot)
+        self.kbd_hint = muted("", "Faint")
+        self.kbd_hint.hide()
+        col.addWidget(self.kbd_hint)
+        foot = QHBoxLayout()
+        foot.setSpacing(8)
+        self.syntax_icon = QLabel()
+        self.syntax_icon.setFixedSize(16, 16)
+        foot.addWidget(self.syntax_icon)
+        self.runtime_status = ElideLabel()
+        self.runtime_status.setObjectName("Status")
+        self.runtime_status.setTextFormat(Qt.TextFormat.PlainText)
+        foot.addWidget(self.runtime_status, 1)
+        self.panic_btn = QPushButton(self.tr("Stop"))
+        self.panic_btn.setObjectName("Quiet")
+        self.panic_btn.setToolTip(self.tr("Stop the running script and release any virtual keys it held"))
+        self.panic_btn.clicked.connect(self.engine.panic)
+        foot.addWidget(self.panic_btn)
+        self.discard_btn = QPushButton(self.tr("Discard"))
+        self.discard_btn.setObjectName("Quiet")
+        self.discard_btn.clicked.connect(self._discard)
+        foot.addWidget(self.discard_btn)
+        self.reload_btn = QPushButton(self.tr("Apply"))
+        self.reload_btn.setObjectName("Primary")
+        self.reload_btn.setToolTip(self.tr("Save this script and start it again"))
+        self.reload_btn.clicked.connect(self._apply_and_reload)
+        foot.addWidget(self.reload_btn)
+        col.addLayout(foot)
+        return card
 
     # ------------------------------------------------------------ page hooks
 
     def reset(self):
-        if self.state.active_slot:
+        """Another profile came up: show its script, unless this one has changes waiting."""
+        if self.state.active_slot and not self._has_unapplied():
             self._slot = self.state.active_slot
         self.refresh()
 
     def refresh(self):
-        self._fill_slots()
-        self._load_slot(self._slot)
+        count = len(self.state.profiles or ()) or len(scripts.SLOTS)  # the Proteus mice have 3
+        while len(self.cards) > count:
+            self.cards.pop().deleteLater()
+        while len(self.cards) < count:
+            card = SlotCard(self, len(self.cards) + 1)
+            self.cards.append(card)
+            self.cards_col.addWidget(card)
+        self._load_slot(min(self._slot, count))
 
-    # ------------------------------------------------------------ slot selection
+    # ------------------------------------------------------------ slots
 
-    def _slot_title(self, slot: int) -> str:
-        profile = self.state.profile(slot) if (self.state.profiles and slot <= len(self.state.profiles)) else None
-        name = profile.name if (profile and profile.name) else self.tr("Profile {n}").format(n=slot)
-        active = "  ·  " + self.tr("active") if slot == self.state.active_slot else ""
-        return self.tr("Slot {slot}: {name}{active}").format(slot=slot, name=name, active=active)
+    def _slot_name(self, slot):
+        profile = self.state.profile(slot) if slot <= len(self.state.profiles or ()) else None
+        name = getattr(profile, "label", None) or getattr(profile, "name", None)
+        return name or self.tr("Profile {n}").format(n=slot)
 
-    def _fill_slots(self):
-        self._building = True
-        self.slot_box.clear()
-        for slot in scripts.SLOTS:
-            self.slot_box.addItem(self._slot_title(slot), slot)
-        idx = self.slot_box.findData(self._slot)
-        self.slot_box.setCurrentIndex(max(idx, 0))
-        self._building = False
+    def _show_cards(self):
+        for card in self.cards:
+            sc = self.engine.get(card.slot)
+            has = bool(sc.source.strip())
+            sub = (self.tr("Unapplied changes") if self._has_unapplied(card.slot) else self.tr("No script") if not has else
+                   self.tr("{count} lines").format(count=len(sc.source.splitlines())))
+            if card.slot == self.state.active_slot:
+                sub += " · " + self.tr("active")
+            running = self.engine.running and card.slot == self.engine.running_slot
+            tag = self.tr("Running") if running else self.tr("On") if has and sc.enabled else ""
+            card.show_slot(self._slot_name(card.slot), sub, tag, card.slot == self._slot)
 
-    def _load_slot(self, slot: int):
+    def open_slot(self, slot):
+        self._load_slot(slot)
+
+    def _load_slot(self, slot):
         self._slot = int(slot)
         sc = self.engine.get(self._slot)
         shown = self._drafts.get(self._slot, sc.source)
@@ -530,29 +593,23 @@ class ScriptsPage(Page):
         self.enable_chk.setChecked(sc.enabled)
         if self.editor.toPlainText() != shown:
             self.editor.setPlainText(shown)
-        self.editor_header.setText(self._slot_title(self._slot))
         self._building = False
+        self.editor_header.setText(self._slot_name(self._slot))
+        self._on_cursor_moved()
         self._check_syntax(shown)
         self._update_status()
 
-    def _on_slot_picked(self, index: int):
-        if self._building or index < 0:
-            return
-        slot = self.slot_box.itemData(index)
-        if slot is not None:
-            self._load_slot(int(slot))
-
     # ------------------------------------------------------------ editing
 
-    def _has_unapplied(self) -> bool:
-        return self._slot in self._drafts and self._drafts[self._slot] != self.engine.get(self._slot).source
+    def _has_unapplied(self, slot=None):
+        slot = slot or self._slot
+        return slot in self._drafts and self._drafts[slot] != self.engine.get(slot).source
 
-    def _on_enable_toggled(self, on: bool):
+    def _on_enable_toggled(self, on):
         if self._building:
             return
-        # Never execute unapplied draft text while toggling; Apply saves & reloads drafts.
-        apply_now = (not on) or (not self._has_unapplied())
-        self.engine.set_script(self._slot, enabled=on, apply_now=apply_now)
+        # Never run unapplied text by switching it on; Apply saves and runs drafts
+        self.engine.set_script(self._slot, enabled=on, apply_now=not on or not self._has_unapplied())
         self._update_status()
 
     def _on_text_changed(self):
@@ -574,39 +631,44 @@ class ScriptsPage(Page):
         src = self.editor.toPlainText()
         self._drafts.pop(self._slot, None)
         self._check_syntax(src)
-        self.engine.set_script(self._slot, enabled=self.enable_chk.isChecked(), source=src, apply_now=False)
+        # A first script is there to run: Apply turns it on
+        first = bool(src.strip()) and not self.engine.get(self._slot).source.strip()
+        self.engine.set_script(self._slot, enabled=self.enable_chk.isChecked() or first, source=src, apply_now=False)
         if self._slot == self.state.active_slot:
             self.engine.reload_active()
-        self._update_status()
+        self._load_slot(self._slot)
 
-    def _on_example_picked(self, index: int):
-        if self._building or index <= 0:
-            return
-        text = self.example_box.itemData(index)
-        if text:
-            cur = self.editor.toPlainText()
-            new_src = text if not cur.strip() else cur.rstrip() + "\n\n" + text
-            self.editor.setPlainText(new_src)
-            self._syntax_timer.stop()
-            self._check_syntax(new_src)
-            self._update_status()
-        self._building = True
-        self.example_box.setCurrentIndex(0)
-        self._building = False
+    def _discard(self):
+        self._syntax_timer.stop()
+        self._drafts.pop(self._slot, None)
+        self._load_slot(self._slot)
+
+    def _put(self, src):
+        """Put text in the editor as if it were typed: it waits for Apply."""
+        self.editor.setPlainText(src)
+        self._syntax_timer.stop()
+        self._on_syntax_timer()
+
+    def _show_examples(self):
+        menu = Menu(self.example_btn)
+        for label, src in EXAMPLES:
+            menu.row(self.tr(label), lambda s=src: self._insert_example(s), icon="scripts")
+        menu.adjustSize()
+        menu.popup(self.example_btn.mapToGlobal(self.example_btn.rect().bottomLeft()))
+        self._menu = menu
+
+    def _insert_example(self, text):
+        cur = self.editor.toPlainText()
+        self._put(text if not cur.strip() else cur.rstrip() + "\n\n" + text)
 
     def _on_cursor_moved(self):
         cur = self.editor.textCursor()
         self.cursor_label.setText(
-            self.tr("Ln {line}, Col {col}").format(line=cur.blockNumber() + 1, col=cur.columnNumber() + 1)
-        )
+            self.tr("Ln {line}, Col {col}").format(line=cur.blockNumber() + 1, col=cur.columnNumber() + 1))
 
     def _import_script(self):
-        path, _ = QFileDialog.getOpenFileName(
-            self.panel,
-            self.tr("Import Lua script"),
-            "",
-            self.tr("Lua & Logitech XML (*.lua *.xml);;All files (*)"),
-        )
+        path, _ = QFileDialog.getOpenFileName(self.center, self.tr("Import Lua script"), "",
+                                              self.tr("Lua & Logitech XML (*.lua *.xml);;All files (*)"))
         if not path:
             return
         try:
@@ -615,103 +677,77 @@ class ScriptsPage(Page):
             self.state.status.emit("error", self.tr("Couldn't import script: {error}").format(error=exc))
             return
         if self.editor.toPlainText().strip():
-            ans = QMessageBox.question(
-                self.panel,
-                self.tr("Replace current script?"),
-                self.tr("Replace the script in this slot with the imported one?"),
-            )
+            ans = QMessageBox.question(self.center, self.tr("Replace current script?"),
+                                       self.tr("Replace the script in this slot with the imported one?"))
             if ans != QMessageBox.StandardButton.Yes:
                 return
-        self.editor.setPlainText(code)
-        self._syntax_timer.stop()
-        self._check_syntax(code)
-        self._update_status()
+        self._put(code)
         self.state.status.emit("ok", self.tr("Imported Lua script from {name}").format(name=path.rsplit("/", 1)[-1]))
 
     # ------------------------------------------------------------ syntax & status
 
     def _check_syntax(self, src=None):
-        if src is None:
-            src = self.editor.toPlainText()
-        if not src.strip() or not self.engine.available:
-            self._syntax_error = None
-        else:
-            self._syntax_error = luaenv.check_syntax(src)
-
-    def _set_syntax_badge(self, kind: str, text: str):
-        self.syntax_label.setText(text)
-        self.syntax_label.setProperty("kind", kind)
-        self.syntax_label.style().unpolish(self.syntax_label)
-        self.syntax_label.style().polish(self.syntax_label)
+        src = self.editor.toPlainText() if src is None else src
+        self._syntax_error = luaenv.check_syntax(src) if src.strip() and self.engine.available else None
 
     def _update_status(self):
         sc = self.engine.get(self._slot)
+        active, unapplied = self._slot == self.state.active_slot, self._has_unapplied()
         src = self.editor.toPlainText()
-        is_active = self._slot == self.state.active_slot
-        unapplied = self._has_unapplied()
-        loading = bool(getattr(self.engine, "loading", False))
-
         if not self.engine.available:
-            msg = self.tr("lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.")
-            self._set_syntax_badge("error", self.tr("Lua runtime missing"))
-            self.runtime_status.setText(msg)
+            kind, text = "error", self.tr("lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.")
         elif self._syntax_error:
-            self._set_syntax_badge("error", self.tr("Syntax error"))
-            self.runtime_status.setText(f"✗ {self._syntax_error}")
+            kind, text = "error", self._syntax_error
         elif unapplied:
-            self._set_syntax_badge("info", self.tr("Unapplied changes"))
-            self.runtime_status.setText(self.tr("✓ Syntax OK. Click Apply & reload to save and run."))
-        elif is_active and loading:
-            self._set_syntax_badge("info", self.tr("Loading…"))
-            self.runtime_status.setText(self.tr("Loading script…"))
-        elif is_active and self.engine.error:
-            self._set_syntax_badge("error", self.tr("Load error"))
-            self.runtime_status.setText(self.tr("✗ Script failed to load: {error}").format(error=self.engine.error))
+            kind, text = "info", self.tr("Not applied yet")
+        elif active and self.engine.loading:
+            kind, text = "info", self.tr("Loading script…")
+        elif active and self.engine.error:
+            kind, text = "error", self.engine.error
         elif not src.strip():
-            self._set_syntax_badge("info", self.tr("Empty"))
-            self.runtime_status.setText(self.tr("No script yet. Pick an example or define OnEvent(event, arg)."))
+            kind, text = "", self.tr("No script yet. Insert an example, or define OnEvent(event, arg).")
         elif not sc.enabled:
-            self._set_syntax_badge("info", self.tr("Syntax OK (disabled)"))
-            self.runtime_status.setText(self.tr("✓ Syntax OK. Disabled — tick the checkbox above to enable it."))
-        elif is_active and self.engine.running:
-            self._set_syntax_badge("ok", self.tr("Running"))
-            self.runtime_status.setText(self.tr("✓ Running for this active profile slot."))
+            kind, text = "", self.tr("Turned off")
+        elif active and self.engine.running:
+            kind, text = "ok", self.tr("Running")
+        elif active:
+            kind, text = "", self.tr("Stopped. Apply starts it again.")
         else:
-            self._set_syntax_badge("ok", self.tr("Syntax OK"))
-            self.runtime_status.setText(self.tr("✓ Syntax OK. Will run automatically when this profile slot is active."))
-
-        kbd_err = self.engine.keyboard_error
-        if kbd_err and self.engine.running:
-            self.kbd_hint.setText(self.tr("Note: IsModifierPressed() needs read access to /dev/input/event* (input group)."))
-            self.kbd_hint.show()
-        else:
-            self.kbd_hint.hide()
-
-        self.editor_header.setText(self._slot_title(self._slot))
+            kind, text = "ok", self.tr("Runs when this profile is active")
+        self.runtime_status.setText(text)
+        self.runtime_status.setProperty("kind", kind)
+        self.runtime_status.style().unpolish(self.runtime_status)
+        self.runtime_status.style().polish(self.runtime_status)
+        icon = {"ok": ("check", theme.OK), "error": ("alert", theme.DANGER), "info": ("dot", theme.ACCENT)}.get(kind)
+        self.syntax_icon.setVisible(icon is not None)
+        if icon:
+            self.syntax_icon.setPixmap(theme.icon(icon[0], color=icon[1], active=icon[1], size=16).pixmap(16, 16))
+        self.discard_btn.setVisible(unapplied)
+        self.panic_btn.setVisible(self.engine.running)
+        needs_keyboard = bool(self.engine.keyboard_error and self.engine.running)
+        self.kbd_hint.setText(self.tr("Note: IsModifierPressed() needs read access to /dev/input/event* (input group).")
+                              if needs_keyboard else "")
+        self.kbd_hint.setVisible(needs_keyboard)
+        self._show_cards()
 
     # ------------------------------------------------------------ log & reference
 
-    def _append_log(self, line: str):
+    def _append_log(self, line):
         self.log_view.appendPlainText(line)
         self.log_view.moveCursor(QTextCursor.MoveOperation.End)
 
     def _show_reference(self):
-        dlg = QDialog(self.center)
-        dlg.setWindowTitle(self.tr("Lua API reference"))
-        dlg.resize(680, 540)
-        col = QVBoxLayout(dlg)
-        col.setContentsMargins(18, 16, 18, 16)
-        col.setSpacing(12)
-        view = QPlainTextEdit()
-        view.setObjectName("LogView")
-        view.setReadOnly(True)
-        view.setPlainText(_api_reference_text())
-        col.addWidget(view, 1)
-        row = QHBoxLayout()
-        row.addStretch()
-        close_btn = QPushButton(self.tr("Close"))
-        close_btn.setObjectName("Primary")
-        close_btn.clicked.connect(dlg.accept)
-        row.addWidget(close_btn)
-        col.addLayout(row)
-        dlg.exec()
+        """In its own window, to keep beside the editor."""
+        if self._reference is None:
+            dlg = self._reference = QDialog(self.center.window())
+            dlg.setWindowTitle(self.tr("Lua API reference"))
+            dlg.resize(720, 600)
+            col = QVBoxLayout(dlg)
+            col.setContentsMargins(18, 18, 18, 18)
+            view = QPlainTextEdit()
+            view.setObjectName("LogView")
+            view.setReadOnly(True)
+            view.setPlainText(_api_reference_text())
+            col.addWidget(view)
+        self._reference.show()
+        self._reference.raise_()

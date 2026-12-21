@@ -66,6 +66,13 @@ else
     note "unknown package manager: install git, Python 3, PySide6, numpy, PyGObject, dbus-fast, evdev,"
     note "GStreamer with the PipeWire plugin and parec yourself, then run this again."
 fi
+# Lua scripts are optional: without lupa the Scripts page says what's missing
+if [ -z "${G502HUB_SKIP_DEPS:-}" ]; then
+    if have pacman; then $SUDO pacman -S --needed --noconfirm python-lupa || true
+    elif have dnf; then $SUDO dnf install -y python3-lupa || true
+    elif have apt-get; then $SUDO apt-get install -y python3-lupa || true
+    fi
+fi
 # Debian and Ubuntu split PySide6 into a package per Qt module: check each one the app uses
 python3 -c "import PySide6.QtCore, PySide6.QtGui, PySide6.QtWidgets, PySide6.QtNetwork, PySide6.QtDBus, PySide6.QtSvg" 2>/dev/null ||
     die "PySide6 is missing (or missing one of QtCore, QtGui, QtWidgets, QtNetwork, QtDBus, QtSvg); install it with your package manager"
