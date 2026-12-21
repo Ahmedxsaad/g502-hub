@@ -4,6 +4,10 @@ The replies below were read from a real mouse (feature index 9) and match Solaar
 RGBEffectsInfo / RGBEffectSetting wire layout. No hardware is needed to run these.
 """
 
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
 from g502hub import device, onboard
 
 
@@ -158,44 +162,49 @@ def test_profile_switch_hands_the_rgb_pipeline_back(monkeypatch):
     assert not dev._rgb_claimed
 
 
-def test_profile_led_slot_maps_the_8071_zone_to_slot_1():
-    """Slot 0 is the DPI-color indicator on the X PLUS; only slot 1 is user lighting."""
-    plus_zones = [device.LedZone(0, 1, {}, feature=device.RGB_EFFECTS)]
-    assert device.profile_led_slot(0, plus_zones) == 1
-    # Other mice store zone z in slot z.
-    hero_zones = [device.LedZone(z, z + 1, {}, feature=device.COLOR_LED_EFFECTS)
-                  for z in range(2)]
-    assert [device.profile_led_slot(z, hero_zones) for z in range(2)] == [0, 1]
+PLUS = [device.LedZone(0, 1, {}, feature=device.RGB_EFFECTS)]
+HERO = [device.LedZone(z, z + 1, {}) for z in range(2)]
 
 
-def test_format5_profile_leds_use_literal_brightness_and_clear_custom_animation():
-    raw = bytearray(b"\xff" * 255)
-    breathe = onboard.LedEffect.for_8071(
-        onboard.LedEffect.breathing((1, 2, 3), 2000, 50))
-    cycle = onboard.LedEffect.for_8071(onboard.LedEffect.cycle(4000, 100))
-    raw[208:219] = breathe.encode()
-    raw[219:230] = cycle.encode()
-    raw[230:241] = raw[208:219]
-    raw[241:252] = raw[219:230]
-    raw[252] = 0x03  # a stored custom animation overrides the LED blocks on the X PLUS
-    profile = onboard.Profile.decode(raw, layout_8071=True)
-    assert profile.leds[0].brightness == 50
-    assert profile.leds[1].brightness == 100
-    data = profile.encode()
-    assert data[215] == 50  # breathing intensity: literal 1-100 on format 5
-    assert data[227] == 100  # 100% is 0x64, not the 0x00 of 0x8070 profiles
-    assert data[252] == 0x00  # so the chosen effect isn't overridden
-    assert data[208:219] == raw[208:219] and data[230:241] == raw[230:241]  # DPI slot untouched
-    assert data[241:252] == data[219:230]  # led/alt of the user slot match
+def x_plus_profile():
+    """The factory profile from an X PLUS owner's report (#19): a stored animation, full brightness as 100."""
+    dump = json.loads((Path(__file__).parent / "fixtures/onboard-c095-probe.json").read_text())
+    return onboard.Profile.decode(bytes.fromhex(dump["sectors"]["0x0101"]))
 
 
-def test_read_profile_decodes_format5_leds_with_the_8071_layout(monkeypatch):
-    dev = plus(monkeypatch)
-    data = bytearray(b"\xff" * 255)
-    data[219:230] = bytes.fromhex("0a 14 b4 ff 1f 40 00 00 00 00 00")  # old broken write: intensity 0
-    dev.onboard_info = lambda: device.OnboardInfo(5, 5, 2, 255, 5, 2, 0, 1, 0, 4)
-    dev.read_sector = lambda sector: bytes(data)
-    profile = dev.read_profile(1)
-    assert getattr(profile, "_layout8071", False) and profile.leds[0]._layout8071
-    assert profile.leds[0].brightness == 100  # repaired on the next write
-    assert profile.encode()[226] == 100  # byte 7 of slot 1 is 0x64 after the repair
+def test_the_one_light_is_block_1():
+    """Block 0 is the DPI-color indicator on the X PLUS; only block 1 is user lighting."""
+    assert device.led_block(0, PLUS) == 1 and [device.led_block(z, HERO) for z in (0, 1)] == [0, 1]
+    p = SimpleNamespace(leds=["dpi", "yours"])
+    assert device.saved_leds(p, PLUS) == {0: "yours"} and device.saved_leds(p, HERO) == {0: "dpi", 1: "yours"}
+
+
+def test_a_save_that_isnt_about_lighting_leaves_its_bytes_alone():
+    p = x_plus_profile()
+    before = p.raw
+    p.dpi[0] = 1234
+    data = p.encode()
+    assert data[208:253] == before[208:253] and data[252] == 0x03  # the animation, too
+
+
+def test_setting_the_light_writes_block_1_and_clears_the_animation():
+    p = x_plus_profile()
+    before = p.raw
+    p.set_led(1, onboard.LedEffect.cycle(4000, 100), rgb=True)
+    data = p.encode()
+    assert data[219] == 0x03 and data[227] == 100  # full brightness as its factory profiles store it
+    assert data[241:252] == data[219:230] and data[252] == 0
+    assert data[208:219] == before[208:219] and data[230:241] == before[230:241]
+    p.animation = 0x03  # the same effect again, but an animation plays over it
+    p.set_led(1, onboard.LedEffect.cycle(4000, 100), rgb=True)
+    assert p.animation == 0
+
+
+def test_picking_the_same_effect_keeps_the_bytes_we_dont_decode():
+    p = x_plus_profile()
+    odd = bytes.fromhex("0a 14 b4 ff 1f 40 05 32 07 09 00")  # a waveform and two unknown bytes
+    p.leds[0] = p.alt_leds[0] = onboard.LedEffect.decode(odd)
+    p.set_led(0, onboard.LedEffect.breathing((0x14, 0xB4, 0xFF), 8000, 50))
+    assert p.encode()[208:219] == odd
+    p.set_led(0, onboard.LedEffect.cycle(8000, 100))
+    assert p.encode()[216] == 0 and p.animation == 0x03  # the HERO's way: 0 is full, nothing else touched

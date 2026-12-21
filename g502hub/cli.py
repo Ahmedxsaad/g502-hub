@@ -6,7 +6,7 @@ import time
 
 from . import backup, keys, onboard
 from .buttons import HERO_BUTTONS
-from .device import (MODE_HOST, MODE_ONBOARD, RGB_EFFECTS, ROM, DeviceNotFound, G502, profile_led_slot,
+from .device import (MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502, is_rgb, led_block, saved_leds,
                      snap_dpi, valid_dpi)
 from .hidpp import HidppError
 
@@ -173,7 +173,8 @@ def cmd_show(dev, args):
         print(f"  {button_label(dev, i):<22}{p.buttons[i].describe():<26}{p.gshift[i].describe()}")
     if dev.led_zones():
         print()
-        for z, (led, alt) in enumerate(zip(p.leds, p.alt_leds)):
+        for z, led in saved_leds(p, dev.led_zones()).items():
+            alt = p.alt_leds[led_block(z, dev.led_zones())]
             extra = "" if alt.encode() == led.encode() else f"   (alt block: {alt.describe()})"
             print(f"  lighting {zone_label(dev, z)}: {led.describe()}{extra}")
     if args.raw:
@@ -260,21 +261,12 @@ def make_led(args):
 
 def cmd_led(dev, args):
     led = make_led(args)
-    led_zones = dev.led_zones()
-    zones = range(len(led_zones)) if args.zone == "all" else [int(args.zone)]
-    rgb = any(getattr(z, "feature", None) == RGB_EFFECTS for z in led_zones)
-    save_led = onboard.LedEffect.for_8071(led) if rgb else led
+    lights = dev.led_zones()
+    zones = range(len(lights)) if args.zone == "all" else [int(args.zone)]
 
     def change(p):
-        want = save_led
-        if getattr(p, "_layout8071", False) and not getattr(want, "_layout8071", False):
-            want = onboard.LedEffect.for_8071(want)
         for z in zones:
-            # G502 X PLUS: zone 0 is the user LED in profile slot 1. Slot 0 is the
-            # DPI-color lighting and stays untouched.
-            slot = profile_led_slot(z, led_zones)
-            p.leds[slot] = want
-            p.alt_leds[slot] = want
+            p.set_led(led_block(z, lights), led, rgb=is_rgb(lights))
     Session(dev).edit_profile(args.slot, change)
 
 

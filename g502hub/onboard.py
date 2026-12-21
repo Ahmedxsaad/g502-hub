@@ -5,7 +5,7 @@ every encoder writes its fields on top of them, so bytes we don't understand
 survive a read-modify-write untouched.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from . import keys
 
@@ -195,13 +195,7 @@ LED_EFFECTS = {0x00: "off", 0x01: "fixed", 0x03: "cycle", 0x0A: "breathing"}
 
 @dataclass(frozen=True)
 class LedEffect:
-    """One 11-byte LED block.
-
-    0x8070 profile layout (formats 1-4): intensity 0 means 100%.
-    0x8071 profile layout (format 5 / X PLUS): 1-100 brightness (factory uses 100).
-    Objects decoded/built for 0x8071 carry ``_layout8071`` so encode() writes the
-    right bytes.
-    """
+    """One 11-byte LED block. `intensity` is the raw byte: 0 means 100 %."""
 
     effect: int
     color: tuple = (0, 0, 0)
@@ -210,29 +204,16 @@ class LedEffect:
     raw: bytes = field(default=b"", compare=False, repr=False)
 
     @classmethod
-    def decode(cls, raw, layout_8071=False):
+    def decode(cls, raw):
         raw = bytes(raw)
         effect = raw[0]
         if effect == 0x01:
-            led = cls(effect, tuple(raw[1:4]), raw=raw)
-        elif effect == 0x0A:
-            led = cls(effect, tuple(raw[1:4]), int.from_bytes(raw[4:6], "big"), raw[7], raw=raw)
-        elif effect == 0x03:
-            led = cls(effect, period_ms=int.from_bytes(raw[6:8], "big"), intensity=raw[8], raw=raw)
-        else:
-            led = cls(effect, raw=raw)
-        if layout_8071:
-            object.__setattr__(led, "_layout8071", True)
-        return led
-
-    @classmethod
-    def for_8071(cls, effect):
-        """Copy a logical effect into the 0x8071 profile layout (format 5 / X PLUS)."""
-        led = cls(effect.effect, tuple(effect.color), effect.period_ms,
-                  min(100, max(0, int(effect.brightness))), raw=b"")
-        object.__setattr__(led, "_layout8071", True)
-        object.__setattr__(led, "raw", led.encode())
-        return led
+            return cls(effect, tuple(raw[1:4]), raw=raw)
+        if effect == 0x0A:
+            return cls(effect, tuple(raw[1:4]), int.from_bytes(raw[4:6], "big"), raw[7], raw=raw)
+        if effect == 0x03:
+            return cls(effect, period_ms=int.from_bytes(raw[6:8], "big"), intensity=raw[8], raw=raw)
+        return cls(effect, raw=raw)
 
     @classmethod
     def off(cls):
@@ -260,29 +241,15 @@ class LedEffect:
         elif self.effect == 0x0A:
             out[1:4] = bytes(self.color)
             out[4:6] = self.period_ms.to_bytes(2, "big")
-            out[7] = self._encoded_intensity()
+            out[7] = self.intensity
         elif self.effect == 0x03:
             out[6:8] = self.period_ms.to_bytes(2, "big")
-            out[8] = self._encoded_intensity()
+            out[8] = self.intensity
         return bytes(out)
-
-    def _encoded_intensity(self):
-        if getattr(self, "_layout8071", False):
-            # 0x8071 profile layout (format 5 / G502 X PLUS): 1-100 brightness.
-            # 0 is not a valid 0x8071 intensity (factory uses 100); treat 0 as 100
-            # to read/repair old broken writes.
-            v = int(self.intensity)
-            return 100 if v == 0 else min(100, max(1, v))
-        # 0x8070 profile layout (formats 1-4): keep the raw byte as it was read/stored
-        # (0 means 100%, but some factory profiles store 100 literally).
-        return int(self.intensity)
 
     @property
     def brightness(self):
-        v = int(self.intensity)
-        # 0 means 100% in both layouts (0x8070 convention; 0x8071 factory uses 100
-        # but tolerate 0 from old broken writes).
-        return 100 if v == 0 else min(100, max(1, v))
+        return self.intensity or 100
 
     def describe(self):
         name = LED_EFFECTS.get(self.effect, f"effect-0x{self.effect:02X}")
@@ -304,6 +271,9 @@ def _intensity(brightness):
 
 # ---------------------------------------------------------------- profiles
 
+ANIMATION = 252
+
+
 @dataclass
 class Profile:
     report_interval_ms: int
@@ -318,13 +288,14 @@ class Profile:
     leds: list
     alt_leds: list
     raw: bytes = field(repr=False)
+    animation: int = 0xFF  # custom_animation_index: on the X PLUS, one that's set plays over the LEDs
 
     @classmethod
-    def decode(cls, data, layout_8071=False):
+    def decode(cls, data):
         data = bytes(data)
         binding = lambda off: Binding.decode(data[off:off + 4])
-        led = lambda off: LedEffect.decode(data[off:off + LED_BLOCK], layout_8071=layout_8071)
-        prof = cls(
+        led = lambda off: LedEffect.decode(data[off:off + LED_BLOCK])
+        return cls(
             report_interval_ms=data[0],
             default_dpi_index=data[1],
             shift_dpi_index=data[2],
@@ -337,9 +308,8 @@ class Profile:
             leds=[led(208), led(219)],
             alt_leds=[led(230), led(241)],
             raw=data,
+            animation=data[ANIMATION],
         )
-        prof._layout8071 = layout_8071
-        return prof
 
     def encode(self):
         out = bytearray(self.raw)
@@ -357,21 +327,21 @@ class Profile:
         out[160:208] = _encode_name(self.name)
         for off, led in zip((208, 219, 230, 241), self.leds + self.alt_leds):
             out[off:off + LED_BLOCK] = led.encode()
-        if getattr(self, "_layout8071", False):
-            # G502 X PLUS: slot 0 is the DPI-color indicator, owned by firmware. Keep it
-            # byte-for-byte as read even though its intensity byte uses the 0x8070
-            # convention in some profiles.
-            out[208:219] = self.raw[208:219]
-            out[230:241] = self.raw[230:241]
-            # Slot 1 is the user-configurable LED: always write the format-5 layout
-            # (1-100 brightness), repairing old writes that stored 0 for 100%, and keep
-            # the led/alt blocks identical.
-            out[219:230] = LedEffect.for_8071(self.leds[1]).encode()
-            out[241:252] = LedEffect.for_8071(self.alt_leds[1]).encode()
-            # A stored custom animation (byte 252) overrides the LED blocks on the X PLUS,
-            # producing a rapid color cycle. libratbag clears it for G502X_PLUS; do so here.
-            out[252] = 0x00
+        out[ANIMATION] = self.animation
         return seal(out)
+
+    def set_led(self, block, effect, rgb=False):
+        """Store an effect in LED block 0 or 1 (and its alternate). Picking what's stored already
+        keeps the stored bytes, the ones we don't decode included. rgb: a mouse with 0x8071 lights
+        (the X PLUS), where full brightness is stored as 100, as its factory profiles do (not 0),
+        and a stored animation has to go for the effect to show."""
+        if rgb and effect.effect in (0x03, 0x0A):
+            effect = replace(effect, intensity=effect.brightness)
+        if self.leds[block] == effect and not (rgb and self.animation):
+            return
+        self.leds[block] = self.alt_leds[block] = effect
+        if rgb:
+            self.animation = 0
 
     @property
     def label(self):
