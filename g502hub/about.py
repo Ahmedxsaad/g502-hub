@@ -28,6 +28,7 @@ CREDITS = [
     ("cvuchener/hidpp", "https://github.com/cvuchener/hidpp"),
     ("OpenRGB", "https://gitlab.com/CalcProgrammer1/OpenRGB"),
     ("Linux hid-logitech-hidpp", "https://github.com/torvalds/linux"),
+    ("pxmouse (Lua engine)", "https://github.com/Gianlz/pxmouse"),
 ]
 
 

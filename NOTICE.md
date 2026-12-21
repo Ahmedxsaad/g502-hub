@@ -54,6 +54,7 @@ your package manager and are not included in this repository.
 | dbus-fast | MIT |
 | libxkbcommon | MIT |
 | PipeWire / libpulse (`parec`) | MIT / LGPL-2.1-or-later |
+| lupa (optional, for Lua scripts) | MIT |
 
 The app's icons are from [Lucide](https://lucide.dev) (ISC license, with parts from
 Feather under MIT). They are included in `g502hub/gui/assets/lucide/` with their license.
@@ -61,6 +62,35 @@ Feather under MIT). They are included in `g502hub/gui/assets/lucide/` with their
 The website serves its own copies of the Big Shoulders Display, Instrument Sans
 and JetBrains Mono fonts, all under the SIL Open Font License (the license
 files are in `website/fonts/`).
+
+Parts of the Lua scripting runtime (`g502hub/effects/luaenv.py`,
+`g502hub/effects/kbdmon.py`, `g502hub/effects/sink.py` and `g502hub/lua_keys.py`)
+are adapted from [pxmouse](https://github.com/Gianlz/pxmouse) under the MIT
+License:
+
+```text
+MIT License
+
+Copyright (c) 2026 Gianlz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Privacy
 
