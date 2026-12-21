@@ -846,6 +846,11 @@ Source: Solaar `ExtendedAdjustableDpi` ([L1088-1167](https://github.com/pwr-Sola
   ```
   Decoding the concatenated payloads gives 9 piecewise ranges: 100–200 step 1, 200–500 step 2, 500–1000 step 5, 1000–2000 step 10, 2000–5000 step 20, 5000–10000 step 50, 10000–20000 step 100, 20000–32000 step 125, 32000–44000 step 200. Note `03 E8` (1000) splits across pages 0–1 and the `00 00` terminator splits across pages 2–3.
 - `getSensorDpiParameters(0)` → `00 06 40 06 40 06 40 FF FF 00…` (1600 X / default 1600 / 1600 Y / LOD 0).
+- `setSensorDpiParameters` answers **HID++ 0x05 (not allowed)** while 0x8100 is in onboard mode, which
+  the app keeps it in, and works in host mode (`00 03 20 03 20 00` → 800 DPI, read back by fn 5) ([#29](https://github.com/Ahmedxsaad/g502-hub/pull/29#issuecomment-7839453947)).
+  So this mouse has no live DPI preview: after the first refusal the app stops asking until it
+  reconnects, and a new DPI takes effect when the profile is saved. 0x2201 on the HERO accepts
+  setSensorDpi in onboard mode.
 
 ---
 

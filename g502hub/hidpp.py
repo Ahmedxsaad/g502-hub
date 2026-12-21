@@ -30,6 +30,7 @@ ERRORS = {
 }
 ERR_INVALID_ARGUMENT = 0x02
 ERR_HARDWARE = 0x04
+ERR_NOT_ALLOWED = 0x05
 ERR_BUSY = 0x08
 # A receiver answers for a mouse behind it with HID++ 1.0 errors (report 0x8F), numbered differently
 RECEIVER_ERRORS = {

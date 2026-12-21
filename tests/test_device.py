@@ -279,6 +279,117 @@ def test_the_app_finds_the_mouse_again_once_its_receiver_lost_it(monkeypatch):
     assert results[-1] == (1, None) and not opened[1].wireless
 
 
+
+def test_a_mouse_that_refuses_a_request_stays_open(monkeypatch):
+    """Through a receiver, the mouse's own "not allowed" means it's there: reopening it after
+    every refused request made a DPI drag reconnect over and over (#29)."""
+    from g502hub.gui import state as state_mod
+    opened = []
+
+    class Mouse:
+        wireless = True
+
+        def __init__(self):
+            self.closed = False
+            opened.append(self)
+
+        def close(self):
+            self.closed = True
+
+    def set_dpi(dev):
+        raise HidppError(0x05, 9, 6)
+
+    monkeypatch.setattr(state_mod, "G502", Mouse)
+    worker, results = state_mod._Worker(), []
+    worker.finished.connect(lambda callback, result, error: results.append((result, error)))
+    worker.run(set_dpi, None)
+    worker.run(set_dpi, None)
+    assert len(opened) == 1 and not opened[0].closed and worker.dev is opened[0]
+    assert isinstance(results[-1][1], HidppError) and results[-1][1].means(0x05)
+
+
+def live_dpi_mouse(monkeypatch, tmp_path, refuse):
+    from PySide6.QtWidgets import QApplication
+    from g502hub import settings
+    from g502hub.gui import state as state_mod
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr(settings, "PATH", tmp_path / "settings.json")
+    sent = []
+    dump = json.loads((Path(__file__).parent / "fixtures/onboard-c08b.json").read_text()) | {"current_profile": 1}
+
+    class Mouse(MemoryG502):
+        def __init__(self):
+            super().__init__(dump)
+
+        name = lambda self: "G502 HERO Gaming Mouse"
+        firmware = lambda self: []
+        led_zones = lambda self: []
+        dpi_ranges = lambda self, sensor=0: [(100, 25600, 50)]
+        report_intervals = lambda self: [1, 2, 4, 8]
+
+        def set_dpi(self, dpi, sensor=0, dpi_y=None):
+            sent.append(dpi)
+            if refuse:
+                raise HidppError(0x05, 9, 6)  # the G502 X LIGHTSPEED's 0x2202 in onboard mode
+
+    monkeypatch.setattr(state_mod, "G502", Mouse)
+    mouse = state_mod.MouseState()
+    statuses = []
+    mouse.status.connect(lambda kind, text: statuses.append(text))
+    mouse.load()
+    mouse.bridge.wait_idle()
+    QApplication.processEvents()
+    if not mouse.connected:
+        mouse.shutdown()
+        raise AssertionError(statuses)
+    return mouse, sent
+
+
+def settle(mouse, ms=300):
+    import time
+    from PySide6.QtCore import QCoreApplication
+    deadline = time.monotonic() + ms / 1000
+    while time.monotonic() < deadline:
+        QCoreApplication.processEvents()
+        time.sleep(0.005)
+    mouse.bridge.wait_idle()
+    QCoreApplication.processEvents()
+
+
+def test_a_dpi_drag_sends_a_few_values_and_ends_on_the_last(monkeypatch, tmp_path):
+    mouse, sent = live_dpi_mouse(monkeypatch, tmp_path, refuse=False)
+    try:
+        for dpi in range(800, 2050, 50):  # one drag: 25 moves at once
+            mouse.preview_dpi(dpi)
+        settle(mouse)
+        assert 1 <= len(sent) <= 3 and sent[-1] == 2000
+        mouse.preview_dpi(2400)  # still live afterwards
+        settle(mouse)
+        assert sent[-1] == 2400
+    finally:
+        mouse.shutdown()
+
+
+def test_live_dpi_stops_once_the_mouse_refuses_it(monkeypatch, tmp_path):
+    """#29: the mouse says "not allowed" in onboard mode; the DPI then applies when it's saved."""
+    mouse, sent = live_dpi_mouse(monkeypatch, tmp_path, refuse=True)
+    try:
+        for dpi in range(800, 2050, 50):
+            mouse.preview_dpi(dpi)
+        settle(mouse)
+        assert len(sent) == 1
+        mouse.preview_dpi(2400)
+        settle(mouse)
+        assert len(sent) == 1 and mouse.connected
+        mouse.load()  # asked again on the next connection
+        mouse.bridge.wait_idle()
+        settle(mouse, 50)
+        mouse.preview_dpi(2400)
+        settle(mouse)
+        assert len(sent) == 2
+    finally:
+        mouse.shutdown()
+
 def test_cli_bind_works_on_a_mouse_g_hub_never_set_up(monkeypatch, capsys):
     monkeypatch.setattr(cli.backup, "dump", lambda dev: {})
     monkeypatch.setattr(cli.backup, "save", lambda data, path=None: "/backups/x.json")

@@ -7,7 +7,7 @@ from PySide6.QtCore import QCoreApplication, QEventLoop, QObject, QThread, QTime
 from .. import backup, onboard, settings
 from ..device import (HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502,
                       NoPermission, dpi_range_summary)
-from ..hidpp import HidppError
+from ..hidpp import ERR_NOT_ALLOWED, HidppError
 
 SAVE_DELAY_MS = 700
 POLL_MS = 250
@@ -36,8 +36,9 @@ class _Worker(QObject):
             error = e
         except HidppError as e:
             # Through a receiver, look for the mouse again next time: it may be on its cable now,
-            # and the receiver says it doesn't know it (#21)
-            if self.dev is not None and self.dev.wireless:
+            # and the receiver says it doesn't know it (#21). An error from the mouse itself
+            # means it's there: keep it open, or every refused request reconnects (#29).
+            if self.dev is not None and self.dev.wireless and e.receiver:
                 self._drop()
             error = ConnectionError(str(e)) if e.unreachable else e
         except Exception as e:  # bad values
@@ -125,6 +126,9 @@ class MouseState(QObject):
         self._backed_up = False
         self._loading = False
         self._led_pending = {}
+        self._dpi_pending = None  # the DPI the slider is on, until it's sent
+        self._dpi_sending = False
+        self._dpi_live = True  # False once the mouse refuses live DPI on this connection
 
         self._save_timer = QTimer(self, singleShot=True, interval=SAVE_DELAY_MS)
         self._save_timer.timeout.connect(self.flush)
@@ -133,6 +137,8 @@ class MouseState(QObject):
         self._poll_timer.timeout.connect(self._poll)
         self._led_timer = QTimer(self, singleShot=True, interval=40)
         self._led_timer.timeout.connect(self._send_led_preview)
+        self._dpi_timer = QTimer(self, singleShot=True, interval=40)
+        self._dpi_timer.timeout.connect(self._send_dpi_preview)
         self._battery_timer = QTimer(self, interval=BATTERY_MS)
         self._battery_timer.timeout.connect(self._read_battery)
 
@@ -205,6 +211,7 @@ class MouseState(QObject):
         self.set_poll_ms(POLL_MS)
         self._dirty.clear()
         self._backed_up |= data["copied"]  # the copy was backed up first
+        self._dpi_live = True
         self._set_connected(True)
         self.batteryChanged.emit()
         self.loaded.emit()
@@ -487,8 +494,31 @@ class MouseState(QObject):
             self.bridge.call(job)
 
     def preview_dpi(self, dpi):
-        if self.connected:
-            self.bridge.call(lambda dev: dev.set_dpi(dpi))
+        """Set the mouse to `dpi` right away, without saving, while a DPI level is dragged.
+
+        Throttled, with one request on its way at a time, so a drag never queues up behind a
+        save. Some firmware refuses this in onboard mode (the G502 X LIGHTSPEED's 0x2202 says
+        "not allowed", #29): then it isn't asked again, and the DPI applies once it's saved.
+        """
+        if not (self.connected and self._dpi_live):
+            return
+        self._dpi_pending = dpi
+        if not self._dpi_sending and not self._dpi_timer.isActive():
+            self._dpi_timer.start()
+
+    def _send_dpi_preview(self):
+        dpi, self._dpi_pending = self._dpi_pending, None
+        if dpi is None or not self.connected:
+            return
+        self._dpi_sending = True
+        self.bridge.call(lambda dev: dev.set_dpi(dpi), self._dpi_previewed)
+
+    def _dpi_previewed(self, _, error):
+        self._dpi_sending = False
+        if isinstance(error, HidppError) and error.means(ERR_NOT_ALLOWED):
+            self._dpi_live, self._dpi_pending = False, None
+        elif self._dpi_pending is not None:
+            self._dpi_timer.start()
 
     # ------------------------------------------------------------ backups
 
