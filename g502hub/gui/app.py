@@ -520,6 +520,13 @@ class MainWindow(QMainWindow):
         tray.show()
         return tray
 
+    def _add_tray(self):
+        """A tray turned up after G502 Hub started: put the icon in it."""
+        self.tray = self._make_tray()
+        if self.tray is not None:
+            self.tray_live.setVisible(bool(self.state.zones))
+            self._live_changed(self.live.running)
+
     def _show_window(self):
         self.show()
         self.raise_()
@@ -584,6 +591,29 @@ class MainWindow(QMainWindow):
 
 
 INSTANCE = f"g502-hub-{os.getuid()}"
+# Started with --tray at login, G502 Hub can come up before the panel that holds the tray (#32)
+TRAY_WAIT_MS = 20_000
+
+
+def _wait_for_tray(window, timeout_ms=TRAY_WAIT_MS, every_ms=500):
+    """Add the tray icon once a tray appears, or open the window if none does in time."""
+    timer = QTimer(window, interval=every_ms)
+    waited = 0
+
+    def check():
+        nonlocal waited
+        waited += every_ms
+        if QSystemTrayIcon.isSystemTrayAvailable():
+            timer.stop()
+            window._add_tray()
+        elif waited >= timeout_ms:
+            timer.stop()
+            if not window.isVisible():  # not already opened from the app menu meanwhile
+                window._show_window()
+
+    timer.timeout.connect(check)
+    timer.start()
+    return timer
 
 
 def _hand_over(message):
@@ -629,8 +659,10 @@ def main():
     app.setStyleSheet(theme.STYLESHEET)
     window = MainWindow()
     window._instance_server = _listen(window)
-    if not (tray_only and window.tray is not None):
+    if not tray_only:
         window.show()
+    elif window.tray is None:
+        window._tray_wait = _wait_for_tray(window)
     code = app.exec()
     if window.restarting:
         # Everything is shut down and the mouse released; replace this process with a new copy
