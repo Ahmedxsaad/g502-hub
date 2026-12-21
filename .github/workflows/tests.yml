@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Install dependencies
         run: >
-          pacman -Syu --noconfirm --needed git python python-pytest pyside6 python-numpy
+          pacman -Syu --noconfirm --needed git python python-pytest pyside6 qt6-svg ttf-dejavu python-numpy
           python-gobject python-dbus-fast gst-plugins-base gst-plugin-pipewire libpulse dbus
           clang llvm lld
       - uses: actions/checkout@v7

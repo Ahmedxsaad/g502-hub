@@ -47,3 +47,16 @@ def test_an_icon_is_drawn_in_the_color_asked(app):
     reds = [image.pixelColor(x, y) for x in range(image.width()) for y in range(image.height())
             if image.pixelColor(x, y).alpha() > 200]
     assert reds and all(c.red() > 200 and c.green() < 60 for c in reds)
+
+
+def test_without_qtsvg_the_icons_are_drawn_instead(app, monkeypatch):
+    """QtSvg is a separate package on Arch and Debian: missing it must not stop the app."""
+    import sys
+    monkeypatch.setitem(sys.modules, "PySide6.QtSvg", None)
+    theme._icon.cache_clear()
+    try:
+        image = theme.icon("sensitivity", color="#ff0000", active="#ff0000").pixmap(24, 24).toImage()
+        assert any(image.pixelColor(x, y).alpha() for x in range(image.width()) for y in range(image.height()))
+        assert not theme.icon("power").isNull()  # one with no drawn shape: blank, not a crash
+    finally:
+        theme._icon.cache_clear()

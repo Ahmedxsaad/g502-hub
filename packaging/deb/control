@@ -4,7 +4,7 @@ Architecture: all
 Maintainer: Ahmed Saad <163880552+Ahmedxsaad@users.noreply.github.com>
 Installed-Size: @SIZE@
 Depends: python3 (>= 3.11), python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets,
- python3-pyside6.qtnetwork, python3-pyside6.qtdbus, python3-numpy, libxkbcommon0
+ python3-pyside6.qtnetwork, python3-pyside6.qtdbus, python3-pyside6.qtsvg, python3-numpy, libxkbcommon0
 Recommends: python3-gi, gir1.2-gstreamer-1.0, gir1.2-gst-plugins-base-1.0, gstreamer1.0-plugins-base,
  gstreamer1.0-pipewire, python3-dbus-fast, python3-evdev, pulseaudio-utils
 Section: utils

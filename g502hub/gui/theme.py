@@ -550,8 +550,11 @@ def icon(name, color=MUTED, active=TEXT, size=24):
 @lru_cache(maxsize=256)
 def _icon(name, color, active, size):
     from PySide6.QtCore import QByteArray
-    from PySide6.QtSvg import QSvgRenderer
-    svg = _lucide(name)
+    try:
+        from PySide6.QtSvg import QSvgRenderer
+        svg = _lucide(name)
+    except ImportError:  # Qt's SVG module is its own package on most distributions: draw them instead
+        svg = None
     result = QIcon()
     for mode, c in ((QIcon.Mode.Normal, color), (QIcon.Mode.Active, active), (QIcon.Mode.Selected, active)):
         for state, cc in ((QIcon.State.Off, c), (QIcon.State.On, active)):
@@ -562,7 +565,7 @@ def _icon(name, color, active, size):
             if svg is not None:
                 QSvgRenderer(QByteArray(svg.replace("currentColor", QColor(cc).name()).encode())).render(
                     painter, QRectF(0, 0, size * 2, size * 2))
-            else:  # drawn here: the few the design has no Lucide icon for
+            else:  # drawn here: no Lucide icon by that name, or no QtSvg
                 painter.scale(2 * size / 24, 2 * size / 24)
                 painter.setPen(QPen(QColor(cc), 1.6, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
                 painter.drawPath(_icon_path(name))

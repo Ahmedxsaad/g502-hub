@@ -16,6 +16,7 @@ pkgbase = g502-hub
 	makedepends = lld
 	depends = python
 	depends = pyside6
+	depends = qt6-svg
 	depends = python-numpy
 	depends = python-gobject
 	depends = python-dbus-fast
