@@ -70,8 +70,7 @@ fi
 if [ -z "${G502HUB_SKIP_DEPS:-}" ]; then
     if have pacman; then $SUDO pacman -S --needed --noconfirm python-lupa || true
     elif have dnf; then $SUDO dnf install -y python3-lupa || true
-    elif have apt-get; then $SUDO apt-get install -y python3-lupa || true
-    fi
+    fi  # Debian and Ubuntu's python3-lupa has Lua 5.1 only, and scripts need 5.3 (see the README)
 fi
 # Debian and Ubuntu split PySide6 into a package per Qt module: check each one the app uses
 python3 -c "import PySide6.QtCore, PySide6.QtGui, PySide6.QtWidgets, PySide6.QtNetwork, PySide6.QtDBus, PySide6.QtSvg" 2>/dev/null ||

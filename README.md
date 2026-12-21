@@ -106,7 +106,8 @@ while held and on release.
 
 **Scripts**: G HUB-style Lua, one script per profile, with an editor, examples and
 import from `.lua` files and Logitech XML profiles. They run in the app (sandboxed,
-no files or network), so they need G502 Hub running. Needs `python-lupa`.
+no files or network), so they need G502 Hub running. They need `lupa` with Lua 5.3: `python-lupa` on Arch;
+on Ubuntu, whose package only has Lua 5.1, `pip install --user --break-system-packages lupa`.
 
 **Profiles**: the 5 onboard slots: rename, activate, include in the G9 cycle,
 reset to factory, copy, **export to a file and import** (share your setup),
