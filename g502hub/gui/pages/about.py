@@ -4,7 +4,7 @@ import os
 import sys
 import time
 
-from PySide6.QtCore import QPointF, QRectF, Qt, QUrl
+from PySide6.QtCore import QCoreApplication, QPointF, QRectF, QSize, Qt, QT_TRANSLATE_NOOP, QUrl
 from PySide6.QtGui import QColor, QDesktopServices, QFont, QGuiApplication, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (QFrame, QGridLayout, QHBoxLayout, QLabel, QMessageBox, QPushButton, QScrollArea,
                                QVBoxLayout, QWidget)
@@ -17,6 +17,23 @@ from ..widgets import LinkButton, Switch, heading, muted
 from . import Page
 
 LINK_ICONS = {"Website": "globe", "Source code": "code", "Report a bug": "bug"}
+# about.py stays free of Qt (the command line reads it too); its words are translated here.
+ABOUT_TEXT = (
+    QT_TRANSLATE_NOOP("AboutPage", "An unofficial G HUB alternative for Logitech G502 mice, on Linux"),
+    QT_TRANSLATE_NOOP("AboutPage", "Website"),
+    QT_TRANSLATE_NOOP("AboutPage", "Source code"),
+    QT_TRANSLATE_NOOP("AboutPage", "Report a bug"),
+    QT_TRANSLATE_NOOP("AboutPage", "Support the project"),
+    QT_TRANSLATE_NOOP("AboutPage", "An unofficial, independent project. Not affiliated with, endorsed or "
+                      "supported by Logitech. Logitech, Logitech G, G HUB, LIGHTSYNC, HERO and G502 are "
+                      "trademarks of Logitech Europe S.A.; Counter-Strike 2, Dota 2 and Steam are trademarks "
+                      "of Valve Corporation. The mouse photo is Logitech's, downloaded from logitechg.com on "
+                      "first start."),
+)
+
+
+def _t(text):
+    return QCoreApplication.translate("AboutPage", text)
 
 
 class Hero(QFrame):
@@ -26,7 +43,12 @@ class Hero(QFrame):
         super().__init__()
         self.setObjectName("Hero")
         self.view = view
-        self.setFixedHeight(272)
+        # 272 px as designed; it gives up to 48 px when a long language needs the room below
+        self.setMinimumHeight(224)
+        self.setMaximumHeight(272)
+
+    def sizeHint(self):
+        return QSize(super().sizeHint().width(), 272)
 
     def paintEvent(self, e):
         super().paintEvent(e)
@@ -77,7 +99,7 @@ class AboutPage(Page):
         self.center.setWidgetResizable(True)
         inner = QWidget()
         col = QVBoxLayout(inner)
-        col.setContentsMargins(32, 16, 32, 24)
+        col.setContentsMargins(32, 16, 32, 12)
         col.setSpacing(16)
         col.addWidget(self._hero())
         cards = QHBoxLayout()
@@ -85,11 +107,10 @@ class AboutPage(Page):
         cards.addWidget(self._updates_card(), 1)
         cards.addWidget(self._computer_card(), 1)
         cards.addWidget(self._credits_card(), 1)
-        col.addLayout(cards)
-        legal = muted(self.tr("Free software under the GNU GPL v3 or later.") + " " + about.DISCLAIMER, "Faint")
+        col.addLayout(cards, 1)  # the cards take the height the legal line leaves
+        legal = muted(self.tr("Free software under the GNU GPL v3 or later.") + " " + _t(about.DISCLAIMER), "Faint")
         legal.setStyleSheet("font-size: 11px;")
         col.addWidget(legal)
-        col.addStretch()
         self.center.setWidget(inner)
         self.updates.changed.connect(self._show_updates)
         self.updates.updated.connect(self._updated)
@@ -123,7 +144,7 @@ class AboutPage(Page):
         top.addLayout(names)
         top.addStretch()
         col.addLayout(top)
-        tagline = QLabel(about.TAGLINE + ".")
+        tagline = QLabel(_t(about.TAGLINE) + ".")
         tagline.setObjectName("Lead")
         tagline.setWordWrap(True)
         tagline.setMaximumWidth(560)
@@ -131,7 +152,7 @@ class AboutPage(Page):
         links = QHBoxLayout()
         links.setSpacing(10)
         for i, (label, url) in enumerate(about.links()):
-            b = QPushButton(label)
+            b = QPushButton(_t(label))
             b.setObjectName("Primary" if i == 0 else "")
             if label in LINK_ICONS:
                 b.setIcon(theme.icon(LINK_ICONS[label], color=theme.INK if i == 0 else theme.TEXT,
@@ -148,7 +169,7 @@ class AboutPage(Page):
     def _card(self, title, icon):
         card = QFrame()
         card.setObjectName("AboutCard")
-        card.setMinimumHeight(340)
+        card.setMinimumHeight(296)
         col = QVBoxLayout(card)
         col.setContentsMargins(20, 18, 20, 18)
         col.setSpacing(14)

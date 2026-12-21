@@ -4,221 +4,251 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../pages/about.py" line="70"/>
+        <location filename="../pages/about.py" line="22"/>
+        <source>An unofficial G HUB alternative for Logitech G502 mice, on Linux</source>
+        <translation>适用于 Linux 上 Logitech G502 鼠标的非官方 G HUB 替代品</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="23"/>
+        <source>Website</source>
+        <translation>网站</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="24"/>
+        <source>Source code</source>
+        <translation>源代码</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="25"/>
+        <source>Report a bug</source>
+        <translation>反馈 Bug</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="26"/>
+        <source>Support the project</source>
+        <translation>支持本项目</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="27"/>
+        <source>An unofficial, independent project. Not affiliated with, endorsed or supported by Logitech. Logitech, Logitech G, G HUB, LIGHTSYNC, HERO and G502 are trademarks of Logitech Europe S.A.; Counter-Strike 2, Dota 2 and Steam are trademarks of Valve Corporation. The mouse photo is Logitech&apos;s, downloaded from logitechg.com on first start.</source>
+        <translation>非官方的独立项目，与 Logitech 无关联，未获其认可或支持。Logitech、Logitech G、G HUB、LIGHTSYNC、HERO 和 G502 是 Logitech Europe S.A. 的商标；Counter-Strike 2、Dota 2 和 Steam 是 Valve Corporation 的商标。鼠标照片归 Logitech 所有，首次启动时从 logitechg.com 下载。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="87"/>
         <source>ABOUT</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="89"/>
+        <location filename="../pages/about.py" line="106"/>
         <source>Free software under the GNU GPL v3 or later.</source>
         <translation>基于 GNU GPL v3 或更高版本的自由软件。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="116"/>
+        <location filename="../pages/about.py" line="133"/>
         <source>Version {version}</source>
         <translation>版本 {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="174"/>
-        <location filename="../pages/about.py" line="224"/>
+        <location filename="../pages/about.py" line="191"/>
+        <location filename="../pages/about.py" line="241"/>
         <source>Updates</source>
         <translation>软件更新</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="196"/>
+        <location filename="../pages/about.py" line="213"/>
         <source>Release notes</source>
         <translation>更新说明</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="207"/>
+        <location filename="../pages/about.py" line="224"/>
         <source>Check for updates once a day</source>
         <translation>每天自动检查一次更新</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="211"/>
+        <location filename="../pages/about.py" line="228"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>仅向 GitHub 查询最新版本，不会发送任何其他信息。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="226"/>
+        <location filename="../pages/about.py" line="243"/>
         <source>Checking for updates…</source>
         <translation>正在检查更新…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="227"/>
+        <location filename="../pages/about.py" line="244"/>
         <source>Checking…</source>
         <translation>正在检查…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="229"/>
+        <location filename="../pages/about.py" line="246"/>
         <source>Updating…</source>
         <translation>正在更新…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="232"/>
+        <location filename="../pages/about.py" line="249"/>
         <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
         <translation>G502 Hub {version} 已安装，重启 G502 Hub 后生效。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="233"/>
+        <location filename="../pages/about.py" line="250"/>
         <source>Ready to restart</source>
         <translation>可以重新启动</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="235"/>
+        <location filename="../pages/about.py" line="252"/>
         <source>Couldn&apos;t update: {error}</source>
         <translation>更新失败：{error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="236"/>
+        <location filename="../pages/about.py" line="253"/>
         <source>The update didn&apos;t go through</source>
         <translation>更新未完成</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="238"/>
+        <location filename="../pages/about.py" line="255"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>G502 Hub {version} 已发布（当前版本 {current}）。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="240"/>
+        <location filename="../pages/about.py" line="257"/>
         <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
         <translation>请使用系统包管理器或 AUR 助手更新，例如 yay -Syu。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="242"/>
+        <location filename="../pages/about.py" line="259"/>
         <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
         <translation>请在“更新内容”中下载新的 .deb，并像上次一样安装。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="244"/>
+        <location filename="../pages/about.py" line="261"/>
         <source>Run git pull in {path} to update.</source>
         <translation>请在 {path} 中运行 git pull 进行更新。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="245"/>
-        <location filename="../pages/about.py" line="286"/>
+        <location filename="../pages/about.py" line="262"/>
+        <location filename="../pages/about.py" line="303"/>
         <source>{version} is out</source>
         <translation>{version} 已发布</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="247"/>
+        <location filename="../pages/about.py" line="264"/>
         <source>Couldn&apos;t check for updates: {error}</source>
         <translation>检查更新失败：{error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="248"/>
+        <location filename="../pages/about.py" line="265"/>
         <source>Couldn&apos;t check</source>
         <translation>无法检查</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="250"/>
+        <location filename="../pages/about.py" line="267"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version} 已是最新版本。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="251"/>
+        <location filename="../pages/about.py" line="268"/>
         <source>You&apos;re up to date</source>
         <translation>已是最新版本</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="253"/>
+        <location filename="../pages/about.py" line="270"/>
         <source>You have G502 Hub {version}.</source>
         <translation>当前版本：G502 Hub {version}。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="258"/>
+        <location filename="../pages/about.py" line="275"/>
         <source>Checked today at {time}.</source>
         <translation>今天 {time} 已检查。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="265"/>
+        <location filename="../pages/about.py" line="282"/>
         <source>Restart now</source>
         <translation>立即重启</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="267"/>
+        <location filename="../pages/about.py" line="284"/>
         <source>Update now</source>
         <translation>立即更新</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="269"/>
+        <location filename="../pages/about.py" line="286"/>
         <source>Check now</source>
         <translation>立即检查</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="281"/>
+        <location filename="../pages/about.py" line="298"/>
         <source>New in {version}</source>
         <translation>{version} 新功能</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="287"/>
+        <location filename="../pages/about.py" line="304"/>
         <source>Up to date</source>
         <translation>已是最新</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="311"/>
+        <location filename="../pages/about.py" line="328"/>
         <source>Restart G502 Hub?</source>
         <translation>重启 G502 Hub？</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="312"/>
+        <location filename="../pages/about.py" line="329"/>
         <source>G502 Hub {version} is installed. Restart now to use it?</source>
         <translation>G502 Hub {version} 已安装。是否立即重启以使用新版本？</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="319"/>
+        <location filename="../pages/about.py" line="336"/>
         <source>This computer</source>
         <translation>当前电脑系统环境</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="327"/>
+        <location filename="../pages/about.py" line="344"/>
         <source>Copy for a bug report</source>
         <translation>复制系统环境信息（用于反馈 Bug）</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="341"/>
+        <location filename="../pages/about.py" line="358"/>
         <source>Kernel</source>
         <translation>内核</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="344"/>
+        <location filename="../pages/about.py" line="361"/>
         <source>Desktop</source>
         <translation>桌面环境</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="347"/>
-        <location filename="../pages/about.py" line="350"/>
+        <location filename="../pages/about.py" line="364"/>
+        <location filename="../pages/about.py" line="367"/>
         <source>Mouse</source>
         <translation>鼠标动作</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="348"/>
+        <location filename="../pages/about.py" line="365"/>
         <source>Firmware</source>
         <translation>固件版本</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="350"/>
-        <location filename="../pages/about.py" line="360"/>
+        <location filename="../pages/about.py" line="367"/>
+        <location filename="../pages/about.py" line="377"/>
         <source>Mouse not connected</source>
         <translation>未检测到鼠标连接</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="383"/>
+        <location filename="../pages/about.py" line="400"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>已复制到剪贴板，可在提交 Issue 时直接粘贴。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="388"/>
+        <location filename="../pages/about.py" line="405"/>
         <source>Credits</source>
         <translation>致谢</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="391"/>
+        <location filename="../pages/about.py" line="408"/>
         <source>Made by</source>
         <translation>开发作者</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="404"/>
+        <location filename="../pages/about.py" line="421"/>
         <source>Built on the work of</source>
         <translation>致谢与引用项目</translation>
     </message>
@@ -672,7 +702,7 @@ Continue?</source>
         <translation>{percent} %</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="701"/>
+        <location filename="../chrome.py" line="709"/>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
@@ -2087,187 +2117,187 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="348"/>
+        <location filename="../app.py" line="349"/>
         <source>Active onboard profile</source>
         <translation>当前激活的板载配置文件</translation>
     </message>
     <message>
-        <location filename="../app.py" line="514"/>
+        <location filename="../app.py" line="515"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="635"/>
+        <location filename="../app.py" line="636"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>配置 {n}：{name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="636"/>
+        <location filename="../app.py" line="637"/>
         <source>PROFILE {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="342"/>
+        <location filename="../app.py" line="343"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>鼠标及其连接方式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="365"/>
+        <location filename="../app.py" line="366"/>
         <source>See what&apos;s new and how to update</source>
         <translation>查看新功能和更新方法</translation>
     </message>
     <message>
-        <location filename="../app.py" line="370"/>
+        <location filename="../app.py" line="371"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../app.py" line="386"/>
+        <location filename="../app.py" line="387"/>
         <source>On the mouse</source>
         <translation>鼠标板载灯效</translation>
     </message>
     <message>
-        <location filename="../app.py" line="389"/>
+        <location filename="../app.py" line="390"/>
         <source>Profile {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="390"/>
+        <location filename="../app.py" line="391"/>
         <source>In the G9 cycle</source>
         <translation>在 G9 循环中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="390"/>
+        <location filename="../app.py" line="391"/>
         <source>Not in the G9 cycle</source>
         <translation>不在 G9 循环中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="391"/>
+        <location filename="../app.py" line="392"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="395"/>
+        <location filename="../app.py" line="396"/>
         <source>Manage profiles</source>
         <translation>管理配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="414"/>
         <source>Firmware</source>
         <translation>固件版本</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="415"/>
         <source>Onboard memory</source>
         <translation>板载配置管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="415"/>
         <source>Format {format} · {count} profiles</source>
         <translation>格式 {format} · {count} 个配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="420"/>
+        <location filename="../app.py" line="421"/>
         <source>Back up the mouse now</source>
         <translation>立即备份鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="421"/>
+        <location filename="../app.py" line="422"/>
         <source>Restore a backup…</source>
         <translation>从备份文件恢复…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="422"/>
+        <location filename="../app.py" line="423"/>
         <source>Open the backups folder</source>
         <translation>打开备份文件夹</translation>
     </message>
     <message>
-        <location filename="../app.py" line="424"/>
+        <location filename="../app.py" line="425"/>
         <source>Copy details for a bug report</source>
         <translation>复制详细信息（用于反馈 Bug）</translation>
     </message>
     <message>
-        <location filename="../app.py" line="425"/>
+        <location filename="../app.py" line="426"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>已复制到剪贴板，可在提交 Issue 时直接粘贴。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="430"/>
+        <location filename="../app.py" line="431"/>
         <source>Backing up…</source>
         <translation>正在备份板载内存…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="431"/>
+        <location filename="../app.py" line="432"/>
         <source>Backup failed: {error}</source>
         <translation>备份失败：{error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="432"/>
+        <location filename="../app.py" line="433"/>
         <source>Saved a backup of the mouse</source>
         <translation>已保存鼠标备份</translation>
     </message>
     <message>
-        <location filename="../app.py" line="436"/>
+        <location filename="../app.py" line="437"/>
         <source>Take the tour</source>
         <translation>开始功能导览</translation>
     </message>
     <message>
-        <location filename="../app.py" line="439"/>
+        <location filename="../app.py" line="440"/>
         <source>Report a bug</source>
         <translation>反馈 Bug</translation>
     </message>
     <message>
-        <location filename="../app.py" line="441"/>
+        <location filename="../app.py" line="442"/>
         <source>Website and guides</source>
         <translation>网站与指南</translation>
     </message>
     <message>
-        <location filename="../app.py" line="443"/>
+        <location filename="../app.py" line="444"/>
         <source>About G502 Hub</source>
         <translation>关于 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="449"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · 板载内存</translation>
     </message>
     <message>
-        <location filename="../app.py" line="579"/>
+        <location filename="../app.py" line="580"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · 休眠中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="589"/>
+        <location filename="../app.py" line="590"/>
         <source>No mouse</source>
         <translation>未连接鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="589"/>
+        <location filename="../app.py" line="590"/>
         <source>Looking for your mouse…</source>
         <translation>正在查找鼠标…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="645"/>
+        <location filename="../app.py" line="646"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>检测到 ratbagd (Piper) 正在后台运行，可能会覆盖 G-Shift 按键层。建议关闭 Piper 或停止 ratbagd 服务。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="657"/>
+        <location filename="../app.py" line="658"/>
         <source>Profile {slot}</source>
         <translation>配置文件 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="658"/>
+        <location filename="../app.py" line="659"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  槽位 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="687"/>
+        <location filename="../app.py" line="688"/>
         <source>Welcome to G502 Hub</source>
         <translation>欢迎使用 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="688"/>
+        <location filename="../app.py" line="689"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2276,7 +2306,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="692"/>
+        <location filename="../app.py" line="693"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2285,32 +2315,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="695"/>
+        <location filename="../app.py" line="696"/>
         <source>Profiles</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="696"/>
+        <location filename="../app.py" line="697"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>你的鼠标可保存 {n} 个配置。这里显示的是当前使用的配置：可在此选择其他配置，或按鼠标上的 G9 键切换。每个页面编辑的都是这里显示的配置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="701"/>
+        <location filename="../app.py" line="702"/>
         <source>Lighting</source>
         <translation>灯光控制</translation>
     </message>
     <message>
-        <location filename="../app.py" line="702"/>
+        <location filename="../app.py" line="703"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 指示灯和 Logo 的颜色与效果，保存在鼠标上。应用运行时，实时灯效可以跟随你的屏幕、音乐或游戏变化。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="706"/>
+        <location filename="../app.py" line="707"/>
         <source>Buttons</source>
         <translation>按键功能分配</translation>
     </message>
     <message>
-        <location filename="../app.py" line="707"/>
+        <location filename="../app.py" line="708"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2319,97 +2349,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 的按键时生效。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="711"/>
+        <location filename="../app.py" line="712"/>
         <source>Sensitivity</source>
         <translation>灵敏度设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="712"/>
+        <location filename="../app.py" line="713"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>最多 5 个 DPI 档位：G8 和 G7 用于升降档位，按住 G6 时使用狙击档位。顶部栏会显示当前使用的档位。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="715"/>
+        <location filename="../app.py" line="716"/>
         <source>Onboard profiles</source>
         <translation>板载配置管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="716"/>
+        <location filename="../app.py" line="717"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>为每个配置命名、将其排除在 G9 循环之外、复制到其他槽位、保存为文件或恢复出厂设置。鼠标内存的备份功能在卡片下方。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="731"/>
+        <location filename="../app.py" line="732"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>设置开机启动 G502 Hub、最小化到托盘和更改语言。更新在“关于”中，点击顶部的 ? 按钮可再次查看此导览。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="809"/>
+        <location filename="../app.py" line="810"/>
         <source>{version} is out</source>
         <translation>{version} 已发布</translation>
     </message>
     <message>
-        <location filename="../app.py" line="822"/>
+        <location filename="../app.py" line="823"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>G502 Hub {version} 已发布，可在“关于”中更新。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="719"/>
+        <location filename="../app.py" line="720"/>
         <source>Macros</source>
         <translation>宏指令管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="720"/>
+        <location filename="../app.py" line="721"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>录制按键、点击、滚动和等待，然后把宏分配给某个按键。保存在鼠标上的宏在任何电脑上都能使用；由 G502 Hub 运行的宏还可以输入文本，并在按住按键时重复执行。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="724"/>
+        <location filename="../app.py" line="725"/>
         <source>Games &amp; apps</source>
         <translation>游戏与应用情景模式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="725"/>
+        <location filename="../app.py" line="726"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会更改灯光或切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="727"/>
+        <location filename="../app.py" line="728"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="730"/>
+        <location filename="../app.py" line="731"/>
         <source>Settings</source>
         <translation>常规设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="758"/>
+        <location filename="../app.py" line="759"/>
         <source>Open G502 Hub</source>
         <translation>打开主界面</translation>
     </message>
     <message>
-        <location filename="../app.py" line="760"/>
+        <location filename="../app.py" line="761"/>
         <source>Live lighting</source>
         <translation>实时联动灯效</translation>
     </message>
     <message>
-        <location filename="../app.py" line="764"/>
+        <location filename="../app.py" line="765"/>
         <source>Quit</source>
         <translation>退出 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="794"/>
+        <location filename="../app.py" line="795"/>
         <source>Live lighting: {effect}</source>
         <translation>实时联动灯效：{effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="795"/>
+        <location filename="../app.py" line="796"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 运行中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="851"/>
+        <location filename="../app.py" line="852"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub 将在系统托盘保持后台运行。可通过托盘右键菜单彻底退出。</translation>
     </message>
@@ -2563,49 +2593,49 @@ G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="111"/>
-        <location filename="../app.py" line="194"/>
+        <location filename="../app.py" line="112"/>
+        <location filename="../app.py" line="195"/>
         <source>Connect your G502</source>
         <translation>请连接你的 G502 鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="122"/>
+        <location filename="../app.py" line="123"/>
         <source>Looking for the mouse…</source>
         <translation>正在寻找鼠标设备…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="116"/>
-        <location filename="../app.py" line="195"/>
+        <location filename="../app.py" line="117"/>
+        <location filename="../app.py" line="196"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>请插入鼠标的数据线或接收器。无线鼠标可能需要移动一下才能唤醒。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="159"/>
+        <location filename="../app.py" line="160"/>
         <source>Plugged in but not showing up?</source>
         <translation>已插入但没有显示？</translation>
     </message>
     <message>
-        <location filename="../app.py" line="163"/>
+        <location filename="../app.py" line="164"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>鼠标已连接，但当前用户还没有访问它的权限。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="168"/>
+        <location filename="../app.py" line="169"/>
         <source>Allow access (asks for your password)</source>
         <translation>授权访问权限（需要管理员密码）</translation>
     </message>
     <message>
-        <location filename="../app.py" line="186"/>
+        <location filename="../app.py" line="187"/>
         <source>Your {model} is asleep</source>
         <translation>你的 {model} 已休眠</translation>
     </message>
     <message>
-        <location filename="../app.py" line="187"/>
+        <location filename="../app.py" line="188"/>
         <source>Move it or click a button to wake it up. Everything you set is saved on the mouse.</source>
         <translation>移动鼠标或按任意键即可唤醒。你的所有设置都保存在鼠标上。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="190"/>
+        <location filename="../app.py" line="191"/>
         <source>{percent} % when it went to sleep, {minutes} min ago</source>
         <translation>休眠时电量 {percent}%，{minutes} 分钟前</translation>
     </message>

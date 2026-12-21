@@ -669,6 +669,14 @@ class Backdrop(QWidget):
             else:
                 _pool(p, QPointF(self.width() * 0.55, -40), 460, theme.ACCENT, 0.14)
                 _pool(p, QPointF(self.width() * 0.95, self.height() * 0.88), 380, "#7a4dff", 0.10)
+            # a thin lit edge along the top of the window
+            from PySide6.QtGui import QLinearGradient
+            edge = QLinearGradient(0, 0, self.width(), 0)
+            c = QColor(theme.ACCENT)
+            for at, alpha in ((0, 0.0), (0.5, 0.7), (1, 0.0)):
+                c.setAlphaF(alpha)
+                edge.setColorAt(at, c)
+            p.fillRect(QRectF(0, 0, self.width(), 1), edge)
             p.end()
             self._cache, self._key = pix, key
         return self._cache

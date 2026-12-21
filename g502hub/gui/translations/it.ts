@@ -4,221 +4,251 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../pages/about.py" line="70"/>
+        <location filename="../pages/about.py" line="22"/>
+        <source>An unofficial G HUB alternative for Logitech G502 mice, on Linux</source>
+        <translation>Un&apos;alternativa non ufficiale a G HUB per i mouse Logitech G502, su Linux</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="23"/>
+        <source>Website</source>
+        <translation>Sito web</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="24"/>
+        <source>Source code</source>
+        <translation>Codice sorgente</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="25"/>
+        <source>Report a bug</source>
+        <translation>Segnala un bug</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="26"/>
+        <source>Support the project</source>
+        <translation>Sostieni il progetto</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="27"/>
+        <source>An unofficial, independent project. Not affiliated with, endorsed or supported by Logitech. Logitech, Logitech G, G HUB, LIGHTSYNC, HERO and G502 are trademarks of Logitech Europe S.A.; Counter-Strike 2, Dota 2 and Steam are trademarks of Valve Corporation. The mouse photo is Logitech&apos;s, downloaded from logitechg.com on first start.</source>
+        <translation>Un progetto non ufficiale e indipendente. Non è affiliato, approvato né supportato da Logitech. Logitech, Logitech G, G HUB, LIGHTSYNC, HERO e G502 sono marchi di Logitech Europe S.A.; Counter-Strike 2, Dota 2 e Steam sono marchi di Valve Corporation. La foto del mouse è di Logitech e viene scaricata da logitechg.com al primo avvio.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="87"/>
         <source>ABOUT</source>
         <translation>INFO</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="89"/>
+        <location filename="../pages/about.py" line="106"/>
         <source>Free software under the GNU GPL v3 or later.</source>
         <translation>Software libero con licenza GNU GPL v3 o successiva.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="116"/>
+        <location filename="../pages/about.py" line="133"/>
         <source>Version {version}</source>
         <translation>Versione {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="174"/>
-        <location filename="../pages/about.py" line="224"/>
+        <location filename="../pages/about.py" line="191"/>
+        <location filename="../pages/about.py" line="241"/>
         <source>Updates</source>
         <translation>Aggiornamenti</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="196"/>
+        <location filename="../pages/about.py" line="213"/>
         <source>Release notes</source>
         <translation>Note di rilascio</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="207"/>
+        <location filename="../pages/about.py" line="224"/>
         <source>Check for updates once a day</source>
         <translation>Controlla gli aggiornamenti una volta al giorno</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="211"/>
+        <location filename="../pages/about.py" line="228"/>
         <source>Asks GitHub for the latest release. Nothing else is sent.</source>
         <translation>Chiede a GitHub l&apos;ultima versione. Non viene inviato nient&apos;altro.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="226"/>
+        <location filename="../pages/about.py" line="243"/>
         <source>Checking for updates…</source>
         <translation>Ricerca aggiornamenti…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="227"/>
+        <location filename="../pages/about.py" line="244"/>
         <source>Checking…</source>
         <translation>Controllo…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="229"/>
+        <location filename="../pages/about.py" line="246"/>
         <source>Updating…</source>
         <translation>Aggiornamento in corso…</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="232"/>
+        <location filename="../pages/about.py" line="249"/>
         <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
         <translation>G502 Hub {version} è installato. Riavvia G502 Hub per usarlo.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="233"/>
+        <location filename="../pages/about.py" line="250"/>
         <source>Ready to restart</source>
         <translation>Pronto al riavvio</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="235"/>
+        <location filename="../pages/about.py" line="252"/>
         <source>Couldn&apos;t update: {error}</source>
         <translation>Impossibile aggiornare: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="236"/>
+        <location filename="../pages/about.py" line="253"/>
         <source>The update didn&apos;t go through</source>
         <translation>L&apos;aggiornamento non è andato a buon fine</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="238"/>
+        <location filename="../pages/about.py" line="255"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>È disponibile G502 Hub {version} (hai la {current}).</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="240"/>
+        <location filename="../pages/about.py" line="257"/>
         <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
         <translation>Aggiornalo con il gestore di pacchetti o l&apos;helper AUR, ad es. yay -Syu.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="242"/>
+        <location filename="../pages/about.py" line="259"/>
         <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
         <translation>Scarica il nuovo .deb da «Novità» e installalo come il precedente.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="244"/>
+        <location filename="../pages/about.py" line="261"/>
         <source>Run git pull in {path} to update.</source>
         <translation>Esegui git pull in {path} per aggiornare.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="245"/>
-        <location filename="../pages/about.py" line="286"/>
+        <location filename="../pages/about.py" line="262"/>
+        <location filename="../pages/about.py" line="303"/>
         <source>{version} is out</source>
         <translation>È uscita la {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="247"/>
+        <location filename="../pages/about.py" line="264"/>
         <source>Couldn&apos;t check for updates: {error}</source>
         <translation>Impossibile controllare gli aggiornamenti: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="248"/>
+        <location filename="../pages/about.py" line="265"/>
         <source>Couldn&apos;t check</source>
         <translation>Controllo non riuscito</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="250"/>
+        <location filename="../pages/about.py" line="267"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version} è l&apos;ultima versione.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="251"/>
+        <location filename="../pages/about.py" line="268"/>
         <source>You&apos;re up to date</source>
         <translation>Hai la versione più recente</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="253"/>
+        <location filename="../pages/about.py" line="270"/>
         <source>You have G502 Hub {version}.</source>
         <translation>Hai G502 Hub {version}.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="258"/>
+        <location filename="../pages/about.py" line="275"/>
         <source>Checked today at {time}.</source>
         <translation>Controllato oggi alle {time}.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="265"/>
+        <location filename="../pages/about.py" line="282"/>
         <source>Restart now</source>
         <translation>Riavvia ora</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="267"/>
+        <location filename="../pages/about.py" line="284"/>
         <source>Update now</source>
         <translation>Aggiorna ora</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="269"/>
+        <location filename="../pages/about.py" line="286"/>
         <source>Check now</source>
         <translation>Controlla ora</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="281"/>
+        <location filename="../pages/about.py" line="298"/>
         <source>New in {version}</source>
         <translation>Novità della {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="287"/>
+        <location filename="../pages/about.py" line="304"/>
         <source>Up to date</source>
         <translation>Aggiornato</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="311"/>
+        <location filename="../pages/about.py" line="328"/>
         <source>Restart G502 Hub?</source>
         <translation>Riavviare G502 Hub?</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="312"/>
+        <location filename="../pages/about.py" line="329"/>
         <source>G502 Hub {version} is installed. Restart now to use it?</source>
         <translation>G502 Hub {version} è installato. Riavviare ora per usarlo?</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="319"/>
+        <location filename="../pages/about.py" line="336"/>
         <source>This computer</source>
         <translation>Questo computer</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="327"/>
+        <location filename="../pages/about.py" line="344"/>
         <source>Copy for a bug report</source>
         <translation>Copia per una segnalazione di bug</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="341"/>
+        <location filename="../pages/about.py" line="358"/>
         <source>Kernel</source>
         <translation>Kernel</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="344"/>
+        <location filename="../pages/about.py" line="361"/>
         <source>Desktop</source>
         <translation>Desktop</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="347"/>
-        <location filename="../pages/about.py" line="350"/>
+        <location filename="../pages/about.py" line="364"/>
+        <location filename="../pages/about.py" line="367"/>
         <source>Mouse</source>
         <translation>Mouse</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="348"/>
+        <location filename="../pages/about.py" line="365"/>
         <source>Firmware</source>
         <translation>Firmware</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="350"/>
-        <location filename="../pages/about.py" line="360"/>
+        <location filename="../pages/about.py" line="367"/>
+        <location filename="../pages/about.py" line="377"/>
         <source>Mouse not connected</source>
         <translation>Mouse non connesso</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="383"/>
+        <location filename="../pages/about.py" line="400"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Copiato. Incollalo nella tua segnalazione di bug.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="388"/>
+        <location filename="../pages/about.py" line="405"/>
         <source>Credits</source>
         <translation>Riconoscimenti</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="391"/>
+        <location filename="../pages/about.py" line="408"/>
         <source>Made by</source>
         <translation>Creato da</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="404"/>
+        <location filename="../pages/about.py" line="421"/>
         <source>Built on the work of</source>
         <translation>Basato sul lavoro di</translation>
     </message>
@@ -672,7 +702,7 @@ Continuare?</translation>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="701"/>
+        <location filename="../chrome.py" line="709"/>
         <source>Undo</source>
         <translation>Annulla</translation>
     </message>
@@ -2087,187 +2117,187 @@ Continuare?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="348"/>
+        <location filename="../app.py" line="349"/>
         <source>Active onboard profile</source>
         <translation>Profilo integrato attivo</translation>
     </message>
     <message>
-        <location filename="../app.py" line="514"/>
+        <location filename="../app.py" line="515"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="635"/>
+        <location filename="../app.py" line="636"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>PROFILO {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="636"/>
+        <location filename="../app.py" line="637"/>
         <source>PROFILE {n}</source>
         <translation>PROFILO {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="342"/>
+        <location filename="../app.py" line="343"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>Il mouse e come è collegato</translation>
     </message>
     <message>
-        <location filename="../app.py" line="365"/>
+        <location filename="../app.py" line="366"/>
         <source>See what&apos;s new and how to update</source>
         <translation>Scopri le novità e come aggiornare</translation>
     </message>
     <message>
-        <location filename="../app.py" line="370"/>
+        <location filename="../app.py" line="371"/>
         <source>Help</source>
         <translation>Aiuto</translation>
     </message>
     <message>
-        <location filename="../app.py" line="386"/>
+        <location filename="../app.py" line="387"/>
         <source>On the mouse</source>
         <translation>Sul mouse</translation>
     </message>
     <message>
-        <location filename="../app.py" line="389"/>
+        <location filename="../app.py" line="390"/>
         <source>Profile {n}</source>
         <translation>Profilo {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="390"/>
+        <location filename="../app.py" line="391"/>
         <source>In the G9 cycle</source>
         <translation>Nel ciclo di G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="390"/>
+        <location filename="../app.py" line="391"/>
         <source>Not in the G9 cycle</source>
         <translation>Fuori dal ciclo di G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="391"/>
+        <location filename="../app.py" line="392"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="395"/>
+        <location filename="../app.py" line="396"/>
         <source>Manage profiles</source>
         <translation>Gestisci profili</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="414"/>
         <source>Firmware</source>
         <translation>Firmware</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="415"/>
         <source>Onboard memory</source>
         <translation>Memoria integrata</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="415"/>
         <source>Format {format} · {count} profiles</source>
         <translation>Formato {format} · {count} profili</translation>
     </message>
     <message>
-        <location filename="../app.py" line="420"/>
+        <location filename="../app.py" line="421"/>
         <source>Back up the mouse now</source>
         <translation>Esegui ora il backup del mouse</translation>
     </message>
     <message>
-        <location filename="../app.py" line="421"/>
+        <location filename="../app.py" line="422"/>
         <source>Restore a backup…</source>
         <translation>Ripristina un backup…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="422"/>
+        <location filename="../app.py" line="423"/>
         <source>Open the backups folder</source>
         <translation>Apri la cartella dei backup</translation>
     </message>
     <message>
-        <location filename="../app.py" line="424"/>
+        <location filename="../app.py" line="425"/>
         <source>Copy details for a bug report</source>
         <translation>Copia i dettagli per una segnalazione di bug</translation>
     </message>
     <message>
-        <location filename="../app.py" line="425"/>
+        <location filename="../app.py" line="426"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Copiato. Incollalo nella tua segnalazione di bug.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="430"/>
+        <location filename="../app.py" line="431"/>
         <source>Backing up…</source>
         <translation>Backup in corso…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="431"/>
+        <location filename="../app.py" line="432"/>
         <source>Backup failed: {error}</source>
         <translation>Backup non riuscito: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="432"/>
+        <location filename="../app.py" line="433"/>
         <source>Saved a backup of the mouse</source>
         <translation>Backup del mouse salvato</translation>
     </message>
     <message>
-        <location filename="../app.py" line="436"/>
+        <location filename="../app.py" line="437"/>
         <source>Take the tour</source>
         <translation>Fai il tour</translation>
     </message>
     <message>
-        <location filename="../app.py" line="439"/>
+        <location filename="../app.py" line="440"/>
         <source>Report a bug</source>
         <translation>Segnala un bug</translation>
     </message>
     <message>
-        <location filename="../app.py" line="441"/>
+        <location filename="../app.py" line="442"/>
         <source>Website and guides</source>
         <translation>Sito web e guide</translation>
     </message>
     <message>
-        <location filename="../app.py" line="443"/>
+        <location filename="../app.py" line="444"/>
         <source>About G502 Hub</source>
         <translation>Info su G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="449"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · memoria integrata</translation>
     </message>
     <message>
-        <location filename="../app.py" line="579"/>
+        <location filename="../app.py" line="580"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · in standby</translation>
     </message>
     <message>
-        <location filename="../app.py" line="589"/>
+        <location filename="../app.py" line="590"/>
         <source>No mouse</source>
         <translation>Nessun mouse</translation>
     </message>
     <message>
-        <location filename="../app.py" line="589"/>
+        <location filename="../app.py" line="590"/>
         <source>Looking for your mouse…</source>
         <translation>Ricerca del tuo mouse…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="645"/>
+        <location filename="../app.py" line="646"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd (Piper) è in esecuzione e potrebbe sovrascrivere il tuo layer G-Shift. Chiudi Piper / arresta ratbagd.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="657"/>
+        <location filename="../app.py" line="658"/>
         <source>Profile {slot}</source>
         <translation>Profilo {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="658"/>
+        <location filename="../app.py" line="659"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  slot {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="687"/>
+        <location filename="../app.py" line="688"/>
         <source>Welcome to G502 Hub</source>
         <translation>Ti diamo il benvenuto in G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="688"/>
+        <location filename="../app.py" line="689"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2276,7 +2306,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Le modifiche vengono salvate direttamente sul mouse, quindi funziona su qualsiasi computer, anche senza questa app. Questo breve tour ti mostra dove si trova tutto.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="692"/>
+        <location filename="../app.py" line="693"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2285,32 +2315,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Le modifiche vengono salvate direttamente sul mouse, quindi funziona su qualsiasi computer, anche senza questa app. Questo breve tour ti mostra dove si trova tutto.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="695"/>
+        <location filename="../app.py" line="696"/>
         <source>Profiles</source>
         <translation>Profili</translation>
     </message>
     <message>
-        <location filename="../app.py" line="696"/>
+        <location filename="../app.py" line="697"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Il tuo mouse contiene {n} profili. Questo è quello in uso: scegline un altro qui o premi G9 sul mouse. Ogni pagina modifica il profilo mostrato qui.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="701"/>
+        <location filename="../app.py" line="702"/>
         <source>Lighting</source>
         <translation>Illuminazione</translation>
     </message>
     <message>
-        <location filename="../app.py" line="702"/>
+        <location filename="../app.py" line="703"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>Colori ed effetti per le luci DPI e il logo, salvati sul mouse. Gli effetti live seguono lo schermo, la musica o il gioco mentre l&apos;app è in esecuzione.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="706"/>
+        <location filename="../app.py" line="707"/>
         <source>Buttons</source>
         <translation>Pulsanti</translation>
     </message>
     <message>
-        <location filename="../app.py" line="707"/>
+        <location filename="../app.py" line="708"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2319,97 +2349,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 La scheda G-Shift dà a ogni pulsante una seconda azione, usata mentre tieni premuto il pulsante impostato su G-Shift.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="711"/>
+        <location filename="../app.py" line="712"/>
         <source>Sensitivity</source>
         <translation>Sensibilità</translation>
     </message>
     <message>
-        <location filename="../app.py" line="712"/>
+        <location filename="../app.py" line="713"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>Fino a 5 livelli DPI: G8 e G7 li scorrono in su e in giù, e il livello sniper si applica mentre tieni premuto G6. La barra in alto mostra il livello in uso.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="715"/>
+        <location filename="../app.py" line="716"/>
         <source>Onboard profiles</source>
         <translation>Profili integrati</translation>
     </message>
     <message>
-        <location filename="../app.py" line="716"/>
+        <location filename="../app.py" line="717"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>Dai un nome a ogni profilo, escludilo dal ciclo di G9, copialo in un altro slot, salvalo in un file o reimpostalo. I backup della memoria del mouse sono sotto le schede.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="731"/>
+        <location filename="../app.py" line="732"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>Avvia G502 Hub insieme al computer, tienilo nell&apos;area di notifica e cambia lingua. Gli aggiornamenti sono in Info e il pulsante ? in alto mostra di nuovo questo tour.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="809"/>
+        <location filename="../app.py" line="810"/>
         <source>{version} is out</source>
         <translation>È uscita la {version}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="822"/>
+        <location filename="../app.py" line="823"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>È disponibile G502 Hub {version}. Aggiornalo da Info.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="719"/>
+        <location filename="../app.py" line="720"/>
         <source>Macros</source>
         <translation>Macro</translation>
     </message>
     <message>
-        <location filename="../app.py" line="720"/>
+        <location filename="../app.py" line="721"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Registra tasti, clic, scorrimento e attese, poi assegna la macro a un pulsante. Le macro salvate sul mouse funzionano ovunque; quelle eseguite da G502 Hub possono anche digitare testo e ripetersi mentre tieni premuto il pulsante.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="724"/>
+        <location filename="../app.py" line="725"/>
         <source>Games &amp; apps</source>
         <translation>Giochi e app</translation>
     </message>
     <message>
-        <location filename="../app.py" line="725"/>
+        <location filename="../app.py" line="726"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Le regole cambiano l&apos;illuminazione o il profilo mentre un gioco, un&apos;app o un video è in primo piano, e ripristinano tutto quando non c&apos;è più.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="727"/>
+        <location filename="../app.py" line="728"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Le regole cambiano profilo mentre un gioco, un&apos;app o un video è in primo piano, e tornano al precedente quando non c&apos;è più.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="730"/>
+        <location filename="../app.py" line="731"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../app.py" line="758"/>
+        <location filename="../app.py" line="759"/>
         <source>Open G502 Hub</source>
         <translation>Apri G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="760"/>
+        <location filename="../app.py" line="761"/>
         <source>Live lighting</source>
         <translation>Illuminazione live</translation>
     </message>
     <message>
-        <location filename="../app.py" line="764"/>
+        <location filename="../app.py" line="765"/>
         <source>Quit</source>
         <translation>Esci</translation>
     </message>
     <message>
-        <location filename="../app.py" line="794"/>
+        <location filename="../app.py" line="795"/>
         <source>Live lighting: {effect}</source>
         <translation>Illuminazione live: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="795"/>
+        <location filename="../app.py" line="796"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} attivo</translation>
     </message>
     <message>
-        <location filename="../app.py" line="851"/>
+        <location filename="../app.py" line="852"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub resta in esecuzione nell&apos;area di notifica. Per chiuderlo usa il menu dell&apos;area di notifica.</translation>
     </message>
@@ -2563,49 +2593,49 @@ La scheda G-Shift dà a ogni pulsante una seconda azione, usata mentre tieni pre
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="111"/>
-        <location filename="../app.py" line="194"/>
+        <location filename="../app.py" line="112"/>
+        <location filename="../app.py" line="195"/>
         <source>Connect your G502</source>
         <translation>Collega il tuo G502</translation>
     </message>
     <message>
-        <location filename="../app.py" line="122"/>
+        <location filename="../app.py" line="123"/>
         <source>Looking for the mouse…</source>
         <translation>Ricerca del mouse…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="116"/>
-        <location filename="../app.py" line="195"/>
+        <location filename="../app.py" line="117"/>
+        <location filename="../app.py" line="196"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>Collega il cavo o il ricevitore. Un mouse wireless potrebbe dover essere mosso per riattivarsi.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="159"/>
+        <location filename="../app.py" line="160"/>
         <source>Plugged in but not showing up?</source>
         <translation>Collegato ma non compare?</translation>
     </message>
     <message>
-        <location filename="../app.py" line="163"/>
+        <location filename="../app.py" line="164"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>Il mouse è collegato, ma questo utente non ha ancora il permesso di accedervi.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="168"/>
+        <location filename="../app.py" line="169"/>
         <source>Allow access (asks for your password)</source>
         <translation>Consenti l&apos;accesso (chiede la password)</translation>
     </message>
     <message>
-        <location filename="../app.py" line="186"/>
+        <location filename="../app.py" line="187"/>
         <source>Your {model} is asleep</source>
         <translation>Il tuo {model} è in standby</translation>
     </message>
     <message>
-        <location filename="../app.py" line="187"/>
+        <location filename="../app.py" line="188"/>
         <source>Move it or click a button to wake it up. Everything you set is saved on the mouse.</source>
         <translation>Muovilo o premi un pulsante per svegliarlo. Tutto ciò che hai impostato è salvato sul mouse.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="190"/>
+        <location filename="../app.py" line="191"/>
         <source>{percent} % when it went to sleep, {minutes} min ago</source>
         <translation>{percent}% all&apos;entrata in standby, {minutes} min fa</translation>
     </message>

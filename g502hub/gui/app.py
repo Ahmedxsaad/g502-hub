@@ -29,6 +29,7 @@ from .pages.profiles import ProfilesPage
 from .pages.sensitivity import SensitivityPage
 from .pages.settings import SettingsPage
 from .rules_engine import RulesEngine
+from .widgets import ElideLabel
 from .state import MouseState
 from .tour import Step, Tour
 from .updates import Updates
@@ -350,10 +351,10 @@ class MainWindow(QMainWindow):
         row.addWidget(self.profile_box)
         right = QHBoxLayout()
         right.setSpacing(10)
-        right.addStretch()
-        self.status_label = QLabel()
+        self.status_label = ElideLabel()
         self.status_label.setObjectName("Status")
-        right.addWidget(self.status_label)
+        self.status_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        right.addWidget(self.status_label, 1)
         right.addSpacing(6)
         self.live_dpi = Readout()
         self.live_dpi.hide()

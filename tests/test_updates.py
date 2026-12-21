@@ -175,3 +175,12 @@ def test_a_new_version_is_announced_once():
     MainWindow._update_found(window)
     assert window.tray.showMessage.call_count == 1
     assert "99.0.0" in window._status.call_args.args[1]
+
+
+def test_the_about_page_translates_the_words_from_about_py():
+    """about.py is plain Python; the page's table must hold its exact text, or it stays English."""
+    from g502hub import about
+    from g502hub.gui.pages.about import ABOUT_TEXT
+    labels = [label for label, _ in about.links()] + ["Support the project"]
+    for text in [about.TAGLINE, about.DISCLAIMER, *labels]:
+        assert text in ABOUT_TEXT

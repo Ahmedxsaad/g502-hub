@@ -66,3 +66,25 @@ def test_f13_to_f24_can_be_put_on_a_button(app):
         assert profile.buttons[6].encode() == Binding.parse(f"key:f{n}").encode() == bytes([0x80, 2, 0, 0x68 + n - 13])
         page.refresh()
         assert page.current.text() == f"F{n}" and listed[f"F{n}"].isChecked()
+
+
+def test_a_long_status_ends_in_an_ellipsis_and_shows_whole_on_hover(app):
+    from g502hub.gui.widgets import ElideLabel
+    label = ElideLabel("Rule “YouTube”: Color #ff1e1e, and then some more")
+    label.show()  # a hidden widget only hears about its size once shown
+    label.resize(80, 20)
+    app.processEvents()
+    assert QLabel_text(label).endswith("…") and label.toolTip() == label.text()
+    label.resize(2000, 20)
+    app.processEvents()
+    assert QLabel_text(label) == label.text() and label.toolTip() == ""
+    label.clear()
+    label.resize(90, 20)
+    app.processEvents()
+    assert label.text() == "" and QLabel_text(label) == ""
+    label.close()
+
+
+def QLabel_text(label):
+    from PySide6.QtWidgets import QLabel
+    return QLabel.text(label)

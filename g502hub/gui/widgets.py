@@ -1020,3 +1020,40 @@ class Dropdown(QComboBox):
 
     def set_choice_text(self, value, text):
         self.setItemText(self.values.index(value), text)
+
+
+class ElideLabel(QLabel):
+    """A one-line label that ends in "…" when it's narrower than its text, which then shows whole
+    in its tooltip (the top bar's status, where there's no room for a long one)."""
+
+    def __init__(self, text="", parent=None):
+        super().__init__(parent)
+        self._full = ""
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+        self.setText(text)
+
+    def setText(self, text):
+        self._full = text
+        self.setToolTip("")
+        self._elide()
+
+    def text(self):
+        return self._full
+
+    def clear(self):
+        self.setText("")
+
+    def sizeHint(self):
+        return QSize(self.fontMetrics().horizontalAdvance(self._full) + 4, super().sizeHint().height())
+
+    def minimumSizeHint(self):
+        return QSize(0, super().minimumSizeHint().height())
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self._elide()
+
+    def _elide(self):
+        shown = self.fontMetrics().elidedText(self._full, Qt.TextElideMode.ElideRight, max(self.width(), 0))
+        QLabel.setText(self, shown)
+        self.setToolTip(self._full if shown != self._full else "")
