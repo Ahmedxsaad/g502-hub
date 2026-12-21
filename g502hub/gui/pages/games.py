@@ -501,7 +501,9 @@ class GamesPage(Page):
         self.color.setVisible(kind in ("color", "breathing"))
         self.period.setVisible(kind == "breathing")
         hints = {
-            "art": self.tr("Takes two colors from the game's cover art in your Steam library."),
+            "art": self.tr("Takes two colors from the picture of what's playing: the album in Spotify, the "
+                           "video's thumbnail, or the game's cover in your Steam library. They change with "
+                           "each song."),
             "game": self.tr("Lets the game drive the lights: live events in CS2 and Dota 2, and Proton games "
                             "with Logitech lighting once the LIGHTSYNC bridge is on (Settings). Other games "
                             "get their cover art colors."),

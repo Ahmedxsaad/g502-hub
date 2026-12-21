@@ -93,12 +93,13 @@ class RulesEngine(QObject):
             self._switch(rule)
         # Recomputed every tick, so e.g. "any game" follows the game that's running; while a rule
         # waits out its grace, it keeps the game it had (no flash of the fallback color)
-        game = ctx.game
-        if game is None and self._gone_since is not None and self.live.override:
-            game = self.live.override.get("game")
+        game, art = ctx.game, rules.art_for(rule, ctx)
+        if self._gone_since is not None and self.live.override:  # waiting out the grace: as it was
+            game = game or self.live.override.get("game")
+            art = art or self.live.override.get("art")
         self.live.set_override(None if rule is None or not rule.lighting else {
             "lighting": rule.lighting, "color": rule.color, "period_ms": rule.period_ms,
-            "game": game, "name": rule.name})
+            "game": game, "art": art, "name": rule.name})
 
     def _settled(self, rule):
         """The rule to apply: the one that matches, but the active one for GRACE_S more seconds when

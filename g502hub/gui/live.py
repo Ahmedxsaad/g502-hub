@@ -10,7 +10,7 @@ the user turned on, the lighting saved on the mouse.
 import time
 
 import numpy as np
-from PySide6.QtCore import QCoreApplication, QObject, Qt, QTimer, Signal, QT_TRANSLATE_NOOP
+from PySide6.QtCore import QCoreApplication, QObject, Qt, QTimer, QUrl, Signal, QT_TRANSLATE_NOOP
 from PySide6.QtGui import QColor, QImage
 
 from .. import lightfx, settings
@@ -47,9 +47,9 @@ DEFAULTS = {
 }
 
 
-def art_palette(path):
-    """Two lighting colors from a cover image: {logo: main color, DPI lights: second color}."""
-    image = QImage(path)
+def art_palette(image):
+    """Two lighting colors from a cover (a QImage or a path): {logo: main color, DPI lights: second}."""
+    image = image if isinstance(image, QImage) else QImage(image)
     if image.isNull():
         return None
     image = image.scaled(96, 54, Qt.AspectRatioMode.IgnoreAspectRatio,
@@ -77,7 +77,8 @@ class LiveLighting(QObject):
         self.override = None    # a rule's lighting: {"lighting", "color", "period_ms", "game", "name"}
         self.screen = self.audio = self.gsi = self.lightsync = None
         self._gsi_fx = {}
-        self._art = {}
+        self._art = {}  # picture -> colors (None: being fetched, or no colors in it)
+        self._art_net = None
         self._shown = None
         self._current = {}
         self._sent = {}
@@ -267,11 +268,41 @@ class LiveLighting(QObject):
 
     # ------------------------------------------------------------ frames
 
-    def _art_colors(self, game):
-        path = game.art if game else None
-        if path not in self._art:
-            self._art[path] = art_palette(path) if path else None
-        return self._art[path]
+    ART_KEEP = 32  # covers whose colors are kept, so a song coming back doesn't fetch its picture again
+
+    def _art_colors(self, source):
+        """Colors from a picture: a path, a file:// URL or an https:// one (fetched once, in the
+        background: None until it's there, so the lights keep their colors meanwhile)."""
+        if not source:
+            return None
+        if source not in self._art:
+            if source.startswith(("https://", "http://")):
+                self._art[source] = None
+                self._fetch_art(source)
+            else:
+                path = QUrl(source).toLocalFile() if source.startswith("file://") else source
+                self._art[source] = art_palette(path)
+            while len(self._art) > self.ART_KEEP:
+                self._art.pop(next(iter(self._art)))
+        return self._art[source]
+
+    def _fetch_art(self, url):
+        from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest
+        if self._art_net is None:
+            self._art_net = QNetworkAccessManager(self)
+        request = QNetworkRequest(QUrl(url))
+        request.setTransferTimeout(8000)
+        reply = self._art_net.get(request)
+
+        def done():
+            if reply.error() == reply.NetworkError.NoError:
+                self._art[url] = art_palette(QImage.fromData(reply.read(8 * 1024 * 1024)))
+            reply.deleteLater()
+        reply.finished.connect(done)
+
+    def _waiting_for_art(self, source):
+        return bool(source) and source in self._art and self._art[source] is None and \
+            source.startswith(("https://", "http://"))
 
     def _game_colors(self, game, t):
         """Game-driven: CS2/Dota 2 game state, else the LIGHTSYNC bridge, else cover art."""
@@ -292,7 +323,7 @@ class LiveLighting(QObject):
             out = self.lightsync.colors(t)
             if out is not None:
                 return out
-        return self._art_colors(game)
+        return self._art_colors(game.art if game else None)
 
     def _targets(self, t):
         """{zone: rgb} for this frame, or None to keep the current colors."""
@@ -306,8 +337,11 @@ class LiveLighting(QObject):
                 rgb = lightfx.breathe(lightfx.hex_to_rgb(o["color"]), t, o["period_ms"] / 1000)
                 return {0: rgb, 1: rgb}
             if kind == "art":
-                return self._art_colors(o.get("game")) or {0: lightfx.hex_to_rgb(o["color"]),
-                                                           1: lightfx.hex_to_rgb(o["color"])}
+                source = o.get("art") or (o["game"].art if o.get("game") else None)
+                colors = self._art_colors(source)
+                if colors is None and self._waiting_for_art(source):
+                    return None  # the cover is on its way: keep the colors a moment longer
+                return colors or {0: lightfx.hex_to_rgb(o["color"]), 1: lightfx.hex_to_rgb(o["color"])}
             if kind == "game":
                 return self._game_colors(o.get("game"), t)
         o = self.options[kind]

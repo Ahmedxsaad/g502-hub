@@ -236,7 +236,8 @@ def rule_action(rule):
     return light or QCoreApplication.translate("Labels", "Nothing yet")
 
 
-TEMPLATE_NAMES = {"Any Steam game": QT_TRANSLATE_NOOP("Labels", "Any Steam game")}
+TEMPLATE_NAMES = {"Any Steam game": QT_TRANSLATE_NOOP("Labels", "Any Steam game"),
+                  "Spotify album colors": QT_TRANSLATE_NOOP("Labels", "Spotify album colors")}
 
 
 def template_name(rule):

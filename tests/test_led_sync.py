@@ -108,3 +108,22 @@ def test_the_room_follows_live_colors_loosely(app, monkeypatch):
     assert w._live_color == "#00ff00"
     app_mod.MainWindow._live_light(w, {})
     assert w._live_color is None  # the live effect ended: back to the saved light
+
+
+def test_cover_colors_come_from_any_picture(app, tmp_path, monkeypatch):
+    from PySide6.QtGui import QColor, QImage
+    from g502hub.gui.live import LiveLighting
+    art = QImage(64, 64, QImage.Format.Format_RGB32)
+    art.fill(QColor("#e01020"))
+    art.save(str(tmp_path / "album.png"))
+    live = LiveLighting.__new__(LiveLighting)
+    live._art, live._art_net = {}, None
+    colors = LiveLighting._art_colors(live, f"file://{tmp_path}/album.png")
+    assert colors and colors[1][0] > colors[1][2]  # red from a red cover
+    fetched = []
+    monkeypatch.setattr(LiveLighting, "_fetch_art", lambda self, url: fetched.append(url))
+    url = "https://i.scdn.co/image/b"
+    assert LiveLighting._art_colors(live, url) is None and fetched == [url]  # in the background
+    assert LiveLighting._waiting_for_art(live, url)  # meanwhile the lights keep their colors
+    LiveLighting._art_colors(live, url)
+    assert fetched == [url]  # asked once

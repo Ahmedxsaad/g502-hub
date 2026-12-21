@@ -103,6 +103,20 @@ def media_text(m):
     return " ".join((m.title, m.artist, m.album, m.url, m.identity)).lower()
 
 
+def art_for(rule, ctx):
+    """The picture whose colors a rule's "cover art colors" take: the playing track's or video's
+    (the one a media rule matched), else the game's cover in the Steam library."""
+    playing = [m for m in ctx.media if m.status == "Playing" and m.art]
+    if rule is not None and rule.trigger == "media":
+        want = rule.value.strip().lower()
+        playing = [m for m in playing if want in media_text(m)] or playing
+    if playing and (rule is None or rule.trigger != "game"):
+        return playing[0].art
+    if ctx.game is not None and ctx.game.art:
+        return ctx.game.art
+    return playing[0].art if playing else None
+
+
 def first_match(rules, ctx):
     return next((r for r in rules if r.matches(ctx)), None)
 
@@ -124,6 +138,7 @@ TEMPLATES = [
     Rule("Netflix", "media", "netflix", lighting="color", color="#e50914"),
     Rule("Twitch", "media", "twitch", lighting="color", color="#9146ff"),
     Rule("Spotify", "media", "spotify", lighting="audio"),
+    Rule("Spotify album colors", "media", "spotify", lighting="art"),
     Rule("Any Steam game", "game", ANY_GAME, lighting="art"),
     Rule("Counter-Strike 2", "game", "730", lighting="game"),
     Rule("Dota 2", "game", "570", lighting="game"),

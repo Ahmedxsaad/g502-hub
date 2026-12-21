@@ -74,3 +74,24 @@ def test_another_rule_takes_over_at_once(engine):
     tick(engine, playing("Song A"))
     tick(engine, context.Context(app="firefox", title="x - YouTube", pid=None, game=None, media=()))
     assert engine.active.name == "YouTube" and engine.live.override["color"] == "#ff0000"
+
+
+def test_cover_art_colors_follow_the_album_playing(engine):
+    engine.rules = [Rule("Spotify", "media", "spotify", lighting="art")]
+    song = context.Context(app="spotify", title="x", pid=None, game=None, media=(
+        context.Media("firefox", "Firefox", "Video", "", "", "", "Playing", "file:///tmp/thumb.png"),
+        context.Media("spotify", "Spotify", "Song", "Band", "Album", "", "Playing", "https://i.scdn.co/image/a")))
+    tick(engine, song)
+    assert engine.live.override["art"] == "https://i.scdn.co/image/a"  # the album of the player it matched
+    for _ in range(3):  # between two songs: the last album's colors stay
+        tick(engine, IDLE)
+    assert engine.live.override["art"] == "https://i.scdn.co/image/a"
+
+
+def test_a_game_rule_takes_the_game_cover():
+    from g502hub.rules import art_for
+    game = context.Game(570, "Dota 2", 1, "/steam/570/header.jpg")
+    ctx = context.Context(app="dota2", title="", pid=1, game=game, media=(
+        context.Media("spotify", "Spotify", "Song", "", "", "", "Playing", "https://i.scdn.co/image/a"),))
+    assert art_for(Rule("Dota", "game", "570", lighting="art"), ctx) == "/steam/570/header.jpg"
+    assert art_for(Rule("Music", "app", "dota2", lighting="art"), ctx) == "https://i.scdn.co/image/a"

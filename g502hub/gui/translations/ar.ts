@@ -707,7 +707,7 @@ Continue?</source>
         <translation>{percent} %</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="702"/>
+        <location filename="../chrome.py" line="707"/>
         <source>Undo</source>
         <translation>تراجع</translation>
     </message>
@@ -841,6 +841,11 @@ Continue?</source>
         <translation>في الواجهة: {app}{sub}</translation>
     </message>
     <message>
+        <location filename="../pages/games.py" line="504"/>
+        <source>Takes two colors from the picture of what&apos;s playing: the album in Spotify, the video&apos;s thumbnail, or the game&apos;s cover in your Steam library. They change with each song.</source>
+        <translation>يأخذ لونين من صورة ما يُشغَّل: الألبوم في Spotify، أو الصورة المصغّرة للفيديو، أو غلاف اللعبة في مكتبة Steam. يتغيّران مع كل أغنية.</translation>
+    </message>
+    <message>
         <location filename="../pages/games.py" line="339"/>
         <location filename="../pages/games.py" line="355"/>
         <source>(untitled)</source>
@@ -863,7 +868,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/games.py" line="379"/>
-        <location filename="../pages/games.py" line="518"/>
+        <location filename="../pages/games.py" line="520"/>
         <source>Rule</source>
         <translation>القاعدة</translation>
     </message>
@@ -984,57 +989,52 @@ Continue?</source>
         <translation>شوهد مؤخرًا…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="504"/>
-        <source>Takes two colors from the game&apos;s cover art in your Steam library.</source>
-        <translation>يأخذ لونين من صورة غلاف اللعبة في مكتبة Steam لديك.</translation>
-    </message>
-    <message>
-        <location filename="../pages/games.py" line="505"/>
+        <location filename="../pages/games.py" line="507"/>
         <source>Lets the game drive the lights: live events in CS2 and Dota 2, and Proton games with Logitech lighting once the LIGHTSYNC bridge is on (Settings). Other games get their cover art colors.</source>
         <translation>يترك للعبة التحكم في الأضواء: أحداث مباشرة في CS2 و Dota 2، وألعاب Proton التي تدعم إضاءة Logitech بعد تفعيل جسر LIGHTSYNC (الإعدادات). أما الألعاب الأخرى فتحصل على ألوان غلافها.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="508"/>
+        <location filename="../pages/games.py" line="510"/>
         <source>Uses your Screen sampler settings from Lightsync.</source>
         <translation>يستخدم إعدادات «ألوان الشاشة» من Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="509"/>
+        <location filename="../pages/games.py" line="511"/>
         <source>Uses your Audio visualizer settings from Lightsync.</source>
         <translation>يستخدم إعدادات «مرئيات الصوت» من Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="510"/>
+        <location filename="../pages/games.py" line="512"/>
         <source>Uses your Color wave settings from Lightsync.</source>
         <translation>يستخدم إعدادات «موجة الألوان» من Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="511"/>
+        <location filename="../pages/games.py" line="513"/>
         <source>Uses your DPI colors from Lightsync.</source>
         <translation>يستخدم ألوان DPI من Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="526"/>
+        <location filename="../pages/games.py" line="528"/>
         <source>Type what to look for first.</source>
         <translation>اكتب ما تريد البحث عنه أولًا.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="529"/>
+        <location filename="../pages/games.py" line="531"/>
         <source>Pick a profile slot for this rule to switch to.</source>
         <translation>اختر خانة ملف التعريف التي تنتقل إليها هذه القاعدة.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="548"/>
+        <location filename="../pages/games.py" line="550"/>
         <source>Rule “{name}” deleted</source>
         <translation>حُذفت القاعدة “{name}”</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="568"/>
+        <location filename="../pages/games.py" line="570"/>
         <source>The mouse follows what you do: a game, an app, a video. The first rule that matches wins; when none does, your profile comes back.</source>
         <translation>يتبع الماوس ما تفعله: لعبة أو تطبيق أو فيديو. تُطبَّق أول قاعدة مطابقة؛ وإن لم تطابق أي قاعدة، يعود ملف التعريف الخاص بك.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="578"/>
+        <location filename="../pages/games.py" line="580"/>
         <source>Slot {value}</source>
         <translation>الخانة {value}</translation>
     </message>
@@ -1610,6 +1610,11 @@ Continue?</source>
         <source>Any Steam game</source>
         <translation>أي لعبة على Steam</translation>
     </message>
+    <message>
+        <location filename="../labels.py" line="240"/>
+        <source>Spotify album colors</source>
+        <translation>ألوان ألبوم Spotify</translation>
+    </message>
 </context>
 <context>
     <name>LevelRow</name>
@@ -1682,257 +1687,257 @@ Continue?</source>
         <translation>الحافة السفلية</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="122"/>
+        <location filename="../pages/lighting.py" line="138"/>
         <source>LIGHTING</source>
         <translation>الإضاءة</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="128"/>
+        <location filename="../pages/lighting.py" line="144"/>
         <source>Lighting</source>
         <translation>الإضاءة</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="129"/>
+        <location filename="../pages/lighting.py" line="145"/>
         <source>On the mouse</source>
         <translation>على الماوس</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="129"/>
+        <location filename="../pages/lighting.py" line="145"/>
         <source>Live effects</source>
         <translation>التأثيرات الحية</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="148"/>
+        <location filename="../pages/lighting.py" line="164"/>
         <source>Saved on the mouse, so it works without this app and on any computer.</source>
         <translation>محفوظة على الماوس، لذا تعمل دون هذا التطبيق وعلى أي كمبيوتر.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="152"/>
+        <location filename="../pages/lighting.py" line="168"/>
         <source>DPI lights</source>
         <translation>أضواء DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="152"/>
+        <location filename="../pages/lighting.py" line="168"/>
         <source>Logo</source>
         <translation>الشعار</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="163"/>
+        <location filename="../pages/lighting.py" line="179"/>
         <source>Effect</source>
         <translation>التأثير</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="165"/>
+        <location filename="../pages/lighting.py" line="181"/>
         <source>Fixed</source>
         <translation>ثابت</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="166"/>
+        <location filename="../pages/lighting.py" line="182"/>
         <source>Breathing</source>
         <translation>تنفّس</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="167"/>
+        <location filename="../pages/lighting.py" line="183"/>
         <source>Color cycle</source>
         <translation>تدوير الألوان</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="168"/>
+        <location filename="../pages/lighting.py" line="184"/>
         <source>Off</source>
         <translation>إيقاف</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="179"/>
+        <location filename="../pages/lighting.py" line="195"/>
         <source>Color</source>
         <translation>اللون</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="152"/>
+        <location filename="../pages/lighting.py" line="168"/>
         <source>Both zones</source>
         <translation>كلتا المنطقتين</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="186"/>
+        <location filename="../pages/lighting.py" line="202"/>
         <source>Speed</source>
         <translation>السرعة</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="186"/>
+        <location filename="../pages/lighting.py" line="202"/>
         <source>{seconds} s</source>
         <translation>{seconds} ث</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="191"/>
-        <location filename="../pages/lighting.py" line="337"/>
-        <location filename="../pages/lighting.py" line="351"/>
-        <location filename="../pages/lighting.py" line="364"/>
+        <location filename="../pages/lighting.py" line="207"/>
+        <location filename="../pages/lighting.py" line="353"/>
+        <location filename="../pages/lighting.py" line="367"/>
+        <location filename="../pages/lighting.py" line="380"/>
         <source>Brightness</source>
         <translation>السطوع</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="261"/>
+        <location filename="../pages/lighting.py" line="277"/>
         <source>Made by G502 Hub while it runs. It keeps running in the tray when you close the window. Turn it off and the mouse goes back to its saved lighting.</source>
         <translation>يُنشئها G502 Hub أثناء تشغيله، ويواصل العمل في علبة النظام عند إغلاق النافذة. أوقفها ليعود الماوس إلى إضاءته المحفوظة.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="264"/>
+        <location filename="../pages/lighting.py" line="280"/>
         <source>Follows your screen</source>
         <translation>يتبع شاشتك</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="264"/>
+        <location filename="../pages/lighting.py" line="280"/>
         <source>Pulses to your sound</source>
         <translation>ينبض مع صوتك</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="265"/>
+        <location filename="../pages/lighting.py" line="281"/>
         <source>A flowing rainbow</source>
         <translation>قوس قزح متدفق</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="265"/>
+        <location filename="../pages/lighting.py" line="281"/>
         <source>A color per DPI level</source>
         <translation>لون لكل مستوى DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="267"/>
+        <location filename="../pages/lighting.py" line="283"/>
         <source>Screen sampler</source>
         <translation>ألوان الشاشة</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="267"/>
+        <location filename="../pages/lighting.py" line="283"/>
         <source>Audio visualizer</source>
         <translation>مرئيات الصوت</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="268"/>
+        <location filename="../pages/lighting.py" line="284"/>
         <source>Color wave</source>
         <translation>موجة الألوان</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="268"/>
+        <location filename="../pages/lighting.py" line="284"/>
         <source>DPI colors</source>
         <translation>ألوان DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="325"/>
+        <location filename="../pages/lighting.py" line="341"/>
         <source>Follows what&apos;s on your screen: the film or video you&apos;re watching, or the game you&apos;re playing.</source>
         <translation>يتبع ما يظهر على شاشتك: الفيلم أو الفيديو الذي تشاهده، أو اللعبة التي تلعبها.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="330"/>
+        <location filename="../pages/lighting.py" line="346"/>
         <source>DPI lights follow</source>
         <translation>منطقة أضواء DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="330"/>
+        <location filename="../pages/lighting.py" line="346"/>
         <source>Logo follows</source>
         <translation>منطقة الشعار</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="335"/>
-        <location filename="../pages/lighting.py" line="349"/>
+        <location filename="../pages/lighting.py" line="351"/>
+        <location filename="../pages/lighting.py" line="365"/>
         <source>Style</source>
         <translation>النمط</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="335"/>
+        <location filename="../pages/lighting.py" line="351"/>
         <source>Vivid</source>
         <translation>زاهٍ</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="335"/>
+        <location filename="../pages/lighting.py" line="351"/>
         <source>Average</source>
         <translation>متوسط</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="336"/>
-        <location filename="../pages/lighting.py" line="363"/>
+        <location filename="../pages/lighting.py" line="352"/>
+        <location filename="../pages/lighting.py" line="379"/>
         <source>Saturation</source>
         <translation>التشبّع</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="338"/>
+        <location filename="../pages/lighting.py" line="354"/>
         <source>Smoothing</source>
         <translation>التنعيم</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="343"/>
+        <location filename="../pages/lighting.py" line="359"/>
         <source>Reacts to the sound your computer is playing.</source>
         <translation>يتفاعل مع الصوت الذي يشغّله الكمبيوتر.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="345"/>
+        <location filename="../pages/lighting.py" line="361"/>
         <source>Pulse</source>
         <translation>نبض</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="346"/>
+        <location filename="../pages/lighting.py" line="362"/>
         <source>Spectrum</source>
         <translation>طيف</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="347"/>
+        <location filename="../pages/lighting.py" line="363"/>
         <source>Rainbow beats</source>
         <translation>إيقاع قوس قزح</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="350"/>
+        <location filename="../pages/lighting.py" line="366"/>
         <source>Sensitivity</source>
         <translation>الحساسية</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="352"/>
+        <location filename="../pages/lighting.py" line="368"/>
         <source>Pulse color</source>
         <translation>لون النبض</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="361"/>
+        <location filename="../pages/lighting.py" line="377"/>
         <source>A rainbow that flows from the DPI lights to the logo.</source>
         <translation>قوس قزح يتدفق من أضواء DPI إلى الشعار.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="362"/>
+        <location filename="../pages/lighting.py" line="378"/>
         <source>Cycle time</source>
         <translation>مدة الدورة</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="366"/>
+        <location filename="../pages/lighting.py" line="382"/>
         <source>Flow from the logo to the DPI lights</source>
         <translation>التدفق من الشعار إلى أضواء DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="378"/>
+        <location filename="../pages/lighting.py" line="394"/>
         <source>Both zones light up in the color of the DPI level you&apos;re on, so you can see it at a glance.</source>
         <translation>تضيء المنطقتان بلون مستوى DPI الحالي، لتعرفه بنظرة واحدة.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="380"/>
+        <location filename="../pages/lighting.py" line="396"/>
         <source>Color for DPI level</source>
         <translation>لون مستوى DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="422"/>
+        <location filename="../pages/lighting.py" line="438"/>
         <source>On now</source>
         <translation>يعمل الآن</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="425"/>
+        <location filename="../pages/lighting.py" line="441"/>
         <source>Turn off</source>
         <translation>إيقاف</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="425"/>
+        <location filename="../pages/lighting.py" line="441"/>
         <source>Turn on</source>
         <translation>تشغيل</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="434"/>
+        <location filename="../pages/lighting.py" line="450"/>
         <source>{name} (a live effect) is showing on the mouse right now. Changing anything here turns it off.</source>
         <translation>يعمل الآن {name} (تأثير حي) على الماوس. أي تغيير هنا سيوقفه.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="437"/>
+        <location filename="../pages/lighting.py" line="453"/>
         <source>The rule “{name}” is showing its lighting right now. What you set here is saved, and shows once the rule ends.</source>
         <translation>تعرض القاعدة «{name}» إضاءتها الآن. يُحفظ ما تضبطه هنا ويظهر عند انتهاء القاعدة.</translation>
     </message>
@@ -1940,52 +1945,52 @@ Continue?</source>
 <context>
     <name>LiveLighting</name>
     <message>
-        <location filename="../live.py" line="25"/>
+        <location filename="../live.py" line="28"/>
         <source>Screen sampler</source>
         <translation>ألوان الشاشة</translation>
     </message>
     <message>
-        <location filename="../live.py" line="26"/>
+        <location filename="../live.py" line="29"/>
         <source>Audio visualizer</source>
         <translation>مرئيات الصوت</translation>
     </message>
     <message>
-        <location filename="../live.py" line="27"/>
+        <location filename="../live.py" line="30"/>
         <source>Color wave</source>
         <translation>موجة الألوان</translation>
     </message>
     <message>
-        <location filename="../live.py" line="28"/>
+        <location filename="../live.py" line="31"/>
         <source>DPI colors</source>
         <translation>ألوان DPI</translation>
     </message>
     <message>
-        <location filename="../live.py" line="120"/>
+        <location filename="../live.py" line="125"/>
         <source>{effect} is on</source>
         <translation>تم تشغيل {effect}</translation>
     </message>
     <message>
-        <location filename="../live.py" line="129"/>
+        <location filename="../live.py" line="134"/>
         <source>Live lighting off: back to the lighting saved on the mouse</source>
         <translation>أُوقفت الإضاءة الحية: عادت الإضاءة المحفوظة على الماوس</translation>
     </message>
     <message>
-        <location filename="../live.py" line="229"/>
+        <location filename="../live.py" line="234"/>
         <source>Starting screen capture… pick a screen if asked</source>
         <translation>جارٍ بدء التقاط الشاشة… اختر شاشة إذا طُلب منك ذلك</translation>
     </message>
     <message>
-        <location filename="../live.py" line="257"/>
+        <location filename="../live.py" line="262"/>
         <source>Screen sampler is on</source>
         <translation>تم تشغيل تأثير «ألوان الشاشة»</translation>
     </message>
     <message>
-        <location filename="../live.py" line="259"/>
+        <location filename="../live.py" line="264"/>
         <source>Screen sharing was cancelled, so the screen sampler is off</source>
         <translation>أُلغيت مشاركة الشاشة، لذا أُوقف تأثير «ألوان الشاشة»</translation>
     </message>
     <message>
-        <location filename="../live.py" line="261"/>
+        <location filename="../live.py" line="266"/>
         <source>Screen capture failed: {error}</source>
         <translation>فشل التقاط الشاشة: {error}</translation>
     </message>
@@ -2327,187 +2332,187 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="372"/>
+        <location filename="../app.py" line="373"/>
         <source>Active onboard profile</source>
         <translation>ملف التعريف المدمج النشط</translation>
     </message>
     <message>
-        <location filename="../app.py" line="564"/>
+        <location filename="../app.py" line="572"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="693"/>
+        <location filename="../app.py" line="701"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>ملف التعريف {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="694"/>
+        <location filename="../app.py" line="702"/>
         <source>PROFILE {n}</source>
         <translation>ملف التعريف {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="366"/>
+        <location filename="../app.py" line="367"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>الماوس وطريقة اتصاله</translation>
     </message>
     <message>
-        <location filename="../app.py" line="397"/>
+        <location filename="../app.py" line="398"/>
         <source>See what&apos;s new and how to update</source>
         <translation>اطّلع على الجديد وطريقة التحديث</translation>
     </message>
     <message>
-        <location filename="../app.py" line="402"/>
+        <location filename="../app.py" line="403"/>
         <source>Help</source>
         <translation>المساعدة</translation>
     </message>
     <message>
-        <location filename="../app.py" line="418"/>
+        <location filename="../app.py" line="419"/>
         <source>On the mouse</source>
         <translation>على الماوس</translation>
     </message>
     <message>
-        <location filename="../app.py" line="421"/>
+        <location filename="../app.py" line="422"/>
         <source>Profile {n}</source>
         <translation>ملف التعريف {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="422"/>
+        <location filename="../app.py" line="423"/>
         <source>In the G9 cycle</source>
         <translation>ضمن تدوير G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="422"/>
+        <location filename="../app.py" line="423"/>
         <source>Not in the G9 cycle</source>
         <translation>خارج تدوير G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="423"/>
+        <location filename="../app.py" line="424"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} هرتز</translation>
     </message>
     <message>
-        <location filename="../app.py" line="427"/>
+        <location filename="../app.py" line="428"/>
         <source>Manage profiles</source>
         <translation>إدارة ملفات التعريف</translation>
     </message>
     <message>
-        <location filename="../app.py" line="445"/>
+        <location filename="../app.py" line="446"/>
         <source>Firmware</source>
         <translation>البرنامج الثابت</translation>
     </message>
     <message>
-        <location filename="../app.py" line="446"/>
+        <location filename="../app.py" line="447"/>
         <source>Onboard memory</source>
         <translation>الذاكرة المدمجة</translation>
     </message>
     <message>
-        <location filename="../app.py" line="446"/>
+        <location filename="../app.py" line="447"/>
         <source>Format {format} · {count} profiles</source>
         <translation>التنسيق {format} · {count} ملفات تعريف</translation>
     </message>
     <message>
-        <location filename="../app.py" line="452"/>
+        <location filename="../app.py" line="453"/>
         <source>Back up the mouse now</source>
         <translation>نسخ الماوس احتياطيًا الآن</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="454"/>
         <source>Restore a backup…</source>
         <translation>استعادة نسخة احتياطية…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="455"/>
         <source>Open the backups folder</source>
         <translation>فتح مجلد النسخ الاحتياطية</translation>
     </message>
     <message>
-        <location filename="../app.py" line="456"/>
+        <location filename="../app.py" line="457"/>
         <source>Copy details for a bug report</source>
         <translation>نسخ التفاصيل لتقرير خطأ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="457"/>
+        <location filename="../app.py" line="458"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>تم النسخ. الصقه في تقرير الخطأ.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="462"/>
+        <location filename="../app.py" line="463"/>
         <source>Backing up…</source>
         <translation>جارٍ النسخ الاحتياطي…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="463"/>
+        <location filename="../app.py" line="464"/>
         <source>Backup failed: {error}</source>
         <translation>فشل النسخ الاحتياطي: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="464"/>
+        <location filename="../app.py" line="465"/>
         <source>Saved a backup of the mouse</source>
         <translation>تم حفظ نسخة احتياطية من الماوس</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="469"/>
         <source>Take the tour</source>
         <translation>بدء الجولة</translation>
     </message>
     <message>
-        <location filename="../app.py" line="471"/>
+        <location filename="../app.py" line="472"/>
         <source>Report a bug</source>
         <translation>الإبلاغ عن خطأ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="473"/>
+        <location filename="../app.py" line="474"/>
         <source>Website and guides</source>
         <translation>الموقع والأدلة</translation>
     </message>
     <message>
-        <location filename="../app.py" line="475"/>
+        <location filename="../app.py" line="476"/>
         <source>About G502 Hub</source>
         <translation>حول G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="480"/>
+        <location filename="../app.py" line="481"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · الذاكرة المدمجة</translation>
     </message>
     <message>
-        <location filename="../app.py" line="630"/>
+        <location filename="../app.py" line="638"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · في السكون</translation>
     </message>
     <message>
-        <location filename="../app.py" line="640"/>
+        <location filename="../app.py" line="648"/>
         <source>No mouse</source>
         <translation>لا يوجد ماوس</translation>
     </message>
     <message>
-        <location filename="../app.py" line="640"/>
+        <location filename="../app.py" line="648"/>
         <source>Looking for your mouse…</source>
         <translation>جارٍ البحث عن الماوس…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="703"/>
+        <location filename="../app.py" line="711"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>يعمل ratbagd (Piper) حاليًا وقد يستبدل طبقة G-Shift لديك. أغلق Piper / أوقف ratbagd.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="715"/>
+        <location filename="../app.py" line="723"/>
         <source>Profile {slot}</source>
         <translation>ملف التعريف {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="716"/>
+        <location filename="../app.py" line="724"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  الخانة {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="748"/>
+        <location filename="../app.py" line="756"/>
         <source>Welcome to G502 Hub</source>
         <translation>مرحبًا بك في G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="749"/>
+        <location filename="../app.py" line="757"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2516,7 +2521,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 تُحفظ تغييراتك على الماوس نفسه، لذا يظل يعمل على أي كمبيوتر حتى دون هذا التطبيق. توضح لك هذه الجولة القصيرة مكان كل شيء.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="753"/>
+        <location filename="../app.py" line="761"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2525,32 +2530,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 تُحفظ تغييراتك على الماوس نفسه، لذا يظل يعمل على أي كمبيوتر حتى دون هذا التطبيق. توضح لك هذه الجولة القصيرة مكان كل شيء.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="756"/>
+        <location filename="../app.py" line="764"/>
         <source>Profiles</source>
         <translation>ملفات التعريف</translation>
     </message>
     <message>
-        <location filename="../app.py" line="757"/>
+        <location filename="../app.py" line="765"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>عدد ملفات التعريف في الماوس: {n}. هذا هو الملف المستخدم حاليًا: اختر غيره من هنا، أو اضغط G9 على الماوس. كل صفحة تعدّل ملف التعريف المعروض هنا.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="762"/>
+        <location filename="../app.py" line="770"/>
         <source>Lighting</source>
         <translation>الإضاءة</translation>
     </message>
     <message>
-        <location filename="../app.py" line="763"/>
+        <location filename="../app.py" line="771"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>ألوان وتأثيرات لأضواء DPI والشعار، محفوظة على الماوس. التأثيرات الحية تتبع شاشتك أو موسيقاك أو لعبتك أثناء تشغيل التطبيق.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="767"/>
+        <location filename="../app.py" line="775"/>
         <source>Buttons</source>
         <translation>الأزرار</translation>
     </message>
     <message>
-        <location filename="../app.py" line="768"/>
+        <location filename="../app.py" line="776"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2559,97 +2564,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 تمنح علامة تبويب G-Shift كل زر وظيفة ثانية تُستخدم أثناء الضغط على الزر المُعيَّن لـ G-Shift.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="772"/>
+        <location filename="../app.py" line="780"/>
         <source>Sensitivity</source>
         <translation>الحساسية</translation>
     </message>
     <message>
-        <location filename="../app.py" line="773"/>
+        <location filename="../app.py" line="781"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>حتى 5 مستويات DPI: يتنقل G8 و G7 بينها صعودًا وهبوطًا، ويُطبَّق مستوى القنّاص أثناء الضغط على G6. يعرض الشريط العلوي المستوى المستخدم.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="776"/>
+        <location filename="../app.py" line="784"/>
         <source>Onboard profiles</source>
         <translation>ملفات التعريف المدمجة</translation>
     </message>
     <message>
-        <location filename="../app.py" line="777"/>
+        <location filename="../app.py" line="785"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>سمِّ كل ملف تعريف، أو استبعده من تدوير G9، أو انسخه إلى خانة أخرى، أو احفظه في ملف، أو أعد تعيينه. تجد النسخ الاحتياطية لذاكرة الماوس أسفل البطاقات.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="792"/>
+        <location filename="../app.py" line="800"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>شغّل G502 Hub مع بدء تشغيل الكمبيوتر، وأبقه في علبة النظام، وغيّر اللغة. التحديثات في صفحة حول، ويعرض الزر ? في الأعلى هذه الجولة مجددًا.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="870"/>
+        <location filename="../app.py" line="878"/>
         <source>{version} is out</source>
         <translation>صدر {version}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="883"/>
+        <location filename="../app.py" line="891"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>صدر G502 Hub {version}. حدّثه من صفحة حول.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="780"/>
+        <location filename="../app.py" line="788"/>
         <source>Macros</source>
         <translation>الماكرو</translation>
     </message>
     <message>
-        <location filename="../app.py" line="781"/>
+        <location filename="../app.py" line="789"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>سجّل المفاتيح والنقرات والتمرير وفترات الانتظار، ثم عيّن الماكرو لزر. الماكرو المحفوظ على الماوس يعمل في أي مكان؛ أما الذي يشغّله G502 Hub فيمكنه أيضًا كتابة نص والتكرار أثناء الضغط على الزر.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="785"/>
+        <location filename="../app.py" line="793"/>
         <source>Games &amp; apps</source>
         <translation>الألعاب والتطبيقات</translation>
     </message>
     <message>
-        <location filename="../app.py" line="786"/>
+        <location filename="../app.py" line="794"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>تغيّر القواعد الإضاءة أو تبدّل ملف التعريف أثناء وجود لعبة أو تطبيق أو فيديو في الواجهة، ثم تعيد كل شيء كما كان عند انتهائه.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="788"/>
+        <location filename="../app.py" line="796"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>تبدّل القواعد ملف التعريف أثناء وجود لعبة أو تطبيق أو فيديو في الواجهة، ثم تعيده كما كان عند انتهائه.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="791"/>
+        <location filename="../app.py" line="799"/>
         <source>Settings</source>
         <translation>الإعدادات</translation>
     </message>
     <message>
-        <location filename="../app.py" line="819"/>
+        <location filename="../app.py" line="827"/>
         <source>Open G502 Hub</source>
         <translation>فتح G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="821"/>
+        <location filename="../app.py" line="829"/>
         <source>Live lighting</source>
         <translation>الإضاءة الحية</translation>
     </message>
     <message>
-        <location filename="../app.py" line="825"/>
+        <location filename="../app.py" line="833"/>
         <source>Quit</source>
         <translation>خروج</translation>
     </message>
     <message>
-        <location filename="../app.py" line="855"/>
+        <location filename="../app.py" line="863"/>
         <source>Live lighting: {effect}</source>
         <translation>الإضاءة الحية: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="856"/>
+        <location filename="../app.py" line="864"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} قيد التشغيل</translation>
     </message>
     <message>
-        <location filename="../app.py" line="913"/>
+        <location filename="../app.py" line="921"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>يواصل G502 Hub العمل في علبة النظام. للخروج منه استخدم قائمة علبة النظام.</translation>
     </message>
@@ -2749,22 +2754,22 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 <context>
     <name>MouseView</name>
     <message>
-        <location filename="../mouse_view.py" line="116"/>
+        <location filename="../mouse_view.py" line="117"/>
         <source>Getting the picture of your {model} from logitechg.com…</source>
         <translation>جارٍ جلب صورة {model} من logitechg.com…</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="124"/>
+        <location filename="../mouse_view.py" line="125"/>
         <source>damaged file</source>
         <translation>ملف تالف</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="125"/>
+        <location filename="../mouse_view.py" line="126"/>
         <source>Couldn&apos;t download the picture of the mouse ({error}). </source>
         <translation>تعذّر تنزيل صورة الماوس ({error}). </translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="126"/>
+        <location filename="../mouse_view.py" line="127"/>
         <source>Click here to try again.</source>
         <translation>انقر هنا لإعادة المحاولة.</translation>
     </message>
@@ -3008,12 +3013,12 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>RulesEngine</name>
     <message>
-        <location filename="../rules_engine.py" line="142"/>
+        <location filename="../rules_engine.py" line="143"/>
         <source>Rule “{name}” is on</source>
         <translation>القاعدة «{name}» مفعّلة</translation>
     </message>
     <message>
-        <location filename="../rules_engine.py" line="144"/>
+        <location filename="../rules_engine.py" line="145"/>
         <source>Rule “{name}” ended</source>
         <translation>انتهت القاعدة «{name}»</translation>
     </message>
@@ -3031,7 +3036,7 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>اختر الشاشة التي تُؤخذ منها الألوان</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="113"/>
+        <location filename="../pages/lighting.py" line="129"/>
         <source>Your screen</source>
         <translation>شاشتك</translation>
     </message>
