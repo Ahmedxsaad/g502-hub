@@ -10,7 +10,7 @@ button remapping with G-Shift, onboard profiles, macros, and rules that change
 everything when you start a game or a YouTube video. No Windows, no Wine,
 no root.
 
-![G502 Hub: live lighting following the screen](docs/screenshots/lighting-live.webp)
+![G502 Hub: live lighting following the screen, per-game rules and onboard profiles](docs/screenshots/hero.webp)
 
 ## Supported mice
 
@@ -87,9 +87,9 @@ G-Shift layer whenever it saves.
 - A color wheel with hex/RGB fields and your own saved colors.
 
 **Sensitivity**: up to 5 DPI levels from 100 to 25,600 on a draggable track,
-default and sniper level, report rate up to 1000 Hz. While you drag the level
-you're on, the mouse's DPI follows so you can feel it. An on-screen popup
-shows the new DPI when you change it.
+default and sniper level, report rate up to 1000 Hz. Try values freely: nothing
+changes on the mouse until you click Apply. An on-screen popup shows the new
+DPI when you switch levels.
 
 **Buttons**: all 11 buttons, on the primary layer and the G-Shift layer:
 mouse buttons, scrolling, DPI and profile controls, any key combination
@@ -114,6 +114,7 @@ plus full backups and restore.
 |---|---|
 | YouTube is playing | red |
 | an anime with "One Piece" in the title is playing | orange breathing, profile slot 3 |
+| Spotify is playing | colors from the album's cover, changing with each song |
 | any Steam game is running | colors from the game's cover art, profile slot 1 |
 | Counter-Strike 2 is running | game-driven: health, bomb, flashbangs |
 

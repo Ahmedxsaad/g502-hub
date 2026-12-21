@@ -210,6 +210,7 @@ class MouseState(QObject):
                 self._fell_asleep(error.model)
                 self.status.emit("info", self._asleep_text(error.model))
             else:
+                self.asleep = self.asleep_since = None  # its receiver is gone too: not just asleep
                 self.status.emit("info", self.tr("No supported G502 found (is it plugged in?)")
                                  if isinstance(error, DeviceNotFound) else self.tr("Mouse disconnected"))
             return
@@ -546,7 +547,8 @@ class MouseState(QObject):
             now = time.monotonic()
             animated = {z: e for z, e in animated.items() if now - self.led_epoch.get(z, 0) >= older_than}
         for zone, effect in animated.items():
-            self.preview_led(zone, effect)
+            if zone not in self._led_pending:  # a color being picked right now wins
+                self.preview_led(zone, effect)
 
     def preview_dpi(self, dpi):
         """Set the mouse to `dpi` right away, without saving, while a DPI level is dragged.

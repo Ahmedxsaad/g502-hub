@@ -216,6 +216,9 @@ class DpiSpinBox(QSpinBox):
         self.setValue(step_dpi(self.value(), steps, self.ranges))
 
 
+TAGS_ROOM = 178  # what a level's row leaves for its tags: 376 px less the number, a 5-digit DPI and ⋯
+
+
 class LevelRow(QFrame):
     """One DPI level: its number, its DPI (type over it), its tags, and a ⋯ menu for the rest."""
 
@@ -303,6 +306,9 @@ class LevelRow(QFrame):
         self._fit()
         self.default_tag.setVisible(is_default)
         self.sniper_tag.setVisible(is_shift)
+        # one level can be both: where the two names don't fit beside it, SNIPER is just its crosshair
+        both = self.default_tag.sizeHint().width() + self.sniper_tag.full_width()
+        self.sniper_tag.set_short(is_default and is_shift and both > TAGS_ROOM)
 
 
 class SensitivityPage(Page):

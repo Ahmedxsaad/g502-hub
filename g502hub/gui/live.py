@@ -19,8 +19,8 @@ from .state import POLL_MS
 
 FPS = 30
 # Frames a second by what shows: following the screen or the sound needs every frame; a slow wave or
-# breathing looks the same at 20; a rule's steady color only needs the keepalive.
-KIND_FPS = {"screen": FPS, "audio": FPS, "game": 20, "wave": 20, "breathing": 20, "art": 10, "dpi": 10, "color": 2}
+# breathing looks the same at 20; a rule's steady color only has to come back quickly when the mouse drops it.
+KIND_FPS = {"screen": FPS, "audio": FPS, "game": 20, "wave": 20, "breathing": 20, "art": 10, "dpi": 10, "color": 10}
 KEEPALIVE_S = 1.0  # resend even unchanged colors, e.g. after G9 loads another profile
 FAST_POLL_MS = 120
 
@@ -79,6 +79,7 @@ class LiveLighting(QObject):
         self._gsi_fx = {}
         self._art = {}  # picture -> colors (None: being fetched, or no colors in it)
         self._art_net = None
+        self._art_loading = set()
         self._shown = None
         self._current = {}
         self._sent = {}
@@ -93,8 +94,9 @@ class LiveLighting(QObject):
             state.lightsReset.connect(self._resend)
 
     def _resend(self):
-        """The mouse went back to its saved lighting (a profile loaded): send ours again next frame."""
+        """The mouse went back to its saved lighting (a profile loaded): send ours again right away."""
         self._sent = {}
+        QTimer.singleShot(0, self._tick)
 
     @property
     def running(self):
@@ -194,6 +196,8 @@ class LiveLighting(QObject):
         self.state.set_poll_ms(FAST_POLL_MS if kind == "dpi" else POLL_MS)
         if kind:
             self._timer.start(1000 // KIND_FPS.get(kind, FPS))
+            if kind != self._shown:
+                QTimer.singleShot(0, self._tick)  # show it now, whatever its frame rate
         else:
             self._timer.stop()
             self.colors.emit({})
@@ -293,16 +297,17 @@ class LiveLighting(QObject):
         request = QNetworkRequest(QUrl(url))
         request.setTransferTimeout(8000)
         reply = self._art_net.get(request)
+        self._art_loading.add(url)
 
         def done():
+            self._art_loading.discard(url)  # it failed, too: then the rule's own color shows
             if reply.error() == reply.NetworkError.NoError:
                 self._art[url] = art_palette(QImage.fromData(reply.read(8 * 1024 * 1024)))
             reply.deleteLater()
         reply.finished.connect(done)
 
     def _waiting_for_art(self, source):
-        return bool(source) and source in self._art and self._art[source] is None and \
-            source.startswith(("https://", "http://"))
+        return source in self._art_loading
 
     def _game_colors(self, game, t):
         """Game-driven: CS2/Dota 2 game state, else the LIGHTSYNC bridge, else cover art."""

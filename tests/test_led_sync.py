@@ -21,7 +21,7 @@ def app():
 
 def fake_state(leds, live=False):
     profile = SimpleNamespace(leds=leds)
-    s = SimpleNamespace(connected=True, zones=[0, 1], live_leds=live, led_epoch={}, preview_led=MagicMock())
+    s = SimpleNamespace(connected=True, zones=[0, 1], live_leds=live, led_epoch={}, _led_pending={}, preview_led=MagicMock())
     s.profile = lambda: profile
     return s
 
@@ -117,13 +117,46 @@ def test_cover_colors_come_from_any_picture(app, tmp_path, monkeypatch):
     art.fill(QColor("#e01020"))
     art.save(str(tmp_path / "album.png"))
     live = LiveLighting.__new__(LiveLighting)
-    live._art, live._art_net = {}, None
+    live._art, live._art_net, live._art_loading = {}, None, set()
     colors = LiveLighting._art_colors(live, f"file://{tmp_path}/album.png")
     assert colors and colors[1][0] > colors[1][2]  # red from a red cover
     fetched = []
-    monkeypatch.setattr(LiveLighting, "_fetch_art", lambda self, url: fetched.append(url))
+    monkeypatch.setattr(LiveLighting, "_fetch_art", lambda self, url: (fetched.append(url), self._art_loading.add(url)))
     url = "https://i.scdn.co/image/b"
     assert LiveLighting._art_colors(live, url) is None and fetched == [url]  # in the background
     assert LiveLighting._waiting_for_art(live, url)  # meanwhile the lights keep their colors
     LiveLighting._art_colors(live, url)
     assert fetched == [url]  # asked once
+
+
+def test_a_cover_that_cant_be_fetched_gives_way_to_the_rules_color(app):
+    from g502hub.gui.live import LiveLighting
+    live = LiveLighting(MagicMock(zones=[1, 2]))
+    url = "https://example.invalid/cover"
+    live.override = {"lighting": "art", "color": "#ff0000", "period_ms": 4000, "game": None, "art": url, "name": "x"}
+    live._art[url] = None
+    live._art_loading.add(url)
+    assert live._targets(0) is None  # on its way
+    live._art_loading.discard(url)  # it failed
+    assert live._targets(0)[1][0] > 0.9
+
+
+def test_a_color_being_picked_wins_over_a_restart(app):
+    breathing = SimpleNamespace(effect=0x0A)
+    s = fake_state([breathing, breathing])
+    s._led_pending = {0: "picked"}
+    MouseState.sync_leds(s)
+    s.preview_led.assert_called_once_with(1, breathing)
+
+
+def test_a_steady_rule_color_shows_at_once(app):
+    from g502hub.gui.live import LiveLighting
+    state = MagicMock(zones=[1, 2], connected=True)
+    state.bridge.pending = 0
+    live = LiveLighting(state)
+    seen = []
+    live.colors.connect(seen.append)
+    live.set_override({"lighting": "color", "color": "#ff0000", "period_ms": 0, "game": None, "name": "x"})
+    app.processEvents()
+    assert seen and seen[-1][1].name() == "#ff0000"
+    live._timer.stop()

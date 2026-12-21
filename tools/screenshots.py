@@ -11,6 +11,8 @@ README). For the website, pages that show the mouse are saved as just the rail a
 panel (website/screenshots/NAME-panel.webp), shown there next to Logitech's photo loaded live
 from logitechg.com, and Profiles as the full window.
 
+--hero lays three of the saved windows out as the README's first picture (docs/screenshots/hero.webp).
+
 --models saves the Buttons page of every supported model, for the README's "Supported mice"
 table (docs/screenshots/models/<model.slug>.webp). --model SLUG does one of them.
 """
@@ -29,8 +31,8 @@ os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp(prefix="g502hub-shots-")
 os.environ.setdefault("QT_SCALE_FACTOR", "2")
 
 import numpy as np  # noqa: E402
-from PySide6.QtCore import Qt, QTimer  # noqa: E402
-from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter  # noqa: E402
+from PySide6.QtCore import QRectF, QSize, Qt, QTimer  # noqa: E402
+from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter, QPainterPath, QPen, QRadialGradient  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from g502hub import backup, context, device, onboard, settings  # noqa: E402
@@ -282,6 +284,43 @@ def shots():
     yield "about", lambda: show("about")
 
 
+def hero():
+    """Lighting in front, Games & apps and Profiles behind it, on the app's own dark with its light."""
+    W, H, card = 2400, 1260, QSize(1600, 1000)
+    out = QImage(W, H, QImage.Format.Format_RGB32)
+    out.fill(QColor("#07080c"))
+    p = QPainter(out)
+    p.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
+    for x, y, r, color, alpha in ((640, 1000, 900, "#ff2d95", 60), (1750, 950, 950, "#14b4ff", 80)):
+        g = QRadialGradient(x, y, r)
+        c = QColor(color)
+        for at, a in ((0, alpha), (0.5, alpha // 3), (1, 0)):
+            c.setAlpha(a)
+            g.setColorAt(at, c)
+        p.fillRect(out.rect(), g)
+    for name, x, y, scale, dim in (("games", 40, 95, 0.72, 0.38), ("profiles", 1208, 95, 0.72, 0.38),
+                                   ("lighting-live", 400, 158, 1.0, 0)):
+        shot = QImage(str(FULL / f"{name}.webp"))
+        r = QRectF(x, y, card.width() * scale, card.height() * scale)
+        p.setPen(Qt.PenStyle.NoPen)
+        for n in range(30, 0, -3):  # a soft shadow
+            p.setBrush(QColor(0, 0, 0, 16))
+            p.drawRoundedRect(r.adjusted(-n, -n + 14, n, n + 14), 18 + n, 18 + n)
+        path = QPainterPath()
+        path.addRoundedRect(r, 18, 18)
+        p.save()
+        p.setClipPath(path)
+        p.drawImage(r, shot)
+        p.fillRect(r, QColor(7, 8, 12, round(255 * dim)))
+        p.restore()
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.setPen(QPen(QColor(255, 255, 255, 38), 2))
+        p.drawRoundedRect(r, 18, 18)
+    p.end()
+    out.save(str(FULL / "hero.webp"), "WEBP", 90)
+    print(f"saved {FULL / 'hero'}.webp")
+
+
 def run(it=None, wait=0):
     if not (w.state.connected and w.state.profiles):
         if wait > 60:
@@ -300,7 +339,7 @@ def run(it=None, wait=0):
         if not w.view.skin.ready and tries < 60:  # the photo is still downloading
             QTimer.singleShot(500, lambda: save(tries + 1))
             return
-        if name not in ("games", "lighting-live"):
+        if name != "games":
             w._clear_status()  # what the shot before left there
         image = w.grab().toImage()
         full = image.scaledToWidth(1920, Qt.TransformationMode.SmoothTransformation)
@@ -323,5 +362,9 @@ def run(it=None, wait=0):
     QTimer.singleShot(4500 if name == "sensitivity" else 1200, save)
 
 
+if "--hero" in sys.argv:
+    hero()
+    w.quit()
+    sys.exit()
 QTimer.singleShot(300, run)
 app.exec()

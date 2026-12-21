@@ -120,3 +120,13 @@ def test_dragging_a_level_no_longer_changes_the_mouse(app):
     page, profile, state = draft_page()
     page.track.dragging.emit(1, 5000)
     state.preview_dpi.assert_not_called()
+
+
+def test_one_level_with_both_tags_fits_its_row(app):
+    row = LevelRow()
+    row.sniper_tag.setText("СНАЙПЕРСКИЙ")
+    row.default_tag.setText("ПО УМОЛЧАНИЮ")
+    row.show_level(1, 0, 25600, [(100, 25600, 50)], True, True, True, True)
+    assert row.sniper_tag.short and row.sniper_tag.toolTip() and row.minimumSizeHint().width() <= 376
+    row.show_level(1, 0, 25600, [(100, 25600, 50)], False, True, True, True)
+    assert not row.sniper_tag.short  # alone, it says its name

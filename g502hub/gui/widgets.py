@@ -581,7 +581,7 @@ class ColorPicker(QWidget):
         self.set_color(QColor(*(s.value() for s in self.rgb)), emit=True)
 
 
-class KeyCapture(QPushButton):
+class KeyCapture(ElideButton):
     """Click, then press a key combination. Emits (modifier bits, HID usage).
 
     Uses scan codes, so the result is the physical key whatever the layout.
@@ -590,7 +590,7 @@ class KeyCapture(QPushButton):
     captured = Signal(int, int)
 
     def __init__(self, parent=None):
-        super().__init__(parent)
+        super().__init__(parent=parent)
         self.setObjectName("KeyCapture")
         self.setIcon(theme.icon("keyboard", color=theme.ACCENT, active=theme.ACCENT))
         self.setText(self.tr("Click, then press a key combination"))
@@ -713,10 +713,20 @@ class Tag(QLabel):
         f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.2)
         self.setFont(f)
         self.setFixedHeight(24)
+        self.short = False
+
+    def set_short(self, short):
+        """Just the icon, with the words in the tooltip."""
+        self.short = bool(short and self.icon_name)
+        self.setToolTip(self.text().capitalize() if self.short else "")
+        self.updateGeometry()
+        self.update()
+
+    def full_width(self):
+        return self.fontMetrics().horizontalAdvance(self.text()) + 20 + (17 if self.icon_name else 0)
 
     def sizeHint(self):
-        icon = 17 if self.icon_name else 0
-        return QSize(self.fontMetrics().horizontalAdvance(self.text()) + 20 + icon, 24)
+        return QSize(32 if self.short else self.full_width(), 24)
 
     minimumSizeHint = sizeHint
 
@@ -736,6 +746,8 @@ class Tag(QLabel):
             p.drawPixmap(ix, 6, theme.icon(self.icon_name, color=self.text_color.name(),
                                            active=self.text_color.name(), size=12).pixmap(12, 12))
             x += 17
+        if self.short:
+            return
         tx = self.width() - x - text_w if rtl else x
         p.setPen(self.text_color)
         p.setFont(self.font())
