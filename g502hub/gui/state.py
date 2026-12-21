@@ -109,6 +109,8 @@ class MouseState(QObject):
         self.wireless = False
         self.connection = "cable"  # "receiver", "powerplay" or "wireless" (device.G502.connection)
         self.battery = None  # (percent, charging) on a mouse with a battery
+        self.asleep = None  # the model of a wireless mouse that's asleep or out of range
+        self.asleep_since = None
         self.firmware = []
         self.info = None
         self.zones = []
@@ -199,6 +201,7 @@ class MouseState(QObject):
             if not isinstance(error, (OSError, DeviceNotFound)):
                 self.status.emit("error", self.tr("Could not read the mouse: {error}").format(error=error))
             elif isinstance(error, DeviceAsleep):
+                self._fell_asleep(error.model)
                 self.status.emit("info", self._asleep_text(error.model))
             else:
                 self.status.emit("info", self.tr("No supported G502 found (is it plugged in?)")
@@ -214,11 +217,16 @@ class MouseState(QObject):
         self._dirty.clear()
         self._backed_up |= data["copied"]  # the copy was backed up first
         self._dpi_live = True
+        self.asleep = self.asleep_since = None
         self._set_connected(True)
         self.batteryChanged.emit()
         self.loaded.emit()
         self.status.emit("ok", self.tr("Copied the factory profiles to the mouse's memory, so they can be edited")
                          if data["copied"] else self.tr("Ready"))
+
+    def _fell_asleep(self, model):
+        if self.asleep is None:
+            self.asleep, self.asleep_since = model, time.time()
 
     def _asleep_text(self, model):
         return self.tr("The {model} is asleep or out of range. Move it to wake it up.").format(model=model)
@@ -268,6 +276,8 @@ class MouseState(QObject):
 
     def _polled(self, result, error):
         if error:
+            if self.wireless:
+                self._fell_asleep(self.model)
             self._set_connected(False)
             self.status.emit("info", self._asleep_text(self.model) if self.wireless
                              else self.tr("Mouse disconnected"))

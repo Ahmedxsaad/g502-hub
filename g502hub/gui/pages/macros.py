@@ -208,6 +208,7 @@ class MacrosPage(Page):
     def __init__(self, state, view, keylabels, engine):
         super().__init__(state, view, keylabels)
         self.engine = engine
+        self.toast = None  # set by the window: a note with Undo
         self.editing, self.editing_new = None, False
         self._showing_sequence = False
         self.center = QWidget()
@@ -576,8 +577,19 @@ class MacrosPage(Page):
 
     def _delete(self):
         if self.editing is not None and not self.editing_new:
-            self.engine.delete(self.editing.id)
+            macro = next((m for m in self.engine.macros if m.id == self.editing.id), self.editing)
+            uses = list(self.engine.uses(macro.id))
+            self.engine.delete(macro.id)
+            if self.toast:
+                self.toast(self.tr("Macro “{name}” deleted").format(name=macro.name),
+                           lambda: self._undelete(macro, uses))
         self._close()
+
+    def _undelete(self, macro, uses):
+        """Bring a deleted macro back, on the buttons it was on."""
+        self.engine.save(macro)
+        for slot, layer, button in uses:
+            self.engine.assign(slot, layer, button, macro.id)
 
     def _move(self, d):
         i = self.steps.currentRow()

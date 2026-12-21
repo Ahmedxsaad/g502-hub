@@ -59,6 +59,11 @@ class RulesEngine(QObject):
         self.rules = [r for r in self.rules if r.id != rule_id]
         self.save()
 
+    def insert(self, rule, index):
+        """Put a rule back at its place in the order (undoing a delete)."""
+        self.rules.insert(min(max(index, 0), len(self.rules)), rule)
+        self.save()
+
     def move(self, rule_id, step):
         i = next(n for n, r in enumerate(self.rules) if r.id == rule_id)
         j = min(max(i + step, 0), len(self.rules) - 1)

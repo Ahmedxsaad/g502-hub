@@ -78,7 +78,7 @@ class RuleCard(QFrame):
         menu.row(self.tr("Check this rule earlier"), lambda: page.engine.move(rule.id, -1), icon="chevron")
         menu.row(self.tr("Check this rule later"), lambda: page.engine.move(rule.id, 1), icon="chevron")
         menu.addSeparator()
-        menu.row(self.tr("Delete"), lambda: page.engine.remove(rule.id), icon="trash", danger=True)
+        menu.row(self.tr("Delete"), lambda: page.delete(rule), icon="trash", danger=True)
         menu.adjustSize()
         menu.popup(anchor.mapToGlobal(QPoint(anchor.width() - menu.sizeHint().width(), anchor.height() + 4)))
         self._open_menu = menu
@@ -98,6 +98,7 @@ class GamesPage(Page):
     def __init__(self, state, view, keylabels, engine):
         super().__init__(state, view, keylabels)
         self.engine = engine
+        self.toast = None  # set by the window: a note with Undo
         self.editing = None
         self.pages = Switcher()
         self.pages.addWidget(self._list_page())
@@ -429,8 +430,16 @@ class GamesPage(Page):
 
     def _delete(self):
         if self.editing is not None and not self.editing_new:
-            self.engine.remove(self.editing.id)
+            rule = next((r for r in self.engine.rules if r.id == self.editing.id), self.editing)
+            self.delete(rule)
         self._close_editor()
+
+    def delete(self, rule):
+        """Delete a rule; Undo puts it back where it was."""
+        index = next((i for i, r in enumerate(self.engine.rules) if r.id == rule.id), len(self.engine.rules))
+        self.engine.remove(rule.id)
+        if self.toast:
+            self.toast(self.tr("Rule “{name}” deleted").format(name=rule.name), lambda: self.engine.insert(rule, index))
 
     def _close_editor(self):
         self.editing = None

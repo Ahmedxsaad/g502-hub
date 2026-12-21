@@ -136,6 +136,16 @@ QPushButton#PlainLink {{ background: transparent; border: none; color: {TEXT}; t
 QPushButton#PlainLink:hover {{ color: {ACCENT}; }}
 QPushButton#CreditChip {{ background: {RAISED}; border: 1px solid {BORDER}; border-radius: 10px; padding: 4px 10px; font-size: 12px; font-weight: 500; }}
 QPushButton#CreditChip:hover {{ border-color: {ACCENT}; }}
+#Toast {{ background: #151821; border: 1px solid {BORDER}; border-radius: 22px; }}
+QPushButton#UndoButton {{
+    background: rgba(20, 180, 255, 36); border: none; border-radius: 15px; color: {ACCENT};
+    padding: 5px 14px; font-weight: 700;
+}}
+QPushButton#UndoButton:hover {{ background: rgba(20, 180, 255, 60); }}
+QLabel#EmptyTitle {{ font-size: 30px; font-weight: 600; }}
+QLabel#ModelChip {{ border: 1px solid {BORDER}; border-radius: 10px; padding: 3px 10px; color: {MUTED}; font-size: 12px; font-weight: 500; }}
+#HelpCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
+QLabel#WarnTile {{ background: rgba(255, 176, 32, 36); border-radius: 12px; }}
 #Strip {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
 QLabel#StripTitle {{ font-size: 14px; font-weight: 600; }}
 QLabel#OkTile {{ background: rgba(61, 220, 132, 36); border-radius: 11px; }}

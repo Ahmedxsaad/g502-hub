@@ -2,6 +2,7 @@
 
 import os
 import sys
+import time
 
 from PySide6.QtCore import QPoint, Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeySequence, QShortcut
@@ -14,7 +15,7 @@ from .. import about, settings
 from ..keylabels import KeyLabels
 from . import system, theme
 from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
-                     RailMarker, Readout, UpdatePill, connection_text)
+                     RailMarker, Readout, Toast, UpdatePill, connection_text)
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
 from .macro_engine import MacroEngine
@@ -43,40 +44,156 @@ RAIL_BOTTOM = (SettingsPage, AboutPage)
 PANEL_WIDTH = 440  # the settings column
 
 
-class Placeholder(QWidget):
-    """What the window shows until a mouse is connected."""
+class Searching(QWidget):
+    """The mouse, dark, inside a searching pulse; a moon on it while a wireless one sleeps."""
 
-    def __init__(self):
+    def __init__(self, view=None):
+        super().__init__()
+        self.view = view
+        self.asleep = False
+        self.setFixedSize(320, 320)
+
+    def paintEvent(self, _):
+        from PySide6.QtCore import QPointF, QRectF
+        from PySide6.QtGui import QColor, QPainter, QPen
+        from .chrome import dot, glow
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        c = QPointF(160, 160)
+        tint = "#9b5cff" if self.asleep else theme.ACCENT
+        for r, alpha in ((159, 0.10), (123, 0.18), (87, 0.30)):
+            col = QColor(tint)
+            col.setAlphaF(alpha)
+            p.setPen(QPen(col, 1))
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.drawEllipse(c, r, r)
+        if not self.asleep:
+            pen = QPen(QColor(theme.ACCENT), 2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap)
+            p.setPen(pen)
+            p.drawArc(QRectF(c.x() - 123, c.y() - 123, 246, 246), 90 * 16, -70 * 16)
+        skin = self.view.skin if self.view is not None else None
+        if skin is not None and skin.ready:
+            w, h = skin.photo.size
+            scale = 234 / h
+            p.save()
+            p.setOpacity(0.45 if self.asleep else 0.55)
+            p.translate(c.x() - w * scale / 2, c.y() - h * scale / 2)
+            p.scale(scale, scale)
+            p.drawImage(0, 0, skin.base)
+            p.restore()
+        else:
+            p.drawPixmap(136, 136, theme.icon("assignments", color=theme.FAINT, size=48).pixmap(48, 48))
+        if self.asleep:
+            moon = QPointF(232, 70)
+            glow(p, moon, 40, "#7a4dff", 0.45)
+            p.setPen(QPen(QColor(theme.BORDER), 1))
+            p.setBrush(QColor("#151821"))
+            p.drawEllipse(moon, 28, 28)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(QColor("#c4a3ff"))
+            p.drawEllipse(moon, 11, 11)
+            p.setBrush(QColor("#151821"))
+            p.drawEllipse(QPointF(moon.x() + 6, moon.y() - 5), 10, 10)
+
+
+class Placeholder(QWidget):
+    """What the window shows until a mouse is connected, or while a wireless one sleeps."""
+
+    def __init__(self, view=None):
         super().__init__()
         col = QVBoxLayout(self)
-        col.setSpacing(6)
+        col.setSpacing(0)
         col.addStretch()
-        art = QLabel()
-        art.setPixmap(theme.icon("assignments", color=theme.FAINT, size=56).pixmap(56, 56))
-        art.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        col.addWidget(art)
-        col.addSpacing(10)
+        self.art = Searching(view)
+        col.addWidget(self.art, 0, Qt.AlignmentFlag.AlignHCenter)
+        col.addSpacing(20)
         self.title = QLabel(self.tr("Connect your G502"))
-        self.title.setObjectName("Title")
+        self.title.setObjectName("EmptyTitle")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         col.addWidget(self.title)
-        self.detail = QLabel(self.tr("Looking for the mouse…"))
-        self.detail.setObjectName("Muted")
-        self.detail.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.detail.setWordWrap(True)
-        col.addWidget(self.detail)
+        col.addSpacing(10)
         self.hint = QLabel(self.tr("Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up."))
-        self.hint.setObjectName("Faint")
+        self.hint.setObjectName("Lead")
         self.hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.hint.setWordWrap(True)
         col.addWidget(self.hint)
-        col.addSpacing(12)
+        col.addSpacing(8)
+        self.detail = QLabel(self.tr("Looking for the mouse…"))
+        self.detail.setObjectName("Faint")
+        self.detail.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.detail.setWordWrap(True)
+        col.addWidget(self.detail)
+        col.addSpacing(18)
+        from .. import device
+        self.models = QWidget()
+        chips = QHBoxLayout(self.models)
+        chips.setContentsMargins(0, 0, 0, 0)
+        chips.setSpacing(6)
+        chips.addStretch()
+        for m in device.ALL_MODELS:
+            chip = QLabel(m.name)
+            chip.setObjectName("ModelChip")
+            chips.addWidget(chip)
+        chips.addStretch()
+        col.addWidget(self.models)
+        self.last_seen = QLabel()
+        self.last_seen.setObjectName("ModelChip")
+        self.last_seen.hide()
+        col.addWidget(self.last_seen, 0, Qt.AlignmentFlag.AlignHCenter)
+        col.addSpacing(28)
+        self.help = QFrame()
+        self.help.setObjectName("HelpCard")
+        self.help.setMaximumWidth(600)
+        row = QHBoxLayout(self.help)
+        row.setContentsMargins(18, 16, 16, 16)
+        row.setSpacing(16)
+        icon = QLabel()
+        icon.setObjectName("WarnTile")
+        icon.setFixedSize(40, 40)
+        icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        icon.setPixmap(theme.icon("cable", color=theme.AMBER, active=theme.AMBER, size=18).pixmap(18, 18))
+        row.addWidget(icon)
+        texts = QVBoxLayout()
+        texts.setSpacing(3)
+        q = QLabel(self.tr("Plugged in but not showing up?"))
+        q.setObjectName("CardTitle")
+        q.setStyleSheet("font-size: 14px;")
+        texts.addWidget(q)
+        why = QLabel(self.tr("The mouse is plugged in, but this user isn't allowed to open it yet."))
+        why.setObjectName("Muted")
+        why.setWordWrap(True)
+        texts.addWidget(why)
+        row.addLayout(texts, 1)
         self.fix = QPushButton(self.tr("Allow access (asks for your password)"))
         self.fix.setObjectName("Primary")
-        self.fix.hide()
-        col.addWidget(self.fix, 0, Qt.AlignmentFlag.AlignHCenter)
+        row.addWidget(self.fix)
+        self.help.hide()
+        col.addWidget(self.help, 0, Qt.AlignmentFlag.AlignHCenter)
+        # the fix button shows and hides with the card
+        self.fix.setVisible = lambda on, _set=self.help.setVisible: _set(on)
         col.addStretch()
-        col.setContentsMargins(48, 0, 48, 0)
+        col.setContentsMargins(48, 0, 48, 40)
+
+    def show_asleep(self, model, battery=None, since=None):
+        """A wireless mouse that went to sleep: say so, and what it had left."""
+        asleep = model is not None
+        self.art.asleep = asleep
+        self.art.update()
+        self.models.setVisible(not asleep)
+        self.detail.setVisible(not asleep)
+        if asleep:
+            self.title.setText(self.tr("Your {model} is asleep").format(model=model))
+            self.hint.setText(self.tr("Move it or click a button to wake it up. Everything you set is saved on the mouse."))
+            if battery is not None:
+                minutes = max(0, round((time.time() - since) / 60)) if since else 0
+                self.last_seen.setText(self.tr("{percent} % when it went to sleep, {minutes} min ago").format(
+                    percent=battery[0], minutes=minutes))
+            self.last_seen.setVisible(battery is not None)
+        else:
+            self.title.setText(self.tr("Connect your G502"))
+            self.hint.setText(self.tr("Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up."))
+            self.last_seen.hide()
 
 
 class MainWindow(QMainWindow):
@@ -154,7 +271,7 @@ class MainWindow(QMainWindow):
             self.side.addWidget(page.panel)
         body.addWidget(self.side)
 
-        self.placeholder = Placeholder()
+        self.placeholder = Placeholder(self.view)
         self.center = QStackedWidget()
         self.center.setObjectName("Stage")
         self.center.addWidget(self.placeholder)
@@ -164,6 +281,7 @@ class MainWindow(QMainWindow):
                 self.center.addWidget(page.center)
         body.addWidget(self.center, 1)
         self.backdrop.stage = self.center
+        self.toast = Toast(self.backdrop)
 
         self.rail_group.idClicked.connect(self.show_page)
         self._shortcuts = []
@@ -190,6 +308,9 @@ class MainWindow(QMainWindow):
         self.rules.start()
         self.placeholder.fix.clicked.connect(self._fix_permissions)
         next(p for p in self.pages if isinstance(p, ProfilesPage)).open_editor = lambda: self.open_page(SensitivityPage)
+        for page in self.pages:
+            if isinstance(page, (MacrosPage, GamesPage)):
+                page.toast = self.toast.show_message
         assignments = next(p for p in self.pages if isinstance(p, AssignmentsPage))
         assignments.open_macros = lambda: self.open_page(MacrosPage)
         settings_page = next(p for p in self.pages if isinstance(p, SettingsPage))
@@ -434,17 +555,39 @@ class MainWindow(QMainWindow):
         if connected:
             self.device_chip.show_mouse(s.model, self._connection_line(), s.connection, "ok")
         else:
-            self.device_chip.show_mouse(self.tr("No mouse"), self.tr("Looking for your mouse…"), "cable", "none")
             self.live_dpi.hide()
-            if self._tour is not None:
-                self._tour.cancel()
+        if not connected and self._tour is not None:
+            self._tour.cancel()
         self.device_chip.setEnabled(connected)
         self._show_battery()
+        self._show_away()
         for i, page in enumerate(self.pages):
             self.rail_group.button(i).setEnabled(connected or not page.needs_mouse)
+        checked = self.rail_group.checkedButton()
+        self.rail_marker.follow(checked if checked is not None and checked.isEnabled() else None, animate=False)
         self.profile_box.setVisible(connected)
         self.status_label.setVisible(connected)  # with no mouse, the middle of the window says why
         self._sync_center()
+
+    def _show_away(self):
+        """No mouse, or a wireless one asleep: the top bar and the middle of the window say which."""
+        s = self.state
+        if s.connected:
+            return
+        if s.asleep:
+            kind = s.connection if s.connection != "cable" else "wireless"  # asleep: on a receiver
+            self.device_chip.show_mouse(s.asleep, self.tr("{connection} · asleep").format(
+                connection=connection_text(kind)), kind, "asleep")
+            from .. import device
+            model = next((m for m in device.ALL_MODELS if m.name == s.asleep), None)
+            if model is not None and self.view.model != model.name:
+                self.view.set_layout(model.positions, False, model.photo, model.name)  # its own picture
+            if s.battery is not None:
+                self.battery.show_battery(*s.battery)  # as it was when it went to sleep
+                self.battery.show()
+        else:
+            self.device_chip.show_mouse(self.tr("No mouse"), self.tr("Looking for your mouse…"), "cable", "none")
+        self.placeholder.show_asleep(s.asleep, s.battery, s.asleep_since)
 
     def _show_lighting(self, has_lights):
         """A mouse without RGB (the G502 X) gets no lighting page or live lighting."""
@@ -479,6 +622,7 @@ class MainWindow(QMainWindow):
         if not self.state.connected:
             self.placeholder.detail.setText(text)
             self.placeholder.fix.setVisible(self.state.no_permission)
+            self._show_away()
 
     def _clear_status(self):
         self.status_label.clear()
@@ -684,6 +828,11 @@ class MainWindow(QMainWindow):
         """Quit, and have main() start a new copy (to show another language)."""
         self.restarting = True
         self.quit()
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        if self.toast.isVisible():
+            self.toast.place()
 
     def showEvent(self, e):
         super().showEvent(e)

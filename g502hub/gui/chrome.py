@@ -133,7 +133,7 @@ class RailButton(QAbstractButton):
 
     def paintEvent(self, _):
         p = _painter(self)
-        on, enabled = self.isChecked(), self.isEnabled()
+        on, enabled = self.isChecked() and self.isEnabled(), self.isEnabled()
         if on:
             p.setPen(Qt.PenStyle.NoPen)
             c = QColor(theme.ACCENT)
@@ -679,3 +679,52 @@ class Backdrop(QWidget):
 
     def paintEvent(self, e):
         QPainter(self).drawPixmap(0, 0, self._pixmap())
+
+
+class Toast(QWidget):
+    """A short note at the bottom of the window, with Undo when there's something to undo."""
+
+    def __init__(self, parent):
+        super().__init__(parent)
+        from PySide6.QtCore import QTimer
+        from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton
+        self.setObjectName("Toast")
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
+        row = QHBoxLayout(self)
+        row.setContentsMargins(16, 0, 8, 0)
+        row.setSpacing(12)
+        self.icon = QLabel()
+        self.icon.setPixmap(theme.icon("trash", color=theme.MUTED, size=16).pixmap(16, 16))
+        row.addWidget(self.icon)
+        self.label = QLabel()
+        row.addWidget(self.label)
+        self.undo = QPushButton(QCoreApplication.translate("Chrome", "Undo"))
+        self.undo.setObjectName("UndoButton")
+        self.undo.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.undo.clicked.connect(self._undo)
+        row.addWidget(self.undo)
+        self.setFixedHeight(44)
+        self._action = None
+        self._timer = QTimer(self, singleShot=True, interval=6000, timeout=self.hide)
+        self.hide()
+
+    def show_message(self, text, undo=None):
+        self.label.setText(text)
+        self._action = undo
+        self.undo.setVisible(undo is not None)
+        self.adjustSize()
+        self.place()
+        self.show()
+        self.raise_()
+        self._timer.start()
+
+    def place(self):
+        parent = self.parentWidget()
+        self.adjustSize()
+        self.move((parent.width() - self.width()) // 2, parent.height() - self.height() - 28)
+
+    def _undo(self):
+        action, self._action = self._action, None
+        self.hide()
+        if action is not None:
+            action()
