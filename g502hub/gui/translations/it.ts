@@ -173,176 +173,178 @@
     </message>
     <message>
         <location filename="../pages/assignments.py" line="110"/>
+        <location filename="../pages/assignments.py" line="123"/>
         <source>Restore default</source>
         <translation>Ripristina predefinito</translation>
     </message>
     <message>
         <location filename="../pages/assignments.py" line="113"/>
+        <location filename="../pages/assignments.py" line="123"/>
         <source>Disable</source>
         <translation>Disattiva</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="124"/>
+        <location filename="../pages/assignments.py" line="131"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>Alterna: premi una volta per tenerlo premuto, di nuovo per rilasciarlo</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="144"/>
+        <location filename="../pages/assignments.py" line="151"/>
         <source>Search every action</source>
         <translation>Cerca tra tutte le azioni</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="149"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Commands</source>
         <translation>Comandi</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="149"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Keys</source>
         <translation>Tasti</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="149"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Media</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="150"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Macros</source>
         <translation>Macro</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="163"/>
         <source>Nothing matches that.</source>
         <translation>Nessun risultato.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="162"/>
+        <location filename="../pages/assignments.py" line="169"/>
         <source>Mouse</source>
         <translation>Mouse</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="163"/>
+        <location filename="../pages/assignments.py" line="170"/>
         <source>Left click</source>
         <translation>Clic sinistro</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="164"/>
+        <location filename="../pages/assignments.py" line="171"/>
         <source>Right click</source>
         <translation>Clic destro</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="165"/>
+        <location filename="../pages/assignments.py" line="172"/>
         <source>Middle click</source>
         <translation>Clic centrale</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="166"/>
+        <location filename="../pages/assignments.py" line="173"/>
         <source>Back</source>
         <translation>Indietro</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="167"/>
+        <location filename="../pages/assignments.py" line="174"/>
         <source>Forward</source>
         <translation>Avanti</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="169"/>
+        <location filename="../pages/assignments.py" line="176"/>
         <source>Scroll</source>
         <translation>Scorrimento</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="170"/>
+        <location filename="../pages/assignments.py" line="177"/>
         <source>Scroll left</source>
         <translation>Scorri a sinistra</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="171"/>
+        <location filename="../pages/assignments.py" line="178"/>
         <source>Scroll right</source>
         <translation>Scorri a destra</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="172"/>
+        <location filename="../pages/assignments.py" line="179"/>
         <source>Scroll up</source>
         <translation>Scorri su</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="173"/>
+        <location filename="../pages/assignments.py" line="180"/>
         <source>Scroll down</source>
         <translation>Scorri giù</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="175"/>
+        <location filename="../pages/assignments.py" line="182"/>
         <source>Sensitivity</source>
         <translation>Sensibilità</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="176"/>
+        <location filename="../pages/assignments.py" line="183"/>
         <source>DPI up</source>
         <translation>Aumenta DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="177"/>
+        <location filename="../pages/assignments.py" line="184"/>
         <source>DPI down</source>
         <translation>Riduci DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="178"/>
+        <location filename="../pages/assignments.py" line="185"/>
         <source>DPI cycle</source>
         <translation>Ciclo DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="179"/>
+        <location filename="../pages/assignments.py" line="186"/>
         <source>DPI default</source>
         <translation>DPI predefinito</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="180"/>
+        <location filename="../pages/assignments.py" line="187"/>
         <source>DPI shift (sniper)</source>
         <translation>Shift DPI (sniper)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="182"/>
+        <location filename="../pages/assignments.py" line="189"/>
         <source>Profiles</source>
         <translation>Profili</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="183"/>
+        <location filename="../pages/assignments.py" line="190"/>
         <source>Next profile</source>
         <translation>Profilo successivo</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="184"/>
+        <location filename="../pages/assignments.py" line="191"/>
         <source>Previous profile</source>
         <translation>Profilo precedente</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="185"/>
+        <location filename="../pages/assignments.py" line="192"/>
         <source>Cycle profiles</source>
         <translation>Ciclo profili</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="187"/>
+        <location filename="../pages/assignments.py" line="194"/>
         <source>Layers</source>
         <translation>Layer</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="188"/>
+        <location filename="../pages/assignments.py" line="195"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift (tieni premuto)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="231"/>
+        <location filename="../pages/assignments.py" line="238"/>
         <source>Keys most keyboards don&apos;t have</source>
         <translation>Tasti che la maggior parte delle tastiere non ha</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="239"/>
+        <location filename="../pages/assignments.py" line="246"/>
         <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
         <translation>Linux assegna ad alcuni un&apos;altra funzione: F20 disattiva il microfono, da F21 a F23 controllano il touchpad. Per usarli come tasti normali, attiva “Use F13-F24 as usual function keys” nelle opzioni della tastiera del tuo desktop.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="216"/>
+        <location filename="../pages/assignments.py" line="223"/>
         <source>Common shortcuts</source>
         <translation>Scorciatoie comuni</translation>
     </message>
@@ -357,17 +359,17 @@
         <translation>Scegli un pulsante sul mouse, poi cosa fa.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="266"/>
+        <location filename="../pages/assignments.py" line="273"/>
         <source>Make a macro…</source>
         <translation>Crea una macro…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="321"/>
+        <location filename="../pages/assignments.py" line="328"/>
         <source>Remove left click?</source>
         <translation>Rimuovere il clic sinistro?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="322"/>
+        <location filename="../pages/assignments.py" line="329"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -376,64 +378,64 @@ Continue?</source>
 Continuare?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="357"/>
+        <location filename="../pages/assignments.py" line="364"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action} (alternato), tramite l&apos;app</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="360"/>
-        <location filename="../pages/assignments.py" line="375"/>
+        <location filename="../pages/assignments.py" line="367"/>
+        <location filename="../pages/assignments.py" line="382"/>
         <source>saved on the mouse</source>
         <translation>salvata sul mouse</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="360"/>
-        <location filename="../pages/assignments.py" line="375"/>
+        <location filename="../pages/assignments.py" line="367"/>
+        <location filename="../pages/assignments.py" line="382"/>
         <source>run by the app</source>
         <translation>eseguita dall&apos;app</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
+        <location filename="../pages/assignments.py" line="374"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>Impossibile assegnare la macro a {button}: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="381"/>
+        <location filename="../pages/assignments.py" line="388"/>
         <source>Pick a macro for this button.</source>
         <translation>Scegli una macro per questo pulsante.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="389"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>Non hai ancora nessuna macro.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="404"/>
+        <location filename="../pages/assignments.py" line="411"/>
         <source>G-Shift layer: </source>
         <translation>Layer G-Shift: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="426"/>
+        <location filename="../pages/assignments.py" line="433"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>G1 non può alternare, così puoi sempre cliccare.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="428"/>
+        <location filename="../pages/assignments.py" line="435"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>Prima assegna a questo pulsante un tasto o un pulsante del mouse.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="431"/>
+        <location filename="../pages/assignments.py" line="438"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>L&apos;alternanza è gestita da G502 Hub, quindi questo pulsante non fa nulla se l&apos;app non è in esecuzione.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="441"/>
+        <location filename="../pages/assignments.py" line="448"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>Nessun pulsante è ancora impostato su G-Shift nel layer principale. Impostane uno (G6 va benissimo) per usare questo layer.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="444"/>
+        <location filename="../pages/assignments.py" line="451"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>Mentre tieni premuto il pulsante G-Shift, i pulsanti fanno invece questo.</translation>
     </message>
@@ -499,22 +501,22 @@ Continuare?</translation>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="449"/>
+        <location filename="../widgets.py" line="452"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>Colore esadecimale, ad es. #14b4ff</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="471"/>
+        <location filename="../widgets.py" line="482"/>
         <source>My colors</source>
         <translation>I miei colori</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="487"/>
+        <location filename="../widgets.py" line="499"/>
         <source>right-click to remove</source>
         <translation>clic destro per rimuovere</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="506"/>
+        <location filename="../widgets.py" line="518"/>
         <source>Save the current color</source>
         <translation>Salva il colore attuale</translation>
     </message>
@@ -874,13 +876,13 @@ Continuare?</translation>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="584"/>
-        <location filename="../widgets.py" line="594"/>
+        <location filename="../widgets.py" line="596"/>
+        <location filename="../widgets.py" line="606"/>
         <source>Click, then press a key combination</source>
         <translation>Fai clic, poi premi una combinazione di tasti</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="594"/>
+        <location filename="../widgets.py" line="606"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>Premi i tasti ora… (Esc per annullare)</translation>
     </message>
@@ -1219,258 +1221,287 @@ Continuare?</translation>
 <context>
     <name>LightingPage</name>
     <message>
-        <location filename="../pages/lighting.py" line="14"/>
+        <location filename="../pages/lighting.py" line="17"/>
         <source>Whole screen</source>
         <translation>Schermo intero</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="15"/>
+        <location filename="../pages/lighting.py" line="18"/>
         <source>Center (video)</source>
         <translation>Centro (video)</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="16"/>
+        <location filename="../pages/lighting.py" line="19"/>
         <source>Left edge</source>
         <translation>Bordo sinistro</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="17"/>
+        <location filename="../pages/lighting.py" line="20"/>
         <source>Right edge</source>
         <translation>Bordo destro</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="18"/>
+        <location filename="../pages/lighting.py" line="21"/>
         <source>Top edge</source>
         <translation>Bordo superiore</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="19"/>
+        <location filename="../pages/lighting.py" line="22"/>
         <source>Bottom edge</source>
         <translation>Bordo inferiore</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="37"/>
+        <location filename="../pages/lighting.py" line="40"/>
         <source>LIGHTING</source>
         <translation>ILLUMINAZIONE</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="43"/>
+        <location filename="../pages/lighting.py" line="46"/>
         <source>Lighting</source>
         <translation>Illuminazione</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="46"/>
+        <location filename="../pages/lighting.py" line="47"/>
         <source>On the mouse</source>
         <translation>Sul mouse</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="46"/>
+        <location filename="../pages/lighting.py" line="47"/>
         <source>Live effects</source>
         <translation>Effetti live</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="61"/>
+        <location filename="../pages/lighting.py" line="63"/>
         <source>Saved on the mouse, so it works without this app and on any computer.</source>
         <translation>Salvata sul mouse, quindi funziona senza questa app e su qualsiasi computer.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="62"/>
+        <location filename="../pages/lighting.py" line="67"/>
         <source>DPI lights</source>
         <translation>Luci DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="62"/>
+        <location filename="../pages/lighting.py" line="67"/>
         <source>Logo</source>
         <translation>Logo</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="65"/>
-        <source>Same effect on both zones</source>
-        <translation>Stesso effetto su entrambe le zone</translation>
-    </message>
-    <message>
-        <location filename="../pages/lighting.py" line="71"/>
-        <location filename="../pages/lighting.py" line="166"/>
+        <location filename="../pages/lighting.py" line="78"/>
         <source>Effect</source>
         <translation>Effetto</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="73"/>
+        <location filename="../pages/lighting.py" line="80"/>
         <source>Fixed</source>
         <translation>Fisso</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="74"/>
+        <location filename="../pages/lighting.py" line="81"/>
         <source>Breathing</source>
         <translation>Respirazione</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="75"/>
+        <location filename="../pages/lighting.py" line="82"/>
         <source>Color cycle</source>
         <translation>Ciclo colori</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="76"/>
+        <location filename="../pages/lighting.py" line="83"/>
         <source>Off</source>
         <translation>Spento</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="82"/>
+        <location filename="../pages/lighting.py" line="94"/>
         <source>Color</source>
         <translation>Colore</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="88"/>
-        <source>Rate</source>
+        <location filename="../pages/lighting.py" line="67"/>
+        <source>Both zones</source>
+        <translation>Entrambe le zone</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="101"/>
+        <source>Speed</source>
         <translation>Velocità</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="92"/>
-        <location filename="../pages/lighting.py" line="214"/>
-        <location filename="../pages/lighting.py" line="231"/>
-        <location filename="../pages/lighting.py" line="244"/>
+        <location filename="../pages/lighting.py" line="101"/>
+        <source>{seconds} s</source>
+        <translation>{seconds} s</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="106"/>
+        <location filename="../pages/lighting.py" line="252"/>
+        <location filename="../pages/lighting.py" line="269"/>
+        <location filename="../pages/lighting.py" line="282"/>
         <source>Brightness</source>
         <translation>Luminosità</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="163"/>
+        <location filename="../pages/lighting.py" line="176"/>
         <source>Made by G502 Hub while it runs. It keeps running in the tray when you close the window. Turn it off and the mouse goes back to its saved lighting.</source>
         <translation>Generati da G502 Hub mentre è in esecuzione. Quando chiudi la finestra, resta attivo nell&apos;area di notifica. Disattivali e il mouse torna all&apos;illuminazione salvata.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="168"/>
+        <location filename="../pages/lighting.py" line="179"/>
+        <source>Follows your screen</source>
+        <translation>Segue lo schermo</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="179"/>
+        <source>Pulses to your sound</source>
+        <translation>Pulsa con il tuo audio</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="180"/>
+        <source>A flowing rainbow</source>
+        <translation>Un arcobaleno che scorre</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="180"/>
+        <source>A color per DPI level</source>
+        <translation>Un colore per livello DPI</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="182"/>
         <source>Screen sampler</source>
         <translation>Campionatore schermo</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="169"/>
+        <location filename="../pages/lighting.py" line="182"/>
         <source>Audio visualizer</source>
         <translation>Visualizzatore audio</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="170"/>
+        <location filename="../pages/lighting.py" line="183"/>
         <source>Color wave</source>
         <translation>Onda di colori</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="171"/>
+        <location filename="../pages/lighting.py" line="183"/>
         <source>DPI colors</source>
         <translation>Colori DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="207"/>
+        <location filename="../pages/lighting.py" line="240"/>
         <source>Follows what&apos;s on your screen: the film or video you&apos;re watching, or the game you&apos;re playing.</source>
         <translation>Segue ciò che c&apos;è sullo schermo: il film o il video che stai guardando, o il gioco a cui stai giocando.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="210"/>
+        <location filename="../pages/lighting.py" line="245"/>
         <source>DPI lights follow</source>
         <translation>Le luci DPI seguono</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="211"/>
+        <location filename="../pages/lighting.py" line="245"/>
         <source>Logo follows</source>
         <translation>Il logo segue</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="212"/>
-        <location filename="../pages/lighting.py" line="229"/>
+        <location filename="../pages/lighting.py" line="250"/>
+        <location filename="../pages/lighting.py" line="267"/>
         <source>Style</source>
         <translation>Stile</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="212"/>
+        <location filename="../pages/lighting.py" line="250"/>
         <source>Vivid</source>
         <translation>Vivace</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="212"/>
+        <location filename="../pages/lighting.py" line="250"/>
         <source>Average</source>
         <translation>Medio</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="213"/>
-        <location filename="../pages/lighting.py" line="243"/>
+        <location filename="../pages/lighting.py" line="251"/>
+        <location filename="../pages/lighting.py" line="281"/>
         <source>Saturation</source>
         <translation>Saturazione</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="215"/>
+        <location filename="../pages/lighting.py" line="253"/>
         <source>Smoothing</source>
         <translation>Fluidità</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="216"/>
+        <location filename="../pages/lighting.py" line="254"/>
         <source>Choose another screen…</source>
         <translation>Scegli un altro schermo…</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="223"/>
+        <location filename="../pages/lighting.py" line="261"/>
         <source>Reacts to the sound your computer is playing.</source>
         <translation>Reagisce all&apos;audio riprodotto dal computer.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="225"/>
+        <location filename="../pages/lighting.py" line="263"/>
         <source>Pulse</source>
         <translation>Impulso</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="226"/>
+        <location filename="../pages/lighting.py" line="264"/>
         <source>Spectrum</source>
         <translation>Spettro</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="227"/>
+        <location filename="../pages/lighting.py" line="265"/>
         <source>Rainbow beats</source>
         <translation>Battiti arcobaleno</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="230"/>
+        <location filename="../pages/lighting.py" line="268"/>
         <source>Sensitivity</source>
         <translation>Sensibilità</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="232"/>
+        <location filename="../pages/lighting.py" line="270"/>
         <source>Pulse color</source>
         <translation>Colore impulso</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="241"/>
+        <location filename="../pages/lighting.py" line="279"/>
         <source>A rainbow that flows from the DPI lights to the logo.</source>
         <translation>Un arcobaleno che scorre dalle luci DPI al logo.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="242"/>
+        <location filename="../pages/lighting.py" line="280"/>
         <source>Cycle time</source>
         <translation>Durata ciclo</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="245"/>
+        <location filename="../pages/lighting.py" line="284"/>
         <source>Flow from the logo to the DPI lights</source>
         <translation>Scorri dal logo alle luci DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="253"/>
+        <location filename="../pages/lighting.py" line="296"/>
         <source>Both zones light up in the color of the DPI level you&apos;re on, so you can see it at a glance.</source>
         <translation>Entrambe le zone si illuminano del colore del livello DPI attivo, così lo riconosci a colpo d&apos;occhio.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="255"/>
+        <location filename="../pages/lighting.py" line="298"/>
         <source>Color for DPI level</source>
         <translation>Colore per livello DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="291"/>
+        <location filename="../pages/lighting.py" line="340"/>
+        <source>On now</source>
+        <translation>Attivo ora</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="343"/>
         <source>Turn off</source>
         <translation>Disattiva</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="291"/>
+        <location filename="../pages/lighting.py" line="343"/>
         <source>Turn on</source>
         <translation>Attiva</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="298"/>
+        <location filename="../pages/lighting.py" line="350"/>
         <source>{name} (a live effect) is showing on the mouse right now. Changing anything here turns it off.</source>
         <translation>{name} (un effetto live) è attivo sul mouse in questo momento. Qualsiasi modifica qui lo disattiva.</translation>
     </message>

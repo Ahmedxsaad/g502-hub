@@ -1,14 +1,17 @@
 """LIGHTSYNC page: onboard lighting per zone, plus live effects streamed by the app."""
 
-from PySide6.QtCore import QT_TRANSLATE_NOOP
+from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ...onboard import LedEffect
 from .. import labels
 from ..live import EFFECTS as LIVE_EFFECTS
-from ..widgets import CheckBox, ChoiceList, ColorPicker, Segmented, SliderRow, Switcher, heading, muted
+from ..widgets import (ColorPicker, InfoNote, LinkButton, SegmentBar, Segmented, SliderRow, Switch, Switcher, TileList,
+                       heading, muted, page_heading)
 from . import Page
+
+LIVE_ICONS = {"screen": "monitor", "audio": "audio", "wave": "waves", "dpi": "gauge"}
 
 SCREEN_AREAS = [
     ("screen", QT_TRANSLATE_NOOP("LightingPage", "Whole screen")),
@@ -40,9 +43,7 @@ class LightingPage(Page):
         super().__init__(state, view, keylabels)
         self.live = live
         self.zone = 0
-        title = QLabel(self.tr("Lighting"))
-        title.setObjectName("Title")
-        self.layout.addWidget(title)
+        page_heading(self.layout, self.tr("Lighting"))
         self.mode = Segmented([self.tr("On the mouse"), self.tr("Live effects")])
         self.mode.changed.connect(self._mode_changed)
         self.layout.addWidget(self.mode)
@@ -58,34 +59,47 @@ class LightingPage(Page):
 
     def _onboard_panel(self):
         w, col = _column()
-        col.addWidget(muted(self.tr("Saved on the mouse, so it works without this app and on any computer."), "Faint"))
-        self.zones = Segmented([self.tr("DPI lights"), self.tr("Logo")])
-        self.zones.changed.connect(self._zone_clicked)
-        col.addWidget(self.zones)
-        self.sync = CheckBox(self.tr("Same effect on both zones"))
-        self.sync.toggled.connect(self._sync_toggled)
-        col.addWidget(self.sync)
-        self.live_banner = muted("", "Faint")
+        col.setSpacing(22)
+        note = muted(self.tr("Saved on the mouse, so it works without this app and on any computer."), "Faint")
+        col.addWidget(note)
+        col.addSpacing(-8)
+        self.both = True  # one effect on both zones
+        self.zone_bar = SegmentBar([("both", self.tr("Both zones")), (0, self.tr("DPI lights")), (1, self.tr("Logo"))],
+                                   height=40)
+        self.zone_bar.changed.connect(self._zone_picked)
+        col.addWidget(self.zone_bar)
+        self.live_banner = InfoNote()
         col.addWidget(self.live_banner)
 
-        col.addWidget(heading(self.tr("Effect")))
+        effect = QWidget()
+        ecol = QVBoxLayout(effect)
+        ecol.setContentsMargins(0, 0, 0, 0)
+        ecol.setSpacing(10)
+        ecol.addWidget(heading(self.tr("Effect")))
         effects = [
-            (0x01, self.tr("Fixed")),
-            (0x0A, self.tr("Breathing")),
-            (0x03, self.tr("Color cycle")),
-            (0x00, self.tr("Off")),
+            (0x01, self.tr("Fixed"), "dot"),
+            (0x0A, self.tr("Breathing"), "pulse"),
+            (0x03, self.tr("Color cycle"), "rainbow"),
+            (0x00, self.tr("Off"), "off"),
         ]
-        self.effects = ChoiceList(effects, columns=2)
+        self.effects = TileList(effects, columns=4)
         self.effects.changed.connect(lambda _: self._apply(final=True))
-        col.addWidget(self.effects)
+        ecol.addWidget(self.effects)
+        col.addWidget(effect)
 
+        self.color_block = QWidget()
+        ccol = QVBoxLayout(self.color_block)
+        ccol.setContentsMargins(0, 0, 0, 0)
+        ccol.setSpacing(12)
         self.color_heading = heading(self.tr("Color"))
-        col.addWidget(self.color_heading)
+        ccol.addWidget(self.color_heading)
         self.picker = ColorPicker()
         self.picker.changed.connect(lambda _, final: self._apply(final))
-        col.addWidget(self.picker)
+        ccol.addWidget(self.picker)
+        col.addWidget(self.color_block)
 
-        self.rate = SliderRow(self.tr("Rate"), 1000, 20000, "{:,} ms", step=100)
+        self.rate = SliderRow(self.tr("Speed"), 1000, 20000, lambda v: self.tr("{seconds} s").format(seconds=f"{v / 1000:g}"),
+                              step=100)
         self.rate.moved.connect(lambda _: self._apply(final=False))
         self.rate.committed.connect(lambda _: self._apply(final=True))
         col.addWidget(self.rate)
@@ -95,25 +109,24 @@ class LightingPage(Page):
         col.addWidget(self.brightness)
         return w
 
-    def _targets(self):
-        return [0, 1] if self.sync.isChecked() else [self.zone]
+    def _zone_picked(self, value):
+        if value == "both":
+            self.both = True
+            self._apply(final=True)  # copy the shown effect to the other zone
+        else:
+            self.both, self.zone = False, value
+            self.refresh()
 
-    def _zone_clicked(self, zone):
-        self.zone = zone
-        self.refresh()
+    def _targets(self):
+        return [0, 1] if self.both else [self.zone]
 
     def on_view_click(self, key):
         self.mode.set_index(0)
         self.stack.setCurrentIndex(0)
         self.zone = 0 if key == "zone0" else 1
-        self.zones.set_index(self.zone)
+        if not self.both:
+            self.zone_bar.set_value(self.zone)
         self.refresh()
-
-    def _sync_toggled(self, on):
-        if on:
-            self._apply(final=True)  # copy the shown effect to the other zone
-        else:
-            self.refresh()
 
     def _effect(self):
         effect = self.effects.values[self.effects.group.checkedId()] if self.effects.group.checkedButton() else 0x01
@@ -151,8 +164,7 @@ class LightingPage(Page):
 
     def _show_controls(self, effect):
         has_color = effect in (0x01, 0x0A)
-        self.color_heading.setVisible(has_color)
-        self.picker.setVisible(has_color)
+        self.color_block.setVisible(has_color)
         self.rate.setVisible(effect in (0x0A, 0x03))
         self.brightness.setVisible(effect in (0x0A, 0x03))
 
@@ -160,24 +172,31 @@ class LightingPage(Page):
 
     def _live_panel(self):
         w, col = _column()
+        col.setSpacing(18)
         col.addWidget(muted(self.tr("Made by G502 Hub while it runs. It keeps running in the tray when you "
                                     "close the window. Turn it off and the mouse goes back to its saved lighting."),
                             "Faint"))
-        col.addWidget(heading(self.tr("Effect")))
-        live_effects = [
-            ("screen", self.tr("Screen sampler")),
-            ("audio", self.tr("Audio visualizer")),
-            ("wave", self.tr("Color wave")),
-            ("dpi", self.tr("DPI colors")),
-        ]
-        self.live_effects = ChoiceList(live_effects, columns=2)
+        subs = {"screen": self.tr("Follows your screen"), "audio": self.tr("Pulses to your sound"),
+                "wave": self.tr("A flowing rainbow"), "dpi": self.tr("A color per DPI level")}
+        self.live_subs = subs
+        names = {"screen": self.tr("Screen sampler"), "audio": self.tr("Audio visualizer"),
+                 "wave": self.tr("Color wave"), "dpi": self.tr("DPI colors")}
+        self.live_names = names
+        live_effects = [(key, names[key], LIVE_ICONS[key], subs[key]) for key in ("screen", "audio", "wave", "dpi")]
+        self.live_effects = TileList(live_effects, columns=2, shape="row")
         self.live_effects.changed.connect(self._live_selected)
         col.addWidget(self.live_effects)
+        head = QHBoxLayout()
+        self.live_name = heading("")
+        head.addWidget(self.live_name)
+        head.addStretch()
         self.live_toggle = QPushButton()
         self.live_toggle.setObjectName("Primary")
         self.live_toggle.clicked.connect(self._live_toggled)
-        col.addWidget(self.live_toggle)
+        head.addWidget(self.live_toggle)
+        col.addLayout(head)
         self.live_state = muted("", "Faint")
+        self.live_state.hide()
         col.addWidget(self.live_state)
         self.live_options = Switcher()
         for key, _ in LIVE_EFFECTS:
@@ -195,11 +214,25 @@ class LightingPage(Page):
         return row
 
     def _choices(self, col, effect, key, title, choices, columns=2):
-        col.addWidget(heading(title))
-        lst = ChoiceList(choices, columns=columns)
-        lst.set_value(self.live.options[effect][key])
-        lst.changed.connect(lambda v: self.live.set_option(effect, key, v))
-        col.addWidget(lst)
+        """A live option: a segmented control for a few choices, a dropdown for more."""
+        box = QWidget()
+        bcol = QVBoxLayout(box)
+        bcol.setContentsMargins(0, 0, 0, 0)
+        bcol.setSpacing(8)
+        bcol.addWidget(heading(title))
+        if len(choices) <= 3:
+            lst = SegmentBar(choices, height=40)
+            lst.set_value(self.live.options[effect][key])
+            lst.changed.connect(lambda v: self.live.set_option(effect, key, v))
+        else:
+            lst = QComboBox()
+            for value, label in choices:
+                lst.addItem(label, value)
+            lst.setCurrentIndex(max(0, [v for v, _ in choices].index(self.live.options[effect][key])
+                                    if self.live.options[effect][key] in [v for v, _ in choices] else 0))
+            lst.activated.connect(lambda i, lst=lst: self.live.set_option(effect, key, lst.itemData(i)))
+        bcol.addWidget(lst)
+        col.addWidget(box)
         return lst
 
     def _screen_options(self):
@@ -207,15 +240,20 @@ class LightingPage(Page):
         col.addWidget(muted(self.tr("Follows what's on your screen: the film or video you're watching, "
                                     "or the game you're playing."), "Faint"))
         areas = [(k, self.tr(v)) for k, v in SCREEN_AREAS]
-        self._choices(col, "screen", "dpi_area", self.tr("DPI lights follow"), areas)
-        self._choices(col, "screen", "logo_area", self.tr("Logo follows"), areas)
+        both = QHBoxLayout()
+        both.setSpacing(8)
+        for key, title in (("dpi_area", self.tr("DPI lights follow")), ("logo_area", self.tr("Logo follows"))):
+            half = QVBoxLayout()
+            self._choices(half, "screen", key, title, areas)
+            both.addLayout(half, 1)
+        col.addLayout(both)
         self._choices(col, "screen", "vivid", self.tr("Style"), [(True, self.tr("Vivid")), (False, self.tr("Average"))])
         self._slider(col, "screen", "saturation", self.tr("Saturation"), 50, 200, "{} %")
         self._slider(col, "screen", "brightness", self.tr("Brightness"), 10, 150, "{} %")
         self._slider(col, "screen", "smoothing", self.tr("Smoothing"), 0, 100, "{} %")
-        other = QPushButton(self.tr("Choose another screen…"))
+        other = LinkButton(self.tr("Choose another screen…"))
         other.clicked.connect(self.live.choose_another_screen)
-        col.addWidget(other)
+        col.addWidget(other, 0, Qt.AlignmentFlag.AlignLeft)
         return w
 
     def _audio_options(self):
@@ -242,10 +280,15 @@ class LightingPage(Page):
         self._slider(col, "wave", "period", self.tr("Cycle time"), 10, 200, lambda v: f"{v / 10:.1f} s", factor=10)
         self._slider(col, "wave", "saturation", self.tr("Saturation"), 0, 100, "{} %")
         self._slider(col, "wave", "brightness", self.tr("Brightness"), 10, 100, "{} %")
-        reverse = CheckBox(self.tr("Flow from the logo to the DPI lights"))
+        row = QHBoxLayout()
+        label = QLabel(self.tr("Flow from the logo to the DPI lights"))
+        label.setWordWrap(True)
+        row.addWidget(label, 1)
+        reverse = Switch()
         reverse.setChecked(self.live.options["wave"]["reverse"])
         reverse.toggled.connect(lambda on: self.live.set_option("wave", "reverse", on))
-        col.addWidget(reverse)
+        row.addWidget(reverse)
+        col.addLayout(row)
         return w
 
     def _dpi_options(self):
@@ -253,7 +296,9 @@ class LightingPage(Page):
         col.addWidget(muted(self.tr("Both zones light up in the color of the DPI level you're on, so you "
                                     "can see it at a glance."), "Faint"))
         col.addWidget(heading(self.tr("Color for DPI level")))
-        self.dpi_level_tabs = Segmented([str(n) for n in range(1, 6)])
+        self.dpi_level_tabs = SegmentBar([(n, str(n + 1)) for n in range(5)], height=36)
+        self.dpi_level_tabs.set_value(0)
+        self.dpi_level_tabs.index = lambda: self.dpi_level_tabs.value() or 0
         col.addWidget(self.dpi_level_tabs)
         self.dpi_picker = ColorPicker()
         col.addWidget(self.dpi_picker)
@@ -285,9 +330,16 @@ class LightingPage(Page):
 
     def _live_status(self, kind, text):
         self.live_state.setText(text)
+        self.live_state.setVisible(bool(text))
 
     def _show_live_state(self):
         running = self.live.running
+        for value, tile in zip(self.live_effects.values, self.live_effects.group.buttons()):
+            on = running and value == self.live.effect
+            tile.setProperty("live", on)
+            tile.sub = self.tr("On now") if on else self.live_subs[value]
+            tile.update()
+        self.live_name.setText(self.live_names[self.live.selected].upper())
         self.live_toggle.setText(self.tr("Turn off") if running else self.tr("Turn on"))
         self.live_toggle.setObjectName("" if running else "Primary")
         self.live_toggle.style().unpolish(self.live_toggle)
@@ -307,9 +359,8 @@ class LightingPage(Page):
     def reset(self):
         profile = self.state.profile()
         if profile is not None:
-            self.sync.blockSignals(True)
-            self.sync.setChecked(profile.leds[0] == profile.leds[1])
-            self.sync.blockSignals(False)
+            self.both = profile.leds[0] == profile.leds[1]
+            self.zone_bar.set_value("both" if self.both else self.zone)
         if self.live.running:
             self.mode.set_index(1)
             self.stack.setCurrentIndex(1)
@@ -321,7 +372,7 @@ class LightingPage(Page):
         if profile is None:
             return
         self.view.set_leds({0: profile.leds[0], 1: profile.leds[1]})
-        self.view.set_selected(["zone0", "zone1"] if self.sync.isChecked() else [f"zone{self.zone}"])
+        self.view.set_selected(["zone0", "zone1"] if self.both else [f"zone{self.zone}"])
         led = profile.leds[self.zone]
         known = led.effect in labels.EFFECT_LABELS
         self.effects.set_value(led.effect if known else None)

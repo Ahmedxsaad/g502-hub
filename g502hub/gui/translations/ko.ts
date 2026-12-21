@@ -173,176 +173,178 @@
     </message>
     <message>
         <location filename="../pages/assignments.py" line="110"/>
+        <location filename="../pages/assignments.py" line="123"/>
         <source>Restore default</source>
         <translation>기본값으로 복원</translation>
     </message>
     <message>
         <location filename="../pages/assignments.py" line="113"/>
+        <location filename="../pages/assignments.py" line="123"/>
         <source>Disable</source>
         <translation>비활성화</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="124"/>
+        <location filename="../pages/assignments.py" line="131"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>토글: 한 번 누르면 누른 상태가 유지되고, 다시 누르면 해제돼요</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="144"/>
+        <location filename="../pages/assignments.py" line="151"/>
         <source>Search every action</source>
         <translation>모든 동작 검색</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="149"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Commands</source>
         <translation>명령</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="149"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Keys</source>
         <translation>키</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="149"/>
+        <location filename="../pages/assignments.py" line="156"/>
         <source>Media</source>
         <translation>미디어</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="150"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Macros</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="163"/>
         <source>Nothing matches that.</source>
         <translation>일치하는 항목이 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="162"/>
+        <location filename="../pages/assignments.py" line="169"/>
         <source>Mouse</source>
         <translation>마우스</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="163"/>
+        <location filename="../pages/assignments.py" line="170"/>
         <source>Left click</source>
         <translation>왼쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="164"/>
+        <location filename="../pages/assignments.py" line="171"/>
         <source>Right click</source>
         <translation>오른쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="165"/>
+        <location filename="../pages/assignments.py" line="172"/>
         <source>Middle click</source>
         <translation>가운데 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="166"/>
+        <location filename="../pages/assignments.py" line="173"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="167"/>
+        <location filename="../pages/assignments.py" line="174"/>
         <source>Forward</source>
         <translation>앞으로</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="169"/>
+        <location filename="../pages/assignments.py" line="176"/>
         <source>Scroll</source>
         <translation>스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="170"/>
+        <location filename="../pages/assignments.py" line="177"/>
         <source>Scroll left</source>
         <translation>왼쪽으로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="171"/>
+        <location filename="../pages/assignments.py" line="178"/>
         <source>Scroll right</source>
         <translation>오른쪽으로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="172"/>
+        <location filename="../pages/assignments.py" line="179"/>
         <source>Scroll up</source>
         <translation>위로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="173"/>
+        <location filename="../pages/assignments.py" line="180"/>
         <source>Scroll down</source>
         <translation>아래로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="175"/>
+        <location filename="../pages/assignments.py" line="182"/>
         <source>Sensitivity</source>
         <translation>감도</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="176"/>
+        <location filename="../pages/assignments.py" line="183"/>
         <source>DPI up</source>
         <translation>DPI 증가</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="177"/>
+        <location filename="../pages/assignments.py" line="184"/>
         <source>DPI down</source>
         <translation>DPI 감소</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="178"/>
+        <location filename="../pages/assignments.py" line="185"/>
         <source>DPI cycle</source>
         <translation>DPI 순환</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="179"/>
+        <location filename="../pages/assignments.py" line="186"/>
         <source>DPI default</source>
         <translation>DPI 기본값</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="180"/>
+        <location filename="../pages/assignments.py" line="187"/>
         <source>DPI shift (sniper)</source>
         <translation>DPI 시프트(스나이퍼)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="182"/>
+        <location filename="../pages/assignments.py" line="189"/>
         <source>Profiles</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="183"/>
+        <location filename="../pages/assignments.py" line="190"/>
         <source>Next profile</source>
         <translation>다음 프로필</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="184"/>
+        <location filename="../pages/assignments.py" line="191"/>
         <source>Previous profile</source>
         <translation>이전 프로필</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="185"/>
+        <location filename="../pages/assignments.py" line="192"/>
         <source>Cycle profiles</source>
         <translation>프로필 순환</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="187"/>
+        <location filename="../pages/assignments.py" line="194"/>
         <source>Layers</source>
         <translation>레이어</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="188"/>
+        <location filename="../pages/assignments.py" line="195"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift(누르고 있기)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="231"/>
+        <location filename="../pages/assignments.py" line="238"/>
         <source>Keys most keyboards don&apos;t have</source>
         <translation>대부분의 키보드에 없는 키</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="239"/>
+        <location filename="../pages/assignments.py" line="246"/>
         <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
         <translation>Linux에서는 일부 키가 다른 기능을 합니다. F20은 마이크 음소거, F21~F23은 터치패드 제어입니다. 일반 키로 사용하려면 데스크톱의 키보드 옵션에서 “F13-F24 키를 일반 펑션 키로 사용”을 켜세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="216"/>
+        <location filename="../pages/assignments.py" line="223"/>
         <source>Common shortcuts</source>
         <translation>자주 쓰는 단축키</translation>
     </message>
@@ -357,17 +359,17 @@
         <translation>마우스에서 버튼을 고른 다음 동작을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="266"/>
+        <location filename="../pages/assignments.py" line="273"/>
         <source>Make a macro…</source>
         <translation>매크로 만들기…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="321"/>
+        <location filename="../pages/assignments.py" line="328"/>
         <source>Remove left click?</source>
         <translation>왼쪽 클릭을 해제할까요?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="322"/>
+        <location filename="../pages/assignments.py" line="329"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -376,64 +378,64 @@ Continue?</source>
 계속할까요?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="357"/>
+        <location filename="../pages/assignments.py" line="364"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action}(토글), 앱에서 실행</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="360"/>
-        <location filename="../pages/assignments.py" line="375"/>
+        <location filename="../pages/assignments.py" line="367"/>
+        <location filename="../pages/assignments.py" line="382"/>
         <source>saved on the mouse</source>
         <translation>마우스에 저장됨</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="360"/>
-        <location filename="../pages/assignments.py" line="375"/>
+        <location filename="../pages/assignments.py" line="367"/>
+        <location filename="../pages/assignments.py" line="382"/>
         <source>run by the app</source>
         <translation>앱에서 실행</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
+        <location filename="../pages/assignments.py" line="374"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>{button}에 매크로를 할당하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="381"/>
+        <location filename="../pages/assignments.py" line="388"/>
         <source>Pick a macro for this button.</source>
         <translation>이 버튼에 할당할 매크로를 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="389"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>아직 매크로가 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="404"/>
+        <location filename="../pages/assignments.py" line="411"/>
         <source>G-Shift layer: </source>
         <translation>G-Shift 레이어: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="426"/>
+        <location filename="../pages/assignments.py" line="433"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>언제든 클릭할 수 있도록 G1은 토글할 수 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="428"/>
+        <location filename="../pages/assignments.py" line="435"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>먼저 이 버튼에 키나 마우스 버튼을 할당하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="431"/>
+        <location filename="../pages/assignments.py" line="438"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>토글은 G502 Hub가 처리하므로 앱이 실행 중이 아닐 때는 이 버튼이 작동하지 않아요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="441"/>
+        <location filename="../pages/assignments.py" line="448"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>기본 레이어에 아직 G-Shift로 설정된 버튼이 없어요. 이 레이어를 사용하려면 버튼 하나(G6 추천)를 G-Shift로 설정하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="444"/>
+        <location filename="../pages/assignments.py" line="451"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>G-Shift 버튼을 누르고 있는 동안에는 버튼이 대신 이 동작을 해요.</translation>
     </message>
@@ -499,22 +501,22 @@ Continue?</source>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="449"/>
+        <location filename="../widgets.py" line="452"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>16진수 색상(예: #14b4ff)</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="471"/>
+        <location filename="../widgets.py" line="482"/>
         <source>My colors</source>
         <translation>내 색상</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="487"/>
+        <location filename="../widgets.py" line="499"/>
         <source>right-click to remove</source>
         <translation>오른쪽 클릭으로 삭제</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="506"/>
+        <location filename="../widgets.py" line="518"/>
         <source>Save the current color</source>
         <translation>현재 색상 저장</translation>
     </message>
@@ -874,13 +876,13 @@ Continue?</source>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="584"/>
-        <location filename="../widgets.py" line="594"/>
+        <location filename="../widgets.py" line="596"/>
+        <location filename="../widgets.py" line="606"/>
         <source>Click, then press a key combination</source>
         <translation>클릭한 다음 키 조합을 누르세요</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="594"/>
+        <location filename="../widgets.py" line="606"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>지금 키를 누르세요… (Esc로 취소)</translation>
     </message>
@@ -1219,258 +1221,287 @@ Continue?</source>
 <context>
     <name>LightingPage</name>
     <message>
-        <location filename="../pages/lighting.py" line="14"/>
+        <location filename="../pages/lighting.py" line="17"/>
         <source>Whole screen</source>
         <translation>전체 화면</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="15"/>
+        <location filename="../pages/lighting.py" line="18"/>
         <source>Center (video)</source>
         <translation>가운데(동영상)</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="16"/>
+        <location filename="../pages/lighting.py" line="19"/>
         <source>Left edge</source>
         <translation>왼쪽 가장자리</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="17"/>
+        <location filename="../pages/lighting.py" line="20"/>
         <source>Right edge</source>
         <translation>오른쪽 가장자리</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="18"/>
+        <location filename="../pages/lighting.py" line="21"/>
         <source>Top edge</source>
         <translation>위쪽 가장자리</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="19"/>
+        <location filename="../pages/lighting.py" line="22"/>
         <source>Bottom edge</source>
         <translation>아래쪽 가장자리</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="37"/>
+        <location filename="../pages/lighting.py" line="40"/>
         <source>LIGHTING</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="43"/>
+        <location filename="../pages/lighting.py" line="46"/>
         <source>Lighting</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="46"/>
+        <location filename="../pages/lighting.py" line="47"/>
         <source>On the mouse</source>
         <translation>마우스 본체</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="46"/>
+        <location filename="../pages/lighting.py" line="47"/>
         <source>Live effects</source>
         <translation>라이브 효과</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="61"/>
+        <location filename="../pages/lighting.py" line="63"/>
         <source>Saved on the mouse, so it works without this app and on any computer.</source>
         <translation>마우스에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 작동해요.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="62"/>
+        <location filename="../pages/lighting.py" line="67"/>
         <source>DPI lights</source>
         <translation>DPI 조명</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="62"/>
+        <location filename="../pages/lighting.py" line="67"/>
         <source>Logo</source>
         <translation>로고</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="65"/>
-        <source>Same effect on both zones</source>
-        <translation>두 영역에 같은 효과</translation>
-    </message>
-    <message>
-        <location filename="../pages/lighting.py" line="71"/>
-        <location filename="../pages/lighting.py" line="166"/>
+        <location filename="../pages/lighting.py" line="78"/>
         <source>Effect</source>
         <translation>효과</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="73"/>
+        <location filename="../pages/lighting.py" line="80"/>
         <source>Fixed</source>
         <translation>고정</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="74"/>
+        <location filename="../pages/lighting.py" line="81"/>
         <source>Breathing</source>
         <translation>호흡</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="75"/>
+        <location filename="../pages/lighting.py" line="82"/>
         <source>Color cycle</source>
         <translation>색상 순환</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="76"/>
+        <location filename="../pages/lighting.py" line="83"/>
         <source>Off</source>
         <translation>꺼짐</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="82"/>
+        <location filename="../pages/lighting.py" line="94"/>
         <source>Color</source>
         <translation>색상</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="88"/>
-        <source>Rate</source>
+        <location filename="../pages/lighting.py" line="67"/>
+        <source>Both zones</source>
+        <translation>두 구역 모두</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="101"/>
+        <source>Speed</source>
         <translation>속도</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="92"/>
-        <location filename="../pages/lighting.py" line="214"/>
-        <location filename="../pages/lighting.py" line="231"/>
-        <location filename="../pages/lighting.py" line="244"/>
+        <location filename="../pages/lighting.py" line="101"/>
+        <source>{seconds} s</source>
+        <translation>{seconds}초</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="106"/>
+        <location filename="../pages/lighting.py" line="252"/>
+        <location filename="../pages/lighting.py" line="269"/>
+        <location filename="../pages/lighting.py" line="282"/>
         <source>Brightness</source>
         <translation>밝기</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="163"/>
+        <location filename="../pages/lighting.py" line="176"/>
         <source>Made by G502 Hub while it runs. It keeps running in the tray when you close the window. Turn it off and the mouse goes back to its saved lighting.</source>
         <translation>G502 Hub가 실행되는 동안 만들어져요. 창을 닫아도 트레이에서 계속 실행돼요. 끄면 마우스에 저장된 조명으로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="168"/>
+        <location filename="../pages/lighting.py" line="179"/>
+        <source>Follows your screen</source>
+        <translation>화면을 따라가요</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="179"/>
+        <source>Pulses to your sound</source>
+        <translation>소리에 맞춰 반짝여요</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="180"/>
+        <source>A flowing rainbow</source>
+        <translation>흐르는 무지개</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="180"/>
+        <source>A color per DPI level</source>
+        <translation>DPI 레벨마다 다른 색</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="182"/>
         <source>Screen sampler</source>
         <translation>화면 샘플러</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="169"/>
+        <location filename="../pages/lighting.py" line="182"/>
         <source>Audio visualizer</source>
         <translation>오디오 비주얼라이저</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="170"/>
+        <location filename="../pages/lighting.py" line="183"/>
         <source>Color wave</source>
         <translation>색상 물결</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="171"/>
+        <location filename="../pages/lighting.py" line="183"/>
         <source>DPI colors</source>
         <translation>DPI 색상</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="207"/>
+        <location filename="../pages/lighting.py" line="240"/>
         <source>Follows what&apos;s on your screen: the film or video you&apos;re watching, or the game you&apos;re playing.</source>
         <translation>보고 있는 영화나 동영상, 플레이 중인 게임 등 화면에 나오는 내용을 따라가요.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="210"/>
+        <location filename="../pages/lighting.py" line="245"/>
         <source>DPI lights follow</source>
         <translation>DPI 조명 기준 영역</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="211"/>
+        <location filename="../pages/lighting.py" line="245"/>
         <source>Logo follows</source>
         <translation>로고 기준 영역</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="212"/>
-        <location filename="../pages/lighting.py" line="229"/>
+        <location filename="../pages/lighting.py" line="250"/>
+        <location filename="../pages/lighting.py" line="267"/>
         <source>Style</source>
         <translation>스타일</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="212"/>
+        <location filename="../pages/lighting.py" line="250"/>
         <source>Vivid</source>
         <translation>선명</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="212"/>
+        <location filename="../pages/lighting.py" line="250"/>
         <source>Average</source>
         <translation>평균</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="213"/>
-        <location filename="../pages/lighting.py" line="243"/>
+        <location filename="../pages/lighting.py" line="251"/>
+        <location filename="../pages/lighting.py" line="281"/>
         <source>Saturation</source>
         <translation>채도</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="215"/>
+        <location filename="../pages/lighting.py" line="253"/>
         <source>Smoothing</source>
         <translation>스무딩</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="216"/>
+        <location filename="../pages/lighting.py" line="254"/>
         <source>Choose another screen…</source>
         <translation>다른 화면 선택…</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="223"/>
+        <location filename="../pages/lighting.py" line="261"/>
         <source>Reacts to the sound your computer is playing.</source>
         <translation>컴퓨터에서 재생 중인 소리에 반응해요.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="225"/>
+        <location filename="../pages/lighting.py" line="263"/>
         <source>Pulse</source>
         <translation>펄스</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="226"/>
+        <location filename="../pages/lighting.py" line="264"/>
         <source>Spectrum</source>
         <translation>스펙트럼</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="227"/>
+        <location filename="../pages/lighting.py" line="265"/>
         <source>Rainbow beats</source>
         <translation>레인보우 비트</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="230"/>
+        <location filename="../pages/lighting.py" line="268"/>
         <source>Sensitivity</source>
         <translation>감도</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="232"/>
+        <location filename="../pages/lighting.py" line="270"/>
         <source>Pulse color</source>
         <translation>펄스 색상</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="241"/>
+        <location filename="../pages/lighting.py" line="279"/>
         <source>A rainbow that flows from the DPI lights to the logo.</source>
         <translation>DPI 조명에서 로고로 무지개가 흘러가요.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="242"/>
+        <location filename="../pages/lighting.py" line="280"/>
         <source>Cycle time</source>
         <translation>순환 시간</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="245"/>
+        <location filename="../pages/lighting.py" line="284"/>
         <source>Flow from the logo to the DPI lights</source>
         <translation>로고에서 DPI 조명으로 흐르기</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="253"/>
+        <location filename="../pages/lighting.py" line="296"/>
         <source>Both zones light up in the color of the DPI level you&apos;re on, so you can see it at a glance.</source>
         <translation>두 영역이 현재 DPI 레벨의 색상으로 켜져서 한눈에 확인할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="255"/>
+        <location filename="../pages/lighting.py" line="298"/>
         <source>Color for DPI level</source>
         <translation>DPI 레벨 색상</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="291"/>
+        <location filename="../pages/lighting.py" line="340"/>
+        <source>On now</source>
+        <translation>켜짐</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="343"/>
         <source>Turn off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="291"/>
+        <location filename="../pages/lighting.py" line="343"/>
         <source>Turn on</source>
         <translation>켜기</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="298"/>
+        <location filename="../pages/lighting.py" line="350"/>
         <source>{name} (a live effect) is showing on the mouse right now. Changing anything here turns it off.</source>
         <translation>지금 마우스에 라이브 효과({name})가 표시되고 있어요. 여기서 무엇이든 변경하면 꺼져요.</translation>
     </message>

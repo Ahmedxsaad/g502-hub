@@ -278,12 +278,12 @@ class SliderRow(QWidget):
         self.fmt = fmt if callable(fmt) else fmt.format  # "{} %" or a function of the value
         col = QVBoxLayout(self)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(6)
+        col.setSpacing(12)
         top = QHBoxLayout()
         top.addWidget(heading(label))
         top.addStretch()
         self.value_label = QLabel()
-        self.value_label.setObjectName("Muted")
+        self.value_label.setObjectName("SliderValue")
         top.addWidget(self.value_label)
         col.addLayout(top)
         self.slider = QSlider(Qt.Orientation.Horizontal)
@@ -433,46 +433,57 @@ class ColorPicker(QWidget):
         super().__init__(parent)
         col = QVBoxLayout(self)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(12)
-        self.wheel = _HueSatWheel()
-        col.addWidget(self.wheel, 0, Qt.AlignmentFlag.AlignHCenter)
+        col.setSpacing(14)
+        top = QHBoxLayout()
+        top.setSpacing(16)
+        self.wheel = _HueSatWheel(120)
+        top.addWidget(self.wheel, 0, Qt.AlignmentFlag.AlignTop)
+        values = QVBoxLayout()
+        values.setSpacing(12)
         self.value = _ValueBar()
-        col.addWidget(self.value)
-
+        values.addWidget(self.value)
         row = QHBoxLayout()
-        row.setSpacing(6)
+        row.setSpacing(10)
         self.preview = QLabel()
-        self.preview.setFixedSize(32, 32)
+        self.preview.setFixedSize(28, 28)
         row.addWidget(self.preview)
         self.hex = QLineEdit()
         self.hex.setMaxLength(7)
-        self.hex.setFixedWidth(84)
         self.hex.setToolTip(self.tr("Hex color, e.g. #14b4ff"))
         self.hex.editingFinished.connect(self._hex_entered)
-        row.addWidget(self.hex)
+        row.addWidget(self.hex, 1)
+        values.addLayout(row)
+        rgb = QHBoxLayout()
+        rgb.setSpacing(6)
         self.rgb = []
         for name in "RGB":
             spin = QSpinBox()
             spin.setRange(0, 255)
             spin.setPrefix(f"{name}  ")
             spin.setKeyboardTracking(False)
-            spin.setMinimumWidth(66)
+            spin.setMinimumWidth(56)
             spin.valueChanged.connect(self._rgb_entered)
             self.rgb.append(spin)
-            row.addWidget(spin)
-        row.addStretch()
-        col.addLayout(row)
+            rgb.addWidget(spin, 1)
+        values.addLayout(rgb)
+        values.addStretch()
+        top.addLayout(values, 1)
+        col.addLayout(top)
 
         swatches = QHBoxLayout()
-        swatches.setSpacing(6)
-        for color in SWATCHES:
+        swatches.setSpacing(0)
+        for i, color in enumerate(SWATCHES):
+            if i:
+                swatches.addStretch()
             swatches.addWidget(self._swatch(color))
-        swatches.addStretch()
         col.addLayout(swatches)
-        col.addWidget(heading(self.tr("My colors")))
+        mine = QHBoxLayout()
+        mine.setSpacing(10)
+        mine.addWidget(heading(self.tr("My colors")))
         self.saved_row = QHBoxLayout()
-        self.saved_row.setSpacing(6)
-        col.addLayout(self.saved_row)
+        self.saved_row.setSpacing(8)
+        mine.addLayout(self.saved_row, 1)
+        col.addLayout(mine)
         self.saved = [c for c in settings.load().get("colors", []) if QColor.isValidColorName(c)][:MAX_SAVED]
         self._show_saved()
         self.wheel.picked.connect(self._wheel_picked)
@@ -483,7 +494,7 @@ class ColorPicker(QWidget):
         b = QPushButton()
         b.setFixedSize(24, 24)
         b.setCursor(Qt.CursorShape.PointingHandCursor)
-        b.setStyleSheet(f"QPushButton {{ background:{color}; border:1px solid {theme.BORDER}; border-radius:12px; padding:0; }}"
+        b.setStyleSheet(f"QPushButton {{ background:{color}; border:2px solid {theme.BG}; border-radius:12px; padding:0; }}"
                         f"QPushButton:hover {{ border:2px solid {theme.TEXT}; }}")
         tip = color + ("  ·  " + self.tr("right-click to remove") if removable else "")
         b.setToolTip(tip)
@@ -553,7 +564,7 @@ class ColorPicker(QWidget):
         self.changed.emit(color, final)
 
     def _show(self, color):
-        self.preview.setStyleSheet(f"background:{color.name()}; border:1px solid {theme.BORDER}; border-radius:16px;")
+        self.preview.setStyleSheet(f"background:{color.name()}; border:2px solid {theme.BG}; border-radius:14px;")
         if not self.hex.hasFocus():
             self.hex.setText(color.name())
         for spin, v in zip(self.rgb, (color.red(), color.green(), color.blue())):
@@ -869,3 +880,109 @@ def key_chips(combo):
         row.addWidget(k)
     row.addStretch()
     return w
+
+
+class Tile(QAbstractButton):
+    """A big choice with an icon: an effect ("column": icon over name) or a live effect
+    ("row": icon tile, name and a second line)."""
+
+    def __init__(self, text, icon, sub="", shape="column", parent=None):
+        super().__init__(parent)
+        self.setText(text)
+        self.icon_name, self.sub, self.shape = icon, sub, shape
+        self.setCheckable(True)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFixedHeight(66 if shape == "column" else 74)
+        self.setMinimumWidth(60)
+        self.setToolTip(f"{text}\n{sub}" if sub else text)  # whole, where a long translation is cut
+        self._hover = False
+
+    def enterEvent(self, e):
+        self._hover = True
+        self.update()
+
+    def leaveEvent(self, e):
+        self._hover = False
+        self.update()
+
+    def sizeHint(self):
+        return QSize(90, self.height())
+
+    def paintEvent(self, _):
+        from .chrome import glow, paint_icon
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        on = self.isChecked()
+        r = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
+        if on:
+            c = QColor(theme.ACCENT)
+            c.setAlphaF(0.12)
+            p.setBrush(c)
+            p.setPen(QPen(QColor(theme.ACCENT), 1))
+        else:
+            p.setBrush(QColor(theme.SURFACE))
+            p.setPen(QPen(QColor(theme.BORDER if self._hover else theme.LINE), 1))
+        p.drawRoundedRect(r, 12, 12)
+        rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        if self.shape == "column":
+            paint_icon(p, self.icon_name, QRectF((self.width() - 20) / 2, 14, 20, 20), theme.ACCENT if on else theme.MUTED)
+            f = theme.font(12, QFont.Weight.DemiBold if on else QFont.Weight.Medium)
+            p.setFont(f)
+            p.setPen(QColor(theme.TEXT if on else theme.MUTED))
+            text = QFontMetrics(f).elidedText(self.text(), Qt.TextElideMode.ElideRight, self.width() - 8)
+            p.drawText(QRectF(4, 40, self.width() - 8, 16), Qt.AlignmentFlag.AlignCenter, text)
+            return
+        box = QRectF(self.width() - 12 - 36 if rtl else 12, (self.height() - 36) / 2, 36, 36)
+        if on:
+            glow(p, box.center(), 26, theme.ACCENT, 0.25)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(theme.ACCENT if on else theme.RAISED))
+        p.drawRoundedRect(box, 10, 10)
+        paint_icon(p, self.icon_name, box.adjusted(9, 9, -9, -9), theme.INK if on else theme.MUTED)
+        x0, room = 58, self.width() - 58 - 8
+        side = (Qt.AlignmentFlag.AlignRight if rtl else Qt.AlignmentFlag.AlignLeft) | Qt.AlignmentFlag.AlignAbsolute
+        tx = QRectF(10 if rtl else x0, 0, room, self.height())
+        f = theme.font(13, QFont.Weight.DemiBold)
+        p.setFont(f)
+        p.setPen(QColor(theme.TEXT))
+        p.drawText(QRectF(tx.x(), 17, room, 20), side | Qt.AlignmentFlag.AlignVCenter,
+                   QFontMetrics(f).elidedText(self.text(), Qt.TextElideMode.ElideRight, int(room)))
+        f2 = theme.font(11, QFont.Weight.DemiBold if on and self.property("live") else QFont.Weight.Normal)
+        p.setFont(f2)
+        p.setPen(QColor(theme.ACCENT if self.property("live") else theme.MUTED))
+        p.drawText(QRectF(tx.x(), 38, room, 18), side | Qt.AlignmentFlag.AlignVCenter,
+                   QFontMetrics(f2).elidedText(self.sub, Qt.TextElideMode.ElideRight, int(room)))
+
+
+class TileList(QWidget):
+    """Exclusive tiles in a grid; same interface as ChoiceList. items: (value, label, icon[, sub])."""
+
+    changed = Signal(object)
+
+    def __init__(self, items, columns, shape="column", parent=None):
+        super().__init__(parent)
+        grid = QGridLayout(self)
+        grid.setContentsMargins(0, 0, 0, 0)
+        grid.setSpacing(8)
+        self.group = QButtonGroup(self)
+        self.values = []
+        for i, item in enumerate(items):
+            value, label, icon = item[:3]
+            t = Tile(label, icon, item[3] if len(item) > 3 else "", shape)
+            self.group.addButton(t, i)
+            self.values.append(value)
+            grid.addWidget(t, i // columns, i % columns)
+        for c in range(columns):
+            grid.setColumnStretch(c, 1)
+        self.group.idClicked.connect(lambda i: self.changed.emit(self.values[i]))
+
+    value = ChoiceList.value
+    set_value = ChoiceList.set_value
+
+
+class InfoNote(Hint):
+    """A note about something happening now, in the accent color."""
+
+    def __init__(self, text="", parent=None):
+        super().__init__(text, parent)
+        self.setObjectName("InfoNote")

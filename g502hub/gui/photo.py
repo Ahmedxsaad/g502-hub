@@ -283,7 +283,7 @@ class PhotoSkin:
             p.setPen(QPen(pen.color(), pen.widthF() * self.pen_scale * 0.6))
             p.drawPath(el.path)
         for el in self.elements:
-            if el.kind == "led":
+            if el.kind == "led" and el.key == view.hovered:  # the callouts name the zones; hovering shows one
                 _, pen = view._state_colors(el)
                 if pen is not None:
                     p.setPen(QPen(pen.color(), pen.widthF() * self.pen_scale * 0.6))

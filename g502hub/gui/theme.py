@@ -48,6 +48,7 @@ QLabel#Title {{ font-size: 24px; font-weight: 600; }}
 QLabel#Lead {{ color: {MUTED}; font-size: 14px; }}
 QLabel#Heading {{ color: {MUTED}; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }}
 QLabel#Muted {{ color: {MUTED}; }}
+QLabel#SliderValue {{ font-weight: 600; }}
 QLabel#Faint {{ color: {FAINT}; font-size: 12px; }}
 QLabel#Status {{ color: {MUTED}; font-size: 13px; font-weight: 500; }}
 QLabel#Status[kind="error"] {{ color: {DANGER}; }}
@@ -91,6 +92,8 @@ QPushButton#SegmentCell:checked {{
 }}
 
 #Hint {{ background: #1a1609; border-radius: 10px; }}
+#InfoNote {{ background: {ACCENT_SOFT}; border-radius: 10px; }}
+#InfoNote QLabel#HintIcon {{ border-color: {ACCENT}; color: {ACCENT}; }}
 QLabel#HintIcon {{ border: 1.5px solid {AMBER}; border-radius: 8px; color: {AMBER}; font-size: 10px; font-weight: 800; }}
 QLabel#HintText {{ color: {MUTED}; font-size: 12px; }}
 
@@ -385,6 +388,40 @@ def _icon_path(name):
             p.lineTo(x + 0.01, 10)
         p.moveTo(7.5, 14.5)
         p.lineTo(16.5, 14.5)
+    elif name == "dot":  # fixed: a ring with a dot
+        p.addEllipse(QPointF(12, 12), 8.5, 8.5)
+        p.addEllipse(QPointF(12, 12), 2.2, 2.2)
+    elif name == "pulse":  # breathing
+        p.moveTo(2.5, 12)
+        p.lineTo(7, 12)
+        p.lineTo(9.5, 5)
+        p.lineTo(14.5, 19)
+        p.lineTo(17, 12)
+        p.lineTo(21.5, 12)
+    elif name == "rainbow":  # color cycle
+        for r in (9, 6, 3):
+            p.arcMoveTo(QRectF(12 - r, 17 - r, 2 * r, 2 * r), 180)
+            p.arcTo(QRectF(12 - r, 17 - r, 2 * r, 2 * r), 180, -180)
+    elif name == "monitor":
+        p.addRoundedRect(QRectF(3, 4.5, 18, 12), 2, 2)
+        p.moveTo(9, 20)
+        p.lineTo(15, 20)
+        p.moveTo(12, 16.5)
+        p.lineTo(12, 20)
+    elif name == "audio":  # a waveform
+        for x, h in ((4, 3), (8, 8), (12, 13), (16, 7), (20, 3)):
+            p.moveTo(x, 12 - h / 2)
+            p.lineTo(x, 12 + h / 2)
+    elif name == "waves":
+        for y in (8, 12.5, 17):
+            p.moveTo(3, y)
+            p.cubicTo(6, y - 2.5, 9, y + 2.5, 12, y)
+            p.cubicTo(15, y - 2.5, 18, y + 2.5, 21, y)
+    elif name == "gauge":
+        p.arcMoveTo(QRectF(3.5, 4.5, 17, 17), 200)
+        p.arcTo(QRectF(3.5, 4.5, 17, 17), 200, -220)
+        p.moveTo(12, 13)
+        p.lineTo(15.5, 9)
     elif name == "chevron":
         p.moveTo(7, 9.5)
         p.lineTo(12, 14.5)
