@@ -31,6 +31,8 @@ CABLE, RECEIVER = "usb-0000:00:14.0-1/input1", "usb-0000:00:14.0-2/input2"
     # The G502 LIGHTSPEED on its cable, and its own node behind its receiver (#22)
     ([("/dev/hidraw9", 0xC08D, CABLE)], ("/dev/hidraw9", 0xC08D, 0xFF)),
     ([("/dev/hidraw4", 0xC53A, RECEIVER), ("/dev/hidraw5", 0x407F, RECEIVER + ":1")], ("/dev/hidraw5", 0x407F, 1)),
+    # ... and behind the c539 receiver it comes with (#9, #31)
+    ([("/dev/hidraw4", 0xC539, RECEIVER), ("/dev/hidraw5", 0x407F, RECEIVER + ":1")], ("/dev/hidraw5", 0x407F, 1)),
     # The G502 X PLUS on its cable, and its own node behind the receiver (#19)
     ([("/dev/hidraw9", 0xC095, CABLE)], ("/dev/hidraw9", 0xC095, 0xFF)),
     ([("/dev/hidraw2", 0xC547, RECEIVER), ("/dev/hidraw3", 0x4099, RECEIVER + ":1")], ("/dev/hidraw3", 0x4099, 1)),
@@ -56,6 +58,7 @@ def test_a_receiver_without_a_node_for_the_mouse(monkeypatch, receiver):
     # A POWERPLAY's or LIGHTSPEED receiver, which the G502 LIGHTSPEED also pairs with: it calls
     # itself by a longer name than the app shows (#22)
     (0xC53A, b"G502 LIGHTSPEED Wireless Gaming Mouse", "G502 LIGHTSPEED", "046d:c08d"),
+    (0xC539, b"G502 LIGHTSPEED Wireless Gaming Mouse", "G502 LIGHTSPEED", "046d:c08d"),  # #9, #31
 ])
 def test_mice_that_share_a_receiver_are_told_apart_by_name(monkeypatch, receiver, name, model, device_id):
     class Paired(FakeHidpp):

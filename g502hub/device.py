@@ -78,8 +78,9 @@ X_PLUS = Model("G502 X PLUS", "046d:c095", positions=X_POSITIONS, photo="x",
                cable=(0xC095,), nodes=(0x4099,), receivers=(0xC547, 0xC53A))
 # The G502 LIGHTSPEED, the wireless HERO: its shape, its buttons in its order, its two light
 # zones. Profile format 3, like the X LIGHTSPEED. Its battery is 0x1001 Battery Voltage: the app
-# shows the level Linux reads from it (#22).
-LIGHTSPEED = Model("G502 LIGHTSPEED", "046d:c08d", cable=(0xC08D,), nodes=(0x407F,), receivers=(0xC53A,),
+# shows the level Linux reads from it (#22). It comes with the c539 LIGHTSPEED receiver (#9, #31)
+# and pairs with a POWERPLAY mousepad (c53a).
+LIGHTSPEED = Model("G502 LIGHTSPEED", "046d:c08d", cable=(0xC08D,), nodes=(0x407F,), receivers=(0xC539, 0xC53A),
                    device_name="G502 LIGHTSPEED Wireless Gaming Mouse")
 
 ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, LIGHTSPEED, X_LIGHTSPEED, X_WIRED, X_PLUS)
