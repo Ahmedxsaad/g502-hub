@@ -545,270 +545,282 @@ Continue?</source>
 <context>
     <name>GamesPage</name>
     <message>
-        <location filename="../pages/games.py" line="69"/>
+        <location filename="../pages/games.py" line="96"/>
         <source>GAMES &amp; APPS</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="90"/>
+        <location filename="../pages/games.py" line="118"/>
         <source>Games &amp; apps</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="96"/>
+        <location filename="../pages/games.py" line="145"/>
         <source>Right now</source>
         <translation>지금</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="101"/>
+        <location filename="../pages/games.py" line="171"/>
         <source>Rules</source>
         <translation>규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="105"/>
+        <location filename="../pages/games.py" line="122"/>
         <source>+  Add rule</source>
         <translation>+  규칙 추가</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="126"/>
+        <location filename="../pages/games.py" line="191"/>
         <source>While {game} is running</source>
         <translation>{game} 실행 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="130"/>
+        <location filename="../pages/games.py" line="195"/>
         <source>While “{short}” plays</source>
         <translation>“{short}” 재생 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="133"/>
+        <location filename="../pages/games.py" line="198"/>
         <source>While {app} is in front</source>
         <translation>{app} 사용 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="136"/>
+        <location filename="../pages/games.py" line="201"/>
         <source>For something you did recently</source>
         <translation>최근에 사용한 항목으로</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="139"/>
+        <location filename="../pages/games.py" line="204"/>
         <source>Ready-made</source>
         <translation>프리셋</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="144"/>
+        <location filename="../pages/games.py" line="209"/>
         <source>Blank rule</source>
         <translation>빈 규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="144"/>
-        <location filename="../pages/games.py" line="257"/>
+        <location filename="../pages/games.py" line="209"/>
+        <location filename="../pages/games.py" line="342"/>
         <source>New rule</source>
         <translation>새 규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="156"/>
+        <location filename="../pages/games.py" line="221"/>
         <source>No rules yet. Try YouTube from the ready-made ones.</source>
         <translation>아직 규칙이 없어요. 프리셋에서 YouTube를 사용해 보세요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="161"/>
+        <location filename="../pages/games.py" line="226"/>
         <source>Not watching yet.</source>
         <translation>아직 감지 중이 아니에요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="166"/>
+        <location filename="../pages/games.py" line="234"/>
         <source>Looking…</source>
         <translation>확인 중…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="169"/>
+        <location filename="../pages/games.py" line="243"/>
+        <location filename="../pages/games.py" line="249"/>
         <source>Game: {name}</source>
         <translation>게임: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="173"/>
+        <location filename="../pages/games.py" line="247"/>
         <source>In front: {app}{sub}</source>
         <translation>활성 창: {app}{sub}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="175"/>
+        <location filename="../pages/games.py" line="239"/>
+        <location filename="../pages/games.py" line="251"/>
         <source>(untitled)</source>
         <translation>(제목 없음)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="177"/>
+        <location filename="../pages/games.py" line="251"/>
         <source>Playing: {title} · {player}</source>
         <translation>재생 중: {title} · {player}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="178"/>
+        <location filename="../pages/games.py" line="253"/>
         <source>Rule: {name}</source>
         <translation>규칙: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="178"/>
+        <location filename="../pages/games.py" line="253"/>
         <source>No rule matches</source>
         <translation>일치하는 규칙 없음</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="195"/>
-        <location filename="../pages/games.py" line="325"/>
+        <location filename="../pages/games.py" line="272"/>
+        <location filename="../pages/games.py" line="411"/>
         <source>Rule</source>
         <translation>규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="198"/>
+        <location filename="../pages/games.py" line="276"/>
         <source>Name</source>
         <translation>이름</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="203"/>
+        <location filename="../pages/games.py" line="281"/>
         <source>When</source>
         <translation>조건</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="222"/>
+        <location filename="../pages/games.py" line="300"/>
         <source>Lighting</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="223"/>
-        <location filename="../pages/games.py" line="238"/>
+        <location filename="../pages/games.py" line="301"/>
+        <location filename="../pages/games.py" line="316"/>
         <source>Don&apos;t change</source>
         <translation>변경 안 함</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="229"/>
+        <location filename="../pages/games.py" line="307"/>
         <source>Breathing speed</source>
         <translation>호흡 속도</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="235"/>
+        <location filename="../pages/games.py" line="313"/>
         <source>Profile slot</source>
         <translation>프로필 슬롯</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="236"/>
+        <location filename="../pages/games.py" line="314"/>
         <source>Switch to an onboard profile (its DPI levels, buttons and report rate) while the rule matches.</source>
         <translation>규칙이 일치하는 동안 온보드 프로필(DPI 레벨, 버튼, 보고율)로 전환해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="238"/>
+        <location filename="../pages/games.py" line="316"/>
         <source>Slot {n}</source>
         <translation>슬롯 {n}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="243"/>
+        <location filename="../pages/games.py" line="332"/>
         <source>Save rule</source>
         <translation>규칙 저장</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="247"/>
+        <location filename="../pages/games.py" line="328"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="257"/>
+        <location filename="../pages/games.py" line="240"/>
+        <source>Playing in {player}</source>
+        <translation>{player}에서 재생 중</translation>
+    </message>
+    <message>
+        <location filename="../pages/games.py" line="322"/>
+        <source>Delete</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location filename="../pages/games.py" line="342"/>
         <source>Edit rule</source>
         <translation>규칙 편집</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="261"/>
+        <location filename="../pages/games.py" line="346"/>
         <source>Any game</source>
         <translation>모든 게임</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="284"/>
+        <location filename="../pages/games.py" line="370"/>
         <source>Window class, e.g. firefox, mpv, org.kde.dolphin</source>
         <translation>창 클래스(예: firefox, mpv, org.kde.dolphin)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="286"/>
+        <location filename="../pages/games.py" line="372"/>
         <source>Matches the app exactly.</source>
         <translation>지정한 앱에만 일치해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="288"/>
+        <location filename="../pages/games.py" line="374"/>
         <source>Text in the window title, e.g. YouTube</source>
         <translation>창 제목에 포함된 텍스트(예: YouTube)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="290"/>
+        <location filename="../pages/games.py" line="376"/>
         <source>Matches any window title containing this text, upper or lower case.</source>
         <translation>대소문자 구분 없이 이 텍스트가 포함된 창 제목과 일치해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="292"/>
+        <location filename="../pages/games.py" line="378"/>
         <source>Text in the title, artist or page, e.g. youtube or One Piece</source>
         <translation>제목, 아티스트 또는 페이지의 텍스트(예: youtube, One Piece)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="294"/>
+        <location filename="../pages/games.py" line="380"/>
         <source>Matches while something is playing (browsers, mpv, VLC, Spotify, anime apps…) and its title, artist or web address contains this text.</source>
         <translation>무언가 재생 중이고(브라우저, mpv, VLC, Spotify, 애니메이션 앱…) 그 제목, 아티스트 또는 웹 주소에 이 텍스트가 포함되어 있는 동안 일치해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="298"/>
+        <location filename="../pages/games.py" line="384"/>
         <source>Steam and Proton games are found automatically, including non-Steam games added to Steam.</source>
         <translation>Steam 및 Proton 게임은 자동으로 감지돼요. Steam에 추가한 비Steam 게임도 포함돼요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="301"/>
+        <location filename="../pages/games.py" line="387"/>
         <source>Recently seen…</source>
         <translation>최근 감지된 항목…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="311"/>
+        <location filename="../pages/games.py" line="397"/>
         <source>Takes two colors from the game&apos;s cover art in your Steam library.</source>
         <translation>Steam 라이브러리에 있는 게임의 커버 아트에서 두 가지 색상을 가져와요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="312"/>
+        <location filename="../pages/games.py" line="398"/>
         <source>Lets the game drive the lights: live events in CS2 and Dota 2, and Proton games with Logitech lighting once the LIGHTSYNC bridge is on (Settings). Other games get their cover art colors.</source>
         <translation>게임이 조명을 제어해요. CS2와 Dota 2에서는 게임 속 이벤트에 실시간으로 반응하고, Logitech 조명을 지원하는 Proton 게임은 LIGHTSYNC 브리지(설정)를 켜면 연동돼요. 다른 게임은 커버 아트 색상을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="315"/>
+        <location filename="../pages/games.py" line="401"/>
         <source>Uses your Screen sampler settings from Lightsync.</source>
         <translation>LIGHTSYNC의 화면 샘플러 설정을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="316"/>
+        <location filename="../pages/games.py" line="402"/>
         <source>Uses your Audio visualizer settings from Lightsync.</source>
         <translation>LIGHTSYNC의 오디오 비주얼라이저 설정을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="317"/>
+        <location filename="../pages/games.py" line="403"/>
         <source>Uses your Color wave settings from Lightsync.</source>
         <translation>LIGHTSYNC의 색상 물결 설정을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="318"/>
+        <location filename="../pages/games.py" line="404"/>
         <source>Uses your DPI colors from Lightsync.</source>
         <translation>LIGHTSYNC의 DPI 색상을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="333"/>
+        <location filename="../pages/games.py" line="419"/>
         <source>Type what to look for first.</source>
         <translation>먼저 찾을 텍스트를 입력하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="336"/>
+        <location filename="../pages/games.py" line="422"/>
         <source>Pick a profile slot for this rule to switch to.</source>
         <translation>이 규칙으로 전환할 프로필 슬롯을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="363"/>
+        <location filename="../pages/games.py" line="454"/>
         <source>Make the mouse react to what you&apos;re doing: a game, an app, a YouTube video or an anime. The first rule that matches wins; when none does, your normal lighting and profile come back.</source>
         <translation>게임, 앱, YouTube 동영상, 애니메이션 등 지금 하고 있는 것에 맞춰 마우스가 반응하게 해요. 처음 일치하는 규칙이 적용되고, 일치하는 규칙이 없으면 평소 조명과 프로필로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="366"/>
+        <location filename="../pages/games.py" line="457"/>
         <source>Switch the mouse&apos;s profile for what you&apos;re doing: a game, an app, a YouTube video or an anime. The first rule that matches wins; when none does, your normal profile comes back.</source>
         <translation>게임, 앱, YouTube 동영상, 애니메이션 등 지금 하고 있는 것에 맞춰 마우스 프로필을 전환해요. 처음 일치하는 규칙이 적용되고, 일치하는 규칙이 없으면 평소 프로필로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="377"/>
+        <location filename="../pages/games.py" line="467"/>
         <source>Slot {value}</source>
         <translation>슬롯 {value}</translation>
     </message>
@@ -1886,177 +1898,177 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="221"/>
+        <location filename="../app.py" line="224"/>
         <source>Active onboard profile</source>
         <translation>사용 중인 온보드 프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="370"/>
+        <location filename="../app.py" line="385"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="483"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>프로필 {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="469"/>
+        <location filename="../app.py" line="484"/>
         <source>PROFILE {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="215"/>
+        <location filename="../app.py" line="218"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>마우스와 연결 방식</translation>
     </message>
     <message>
-        <location filename="../app.py" line="238"/>
+        <location filename="../app.py" line="241"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../app.py" line="254"/>
+        <location filename="../app.py" line="257"/>
         <source>On the mouse</source>
         <translation>마우스 본체</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="260"/>
         <source>Profile {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="258"/>
+        <location filename="../app.py" line="261"/>
         <source>In the G9 cycle</source>
         <translation>G9 순환에 포함</translation>
     </message>
     <message>
-        <location filename="../app.py" line="258"/>
+        <location filename="../app.py" line="261"/>
         <source>Not in the G9 cycle</source>
         <translation>G9 순환에서 제외</translation>
     </message>
     <message>
-        <location filename="../app.py" line="259"/>
+        <location filename="../app.py" line="262"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="263"/>
+        <location filename="../app.py" line="266"/>
         <source>Manage profiles</source>
         <translation>프로필 관리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="281"/>
+        <location filename="../app.py" line="284"/>
         <source>Firmware</source>
         <translation>펌웨어</translation>
     </message>
     <message>
-        <location filename="../app.py" line="282"/>
+        <location filename="../app.py" line="285"/>
         <source>Onboard memory</source>
         <translation>온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="282"/>
+        <location filename="../app.py" line="285"/>
         <source>Format {format} · {count} profiles</source>
         <translation>형식 {format} · 프로필 {count}개</translation>
     </message>
     <message>
-        <location filename="../app.py" line="288"/>
+        <location filename="../app.py" line="291"/>
         <source>Back up the mouse now</source>
         <translation>지금 마우스 백업</translation>
     </message>
     <message>
-        <location filename="../app.py" line="289"/>
+        <location filename="../app.py" line="292"/>
         <source>Restore a backup…</source>
         <translation>백업 복원…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="290"/>
+        <location filename="../app.py" line="293"/>
         <source>Open the backups folder</source>
         <translation>백업 폴더 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="292"/>
+        <location filename="../app.py" line="295"/>
         <source>Copy details for a bug report</source>
         <translation>버그 신고용으로 정보 복사</translation>
     </message>
     <message>
-        <location filename="../app.py" line="293"/>
+        <location filename="../app.py" line="296"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>복사했어요. 버그 신고에 붙여넣어 주세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="298"/>
+        <location filename="../app.py" line="301"/>
         <source>Backing up…</source>
         <translation>백업하는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="299"/>
+        <location filename="../app.py" line="302"/>
         <source>Backup failed: {error}</source>
         <translation>백업 실패: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="300"/>
+        <location filename="../app.py" line="303"/>
         <source>Saved a backup of the mouse</source>
         <translation>마우스 백업을 저장했어요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="304"/>
+        <location filename="../app.py" line="307"/>
         <source>Take the tour</source>
         <translation>둘러보기 시작</translation>
     </message>
     <message>
-        <location filename="../app.py" line="307"/>
+        <location filename="../app.py" line="310"/>
         <source>Report a bug</source>
         <translation>버그 신고</translation>
     </message>
     <message>
-        <location filename="../app.py" line="309"/>
+        <location filename="../app.py" line="312"/>
         <source>Website and guides</source>
         <translation>웹사이트와 안내서</translation>
     </message>
     <message>
-        <location filename="../app.py" line="311"/>
+        <location filename="../app.py" line="314"/>
         <source>About G502 Hub</source>
         <translation>G502 Hub 정보</translation>
     </message>
     <message>
-        <location filename="../app.py" line="316"/>
+        <location filename="../app.py" line="319"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · 온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="429"/>
         <source>No mouse</source>
         <translation>마우스 없음</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="429"/>
         <source>Looking for your mouse…</source>
         <translation>마우스를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="478"/>
+        <location filename="../app.py" line="493"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd(Piper)가 실행 중이라 G-Shift 레이어를 덮어쓸 수 있어요. Piper를 닫거나 ratbagd를 중지하세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="490"/>
+        <location filename="../app.py" line="505"/>
         <source>Profile {slot}</source>
         <translation>프로필 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="491"/>
+        <location filename="../app.py" line="506"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="520"/>
+        <location filename="../app.py" line="535"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hub에 오신 것을 환영해요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="521"/>
+        <location filename="../app.py" line="536"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2065,7 +2077,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="525"/>
+        <location filename="../app.py" line="540"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2074,32 +2086,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="528"/>
+        <location filename="../app.py" line="543"/>
         <source>Profiles</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="529"/>
+        <location filename="../app.py" line="544"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>마우스에는 프로필이 {n}개 있어요. 여기 표시된 프로필이 현재 사용 중이에요. 여기서 다른 프로필을 선택하거나 마우스의 G9 버튼을 누르세요. 모든 페이지에서 여기 표시된 프로필을 편집해요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="534"/>
+        <location filename="../app.py" line="549"/>
         <source>Lighting</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../app.py" line="535"/>
+        <location filename="../app.py" line="550"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 조명과 로고의 색상과 효과를 설정하고 마우스에 저장해요. 라이브 효과는 앱이 실행되는 동안 화면, 음악 또는 게임에 맞춰 바뀌어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="539"/>
+        <location filename="../app.py" line="554"/>
         <source>Buttons</source>
         <translation>버튼</translation>
     </message>
     <message>
-        <location filename="../app.py" line="540"/>
+        <location filename="../app.py" line="555"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2108,92 +2120,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어요. G-Shift로 설정한 버튼을 누르고 있는 동안 이 동작이 사용돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="544"/>
+        <location filename="../app.py" line="559"/>
         <source>Sensitivity</source>
         <translation>감도</translation>
     </message>
     <message>
-        <location filename="../app.py" line="545"/>
+        <location filename="../app.py" line="560"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>DPI 레벨은 최대 5개예요. G8과 G7 버튼으로 레벨을 올리고 내리며, G6 버튼을 누르고 있는 동안에는 스나이퍼 레벨이 적용돼요. 사용 중인 레벨은 상단 바에 표시돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="548"/>
+        <location filename="../app.py" line="563"/>
         <source>Onboard profiles</source>
         <translation>온보드 프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="549"/>
+        <location filename="../app.py" line="564"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>각 프로필의 이름을 정하고, G9 순환에서 제외하고, 다른 슬롯에 복사하고, 파일로 저장하거나 초기화할 수 있어요. 마우스 메모리 백업은 왼쪽에 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="552"/>
+        <location filename="../app.py" line="567"/>
         <source>Macros</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../app.py" line="553"/>
+        <location filename="../app.py" line="568"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>키, 클릭, 스크롤, 대기를 녹화한 다음 매크로를 버튼에 할당하세요. 마우스에 저장한 매크로는 어디서든 작동하고, G502 Hub에서 실행하는 매크로는 텍스트 입력과 버튼을 누르고 있는 동안 반복도 할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="557"/>
+        <location filename="../app.py" line="572"/>
         <source>Games &amp; apps</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../app.py" line="558"/>
+        <location filename="../app.py" line="573"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 조명을 바꾸거나 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="560"/>
+        <location filename="../app.py" line="575"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="563"/>
+        <location filename="../app.py" line="578"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../app.py" line="564"/>
+        <location filename="../app.py" line="579"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>G502 Hub 자동 시작, 트레이 상주, 언어 변경, 업데이트 받기를 설정해요. 상단의 ? 버튼을 누르면 이 둘러보기를 다시 볼 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="591"/>
+        <location filename="../app.py" line="606"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hub 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="593"/>
+        <location filename="../app.py" line="608"/>
         <source>Live lighting</source>
         <translation>라이브 효과</translation>
     </message>
     <message>
-        <location filename="../app.py" line="597"/>
+        <location filename="../app.py" line="612"/>
         <source>Quit</source>
         <translation>종료</translation>
     </message>
     <message>
-        <location filename="../app.py" line="627"/>
+        <location filename="../app.py" line="642"/>
         <source>Live lighting: {effect}</source>
         <translation>라이브 효과: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="628"/>
+        <location filename="../app.py" line="643"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 켜짐</translation>
     </message>
     <message>
-        <location filename="../app.py" line="643"/>
+        <location filename="../app.py" line="658"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>G502 Hub {version} 버전이 나왔어요. 설정에서 업데이트하세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="667"/>
+        <location filename="../app.py" line="682"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub는 트레이에서 계속 실행돼요. 종료하려면 트레이 메뉴를 사용하세요.</translation>
     </message>
@@ -2487,32 +2499,32 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>RuleCard</name>
     <message>
-        <location filename="../pages/games.py" line="27"/>
+        <location filename="../pages/games.py" line="44"/>
         <source>ACTIVE</source>
         <translation>적용 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="32"/>
+        <location filename="../pages/games.py" line="62"/>
         <source>Turn this rule on or off</source>
         <translation>이 규칙 켜기/끄기</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="46"/>
+        <location filename="../pages/games.py" line="77"/>
         <source>Edit</source>
         <translation>편집</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="49"/>
+        <location filename="../pages/games.py" line="78"/>
         <source>Check this rule earlier</source>
         <translation>이 규칙 우선순위 올리기</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="50"/>
+        <location filename="../pages/games.py" line="79"/>
         <source>Check this rule later</source>
         <translation>이 규칙 우선순위 내리기</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="57"/>
+        <location filename="../pages/games.py" line="81"/>
         <source>Delete</source>
         <translation>삭제</translation>
     </message>

@@ -1014,3 +1014,9 @@ class Dropdown(QComboBox):
     def set_choice_enabled(self, value, on):
         item = self.model().item(self.values.index(value))
         item.setEnabled(on)
+
+    def set_choice_visible(self, value, on):
+        self.view().setRowHidden(self.values.index(value), not on)
+
+    def set_choice_text(self, value, text):
+        self.setItemText(self.values.index(value), text)

@@ -117,6 +117,9 @@ QListWidget#Steps::item {{ background: {BG}; border-radius: 10px; padding: 0; ma
 QListWidget#Steps::item:selected {{ background: {ACCENT_SOFT}; border: 1px solid #1f6c94; }}
 QLabel#StepIndex {{ color: {FAINT}; font-size: 12px; font-weight: 700; }}
 QPushButton#Record {{ background: {BG}; padding: 0 16px; }}
+#RuleCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 14px; }}
+#RuleCard:hover {{ border: 1px solid {BORDER}; }}
+#NowCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
 #Strip {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
 QLabel#StripTitle {{ font-size: 14px; font-weight: 600; }}
 QLabel#OkTile {{ background: rgba(61, 220, 132, 36); border-radius: 11px; }}

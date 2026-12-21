@@ -181,6 +181,9 @@ class MainWindow(QMainWindow):
         self.state.connectedChanged.connect(self._connected)
         self.state.batteryChanged.connect(self._show_battery)
         self.live.colors.connect(self.view.set_live)
+        self._live_color = None  # the logo's color while a live effect or a rule drives the lights
+        self._light_timer = QTimer(self, singleShot=True, interval=300, timeout=self._sync_light)
+        self.live.colors.connect(self._live_light)
         self.live.status.connect(self._status)
         self.live.runningChanged.connect(self._live_changed)
         self.tray = self._make_tray()
@@ -343,11 +346,23 @@ class MainWindow(QMainWindow):
             self.center.setCurrentWidget(self.placeholder)
         self._sync_light()
 
+    def _live_light(self, colors):
+        """A live effect or a rule streams the lights' colors: the room takes the logo's, a few
+        times a second at most (the backdrop is redrawn for each)."""
+        logo = colors.get(1) or colors.get(0)
+        color = logo.name() if logo is not None and logo.value() > 30 else None
+        if color != self._live_color:
+            self._live_color = color
+            if not self._light_timer.isActive():
+                self._light_timer.start()
+
     def _sync_light(self):
         """The room light: the color the mouse's logo shows, around the mouse; a wash elsewhere."""
         s = self.state
         profile = s.profile() if s.connected else None
         color = self._profile_color(profile) if profile is not None else theme.ACCENT
+        if self._live_color and s.zones:
+            color = self._live_color
         on_mouse = self.center.currentWidget() is self.view
         self.backdrop.set_scene("mouse" if on_mouse else "page", color, 1.0 if s.zones else 0.75)
         self.view.set_ambient(color if s.zones else None)

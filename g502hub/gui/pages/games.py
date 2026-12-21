@@ -3,62 +3,89 @@
 import copy
 from dataclasses import replace
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QHBoxLayout, QLabel, QLineEdit, QMenu,
-                               QPushButton, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu,
+                               QPushButton, QToolButton, QVBoxLayout, QWidget)
 
 from ... import context, rules
 from ...rules import LIGHTING, TRIGGERS, Rule
 from .. import theme
-from ..widgets import Card, ChoiceList, ColorPicker, SliderRow, Switcher, heading, muted
+from ..chrome import Menu
+from ..widgets import ColorPicker, Dropdown, SliderRow, Switch, Switcher, heading, muted, page_heading
 from . import Page
 
 
-class RuleCard(Card):
+class RuleCard(QFrame):
+    """A rule: its name, what it watches for, what it does, a switch; ⋯ for the rest.
+    Clicking it opens it in the editor; the one in effect is tinted with its color."""
+
     def __init__(self, page, rule, active, game_names):
         super().__init__()
-        self.setProperty("active", "true" if active else "false")
-        top = QHBoxLayout()
+        self.setObjectName("RuleCard")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.page, self.rule = page, rule
+        color = QColor(rule.color if rule.lighting in ("color", "breathing") else theme.ACCENT)
+        if active:
+            self.setStyleSheet(f"#RuleCard {{ background: rgba({color.red()}, {color.green()}, {color.blue()}, 22);"
+                               f" border: 1px solid rgba({color.red()}, {color.green()}, {color.blue()}, 170); }}")
+        row = QHBoxLayout(self)
+        row.setContentsMargins(16, 12, 10, 12)
+        row.setSpacing(12)
+        texts = QVBoxLayout()
+        texts.setSpacing(4)
+        title = QHBoxLayout()
+        title.setSpacing(8)
         name = QLabel(rule.name)
-        name.setStyleSheet("font-weight: 600; font-size: 14px;")
-        top.addWidget(name)
+        name.setObjectName("CardTitle" if rule.enabled else "Muted")
+        name.setStyleSheet("font-size: 14px; font-weight: 600;")
+        title.addWidget(name)
         if active:
             badge = QLabel(self.tr("ACTIVE"))
-            badge.setStyleSheet(f"color: {theme.ACCENT}; font-size: 11px; font-weight: 600; letter-spacing: 1px;")
-            top.addWidget(badge)
-        top.addStretch()
-        on = QCheckBox()
+            badge.setStyleSheet(f"color: {color.lighter(130).name()}; font-size: 10px; font-weight: 700; letter-spacing: 1.3px;")
+            title.addWidget(badge)
+        title.addStretch()
+        texts.addLayout(title)
+        trigger = muted(rule.describe_trigger(game_names))
+        texts.addWidget(trigger)
+        action = QHBoxLayout()
+        action.setSpacing(6)
+        if rule.lighting in ("color", "breathing"):
+            dot = QLabel()
+            dot.setFixedSize(8, 8)
+            dot.setStyleSheet(f"background: {rule.color}; border-radius: 4px;")
+            action.addWidget(dot, 0, Qt.AlignmentFlag.AlignVCenter)
+        action.addWidget(muted(rule.describe_action(), "Faint"), 1)
+        texts.addLayout(action)
+        row.addLayout(texts, 1)
+        on = Switch()
         on.setToolTip(self.tr("Turn this rule on or off"))
         on.setChecked(rule.enabled)
         on.toggled.connect(lambda v: page.engine.update(replace(rule, enabled=v)))
-        top.addWidget(on)
-        self.body.addLayout(top)
-        self.body.addWidget(muted(rule.describe_trigger(game_names)))
-        action = QHBoxLayout()
-        if rule.lighting in ("color", "breathing"):
-            dot = QLabel("●")
-            dot.setStyleSheet(f"color: {rule.color}; font-size: 15px;")
-            action.addWidget(dot)
-        action.addWidget(muted(rule.describe_action(), "Faint"), 1)
-        self.body.addLayout(action)
-        buttons = QHBoxLayout()
-        edit = QPushButton(self.tr("Edit"))
-        edit.clicked.connect(lambda: page.edit(rule))
-        buttons.addWidget(edit)
-        for text, step, tip in (("↑", -1, self.tr("Check this rule earlier")),
-                                ("↓", 1, self.tr("Check this rule later"))):
-            b = QPushButton(text)
-            b.setObjectName("Flat")
-            b.setToolTip(tip)
-            b.clicked.connect(lambda _=False, s=step: page.engine.move(rule.id, s))
-            buttons.addWidget(b)
-        buttons.addStretch()
-        delete = QPushButton(self.tr("Delete"))
-        delete.setObjectName("Flat")
-        delete.clicked.connect(lambda: page.engine.remove(rule.id))
-        buttons.addWidget(delete)
-        self.body.addLayout(buttons)
+        row.addWidget(on)
+        more = QToolButton()
+        more.setObjectName("More")
+        more.setText("···")
+        more.setFixedSize(28, 28)
+        more.setCursor(Qt.CursorShape.PointingHandCursor)
+        more.clicked.connect(lambda: self._menu(more))
+        row.addWidget(more)
+
+    def _menu(self, anchor):
+        page, rule = self.page, self.rule
+        menu = Menu(self)
+        menu.row(self.tr("Edit"), lambda: page.edit(rule), icon="macros")
+        menu.row(self.tr("Check this rule earlier"), lambda: page.engine.move(rule.id, -1), icon="chevron")
+        menu.row(self.tr("Check this rule later"), lambda: page.engine.move(rule.id, 1), icon="chevron")
+        menu.addSeparator()
+        menu.row(self.tr("Delete"), lambda: page.engine.remove(rule.id), icon="trash", danger=True)
+        menu.adjustSize()
+        menu.popup(anchor.mapToGlobal(QPoint(anchor.width() - menu.sizeHint().width(), anchor.height() + 4)))
+        self._open_menu = menu
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.MouseButton.LeftButton:
+            self.page.edit(self.rule)
 
 
 class GamesPage(Page):
@@ -86,28 +113,66 @@ class GamesPage(Page):
         w = QWidget()
         col = QVBoxLayout(w)
         col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(14)
+        col.setSpacing(20)
+        head = QHBoxLayout()
         title = QLabel(self.tr("Games & apps"))
         title.setObjectName("Title")
-        col.addWidget(title)
-        self.intro = muted("", "Faint")
-        col.addWidget(self.intro)
-        now = Card()
-        now.body.addWidget(heading(self.tr("Right now")))
-        self.now = muted("")
-        self.now.setTextFormat(Qt.TextFormat.PlainText)
-        now.body.addWidget(self.now)
-        col.addWidget(now)
-        col.addWidget(heading(self.tr("Rules")))
-        self.rule_list = QVBoxLayout()
-        self.rule_list.setSpacing(10)
-        col.addLayout(self.rule_list)
+        head.addWidget(title)
+        head.addStretch()
         self.add_btn = QPushButton(self.tr("+  Add rule"))
         self.add_btn.setObjectName("Primary")
         self.add_menu = QMenu(self.add_btn)
         self.add_menu.aboutToShow.connect(self._fill_add_menu)
         self.add_btn.setMenu(self.add_menu)
-        col.addWidget(self.add_btn)
+        head.addWidget(self.add_btn)
+        col.addLayout(head)
+        self.intro = QLabel()
+        self.intro.setObjectName("Lead")
+        self.intro.setWordWrap(True)
+        col.addWidget(self.intro)
+        col.addSpacing(-6)
+        now = QFrame()
+        now.setObjectName("NowCard")
+        ncol = QVBoxLayout(now)
+        ncol.setContentsMargins(16, 14, 16, 14)
+        ncol.setSpacing(10)
+        nhead = QHBoxLayout()
+        nhead.setSpacing(8)
+        live = QLabel()
+        live.setFixedSize(7, 7)
+        live.setStyleSheet(f"background: {theme.OK}; border-radius: 3px;")
+        nhead.addWidget(live)
+        nhead.addWidget(heading(self.tr("Right now")))
+        nhead.addStretch()
+        ncol.addLayout(nhead)
+        playing = QHBoxLayout()
+        playing.setSpacing(12)
+        self.cover = QLabel()
+        self.cover.setFixedSize(40, 40)
+        self.cover.setStyleSheet("border-radius: 8px; background: qlineargradient(x1:0, y1:0, x2:1, y2:1, "
+                                 "stop:0 #ff2a4d, stop:1 #7a1bff);")
+        playing.addWidget(self.cover)
+        ptexts = QVBoxLayout()
+        ptexts.setSpacing(2)
+        self.now_title = QLabel()
+        self.now_title.setObjectName("CardTitle")
+        self.now_title.setStyleSheet("font-size: 14px;")
+        self.now_title.setTextFormat(Qt.TextFormat.PlainText)
+        self.now_title.setMinimumWidth(60)
+        ptexts.addWidget(self.now_title)
+        self.now = muted("")
+        self.now.setTextFormat(Qt.TextFormat.PlainText)
+        ptexts.addWidget(self.now)
+        playing.addLayout(ptexts, 1)
+        ncol.addLayout(playing)
+        col.addWidget(now)
+        rules_box = QVBoxLayout()
+        rules_box.setSpacing(8)
+        rules_box.addWidget(heading(self.tr("Rules")))
+        self.rule_list = QVBoxLayout()
+        self.rule_list.setSpacing(8)
+        rules_box.addLayout(self.rule_list)
+        col.addLayout(rules_box)
         return w
 
     def _game_names(self):
@@ -158,26 +223,38 @@ class GamesPage(Page):
     def _show_now(self):
         e = self.engine
         if e.error or e.watcher is None:
-            self.now.setText(e.error or self.tr("Not watching yet."))
+            self.now_title.setText(e.error or self.tr("Not watching yet."))
+            self.now.setText("")
+            self.cover.hide()
             return
         ctx = e.context
         lines = []
+        title = ""
         if ctx is None:
-            lines.append(self.tr("Looking…"))
+            title = self.tr("Looking…")
         else:
-            if ctx.game:
+            playing = [m for m in ctx.media if m.status == "Playing"][:2]
+            if playing:
+                m = playing[0]
+                title = m.title or self.tr("(untitled)")
+                lines.append(self.tr("Playing in {player}").format(player=m.identity or m.player))
+            elif ctx.game:
+                title = ctx.game.name
                 lines.append(self.tr("Game: {name}").format(name=ctx.game.name))
-            if ctx.app:
-                title = ctx.title if len(ctx.title) <= 60 else ctx.title[:59] + "…"
-                sub_title = f" — {title}" if title else ""
-                lines.append(self.tr("In front: {app}{sub}").format(app=ctx.app, sub=sub_title))
-            for m in [m for m in ctx.media if m.status == "Playing"][:2]:
-                m_title = m.title or self.tr("(untitled)")
-                player = m.identity or m.player
-                lines.append(self.tr("Playing: {title} · {player}").format(title=m_title, player=player))
+            elif ctx.app:
+                win = ctx.title if len(ctx.title) <= 60 else ctx.title[:59] + "…"
+                title = win or ctx.app
+                lines.append(self.tr("In front: {app}{sub}").format(app=ctx.app, sub=""))
+            if playing and ctx.game:
+                lines.append(self.tr("Game: {name}").format(name=ctx.game.name))
+            for m in playing[1:]:
+                lines.append(self.tr("Playing: {title} · {player}").format(title=m.title or self.tr("(untitled)"),
+                                                                           player=m.identity or m.player))
         lines.append(self.tr("Rule: {name}").format(name=e.active.name) if e.active else self.tr("No rule matches"))
         for source, problem in (e.watcher.errors or {}).items():
             lines.append(f"({source}: {problem})")
+        self.now_title.setText(title if len(title) <= 70 else title[:69] + "…")
+        self.cover.setVisible(ctx is not None and bool(ctx.media or ctx.game))
         self.now.setText("\n".join(lines))
 
     def _engine_changed(self):
@@ -195,6 +272,7 @@ class GamesPage(Page):
         self.editor_title = QLabel(self.tr("Rule"))
         self.editor_title.setObjectName("Title")
         col.addWidget(self.editor_title)
+        col.addSpacing(4)
         col.addWidget(heading(self.tr("Name")))
         self.name = QLineEdit()
         self.name.setMaxLength(40)
@@ -202,7 +280,7 @@ class GamesPage(Page):
 
         col.addWidget(heading(self.tr("When")))
         triggers = [(k, self.tr(v)) for k, v in TRIGGERS.items()]
-        self.trigger = ChoiceList(triggers, columns=2)
+        self.trigger = Dropdown(triggers)
         self.trigger.changed.connect(lambda _: self._show_value_inputs())
         col.addWidget(self.trigger)
         self.game_box = QComboBox()
@@ -221,7 +299,7 @@ class GamesPage(Page):
         lcol.setSpacing(col.spacing())
         lcol.addWidget(heading(self.tr("Lighting")))
         lighting = [(None, self.tr("Don't change"))] + [(k, self.tr(v)) for k, v in LIGHTING.items()]
-        self.lighting = ChoiceList(lighting, columns=2)
+        self.lighting = Dropdown(lighting)
         self.lighting.changed.connect(lambda _: self._show_lighting_inputs())
         lcol.addWidget(self.lighting)
         self.color = ColorPicker()
@@ -236,18 +314,25 @@ class GamesPage(Page):
         col.addWidget(muted(self.tr("Switch to an onboard profile (its DPI levels, buttons and report rate) "
                                     "while the rule matches."), "Faint"))
         slot_choices = [(None, self.tr("Don't change"))] + [(n, self.tr("Slot {n}").format(n=n)) for n in range(1, 6)]
-        self.slot = ChoiceList(slot_choices, columns=3)
+        self.slot = Dropdown(slot_choices)
         col.addWidget(self.slot)
 
+        col.addSpacing(6)
         row = QHBoxLayout()
+        self.delete_btn = QPushButton(self.tr("Delete"))
+        self.delete_btn.setObjectName("Quiet")
+        self.delete_btn.setIcon(theme.icon("trash"))
+        self.delete_btn.clicked.connect(self._delete)
+        row.addWidget(self.delete_btn)
+        row.addStretch()
+        cancel = QPushButton(self.tr("Cancel"))
+        cancel.setObjectName("Quiet")
+        cancel.clicked.connect(self._close_editor)
+        row.addWidget(cancel)
         save = QPushButton(self.tr("Save rule"))
         save.setObjectName("Primary")
         save.clicked.connect(self._save)
         row.addWidget(save)
-        cancel = QPushButton(self.tr("Cancel"))
-        cancel.clicked.connect(self._close_editor)
-        row.addWidget(cancel)
-        row.addStretch()
         col.addLayout(row)
         return w
 
@@ -270,6 +355,7 @@ class GamesPage(Page):
         self.color.set_color(QColor(r.color))
         self.period.set_value(r.period_ms)
         self.slot.set_value(r.slot)
+        self.delete_btn.setVisible(not new)
         self._show_value_inputs()
         self._show_lighting_inputs()
         self.pages.setCurrentIndex(1)
@@ -341,6 +427,11 @@ class GamesPage(Page):
             self.engine.update(r)
         self._close_editor()
 
+    def _delete(self):
+        if self.editing is not None and not self.editing_new:
+            self.engine.remove(self.editing.id)
+        self._close_editor()
+
     def _close_editor(self):
         self.editing = None
         self.pages.setCurrentIndex(0)
@@ -368,10 +459,9 @@ class GamesPage(Page):
 
     def slot_names(self):
         count = len(self.state.profiles) or 5  # the HERO's 5 until a mouse is read
-        for n, button in enumerate(self.slot.group.buttons()):
-            value = self.slot.values[n]
+        for value in self.slot.values:
             if value:
-                button.setVisible(value <= count)
+                self.slot.set_choice_visible(value, value <= count)
                 profile = self.state.profile(value) if value <= len(self.state.profiles) else None
                 name_suffix = f" · {profile.label}" if profile and profile.label else ""
-                button.setText(self.tr("Slot {value}").format(value=value) + name_suffix)
+                self.slot.set_choice_text(value, self.tr("Slot {value}").format(value=value) + name_suffix)

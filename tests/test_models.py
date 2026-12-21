@@ -123,7 +123,7 @@ def test_pages_only_offer_the_slots_the_mouse_has():
     assert {o: a.isVisible() for o, a in page.cards[0].copy_actions.items()} == {2: True, 3: True, 4: False, 5: False}
     games = GamesPage(state, MagicMock(), MagicMock(), MagicMock(seen_media=[], seen_apps=[], rules=[]))
     games.slot_names()
-    shown = [games.slot.values[n] for n, b in enumerate(games.slot.group.buttons()) if not b.isHidden()]
+    shown = [v for i, v in enumerate(games.slot.values) if not games.slot.view().isRowHidden(i)]
     assert shown == [None, 1, 2, 3]
 
 
