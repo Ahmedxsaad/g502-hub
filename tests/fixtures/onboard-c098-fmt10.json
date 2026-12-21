@@ -1,0 +1,34 @@
+{
+  "source": "G502 X LIGHTSPEED (MPM 30.01.B0019, BL1 48.01.B0019): profile format 10, 0x2202, 0x8061, erased user area running ROM profiles",
+  "name": "G502 X LIGHTSPEED",
+  "firmware": [
+    "BL1 48.01.B0019",
+    "MPM 30.01.B0019"
+  ],
+  "description": "01 0a 01 05 02 0b 10 00 ff 0a 04 00 00 00 00 00",
+  "mode": 1,
+  "current_profile": 257,
+  "sector_size": 255,
+  "features": [
+    "0x0000",
+    "0x0001",
+    "0x0003",
+    "0x0005",
+    "0x0020",
+    "0x1004",
+    "0x1500",
+    "0x1D4B",
+    "0x2121",
+    "0x2202",
+    "0x8061",
+    "0x8090",
+    "0x8100",
+    "0x8110"
+  ],
+  "sectors": {
+    "0x0000": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "0x0100": "010101ff010201ffffff0001020304050609000000d0070000000000000dab0100000000002dab010000000000ac0da00ee50e2f0f570f6b0f730f790f7f0f850f8b0f920f990fa10fa70fae0fb50fbb0fc20fc60fcc0fd00fd40fd70fda0fdd0fdf0fe10fe30fe60fe80fea0fed0fef0ff20ff50ff80ffa0ffe0f0110051007100b100f101210161019101e10221025102a102e10321036103b10401045104a104f10541059105f106410661068103011ac0deb0d1b0e400e510e560e590e5b0e5c0e5d0e5f0e650e6e0e730e780e7d0e840e890e8d0e900e930e960e9a0e9d0ea10ea40ea70eaa0ead0eb10eb30eb60eb80eba0ebc0ebe0ec00ec30ec50e",
+    "0x0101": "0102002003b00440066009800cffffffff00ffffffffffffffffffff3c002c018001000180010002800100048001000890070000800100109001000090020000900a00009003000090040000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f000000000000006400000f0000000000000064000010000000000000006400001000000000000000640000000000",
+    "0x0102": "0202002003b00440066009800cffffffff00ffffffffffffffffffff3c002c0180010001800100028001000480010008900b0000800100109001000090020000900a000090030000900400009010000090110000ffffffffffffffffffffffff80010001800100028002011780010008ffffffff800100108002032b8002012b800201278002011d8002011b800300ea800300e9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f000000000000006400000f0000000000000064000010000000000000006400001000000000000000640000000000"
+  }
+}

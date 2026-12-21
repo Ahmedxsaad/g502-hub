@@ -78,6 +78,8 @@ class MemoryG502(G502):
         self.current, self.dpi_index, self.writes = backup["current_profile"], 0, []
         self.product_id, self.index = 0xC08B, 0xFF
         self._onboard_info = OnboardInfo(1, 2, 1, 5, 5, 11, 16, size, 0x0A, 0x01)
+        self._dpi_ranges, self._dpi_caps = {}, {}
+        self.hidpp = SimpleNamespace(index=0xFF, feature_index=lambda f: None, close=lambda: None)
 
     def battery(self):
         return None
@@ -277,6 +279,117 @@ def test_the_app_finds_the_mouse_again_once_its_receiver_lost_it(monkeypatch):
     assert results[-1] == (1, None) and not opened[1].wireless
 
 
+
+def test_a_mouse_that_refuses_a_request_stays_open(monkeypatch):
+    """Through a receiver, the mouse's own "not allowed" means it's there: reopening it after
+    every refused request made a DPI drag reconnect over and over (#29)."""
+    from g502hub.gui import state as state_mod
+    opened = []
+
+    class Mouse:
+        wireless = True
+
+        def __init__(self):
+            self.closed = False
+            opened.append(self)
+
+        def close(self):
+            self.closed = True
+
+    def set_dpi(dev):
+        raise HidppError(0x05, 9, 6)
+
+    monkeypatch.setattr(state_mod, "G502", Mouse)
+    worker, results = state_mod._Worker(), []
+    worker.finished.connect(lambda callback, result, error: results.append((result, error)))
+    worker.run(set_dpi, None)
+    worker.run(set_dpi, None)
+    assert len(opened) == 1 and not opened[0].closed and worker.dev is opened[0]
+    assert isinstance(results[-1][1], HidppError) and results[-1][1].means(0x05)
+
+
+def live_dpi_mouse(monkeypatch, tmp_path, refuse):
+    from PySide6.QtWidgets import QApplication
+    from g502hub import settings
+    from g502hub.gui import state as state_mod
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr(settings, "PATH", tmp_path / "settings.json")
+    sent = []
+    dump = json.loads((Path(__file__).parent / "fixtures/onboard-c08b.json").read_text()) | {"current_profile": 1}
+
+    class Mouse(MemoryG502):
+        def __init__(self):
+            super().__init__(dump)
+
+        name = lambda self: "G502 HERO Gaming Mouse"
+        firmware = lambda self: []
+        led_zones = lambda self: []
+        dpi_ranges = lambda self, sensor=0: [(100, 25600, 50)]
+        report_intervals = lambda self: [1, 2, 4, 8]
+
+        def set_dpi(self, dpi, sensor=0, dpi_y=None):
+            sent.append(dpi)
+            if refuse:
+                raise HidppError(0x05, 9, 6)  # the G502 X LIGHTSPEED's 0x2202 in onboard mode
+
+    monkeypatch.setattr(state_mod, "G502", Mouse)
+    mouse = state_mod.MouseState()
+    statuses = []
+    mouse.status.connect(lambda kind, text: statuses.append(text))
+    mouse.load()
+    mouse.bridge.wait_idle()
+    QApplication.processEvents()
+    if not mouse.connected:
+        mouse.shutdown()
+        raise AssertionError(statuses)
+    return mouse, sent
+
+
+def settle(mouse, ms=300):
+    import time
+    from PySide6.QtCore import QCoreApplication
+    deadline = time.monotonic() + ms / 1000
+    while time.monotonic() < deadline:
+        QCoreApplication.processEvents()
+        time.sleep(0.005)
+    mouse.bridge.wait_idle()
+    QCoreApplication.processEvents()
+
+
+def test_a_dpi_drag_sends_a_few_values_and_ends_on_the_last(monkeypatch, tmp_path):
+    mouse, sent = live_dpi_mouse(monkeypatch, tmp_path, refuse=False)
+    try:
+        for dpi in range(800, 2050, 50):  # one drag: 25 moves at once
+            mouse.preview_dpi(dpi)
+        settle(mouse)
+        assert 1 <= len(sent) <= 3 and sent[-1] == 2000
+        mouse.preview_dpi(2400)  # still live afterwards
+        settle(mouse)
+        assert sent[-1] == 2400
+    finally:
+        mouse.shutdown()
+
+
+def test_live_dpi_stops_once_the_mouse_refuses_it(monkeypatch, tmp_path):
+    """#29: the mouse says "not allowed" in onboard mode; the DPI then applies when it's saved."""
+    mouse, sent = live_dpi_mouse(monkeypatch, tmp_path, refuse=True)
+    try:
+        for dpi in range(800, 2050, 50):
+            mouse.preview_dpi(dpi)
+        settle(mouse)
+        assert len(sent) == 1
+        mouse.preview_dpi(2400)
+        settle(mouse)
+        assert len(sent) == 1 and mouse.connected
+        mouse.load()  # asked again on the next connection
+        mouse.bridge.wait_idle()
+        settle(mouse, 50)
+        mouse.preview_dpi(2400)
+        settle(mouse)
+        assert len(sent) == 2
+    finally:
+        mouse.shutdown()
+
 def test_cli_bind_works_on_a_mouse_g_hub_never_set_up(monkeypatch, capsys):
     monkeypatch.setattr(cli.backup, "dump", lambda dev: {})
     monkeypatch.setattr(cli.backup, "save", lambda data, path=None: "/backups/x.json")
@@ -304,7 +417,7 @@ def test_the_app_copies_them_when_it_connects(monkeypatch, tmp_path):
         name = lambda self: "G502 HERO Gaming Mouse"
         firmware = lambda self: []
         led_zones = lambda self: []
-        dpi_range = lambda self: (100, 25600, 50)
+        dpi_ranges = lambda self, sensor=0: [(100, 25600, 50)]
         report_intervals = lambda self: [1, 2, 4, 8]
     monkeypatch.setattr(state_mod, "G502", Mouse)
     mouse = state_mod.MouseState()
@@ -320,3 +433,123 @@ def test_the_app_copies_them_when_it_connects(monkeypatch, tmp_path):
         assert "Copied the factory profiles" in statuses[-1]
     finally:
         mouse.shutdown()
+
+
+def test_exclusive_lock_fallback_avoids_qt_socket_collision(monkeypatch, tmp_path):
+    """Without XDG_RUNTIME_DIR, the lock dir must not collide with QLocalServer's /tmp/g502-hub-{uid} socket."""
+    import os
+    from g502hub import device
+    monkeypatch.delenv("XDG_RUNTIME_DIR", raising=False)
+    monkeypatch.setattr(device.tempfile, "gettempdir", lambda: str(tmp_path))
+    qt_socket = tmp_path / f"g502-hub-{os.getuid()}"
+    qt_socket.write_text("socket")  # simulates the running GUI's QLocalServer file
+    dev = G502.__new__(G502)
+    dev._lock_fd, dev._lock_depth = None, 0
+    try:
+        with dev.exclusive():
+            assert (tmp_path / f"g502-hub-lock-{os.getuid()}" / "g502-hub.lock").exists()
+    finally:
+        if dev._lock_fd is not None:
+            os.close(dev._lock_fd)
+
+
+def test_format_10_factory_profiles_copy_and_cli_piecewise_dpi(monkeypatch, capsys):
+    fmt10 = json.loads((Path(__file__).parent / "fixtures/onboard-c098-fmt10.json").read_text())
+    monkeypatch.setattr(cli.backup, "dump", lambda dev: {})
+    monkeypatch.setattr(cli.backup, "save", lambda data, path=None: "/backups/fmt10.json")
+    ranges = [
+        (100, 200, 1), (200, 500, 2), (500, 1000, 5), (1000, 2000, 10),
+        (2000, 5000, 20), (5000, 10000, 50), (10000, 20000, 100),
+        (20000, 32000, 125), (32000, 44000, 200),
+    ]
+
+    class Format10Mouse(MemoryG502):
+        def __init__(self):
+            super().__init__(fmt10)
+            self.product_id = 0xC098
+            self.path = "/dev/hidraw3"
+            self._onboard_info = OnboardInfo(1, 10, 1, 5, 2, 11, 16, 255, 0x0A, 0x04)
+
+        name = lambda self: "G502 X LIGHTSPEED"
+        firmware = lambda self: [(1, "BL1 48.01.B0019"), (0, "MPM 30.01.B0019")]
+        led_zones = lambda self: []
+        dpi_ranges = lambda self, sensor=0: list(ranges)
+        get_dpi = lambda self, sensor=0: 1600
+        report_intervals = lambda self: [1, 2, 4, 8]
+        get_report_interval = lambda self: 1
+        features = lambda self: [(7, 0x2202, 0, 0), (12, 0x8061, 0, 0), (6, 0x1004, 0, 5)]
+
+    dev = Format10Mouse()
+    cli.cmd_info(dev, SimpleNamespace(features=True))
+    out = capsys.readouterr().out
+    assert "profile format 10" in out
+    assert "100-200 step 1" in out and "32000-44000 step 200" in out
+    assert "ExtendedAdjustableDpi" in out and "ExtendedAdjustableReportRate" in out and "UnifiedBattery" in out
+
+    # Valid piecewise DPI values across segments (including 150 and 44000) copy ROM profiles and save cleanly
+    cli.cmd_set(dev, SimpleNamespace(slot=1, rate=500, dpi="150,800,1600,25625,44000",
+                                     default=None, shift=None, name=None, default_name=False, angle_snapping=None))
+    assert dev.writes[:3] == [1, 2, 0]  # 2 ROM profiles copied, directory last
+    assert dev.read_profile(1).dpi == [150, 800, 1600, 25625, 44000]
+    assert dev.read_profile(1).report_interval_ms == 2
+
+    # Invalid piecewise DPI values are rejected with nearest valid hint
+    with pytest.raises(ValueError, match="nearest valid: 25625"):
+        cli.cmd_set(dev, SimpleNamespace(slot=1, rate=None, dpi="25600",
+                                         default=None, shift=None, name=None, default_name=False, angle_snapping=None))
+    with pytest.raises(ValueError, match="nearest valid: 200"):
+        cli.cmd_set(dev, SimpleNamespace(slot=1, rate=None, dpi="201",
+                                         default=None, shift=None, name=None, default_name=False, angle_snapping=None))
+
+    # Single-range 0x2201 error message keeps the explicit lo-hi step format
+    hero = MemoryG502(BLANK)
+    hero.dpi_ranges = lambda sensor=0: [(100, 25600, 50)]
+    with pytest.raises(ValueError, match="DPI 825 must be 100-25600 in steps of 50"):
+        cli.cmd_set(hero, SimpleNamespace(slot=1, rate=None, dpi="825",
+                                          default=None, shift=None, name=None, default_name=False, angle_snapping=None))
+
+
+def test_app_loads_piecewise_dpi_ranges(monkeypatch, tmp_path):
+    from PySide6.QtWidgets import QApplication
+    from g502hub import settings
+    from g502hub.gui import state as state_mod
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr(settings, "PATH", tmp_path / "settings.json")
+    monkeypatch.setattr(state_mod.backup, "dump", lambda dev: dict(dev.sectors))
+    monkeypatch.setattr(state_mod.backup, "save", lambda data, path=None: None)
+    fmt10 = json.loads((Path(__file__).parent / "fixtures/onboard-c098-fmt10.json").read_text())
+    ranges = [(100, 200, 1), (200, 500, 2), (32000, 44000, 200)]
+
+    class Mouse(MemoryG502):
+        def __init__(self):
+            super().__init__(fmt10)
+            self.product_id = 0xC098
+            self._onboard_info = OnboardInfo(1, 10, 1, 5, 2, 11, 16, 255, 0x0A, 0x04)
+
+        name = lambda self: "G502 X LIGHTSPEED"
+        firmware = lambda self: []
+        led_zones = lambda self: []
+        dpi_ranges = lambda self, sensor=0: list(ranges)
+        report_intervals = lambda self: [1, 2, 4, 8]
+
+    monkeypatch.setattr(state_mod, "G502", Mouse)
+    mouse = state_mod.MouseState()
+    mouse.load()
+    mouse.bridge.wait_idle()
+    QApplication.processEvents()
+    try:
+        assert mouse.connected and mouse.dpi_ranges == ranges and mouse.dpi_range == (100, 44000, 1)
+        assert [e.sector for e in mouse.directory.entries] == [1, 2]
+    finally:
+        mouse.shutdown()
+
+
+def test_cli_show_handles_mouse_without_led_zones(capsys):
+    fmt10 = json.loads((Path(__file__).parent / "fixtures/onboard-c098-fmt10.json").read_text())
+    dev = MemoryG502(fmt10)
+    dev.product_id = 0xC098
+    dev.led_zones = lambda: []
+    cli.cmd_show(dev, SimpleNamespace(slot=1, raw=False))
+    out = capsys.readouterr().out
+    assert "G6 sniper" in out and "lighting " not in out
+    assert cli.zone_label(dev, 0) == "zone 0"

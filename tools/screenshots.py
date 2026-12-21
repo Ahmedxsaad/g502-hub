@@ -108,8 +108,8 @@ class FixtureMouse(device.G502):
     def firmware(self):
         return [(0, "U1  01.00.B0001")]
 
-    def dpi_range(self, sensor=0):
-        return (100, 25600, 50)
+    def dpi_ranges(self, sensor=0):
+        return [(100, 25600, 50)]
 
     def report_intervals(self):
         return [1, 2, 4, 8]
