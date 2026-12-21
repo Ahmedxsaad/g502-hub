@@ -1820,17 +1820,17 @@ Kontynuować?</translation>
         <translation>Aktywny profil wbudowany</translation>
     </message>
     <message>
-        <location filename="../app.py" line="357"/>
+        <location filename="../app.py" line="369"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="467"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>PROFIL {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="468"/>
         <source>PROFILE {n}</source>
         <translation>PROFIL {n}</translation>
     </message>
@@ -1955,37 +1955,37 @@ Kontynuować?</translation>
         <translation>{connection} · pamięć wbudowana</translation>
     </message>
     <message>
-        <location filename="../app.py" line="399"/>
+        <location filename="../app.py" line="413"/>
         <source>No mouse</source>
         <translation>Brak myszy</translation>
     </message>
     <message>
-        <location filename="../app.py" line="399"/>
+        <location filename="../app.py" line="413"/>
         <source>Looking for your mouse…</source>
         <translation>Szukanie myszy…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="463"/>
+        <location filename="../app.py" line="477"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>Działa ratbagd (Piper), który może nadpisać Twoją warstwę G-Shift. Zamknij Pipera / zatrzymaj ratbagd.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="475"/>
+        <location filename="../app.py" line="489"/>
         <source>Profile {slot}</source>
         <translation>Profil {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="476"/>
+        <location filename="../app.py" line="490"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  slot {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="505"/>
+        <location filename="../app.py" line="519"/>
         <source>Welcome to G502 Hub</source>
         <translation>Witaj w G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="506"/>
+        <location filename="../app.py" line="520"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1994,7 +1994,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Zmiany zapisują się w samej myszy, więc działa ona na każdym komputerze, nawet bez tej aplikacji. Ten krótki przewodnik pokaże, gdzie co jest.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="510"/>
+        <location filename="../app.py" line="524"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2003,32 +2003,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Zmiany zapisują się w samej myszy, więc działa ona na każdym komputerze, nawet bez tej aplikacji. Ten krótki przewodnik pokaże, gdzie co jest.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="513"/>
+        <location filename="../app.py" line="527"/>
         <source>Profiles</source>
         <translation>Profile</translation>
     </message>
     <message>
-        <location filename="../app.py" line="514"/>
+        <location filename="../app.py" line="528"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Mysz przechowuje {n} profili. To ten, którego używasz teraz: wybierz tu inny albo naciśnij G9 na myszy. Każda strona edytuje wyświetlany tu profil.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="519"/>
+        <location filename="../app.py" line="533"/>
         <source>Lighting</source>
         <translation>Podświetlenie</translation>
     </message>
     <message>
-        <location filename="../app.py" line="520"/>
+        <location filename="../app.py" line="534"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>Kolory i efekty dla diod DPI i logo, zapisane w myszy. Efekty na żywo podążają za ekranem, muzyką lub grą, gdy aplikacja działa.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="524"/>
+        <location filename="../app.py" line="538"/>
         <source>Buttons</source>
         <translation>Przyciski</translation>
     </message>
     <message>
-        <location filename="../app.py" line="525"/>
+        <location filename="../app.py" line="539"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2037,92 +2037,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 Karta G-Shift daje każdemu przyciskowi drugą funkcję, używaną, gdy przytrzymujesz przycisk z przypisanym G-Shift.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="529"/>
+        <location filename="../app.py" line="543"/>
         <source>Sensitivity</source>
         <translation>Czułość</translation>
     </message>
     <message>
-        <location filename="../app.py" line="530"/>
+        <location filename="../app.py" line="544"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>Do 5 poziomów DPI: G8 i G7 przełączają między nimi w górę i w dół, a poziom snajperski działa, gdy przytrzymujesz G6. Górny pasek pokazuje bieżący poziom.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="533"/>
+        <location filename="../app.py" line="547"/>
         <source>Onboard profiles</source>
         <translation>Profile wbudowane</translation>
     </message>
     <message>
-        <location filename="../app.py" line="534"/>
+        <location filename="../app.py" line="548"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>Nadaj nazwę każdemu profilowi, wyłącz go z cyklu G9, skopiuj do innego slotu, zapisz do pliku lub zresetuj. Kopie zapasowe pamięci myszy są po lewej.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="537"/>
+        <location filename="../app.py" line="551"/>
         <source>Macros</source>
         <translation>Makra</translation>
     </message>
     <message>
-        <location filename="../app.py" line="538"/>
+        <location filename="../app.py" line="552"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Nagrywaj klawisze, kliknięcia, przewijanie i pauzy, a potem przypisz makro do przycisku. Makra zapisane w myszy działają wszędzie; te uruchamiane przez G502 Hub mogą też wpisywać tekst i powtarzać się, gdy trzymasz przycisk.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="542"/>
+        <location filename="../app.py" line="556"/>
         <source>Games &amp; apps</source>
         <translation>Gry i aplikacje</translation>
     </message>
     <message>
-        <location filename="../app.py" line="543"/>
+        <location filename="../app.py" line="557"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Reguły zmieniają podświetlenie lub przełączają profil, gdy gra, aplikacja lub film jest na pierwszym planie, i przywracają poprzednie ustawienia, gdy zniknie.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="545"/>
+        <location filename="../app.py" line="559"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Reguły przełączają profil, gdy gra, aplikacja lub film jest na pierwszym planie, i przywracają poprzedni, gdy zniknie.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="548"/>
+        <location filename="../app.py" line="562"/>
         <source>Settings</source>
         <translation>Ustawienia</translation>
     </message>
     <message>
-        <location filename="../app.py" line="549"/>
+        <location filename="../app.py" line="563"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>Uruchamiaj G502 Hub razem z komputerem, trzymaj go w zasobniku, zmieniaj język i pobieraj aktualizacje. Przycisk ? na górze ponownie pokazuje ten przewodnik.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="576"/>
+        <location filename="../app.py" line="590"/>
         <source>Open G502 Hub</source>
         <translation>Otwórz G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="578"/>
+        <location filename="../app.py" line="592"/>
         <source>Live lighting</source>
         <translation>Podświetlenie na żywo</translation>
     </message>
     <message>
-        <location filename="../app.py" line="582"/>
+        <location filename="../app.py" line="596"/>
         <source>Quit</source>
         <translation>Zakończ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="612"/>
+        <location filename="../app.py" line="626"/>
         <source>Live lighting: {effect}</source>
         <translation>Podświetlenie na żywo: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="613"/>
+        <location filename="../app.py" line="627"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · aktywny efekt: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="628"/>
+        <location filename="../app.py" line="642"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>Dostępny jest G502 Hub {version}. Zaktualizuj go w Ustawieniach.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="652"/>
+        <location filename="../app.py" line="666"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub nadal działa w zasobniku. Aby go zamknąć, użyj menu w zasobniku.</translation>
     </message>
@@ -2209,22 +2209,22 @@ Karta G-Shift daje każdemu przyciskowi drugą funkcję, używaną, gdy przytrzy
 <context>
     <name>MouseView</name>
     <message>
-        <location filename="../mouse_view.py" line="108"/>
+        <location filename="../mouse_view.py" line="114"/>
         <source>Getting the picture of your {model} from logitechg.com…</source>
         <translation>Pobieranie zdjęcia myszy {model} z logitechg.com…</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="116"/>
+        <location filename="../mouse_view.py" line="122"/>
         <source>damaged file</source>
         <translation>uszkodzony plik</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="117"/>
+        <location filename="../mouse_view.py" line="123"/>
         <source>Couldn&apos;t download the picture of the mouse ({error}). </source>
         <translation>Nie udało się pobrać zdjęcia myszy ({error}). </translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="118"/>
+        <location filename="../mouse_view.py" line="124"/>
         <source>Click here to try again.</source>
         <translation>Kliknij tutaj, aby spróbować ponownie.</translation>
     </message>

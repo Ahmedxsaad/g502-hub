@@ -578,3 +578,76 @@ class DeviceCard(Flip, QWidget):
             p.setPen(QColor(theme.TEXT))
             p.drawText(self.fr(12, y, w - 24, 20), self.trail(), value)
             y += 24
+
+
+# ------------------------------------------------------------------------------ the room light
+
+def _pool(painter, center, radius, color, alpha):
+    """A pool of light on the window: strongest in the middle, gone at its edge."""
+    c = QColor(color)
+    g = QRadialGradient(center, radius)
+    c.setAlphaF(alpha)
+    g.setColorAt(0, c)
+    c.setAlphaF(alpha * 0.35)
+    g.setColorAt(0.5, c)
+    c.setAlphaF(0)
+    g.setColorAt(1, c)
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(g)
+    painter.drawEllipse(center, radius, radius)
+
+
+class Backdrop(QWidget):
+    """The window behind everything: graphite, with the mouse's light spilling over it.
+
+    "mouse": pools of the light's color around the stage, like the room a lit mouse sits in;
+    "page": a soft wash for pages without the mouse. Drawn once per size and color.
+    """
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setObjectName("Root")
+        self.stage = None  # the widget the mouse is shown in
+        self.scene, self.color, self.strength = "mouse", theme.ACCENT, 1.0
+        self._cache = self._key = None
+
+    def set_scene(self, scene, color=None, strength=1.0):
+        color = color or theme.ACCENT
+        if (scene, color, strength) != (self.scene, self.color, self.strength):
+            self.scene, self.color, self.strength = scene, color, strength
+            self.update()
+
+    def _stage_rect(self):
+        if self.stage is None or not self.stage.isVisible():
+            return QRectF(self.rect())
+        return QRectF(self.stage.mapTo(self, QPoint(0, 0)), QSize(self.stage.width(), self.stage.height()))
+
+    def _pixmap(self):
+        s = self._stage_rect()
+        dpr = self.devicePixelRatioF()
+        key = (self.size(), dpr, self.scene, self.color, self.strength, s.toRect().getRect())
+        if key != self._key:
+            from PySide6.QtGui import QPixmap
+            pix = QPixmap(max(1, round(self.width() * dpr)), max(1, round(self.height() * dpr)))
+            pix.setDevicePixelRatio(dpr)
+            pix.fill(QColor(theme.BG))
+            p = QPainter(pix)
+            p.setRenderHint(QPainter.RenderHint.Antialiasing)
+            g = self.strength
+            if self.scene == "mouse":
+                _pool(p, QPointF(s.left() + s.width() * 0.9, s.top() + s.height() * 0.12), 340, "#7a4dff", 0.20 * g)
+                _pool(p, QPointF(s.left() + s.width() * 0.05, s.top() + s.height() * 0.95), 320, "#1e5bff", 0.10 * g)
+                _pool(p, QPointF(s.center().x(), s.top() + s.height() * 0.6), s.height() * 0.55, self.color, 0.26 * g)
+            else:
+                _pool(p, QPointF(self.width() * 0.55, -40), 460, theme.ACCENT, 0.14)
+                _pool(p, QPointF(self.width() * 0.95, self.height() * 0.88), 380, "#7a4dff", 0.10)
+            p.end()
+            self._cache, self._key = pix, key
+        return self._cache
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self.update()
+
+    def paintEvent(self, e):
+        QPainter(self).drawPixmap(0, 0, self._pixmap())

@@ -1820,17 +1820,17 @@ Fortfahren?</translation>
         <translation>Aktives Onboard-Profil</translation>
     </message>
     <message>
-        <location filename="../app.py" line="357"/>
+        <location filename="../app.py" line="369"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="467"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>PROFIL {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="468"/>
         <source>PROFILE {n}</source>
         <translation>PROFIL {n}</translation>
     </message>
@@ -1955,37 +1955,37 @@ Fortfahren?</translation>
         <translation>{connection} · Onboard-Speicher</translation>
     </message>
     <message>
-        <location filename="../app.py" line="399"/>
+        <location filename="../app.py" line="413"/>
         <source>No mouse</source>
         <translation>Keine Maus</translation>
     </message>
     <message>
-        <location filename="../app.py" line="399"/>
+        <location filename="../app.py" line="413"/>
         <source>Looking for your mouse…</source>
         <translation>Suche nach deiner Maus…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="463"/>
+        <location filename="../app.py" line="477"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd (Piper) läuft und könnte deine G-Shift-Ebene überschreiben. Schließe Piper / beende ratbagd.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="475"/>
+        <location filename="../app.py" line="489"/>
         <source>Profile {slot}</source>
         <translation>Profil {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="476"/>
+        <location filename="../app.py" line="490"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  Slot {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="505"/>
+        <location filename="../app.py" line="519"/>
         <source>Welcome to G502 Hub</source>
         <translation>Willkommen bei G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="506"/>
+        <location filename="../app.py" line="520"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1994,7 +1994,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Deine Änderungen werden direkt auf der Maus gespeichert und funktionieren so an jedem Computer, auch ohne diese App. Diese kurze Tour zeigt dir, wo alles ist.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="510"/>
+        <location filename="../app.py" line="524"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2003,32 +2003,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Deine Änderungen werden direkt auf der Maus gespeichert und funktionieren so an jedem Computer, auch ohne diese App. Diese kurze Tour zeigt dir, wo alles ist.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="513"/>
+        <location filename="../app.py" line="527"/>
         <source>Profiles</source>
         <translation>Profile</translation>
     </message>
     <message>
-        <location filename="../app.py" line="514"/>
+        <location filename="../app.py" line="528"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Deine Maus speichert {n} Profile. Das hier ist das aktive: Wähle hier ein anderes oder drücke G9 an der Maus. Jede Seite bearbeitet das hier angezeigte Profil.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="519"/>
+        <location filename="../app.py" line="533"/>
         <source>Lighting</source>
         <translation>Beleuchtung</translation>
     </message>
     <message>
-        <location filename="../app.py" line="520"/>
+        <location filename="../app.py" line="534"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>Farben und Effekte für die DPI-Leuchten und das Logo, auf der Maus gespeichert. Live-Effekte folgen deinem Bildschirm, deiner Musik oder deinem Spiel, solange die App läuft.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="524"/>
+        <location filename="../app.py" line="538"/>
         <source>Buttons</source>
         <translation>Tasten</translation>
     </message>
     <message>
-        <location filename="../app.py" line="525"/>
+        <location filename="../app.py" line="539"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2037,92 +2037,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 Der Tab G-Shift gibt jeder Taste eine zweite Funktion, die gilt, solange du die mit G-Shift belegte Taste hältst.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="529"/>
+        <location filename="../app.py" line="543"/>
         <source>Sensitivity</source>
         <translation>Empfindlichkeit</translation>
     </message>
     <message>
-        <location filename="../app.py" line="530"/>
+        <location filename="../app.py" line="544"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>Bis zu 5 DPI-Stufen: G8 und G7 schalten auf- und abwärts durch, und die Sniper-Stufe gilt, solange du G6 hältst. Die obere Leiste zeigt die aktive Stufe.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="533"/>
+        <location filename="../app.py" line="547"/>
         <source>Onboard profiles</source>
         <translation>Onboard-Profile</translation>
     </message>
     <message>
-        <location filename="../app.py" line="534"/>
+        <location filename="../app.py" line="548"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>Benenne jedes Profil, nimm es aus dem G9-Wechsel heraus, kopiere es in einen anderen Slot, speichere es als Datei oder setze es zurück. Backups des Mausspeichers findest du links.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="537"/>
+        <location filename="../app.py" line="551"/>
         <source>Macros</source>
         <translation>Makros</translation>
     </message>
     <message>
-        <location filename="../app.py" line="538"/>
+        <location filename="../app.py" line="552"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Nimm Tasten, Klicks, Scrollen und Wartezeiten auf und lege das Makro dann auf eine Taste. Auf der Maus gespeicherte Makros funktionieren überall; von G502 Hub ausgeführte können auch Text tippen und sich wiederholen, solange du die Taste hältst.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="542"/>
+        <location filename="../app.py" line="556"/>
         <source>Games &amp; apps</source>
         <translation>Spiele &amp; Apps</translation>
     </message>
     <message>
-        <location filename="../app.py" line="543"/>
+        <location filename="../app.py" line="557"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Regeln ändern die Beleuchtung oder wechseln das Profil, solange ein Spiel, eine App oder ein Video im Vordergrund ist, und schalten zurück, sobald es weg ist.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="545"/>
+        <location filename="../app.py" line="559"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Regeln wechseln das Profil, solange ein Spiel, eine App oder ein Video im Vordergrund ist, und schalten zurück, sobald es weg ist.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="548"/>
+        <location filename="../app.py" line="562"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../app.py" line="549"/>
+        <location filename="../app.py" line="563"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>Starte G502 Hub mit deinem Computer, behalte es in der Systemleiste, ändere die Sprache und hol dir Updates. Die ?-Schaltfläche oben zeigt diese Tour erneut.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="576"/>
+        <location filename="../app.py" line="590"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hub öffnen</translation>
     </message>
     <message>
-        <location filename="../app.py" line="578"/>
+        <location filename="../app.py" line="592"/>
         <source>Live lighting</source>
         <translation>Live-Beleuchtung</translation>
     </message>
     <message>
-        <location filename="../app.py" line="582"/>
+        <location filename="../app.py" line="596"/>
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="../app.py" line="612"/>
+        <location filename="../app.py" line="626"/>
         <source>Live lighting: {effect}</source>
         <translation>Live-Beleuchtung: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="613"/>
+        <location filename="../app.py" line="627"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} an</translation>
     </message>
     <message>
-        <location filename="../app.py" line="628"/>
+        <location filename="../app.py" line="642"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>G502 Hub {version} ist da. Aktualisiere in den Einstellungen.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="652"/>
+        <location filename="../app.py" line="666"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub läuft in der Systemleiste weiter. Beenden kannst du es über das Menü in der Systemleiste.</translation>
     </message>
@@ -2209,22 +2209,22 @@ Der Tab G-Shift gibt jeder Taste eine zweite Funktion, die gilt, solange du die 
 <context>
     <name>MouseView</name>
     <message>
-        <location filename="../mouse_view.py" line="108"/>
+        <location filename="../mouse_view.py" line="114"/>
         <source>Getting the picture of your {model} from logitechg.com…</source>
         <translation>Bild deiner {model} wird von logitechg.com geladen…</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="116"/>
+        <location filename="../mouse_view.py" line="122"/>
         <source>damaged file</source>
         <translation>beschädigte Datei</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="117"/>
+        <location filename="../mouse_view.py" line="123"/>
         <source>Couldn&apos;t download the picture of the mouse ({error}). </source>
         <translation>Bild der Maus konnte nicht heruntergeladen werden ({error}). </translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="118"/>
+        <location filename="../mouse_view.py" line="124"/>
         <source>Click here to try again.</source>
         <translation>Klicke hier, um es erneut zu versuchen.</translation>
     </message>

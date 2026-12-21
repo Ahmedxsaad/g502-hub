@@ -12,7 +12,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPixmap, QRadialGradient, QTransform
 from PySide6.QtWidgets import QToolTip, QWidget
 
-from . import theme
+from . import labels, theme
 from ..buttons import HERO_BUTTONS
 from .photo import HERO_PHOTO, PHOTOS, PhotoFetcher, PhotoSkin, load_image
 
@@ -59,8 +59,9 @@ class MouseView(QWidget):
         self._t0 = time.monotonic()
         self._timer = QTimer(self, interval=33)
         self._timer.timeout.connect(self._update_lights)
-        self._backdrop = self._backdrop_key = None  # halo + photo at the current size
+        self._backdrop = self._backdrop_key = None  # floor, shadow and photo at the current size
         self._fonts = {}
+        self.ambient = None  # the light the mouse sits in: the floor under it is lit with it
 
     # ------------------------------------------------------------ API
 
@@ -83,6 +84,11 @@ class MouseView(QWidget):
         self.elements = self.skin.elements
         self.badges = {slot: BADGES[pos] for slot, pos in enumerate(positions) if pos in BADGES}
         self.update()
+
+    def set_ambient(self, color):
+        if color != self.ambient:
+            self.ambient = color
+            self.update()
 
     def set_selected(self, keys):
         self.selected = set(keys)
@@ -197,7 +203,7 @@ class MouseView(QWidget):
         LED animation was most of the app's idle CPU."""
         dpr = self.devicePixelRatioF()
         skin = self.skin
-        key = (self.width(), self.height(), dpr, skin, skin.base.cacheKey() if skin.ready else skin.message)
+        key = (self.width(), self.height(), dpr, skin, skin.base.cacheKey() if skin.ready else skin.message, self.ambient)
         if key != self._backdrop_key:
             pix = QPixmap(max(1, round(self.width() * dpr)), max(1, round(self.height() * dpr)))
             pix.setDevicePixelRatio(dpr)
@@ -206,16 +212,40 @@ class MouseView(QWidget):
             p.setRenderHint(QPainter.RenderHint.Antialiasing)
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             p.setTransform(self._transform())
-            center, radius = skin.halo
-            halo = QRadialGradient(center, radius)
-            halo.setColorAt(0, QColor(24, 46, 64, 130))
-            halo.setColorAt(0.6, QColor(14, 22, 30, 60))
-            halo.setColorAt(1, QColor(0, 0, 0, 0))
-            p.fillRect(skin.canvas, halo)
+            if skin.ready:
+                self._paint_floor(p)
             skin.paint_base(p)
             p.end()
             self._backdrop, self._backdrop_key = pix, key
         return self._backdrop
+
+    def _paint_floor(self, p):
+        """What the mouse stands on: a pool of its light, and its shadow right under it."""
+        w, h = self.skin.photo.size
+        if self.ambient:
+            c = QColor(self.ambient)
+            floor = QRadialGradient(QPointF(0, 0), 1)
+            c.setAlphaF(0.22)
+            floor.setColorAt(0, c)
+            c.setAlphaF(0)
+            floor.setColorAt(1, c)
+            p.save()
+            p.translate(w / 2, h - 30)
+            p.scale(w * 0.78, 80)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(floor)
+            p.drawEllipse(QPointF(0, 0), 1, 1)
+            p.restore()
+        shadow = QRadialGradient(QPointF(0, 0), 1)
+        shadow.setColorAt(0, QColor(0, 0, 0, 200))
+        shadow.setColorAt(1, QColor(0, 0, 0, 0))
+        p.save()
+        p.translate(w / 2, h - 22)
+        p.scale(w * 0.45, 32)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(shadow)
+        p.drawEllipse(QPointF(0, 0), 1, 1)
+        p.restore()
 
     def paintEvent(self, event):
         p = QPainter(self)
@@ -263,33 +293,95 @@ class MouseView(QWidget):
         selected = el.key in self.selected
         hovered = el.key == self.hovered
         s = self.skin
+        r = s.badge_radius
         if el.anchor is not None:  # leader line from an off-body badge to its button
             p.setPen(QPen(QColor(theme.ACCENT if selected else "#5c6470"), 1.2 * s.pen_scale * 0.6))
             p.drawLine(el.badge_at, el.anchor)
-            p.setBrush(QColor(theme.ACCENT if selected else "#8b9099"))
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(QColor(theme.ACCENT if selected else "#c8ccd4"))
             p.drawEllipse(el.anchor, 2.2 * s.pen_scale * 0.7, 2.2 * s.pen_scale * 0.7)
-        p.setPen(QPen(QColor(theme.ACCENT if selected else "#6b7380"), 1.2 * s.pen_scale * 0.6))
-        p.setBrush(QColor(theme.ACCENT) if selected else QColor("#2d3a47") if hovered else QColor(20, 23, 27, 225))
-        p.drawEllipse(el.badge_at, s.badge_radius, s.badge_radius)
-        p.setFont(self._font(s.badge_font[0] if len(self.badges[el.key]) > 1 else s.badge_font[1], QFont.Weight.Bold))
-        p.setPen(QColor("#001018" if selected else theme.TEXT))
-        r = s.badge_radius + 1
-        p.drawText(QRectF(el.badge_at.x() - r, el.badge_at.y() - r, 2 * r, 2 * r),
-                   Qt.AlignmentFlag.AlignCenter, self.badges[el.key])
+        label = self.badges[el.key]
+        font = self._font(s.badge_font[0] if len(label) > 1 else s.badge_font[1], QFont.Weight.Bold)
+        action = ""
+        if selected and el.key in self.tooltips and "\n" in self.tooltips[el.key]:
+            action = self.tooltips[el.key].split("\n", 1)[1].upper()
+        if selected and action:
+            # a lit pill: the button's badge and what it does
+            af = QFont(font)
+            af.setPixelSize(round(s.badge_font[0] * 0.95))
+            af.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.2 * s.pen_scale * 0.6)
+            from PySide6.QtGui import QFontMetricsF
+            lw, aw = QFontMetricsF(font).horizontalAdvance(label), QFontMetricsF(af).horizontalAdvance(action)
+            aw = min(aw, 420)
+            width = lw + aw + r * 1.9
+            out = el.anchor is not None and el.anchor.x() > el.badge_at.x()  # badged out to the left
+            right = el.badge_at.x() + r
+            rect = QRectF(right - width, el.badge_at.y() - r, width, 2 * r) if out else \
+                QRectF(el.badge_at.x() - r, el.badge_at.y() - r, width, 2 * r)
+            halo = QRadialGradient(rect.center(), rect.width() * 0.75)
+            c = QColor(theme.ACCENT)
+            c.setAlphaF(0.35)
+            halo.setColorAt(0, c)
+            c.setAlphaF(0)
+            halo.setColorAt(1, c)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(halo)
+            p.drawRoundedRect(rect.adjusted(-r, -r, r, r), 2 * r, 2 * r)
+            p.setBrush(QColor(theme.ACCENT))
+            p.drawRoundedRect(rect, r, r)
+            p.setPen(QColor(theme.INK))
+            p.setFont(font)
+            p.drawText(QRectF(rect.left() + r * 0.7, rect.top(), lw + 4, rect.height()), Qt.AlignmentFlag.AlignVCenter, label)
+            p.setFont(af)
+            p.drawText(QRectF(rect.left() + r * 0.7 + lw + r * 0.5, rect.top(), aw + 4, rect.height()),
+                       Qt.AlignmentFlag.AlignVCenter, QFontMetricsF(af).elidedText(action, Qt.TextElideMode.ElideRight, aw))
+            return
+        p.setPen(QPen(QColor(theme.ACCENT if selected else "#3a4152"), 1.2 * s.pen_scale * 0.6))
+        p.setBrush(QColor(theme.ACCENT) if selected else QColor("#2d3a47") if hovered else QColor(20, 23, 32, 235))
+        p.drawEllipse(el.badge_at, r, r)
+        p.setFont(font)
+        p.setPen(QColor(theme.INK if selected else theme.TEXT))
+        p.drawText(QRectF(el.badge_at.x() - r - 1, el.badge_at.y() - r - 1, 2 * r + 2, 2 * r + 2),
+                   Qt.AlignmentFlag.AlignCenter, label)
 
     def _paint_callout(self, p, text, anchor, end, key):
-        """A leader line from an LED zone out to `end`, labelled above its outer end."""
+        """A lit line from an LED zone out to `end`; the zone's name above its outer end, in the
+        light's color, and what the light does under the name."""
         s = self.skin.pen_scale
-        color = QColor(theme.ACCENT if key in self.selected else theme.MUTED)
-        p.setPen(QPen(color, 1 * s * 0.7))
+        zone = int(key[-1]) if key[-1].isdigit() else None
+        effect = self.leds.get(zone)
+        lit = self.live.get(zone) or effect_color(effect, 0.5) if effect is not None else None
+        color = QColor(lit) if lit is not None and QColor(lit).value() > 40 else QColor(theme.ACCENT)
+        if key not in self.selected:
+            color = color.darker(130)
+        # a glow along the line, then the line
+        halo = QColor(color)
+        halo.setAlphaF(0.25)
+        p.setPen(QPen(halo, 4 * s, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
         p.drawLine(anchor, end)
+        p.setPen(QPen(color, 0.6 * s))
+        p.drawLine(anchor, end)
+        p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(color)
-        p.drawEllipse(anchor, 2 * s, 2 * s)
-        f = QFont(theme.FONT_FAMILY)
-        f.setPixelSize(round(10 * s))
-        f.setWeight(QFont.Weight.DemiBold)
-        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.2 * s)
-        p.setFont(f)
-        rect = QRectF(min(anchor.x(), end.x()), end.y() - 18 * s, abs(end.x() - anchor.x()), 14 * s)
+        p.drawEllipse(anchor, 1.6 * s, 1.6 * s)
         outward = Qt.AlignmentFlag.AlignRight if end.x() > anchor.x() else Qt.AlignmentFlag.AlignLeft
-        p.drawText(rect, outward | Qt.AlignmentFlag.AlignVCenter, text)
+        flags = outward | Qt.AlignmentFlag.AlignAbsolute | Qt.AlignmentFlag.AlignBottom
+        width = max(abs(end.x() - anchor.x()), 160 * s)
+        left = end.x() - width if end.x() > anchor.x() else end.x()
+        f = QFont(theme.FONT_FAMILY)
+        f.setPixelSize(round(9 * s))
+        f.setWeight(QFont.Weight.Bold)
+        f.setCapitalization(QFont.Capitalization.AllUppercase)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.4 * s)
+        p.setFont(f)
+        p.setPen(color.lighter(125))
+        note = labels.effect_label(effect.effect) if effect is not None else None
+        name_bottom = end.y() - (14 * s if note else 5 * s)
+        p.drawText(QRectF(left, name_bottom - 16 * s, width, 16 * s), flags, text)
+        if note:
+            f2 = QFont(theme.FONT_FAMILY)
+            f2.setPixelSize(round(8 * s))
+            f2.setWeight(QFont.Weight.Medium)
+            p.setFont(f2)
+            p.setPen(QColor(theme.MUTED))
+            p.drawText(QRectF(left, end.y() - 13 * s, width, 10 * s), flags, note)

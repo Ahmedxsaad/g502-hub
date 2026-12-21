@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, 
 from .. import about, settings
 from ..keylabels import KeyLabels
 from . import system, theme
-from .chrome import (BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
+from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
                      RailMarker, Readout, connection_text)
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
@@ -98,8 +98,7 @@ class MainWindow(QMainWindow):
         self._shown_slot = None
         self._resumed = False
 
-        root = QWidget()
-        root.setObjectName("Root")
+        root = self.backdrop = Backdrop()
         self.setCentralWidget(root)
         col = QVBoxLayout(root)
         col.setContentsMargins(0, 0, 0, 0)
@@ -164,6 +163,7 @@ class MainWindow(QMainWindow):
             if page.center is not None:
                 self.center.addWidget(page.center)
         body.addWidget(self.center, 1)
+        self.backdrop.stage = self.center
 
         self.rail_group.idClicked.connect(self.show_page)
         self._shortcuts = []
@@ -340,6 +340,18 @@ class MainWindow(QMainWindow):
             self.center.setCurrentWidget(self.page.center)  # About doesn't need the mouse
         else:
             self.center.setCurrentWidget(self.placeholder)
+        self._sync_light()
+
+    def _sync_light(self):
+        """The room light: the color the mouse's logo shows, around the mouse; a wash elsewhere."""
+        s = self.state
+        profile = s.profile() if s.connected else None
+        color = self._profile_color(profile) if profile is not None else theme.ACCENT
+        on_mouse = self.center.currentWidget() is self.view
+        self.backdrop.set_scene("mouse" if on_mouse else "page", color, 1.0 if s.zones else 0.75)
+        self.view.set_ambient(color if s.zones else None)
+        if profile is not None and s.zones and not isinstance(self.page, LightingPage):
+            self.view.set_leds({0: profile.leds[0], 1: profile.leds[1]})  # lit as it is, on every page
 
     def _rail_buttons(self):
         """The rail's buttons that are shown, top to bottom (Lighting is hidden on a mouse without lights)."""
@@ -380,6 +392,7 @@ class MainWindow(QMainWindow):
     def _active_changed(self):
         self._show_osd()
         self._fill_profile_box()
+        self._sync_light()
         if self.state.active_slot != self._shown_slot:
             self._shown_slot = self.state.active_slot
             self.page.reset()
@@ -390,6 +403,7 @@ class MainWindow(QMainWindow):
         if slot == self.state.active_slot or isinstance(self.page, ProfilesPage):
             self.page.refresh()
         self._fill_profile_box()
+        self._sync_light()
 
     def _connected(self, connected):
         s = self.state

@@ -177,8 +177,8 @@ def _x_elements():
 class PhotoSkin:
     canvas = QRectF(-190, -10, 990, 1130)
     halo = (QPointF(300, 560), 620)
-    badge_radius = 17
-    badge_font = (13, 19)  # label pixel size for 2-char and 1-char badges
+    badge_radius = 22
+    badge_font = (17, 21)  # label pixel size for 2-char and 1-char badges
     pen_scale = 2.4
 
     @property

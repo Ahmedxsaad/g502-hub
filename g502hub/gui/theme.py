@@ -37,10 +37,10 @@ STYLESHEET = f"""
     font-size: 13px;
     color: {TEXT};
 }}
-QMainWindow, #Root {{ background: {BG}; }}
-#TopBar {{ background: {BG}; }}
+QMainWindow {{ background: {BG}; }}
+#TopBar {{ background: transparent; }}
 #Rail {{ background: {SIDE}; border-right: 1px solid #151821; }}
-#SidePanel {{ background: {PANEL}; }}
+#SidePanel {{ background: transparent; }}
 #Card {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 14px; }}
 #Card[active="true"] {{ border: 1px solid {ACCENT}; background: {RAISED}; }}
 

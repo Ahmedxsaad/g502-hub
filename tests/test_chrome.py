@@ -91,3 +91,28 @@ def test_a_menu_row_runs_its_action_and_closes_the_menu(app):
                         Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
     row.mouseReleaseEvent(press)
     assert ran == [1] and not dead.isEnabled()
+
+
+def test_the_room_light_follows_the_scene_and_its_color(app):
+    from PySide6.QtWidgets import QWidget
+    back = chrome.Backdrop()
+    back.resize(800, 500)
+    back.stage = QWidget(back)
+    back.stage.setGeometry(300, 60, 500, 440)
+    back.stage.show()
+    back.set_scene("mouse", "#ff2a4d")
+    lit = back._pixmap().toImage()
+    middle = lit.pixelColor(550, 330)
+    assert middle.red() > middle.blue()  # the room takes the light's color around the mouse
+    back.set_scene("page")
+    assert back._pixmap().toImage().pixelColor(550, 330) != middle
+
+
+def test_the_mouse_stands_on_its_light(app):
+    from g502hub.gui.mouse_view import MouseView
+    view = MouseView()
+    view.resize(500, 700)
+    view.set_ambient("#14b4ff")
+    key = view._backdrop_key
+    view._backdrop_pixmap()
+    assert view._backdrop_key != key and view._backdrop_key[-1] == "#14b4ff"
