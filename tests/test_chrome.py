@@ -116,3 +116,17 @@ def test_the_mouse_stands_on_its_light(app):
     key = view._backdrop_key
     view._backdrop_pixmap()
     assert view._backdrop_key != key and view._backdrop_key[-1] == "#14b4ff"
+
+
+def test_an_update_shows_in_the_top_bar_and_on_about(app):
+    from g502hub.gui.updates import Release, Updates
+    u = Updates()
+    about = chrome.RailButton("ABOUT", "about")
+    window = SimpleNamespace(updates=u, update_pill=chrome.UpdatePill(), tr=lambda t: t,
+                             pages=[app_mod.AboutPage.__new__(app_mod.AboutPage)],
+                             rail_group=SimpleNamespace(button=lambda i: about))
+    app_mod.MainWindow._show_update_signs(window)
+    assert window.update_pill.isHidden() and not about.badge
+    u.latest = Release("99.0.0", "https://example.invalid/release")
+    app_mod.MainWindow._show_update_signs(window)
+    assert not window.update_pill.isHidden() and about.badge and "99.0.0" in window.update_pill.text()

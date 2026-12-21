@@ -2,16 +2,63 @@
 
 import os
 
-from PySide6.QtCore import QUrl
-from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QMessageBox, QPushButton, QScrollArea,
+                               QVBoxLayout, QWidget)
 
 from ... import about, settings
-from .. import photo, system
+from .. import photo, system, theme
 from ..i18n import AVAILABLE_LANGUAGES, detect_system_language, effective_language, get_current_language
 from ..updates import Updates
-from ..widgets import CheckBox, heading, muted
+from ..widgets import LinkButton, Switch, heading, muted
 from . import Page
+
+
+def section(title, icon, color=None):
+    """A titled card in a column of settings; returns (card, its column)."""
+    card = QFrame()
+    card.setObjectName("AboutCard")
+    col = QVBoxLayout(card)
+    col.setContentsMargins(20, 16, 20, 14)
+    col.setSpacing(4)
+    head = QHBoxLayout()
+    head.setSpacing(8)
+    i = QLabel()
+    i.setPixmap(theme.icon(icon, color=color or theme.ACCENT, active=color or theme.ACCENT, size=15).pixmap(15, 15))
+    head.addWidget(i)
+    head.addWidget(heading(title), 1)
+    col.addLayout(head)
+    col.addSpacing(6)
+    card.icon = i
+    return card, col
+
+
+def line():
+    sep = QFrame()
+    sep.setFixedHeight(1)
+    sep.setStyleSheet(f"background: {theme.LINE};")
+    return sep
+
+
+def setting(title, detail=None, control=None):
+    """A setting: what it is, maybe a line about it, and its control at the right."""
+    w = QWidget()
+    row = QHBoxLayout(w)
+    row.setContentsMargins(0, 9, 0, 9)
+    row.setSpacing(16)
+    texts = QVBoxLayout()
+    texts.setSpacing(3)
+    t = QLabel(title)
+    t.setObjectName("SettingTitle")
+    t.setWordWrap(True)
+    texts.addWidget(t)
+    if detail:
+        texts.addWidget(muted(detail))
+    row.addLayout(texts, 1)
+    if control is not None:
+        row.addWidget(control, 0, Qt.AlignmentFlag.AlignVCenter)
+    w.title = t
+    return w
 
 
 class SettingsPage(Page):
@@ -23,131 +70,154 @@ class SettingsPage(Page):
     def title(self):
         return self.tr("SETTINGS")
 
+    full = True  # two columns of cards across the window
+
     def __init__(self, state, view, keylabels, updates=None):
         super().__init__(state, view, keylabels)
         self.updates = updates or Updates(self.panel)
+        self.show_tour = None  # set by the window (the ? menu has the tour)
+        self.open_about = None  # set by the window: updates live in About
+        self.center = QScrollArea()
+        self.center.setWidgetResizable(True)
+        inner = QWidget()
+        page = QVBoxLayout(inner)
+        page.setContentsMargins(32, 16, 32, 24)
+        page.setSpacing(18)
         title = QLabel(self.tr("Settings"))
         title.setObjectName("Title")
-        self.layout.addWidget(title)
-        self.show_tour = None  # set by the window
-        tour_row = QHBoxLayout()
-        self.tour_btn = QPushButton(self.tr("Show the tour"))
-        self.tour_btn.setToolTip(self.tr("A quick walk through what each page does"))
-        self.tour_btn.clicked.connect(lambda: self.show_tour and self.show_tour())
-        tour_row.addWidget(self.tour_btn)
-        tour_row.addStretch()
-        self.layout.addLayout(tour_row)
+        page.addWidget(title)
+        columns = QHBoxLayout()
+        columns.setSpacing(16)
+        left, right = QVBoxLayout(), QVBoxLayout()
+        left.setSpacing(16)
+        right.setSpacing(16)
+        columns.addLayout(left, 1)
+        columns.addLayout(right, 1)
+        page.addLayout(columns)
+        page.addStretch()
+        self.center.setWidget(inner)
 
-        # Language selection
-        self.layout.addWidget(heading(self.tr("Language")))
+        general, col = section(self.tr("General"), "settings")
         self.lang_box = QComboBox()
         for code, label in AVAILABLE_LANGUAGES.items():
             if code == "auto":  # say which language that is, so it doesn't look like a language of its own
                 label = self.tr("System default ({language})").format(
                     language=AVAILABLE_LANGUAGES.get(detect_system_language(), "English"))
             self.lang_box.addItem(label, code)
+        self.lang_box.setMinimumWidth(200)
         self.restart_app = None  # set by the window: quit and start again
         self.start_lang = get_current_language()  # the one this run is showing
         idx = self.lang_box.findData(self.start_lang)
         if idx >= 0:
             self.lang_box.setCurrentIndex(idx)
         self.lang_box.currentIndexChanged.connect(self._lang_changed)
-        self.layout.addWidget(self.lang_box)
+        col.addWidget(setting(self.tr("Language"), None, self.lang_box))
         self.lang_hint = muted(self.tr("Restart required. Please quit G502 Hub from the tray menu and open it again to apply."), "Faint")
         self.lang_hint.hide()  # until a different language is picked
-        self.layout.addWidget(self.lang_hint)
-
-        self.layout.addWidget(heading(self.tr("Startup")))
-        self.autostart = CheckBox(self.tr("Start G502 Hub when I log in (in the tray)"))
+        col.addWidget(self.lang_hint)
+        col.addWidget(line())
+        self.autostart = Switch()
         self.autostart.setChecked(system.autostart_enabled())
         self.autostart.toggled.connect(system.set_autostart)
-        self.layout.addWidget(self.autostart)
-        self.close_to_tray = CheckBox(self.tr("Keep running in the tray when I close the window"))
+        col.addWidget(setting(self.tr("Start G502 Hub when I log in (in the tray)"), None, self.autostart))
+        col.addWidget(line())
+        self.close_to_tray = Switch()
         self.close_to_tray.setChecked(settings.load().get("close_to_tray", True))
         self.close_to_tray.toggled.connect(lambda on: settings.update(close_to_tray=on))
-        self.layout.addWidget(self.close_to_tray)
-        self.layout.addWidget(muted(self.tr("Game rules, macros run by the app, live lighting and the DPI popup only "
-                                            "work while G502 Hub runs. Settings saved on the mouse work either way."),
-                                    "Faint"))
-
-        self.layout.addWidget(heading(self.tr("Updates")))
-        self.update_status = muted("")
-        self.layout.addWidget(self.update_status)
-        row = QHBoxLayout()
-        self.update_btn = QPushButton()  # check, update or restart, whichever comes next
-        self.update_btn.clicked.connect(self._update_clicked)
-        row.addWidget(self.update_btn)
-        self.notes_btn = QPushButton(self.tr("What's new"))
-        self.notes_btn.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(self.updates.latest.url)))
-        row.addWidget(self.notes_btn)
-        row.addStretch()
-        self.layout.addLayout(row)
-        self.update_check = CheckBox(self.tr("Check for updates once a day"))
-        self.update_check.setChecked(settings.load().get("update_check", True))
-        self.update_check.toggled.connect(self._toggle_update_check)
-        self.layout.addWidget(self.update_check)
-        self.layout.addWidget(muted(self.tr("Asks GitHub for the latest release. Nothing else is sent."), "Faint"))
-        self.updates.changed.connect(self._show_updates)
-        self.updates.updated.connect(self._updated)
-        self._show_updates()
-
-        self.layout.addWidget(heading(self.tr("On-screen popup")))
-        self.osd = CheckBox(self.tr("Show DPI and profile changes on screen"))
+        col.addWidget(setting(self.tr("Keep running in the tray when I close the window"),
+                              self.tr("Game rules, macros run by the app, live lighting and the DPI popup only "
+                                      "work while G502 Hub runs. Settings saved on the mouse work either way."),
+                              self.close_to_tray))
+        col.addWidget(line())
+        self.osd = Switch()
         self.osd.setChecked(settings.load().get("osd", True))
         self.osd.toggled.connect(lambda on: settings.update(osd=on))
-        self.layout.addWidget(self.osd)
+        col.addWidget(setting(self.tr("Show DPI and profile changes on screen"), None, self.osd))
+        col.addWidget(line())
+        to_about = LinkButton(self.tr("Updates in About") + "  ›")
+        to_about.clicked.connect(lambda: self.open_about and self.open_about())
+        self.update_row = setting(self.tr("Updates"), "", to_about)
+        col.addWidget(self.update_row)
+        left.addWidget(general)
 
-        self.layout.addWidget(heading(self.tr("Mouse picture")))
+        picture, col = section(self.tr("Mouse picture"), "monitor")
         self.picture = muted("")
-        self.layout.addWidget(self.picture)
+        col.addWidget(self.picture)
         row = QHBoxLayout()
         self.picture_btn = QPushButton()
+        self.picture_btn.setObjectName("Quiet")
+        self.picture_btn.setIcon(theme.icon("history"))
         self.picture_btn.clicked.connect(self._toggle_photo)
         row.addWidget(self.picture_btn)
         row.addStretch()
-        self.layout.addLayout(row)
+        col.addLayout(row)
         self.view.photoChanged.connect(self.refresh)
+        left.addWidget(picture)
+        left.addStretch()
 
-        self.layout.addWidget(heading(self.tr("Device access")))
-        self.access = muted("")
-        self.layout.addWidget(self.access)
+        self.access_card, col = section(self.tr("Device access"), "shield", theme.OK)
+        self.access = QLabel()
+        self.access.setObjectName("SettingTitle")
+        self.access.setWordWrap(True)
+        col.addWidget(self.access)
+        row = QHBoxLayout()
         self.fix_btn = QPushButton(self.tr("Allow access (asks for your password)"))
+        self.fix_btn.setObjectName("Primary")
         self.fix_btn.clicked.connect(self._fix_access)
-        self.layout.addWidget(self.fix_btn)
+        row.addWidget(self.fix_btn)
+        row.addStretch()
+        col.addLayout(row)
         self._fix = system.PermissionFix()
         self._fix.finished.connect(self._fixed)
+        right.addWidget(self.access_card)
 
         # Lighting integrations: hidden for a mouse without lights
         self.light_settings = QWidget()
         lcol = QVBoxLayout(self.light_settings)
         lcol.setContentsMargins(0, 0, 0, 0)
-        lcol.setSpacing(self.layout.spacing())
-        lcol.addWidget(heading(self.tr("Game integrations")))
-        lcol.addWidget(muted(self.tr("Used by rules with “Game-driven” lighting (Games & apps)."), "Faint"))
-        self.gsi_status = muted("")
-        lcol.addWidget(self.gsi_status)
+        lcol.setSpacing(16)
+        games, col = section(self.tr("Game integrations"), "games")
+        col.addWidget(muted(self.tr("Used by rules with “Game-driven” lighting (Games & apps)."), "Faint"))
+        self.gsi_status = QLabel()
+        self.gsi_status.setObjectName("SettingTitle")
+        self.gsi_status.setWordWrap(True)
+        col.addWidget(self.gsi_status)
         row = QHBoxLayout()
         self.gsi_btn = QPushButton()
         self.gsi_btn.clicked.connect(self._toggle_gsi)
         row.addWidget(self.gsi_btn)
         row.addStretch()
-        lcol.addLayout(row)
+        col.addLayout(row)
         self.gsi_note = muted(self.tr("Restart the game after setting this up. Dota 2 also needs "
                                       "-gamestateintegration in its Steam launch options."), "Faint")
-        lcol.addWidget(self.gsi_note)
-
-        lcol.addWidget(heading(self.tr("LIGHTSYNC bridge for Proton games")))
-        lcol.addWidget(muted(self.tr("Windows games with Logitech lighting (like Uncharted, The Last of "
-                                     "Us or GTA V) can drive the mouse through Proton, like with G HUB on "
-                                     "Windows. Turn it on per game; it adds a small LogitechLed.dll to that "
-                                     "game's Proton prefix, nothing in the game itself."), "Faint"))
+        col.addWidget(self.gsi_note)
+        lcol.addWidget(games)
+        bridge, col = section(self.tr("LIGHTSYNC bridge for Proton games"), "powerplay")
+        col.addWidget(muted(self.tr("Windows games with Logitech lighting (like Uncharted, The Last of "
+                                    "Us or GTA V) can drive the mouse through Proton, like with G HUB on "
+                                    "Windows. Turn it on per game; it adds a small LogitechLed.dll to that "
+                                    "game's Proton prefix, nothing in the game itself."), "Faint"))
         self.bridge = QWidget()
         self.bridge_col = QVBoxLayout(self.bridge)
-        self.bridge_col.setContentsMargins(0, 0, 0, 0)
-        self.bridge_col.setSpacing(6)
-        lcol.addWidget(self.bridge)
-        self.layout.addWidget(self.light_settings)
-        self.layout.addStretch()
+        self.bridge_col.setContentsMargins(0, 6, 0, 0)
+        self.bridge_col.setSpacing(2)
+        col.addWidget(self.bridge)
+        lcol.addWidget(bridge)
+        right.addWidget(self.light_settings)
+        right.addStretch()
+        self.updates.changed.connect(self._show_update_line)
+        self._show_update_line()
+
+    def _show_update_line(self):
+        u = self.updates
+        text = (self.tr("G502 Hub {version} is out (you have {current}).").format(version=u.latest.version, current=about.VERSION)
+                if u.available else
+                self.tr("G502 Hub {version} is the latest version.").format(version=about.VERSION) if u.latest else
+                self.tr("You have G502 Hub {version}.").format(version=about.VERSION))
+        if not hasattr(self, "_update_detail"):
+            self._update_detail = muted("")
+            self.update_row.layout().itemAt(0).layout().addWidget(self._update_detail)
+        self._update_detail.setText(text)
 
     def _lang_changed(self, idx):
         code = self.lang_box.itemData(idx)
@@ -161,65 +231,7 @@ class SettingsPage(Page):
                 self.tr("The new language shows after a restart. Restart now?")) == QMessageBox.StandardButton.Yes:
             self.restart_app()
 
-    def _show_updates(self):
-        u = self.updates
-        latest = u.latest.version if u.latest else None
-        if u.checking:
-            text = self.tr("Checking for updates…")
-        elif u.updating:
-            text = self.tr("Updating…")
-        elif u.installed:
-            text = self.tr("G502 Hub {version} is installed. Restart G502 Hub to use it.").format(version=latest)
-        elif u.update_error:
-            text = self.tr("Couldn't update: {error}").format(error=u.update_error)
-        elif u.available:
-            text = self.tr("G502 Hub {version} is out (you have {current}).").format(version=latest, current=about.VERSION)
-            if u.kind == "package":
-                text += " " + self.tr("Update it with your package manager or AUR helper, e.g. yay -Syu.")
-            elif u.kind == "deb":
-                text += " " + self.tr("Get the new .deb under What's new and install it like the last one.")
-            elif u.kind == "source":
-                text += " " + self.tr("Run git pull in {path} to update.").format(path=u.root)
-        elif u.error:
-            text = self.tr("Couldn't check for updates: {error}").format(error=u.error)
-        elif u.latest:
-            text = self.tr("G502 Hub {version} is the latest version.").format(version=about.VERSION)
-        else:
-            text = self.tr("You have G502 Hub {version}.").format(version=about.VERSION)
-        self.update_status.setText(text)
-        if u.installed:
-            self.update_btn.setText(self.tr("Restart now"))
-        elif u.available and u.kind == "script":
-            self.update_btn.setText(self.tr("Update now"))
-        else:
-            self.update_btn.setText(self.tr("Check now"))
-        self.update_btn.setEnabled(not (u.checking or u.updating))
-        self.notes_btn.setVisible(u.available)
-
-    def _update_clicked(self):
-        u = self.updates
-        if u.installed:
-            if self.restart_app:
-                self.restart_app()
-        elif u.available and u.kind == "script":
-            u.install()
-        else:
-            u.check()
-
-    def _toggle_update_check(self, on):
-        settings.update(update_check=on)
-        if on:
-            self.updates.check_if_due()
-
-    def _updated(self, error):
-        if error is None and self.restart_app and QMessageBox.question(
-                self.panel, self.tr("Restart G502 Hub?"),
-                self.tr("G502 Hub {version} is installed. Restart now to use it?").format(
-                    version=self.updates.latest.version)) == QMessageBox.StandardButton.Yes:
-            self.restart_app()
-
     def refresh(self):
-        self.tour_btn.setEnabled(self.state.connected)  # the tour shows the mouse's own settings
         ready = self.view.skin.ready
         photo_desc = self.tr("Logitech's product photo of the {model}. It's their image, so G502 Hub doesn't include "
                              "it: it was downloaded from logitechg.com the first time the app saw this mouse, and is "
@@ -240,6 +252,8 @@ class SettingsPage(Page):
         self.fix_btn.setText(self.tr("Update the rule (asks for your password)") if rule == "old" else
                              self.tr("Allow access (asks for your password)"))
         self.fix_btn.setVisible(rule != "current")
+        tint = theme.OK if rule == "current" else theme.AMBER
+        self.access_card.icon.setPixmap(theme.icon("shield", color=tint, active=tint, size=15).pixmap(15, 15))
         self.light_settings.setVisible(bool(self.state.zones) or not self.state.connected)
         self._show_games()
         self._show_bridge()
@@ -301,10 +315,15 @@ class SettingsPage(Page):
                                             "Faint"))
         for _appid, name, pfx in prefixes:
             row = QHBoxLayout()
+            row.setContentsMargins(0, 6, 0, 6)
             row.addWidget(QLabel(name), 1)
             on = bridge.is_installed(pfx)
+            if on:
+                tag = QLabel(self.tr("On").upper())
+                tag.setObjectName("NewChip")
+                row.addWidget(tag)
             b = QPushButton(self.tr("Turn off") if on else self.tr("Turn on"))
-            b.setObjectName("" if on else "Primary")
+            b.setObjectName("Quiet" if on else "")
             b.clicked.connect(lambda _=False, p=pfx, n=name: self._toggle_bridge(p, n))
             b.setEnabled(built or on)
             row.addWidget(b)

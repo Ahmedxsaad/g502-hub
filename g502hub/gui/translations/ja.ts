@@ -4,49 +4,223 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../pages/about.py" line="39"/>
+        <location filename="../pages/about.py" line="70"/>
         <source>ABOUT</source>
         <translation>情報</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="53"/>
-        <source>MADE BY</source>
-        <translation>制作</translation>
+        <location filename="../pages/about.py" line="89"/>
+        <source>Free software under the GNU GPL v3 or later.</source>
+        <translation>GNU GPL v3 以降で公開されているフリーソフトウェアです。</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="76"/>
-        <source>Version {version}   ·   Free software under the GNU GPL v3 or later</source>
-        <translation>バージョン {version}   ·   GNU GPL v3 以降のフリーソフトウェア</translation>
+        <location filename="../pages/about.py" line="116"/>
+        <source>Version {version}</source>
+        <translation>バージョン {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="79"/>
-        <source>BUILT ON THE WORK OF</source>
-        <translation>基盤となったプロジェクト</translation>
+        <location filename="../pages/about.py" line="174"/>
+        <location filename="../pages/about.py" line="224"/>
+        <source>Updates</source>
+        <translation>アップデート</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="91"/>
-        <source>About</source>
-        <translation>情報</translation>
+        <location filename="../pages/about.py" line="196"/>
+        <source>Release notes</source>
+        <translation>リリースノート</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="94"/>
+        <location filename="../pages/about.py" line="207"/>
+        <source>Check for updates once a day</source>
+        <translation>1日1回アップデートを確認</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="211"/>
+        <source>Asks GitHub for the latest release. Nothing else is sent.</source>
+        <translation>GitHubに最新リリースを問い合わせます。それ以外の情報は送信しません。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="226"/>
+        <source>Checking for updates…</source>
+        <translation>アップデートを確認しています…</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="227"/>
+        <source>Checking…</source>
+        <translation>確認しています…</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="229"/>
+        <source>Updating…</source>
+        <translation>アップデートしています…</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="232"/>
+        <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
+        <translation>G502 Hub {version}をインストールしました。使用するにはG502 Hubを再起動してください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="233"/>
+        <source>Ready to restart</source>
+        <translation>再起動の準備ができました</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="235"/>
+        <source>Couldn&apos;t update: {error}</source>
+        <translation>アップデートできませんでした: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="236"/>
+        <source>The update didn&apos;t go through</source>
+        <translation>アップデートできませんでした</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="238"/>
+        <source>G502 Hub {version} is out (you have {current}).</source>
+        <translation>G502 Hub {version}が公開されました（現在のバージョン: {current}）。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="240"/>
+        <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
+        <translation>パッケージマネージャーまたはAURヘルパーでアップデートしてください（例: yay -Syu）。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="242"/>
+        <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
+        <translation>「新機能」から新しい .deb をダウンロードし、前回と同じ方法でインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="244"/>
+        <source>Run git pull in {path} to update.</source>
+        <translation>アップデートするには、{path}でgit pullを実行してください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="245"/>
+        <location filename="../pages/about.py" line="286"/>
+        <source>{version} is out</source>
+        <translation>{version} が公開</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="247"/>
+        <source>Couldn&apos;t check for updates: {error}</source>
+        <translation>アップデートを確認できませんでした: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="248"/>
+        <source>Couldn&apos;t check</source>
+        <translation>確認できませんでした</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="250"/>
+        <source>G502 Hub {version} is the latest version.</source>
+        <translation>G502 Hub {version}は最新バージョンです。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="251"/>
+        <source>You&apos;re up to date</source>
+        <translation>最新の状態です</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="253"/>
+        <source>You have G502 Hub {version}.</source>
+        <translation>現在のバージョンはG502 Hub {version}です。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="258"/>
+        <source>Checked today at {time}.</source>
+        <translation>今日 {time} に確認しました。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="265"/>
+        <source>Restart now</source>
+        <translation>今すぐ再起動</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="267"/>
+        <source>Update now</source>
+        <translation>今すぐアップデート</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="269"/>
+        <source>Check now</source>
+        <translation>今すぐ確認</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="281"/>
+        <source>New in {version}</source>
+        <translation>{version} の新機能</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="287"/>
+        <source>Up to date</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="311"/>
+        <source>Restart G502 Hub?</source>
+        <translation>G502 Hubを再起動しますか？</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="312"/>
+        <source>G502 Hub {version} is installed. Restart now to use it?</source>
+        <translation>G502 Hub {version}をインストールしました。今すぐ再起動して使用しますか？</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="319"/>
         <source>This computer</source>
         <translation>このコンピューター</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="98"/>
+        <location filename="../pages/about.py" line="327"/>
         <source>Copy for a bug report</source>
         <translation>バグ報告用にコピー</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="112"/>
+        <location filename="../pages/about.py" line="341"/>
+        <source>Kernel</source>
+        <translation>カーネル</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="344"/>
+        <source>Desktop</source>
+        <translation>デスクトップ</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="347"/>
+        <location filename="../pages/about.py" line="350"/>
+        <source>Mouse</source>
+        <translation>マウス</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="348"/>
+        <source>Firmware</source>
+        <translation>ファームウェア</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="350"/>
+        <location filename="../pages/about.py" line="360"/>
         <source>Mouse not connected</source>
         <translation>マウス未接続</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="120"/>
+        <location filename="../pages/about.py" line="383"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>コピーしました。バグ報告に貼り付けてください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="388"/>
+        <source>Credits</source>
+        <translation>クレジット</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="391"/>
+        <source>Made by</source>
+        <translation>制作</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="404"/>
+        <source>Built on the work of</source>
+        <translation>基盤となったプロジェクト</translation>
     </message>
 </context>
 <context>
@@ -443,57 +617,57 @@ Continue?</source>
 <context>
     <name>Chrome</name>
     <message>
-        <location filename="../chrome.py" line="201"/>
+        <location filename="../chrome.py" line="204"/>
         <source>Cable</source>
         <translation>ケーブル</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="202"/>
+        <location filename="../chrome.py" line="205"/>
         <source>LIGHTSPEED receiver</source>
         <translation>LIGHTSPEEDレシーバー</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="203"/>
+        <location filename="../chrome.py" line="206"/>
         <source>POWERPLAY</source>
         <translation>POWERPLAY</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="204"/>
+        <location filename="../chrome.py" line="207"/>
         <source>Wireless</source>
         <translation>ワイヤレス</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="309"/>
+        <location filename="../chrome.py" line="312"/>
         <source>Current DPI on the mouse: level {level} of {total}</source>
         <translation>マウスの現在のDPI: レベル {level}/{total}</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="360"/>
+        <location filename="../chrome.py" line="363"/>
         <source>Battery: {percent} %, charging</source>
         <translation>バッテリー: {percent}%、充電中</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="361"/>
+        <location filename="../chrome.py" line="364"/>
         <source>Battery: {percent} %</source>
         <translation>バッテリー: {percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="370"/>
+        <location filename="../chrome.py" line="373"/>
         <source>{percent}%</source>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="561"/>
+        <location filename="../chrome.py" line="589"/>
         <source>Battery</source>
         <translation>バッテリー</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="564"/>
+        <location filename="../chrome.py" line="592"/>
         <source>{percent} %, charging</source>
         <translation>{percent}%、充電中</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="565"/>
+        <location filename="../chrome.py" line="593"/>
         <source>{percent} %</source>
         <translation>{percent}%</translation>
     </message>
@@ -1898,177 +2072,182 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="224"/>
+        <location filename="../app.py" line="227"/>
         <source>Active onboard profile</source>
         <translation>使用中のオンボードプロファイル</translation>
     </message>
     <message>
-        <location filename="../app.py" line="385"/>
+        <location filename="../app.py" line="393"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="483"/>
+        <location filename="../app.py" line="491"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>プロファイル{n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="484"/>
+        <location filename="../app.py" line="492"/>
         <source>PROFILE {n}</source>
         <translation>プロファイル{n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="218"/>
+        <location filename="../app.py" line="221"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>マウスと接続方法</translation>
     </message>
     <message>
-        <location filename="../app.py" line="241"/>
+        <location filename="../app.py" line="244"/>
+        <source>See what&apos;s new and how to update</source>
+        <translation>新機能とアップデート方法を見る</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="249"/>
         <source>Help</source>
         <translation>ヘルプ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="265"/>
         <source>On the mouse</source>
         <translation>マウス本体</translation>
     </message>
     <message>
-        <location filename="../app.py" line="260"/>
+        <location filename="../app.py" line="268"/>
         <source>Profile {n}</source>
         <translation>プロファイル{n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="261"/>
+        <location filename="../app.py" line="269"/>
         <source>In the G9 cycle</source>
         <translation>G9のサイクルに含む</translation>
     </message>
     <message>
-        <location filename="../app.py" line="261"/>
+        <location filename="../app.py" line="269"/>
         <source>Not in the G9 cycle</source>
         <translation>G9のサイクルに含まない</translation>
     </message>
     <message>
-        <location filename="../app.py" line="262"/>
+        <location filename="../app.py" line="270"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="266"/>
+        <location filename="../app.py" line="274"/>
         <source>Manage profiles</source>
         <translation>プロファイルを管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="284"/>
+        <location filename="../app.py" line="292"/>
         <source>Firmware</source>
         <translation>ファームウェア</translation>
     </message>
     <message>
-        <location filename="../app.py" line="285"/>
+        <location filename="../app.py" line="293"/>
         <source>Onboard memory</source>
         <translation>オンボードメモリ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="285"/>
+        <location filename="../app.py" line="293"/>
         <source>Format {format} · {count} profiles</source>
         <translation>形式 {format} · {count} プロファイル</translation>
     </message>
     <message>
-        <location filename="../app.py" line="291"/>
+        <location filename="../app.py" line="299"/>
         <source>Back up the mouse now</source>
         <translation>今すぐマウスをバックアップ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="292"/>
+        <location filename="../app.py" line="300"/>
         <source>Restore a backup…</source>
         <translation>バックアップを復元…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="293"/>
+        <location filename="../app.py" line="301"/>
         <source>Open the backups folder</source>
         <translation>バックアップフォルダーを開く</translation>
     </message>
     <message>
-        <location filename="../app.py" line="295"/>
+        <location filename="../app.py" line="303"/>
         <source>Copy details for a bug report</source>
         <translation>バグ報告用に詳細をコピー</translation>
     </message>
     <message>
-        <location filename="../app.py" line="296"/>
+        <location filename="../app.py" line="304"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>コピーしました。バグ報告に貼り付けてください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="301"/>
+        <location filename="../app.py" line="309"/>
         <source>Backing up…</source>
         <translation>バックアップしています…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="302"/>
+        <location filename="../app.py" line="310"/>
         <source>Backup failed: {error}</source>
         <translation>バックアップに失敗しました: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="303"/>
+        <location filename="../app.py" line="311"/>
         <source>Saved a backup of the mouse</source>
         <translation>マウスのバックアップを保存しました</translation>
     </message>
     <message>
-        <location filename="../app.py" line="307"/>
+        <location filename="../app.py" line="315"/>
         <source>Take the tour</source>
         <translation>ツアーを見る</translation>
     </message>
     <message>
-        <location filename="../app.py" line="310"/>
+        <location filename="../app.py" line="318"/>
         <source>Report a bug</source>
         <translation>バグを報告</translation>
     </message>
     <message>
-        <location filename="../app.py" line="312"/>
+        <location filename="../app.py" line="320"/>
         <source>Website and guides</source>
         <translation>ウェブサイトとガイド</translation>
     </message>
     <message>
-        <location filename="../app.py" line="314"/>
+        <location filename="../app.py" line="322"/>
         <source>About G502 Hub</source>
         <translation>G502 Hubについて</translation>
     </message>
     <message>
-        <location filename="../app.py" line="319"/>
+        <location filename="../app.py" line="327"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · オンボードメモリ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="429"/>
+        <location filename="../app.py" line="437"/>
         <source>No mouse</source>
         <translation>マウスなし</translation>
     </message>
     <message>
-        <location filename="../app.py" line="429"/>
+        <location filename="../app.py" line="437"/>
         <source>Looking for your mouse…</source>
         <translation>マウスを探しています…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="493"/>
+        <location filename="../app.py" line="501"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd（Piper）が実行中のため、G-Shiftレイヤーが上書きされる可能性があります。Piperを閉じるか、ratbagdを停止してください。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="505"/>
+        <location filename="../app.py" line="513"/>
         <source>Profile {slot}</source>
         <translation>プロファイル{slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="506"/>
+        <location filename="../app.py" line="514"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  スロット{slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="535"/>
+        <location filename="../app.py" line="543"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hubへようこそ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="536"/>
+        <location filename="../app.py" line="544"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2077,7 +2256,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 変更内容はマウス本体に保存されるので、このアプリがなくても、どのコンピューターでもそのまま使えます。この短いツアーで、各機能の場所をご紹介します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="540"/>
+        <location filename="../app.py" line="548"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2086,32 +2265,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 変更内容はマウス本体に保存されるので、このアプリがなくても、どのコンピューターでもそのまま使えます。この短いツアーで、各機能の場所をご紹介します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="543"/>
+        <location filename="../app.py" line="551"/>
         <source>Profiles</source>
         <translation>プロファイル</translation>
     </message>
     <message>
-        <location filename="../app.py" line="544"/>
+        <location filename="../app.py" line="552"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>マウスには{n}個のプロファイルがあります。ここに表示されているのが使用中のプロファイルです。ここで別のプロファイルを選ぶか、マウスのG9を押して切り替えます。どのページでも、ここに表示されているプロファイルを編集します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="549"/>
+        <location filename="../app.py" line="557"/>
         <source>Lighting</source>
         <translation>ライティング</translation>
     </message>
     <message>
-        <location filename="../app.py" line="550"/>
+        <location filename="../app.py" line="558"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPIライトとロゴの色とエフェクトを設定し、マウスに保存します。ライブエフェクトは、アプリの実行中に画面や音楽、ゲームに合わせて変化します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="554"/>
+        <location filename="../app.py" line="562"/>
         <source>Buttons</source>
         <translation>ボタン</translation>
     </message>
     <message>
-        <location filename="../app.py" line="555"/>
+        <location filename="../app.py" line="563"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2120,92 +2299,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shiftタブでは、すべてのボタンに2つ目の動作を設定できます。G-Shiftに設定したボタンを押している間は、こちらの動作になります。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="559"/>
+        <location filename="../app.py" line="567"/>
         <source>Sensitivity</source>
         <translation>感度</translation>
     </message>
     <message>
-        <location filename="../app.py" line="560"/>
+        <location filename="../app.py" line="568"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>DPIレベルは最大5つです。G8とG7でレベルを上下し、G6を押している間はスナイパーレベルになります。使用中のレベルは上部のバーに表示されます。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="563"/>
+        <location filename="../app.py" line="571"/>
         <source>Onboard profiles</source>
         <translation>オンボードプロファイル</translation>
     </message>
     <message>
-        <location filename="../app.py" line="564"/>
-        <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
-        <translation>プロファイルごとに名前を付けたり、G9のサイクルから外したり、別のスロットにコピーしたり、ファイルに保存したり、リセットしたりできます。マウスのメモリのバックアップは左側にあります。</translation>
+        <location filename="../app.py" line="572"/>
+        <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
+        <translation>プロファイルごとに名前を付けたり、G9のサイクルから外したり、別のスロットにコピーしたり、ファイルに保存したり、リセットしたりできます。マウスのメモリのバックアップはカードの下にあります。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="567"/>
+        <location filename="../app.py" line="587"/>
+        <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
+        <translation>G502 Hubの自動起動、トレイへの常駐、言語の変更を設定できます。アップデートは「情報」にあり、上部の「?」ボタンでこのツアーをもう一度表示できます。</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="665"/>
+        <source>{version} is out</source>
+        <translation>{version} が公開</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="678"/>
+        <source>G502 Hub {version} is out. See About to update it.</source>
+        <translation>G502 Hub {version}が公開されました。「情報」からアップデートしてください。</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="575"/>
         <source>Macros</source>
         <translation>マクロ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="568"/>
+        <location filename="../app.py" line="576"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>キー、クリック、スクロール、待機を記録して、マクロをボタンに割り当てます。マウスに保存したマクロはどこでも使えます。G502 Hubで実行するマクロは、テキスト入力や、ボタンを押している間の繰り返しもできます。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="572"/>
+        <location filename="../app.py" line="580"/>
         <source>Games &amp; apps</source>
         <translation>ゲーム&amp;アプリ</translation>
     </message>
     <message>
-        <location filename="../app.py" line="573"/>
+        <location filename="../app.py" line="581"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>ゲーム、アプリ、動画が前面にある間、ルールでライティングを変えたりプロファイルを切り替えたりし、なくなると元に戻します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="575"/>
+        <location filename="../app.py" line="583"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>ゲーム、アプリ、動画が前面にある間、ルールでプロファイルを切り替え、なくなると元に戻します。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="578"/>
+        <location filename="../app.py" line="586"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../app.py" line="579"/>
-        <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
-        <translation>G502 Hubの自動起動、トレイへの常駐、言語の変更、アップデートの取得を設定できます。上部の「?」ボタンで、このツアーをもう一度表示できます。</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="606"/>
+        <location filename="../app.py" line="614"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hubを開く</translation>
     </message>
     <message>
-        <location filename="../app.py" line="608"/>
+        <location filename="../app.py" line="616"/>
         <source>Live lighting</source>
         <translation>ライブエフェクト</translation>
     </message>
     <message>
-        <location filename="../app.py" line="612"/>
+        <location filename="../app.py" line="620"/>
         <source>Quit</source>
         <translation>終了</translation>
     </message>
     <message>
-        <location filename="../app.py" line="642"/>
+        <location filename="../app.py" line="650"/>
         <source>Live lighting: {effect}</source>
         <translation>ライブエフェクト: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="643"/>
+        <location filename="../app.py" line="651"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} オン</translation>
     </message>
     <message>
-        <location filename="../app.py" line="658"/>
-        <source>G502 Hub {version} is out. Update it from Settings.</source>
-        <translation>G502 Hub {version}が公開されました。設定からアップデートしてください。</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="682"/>
+        <location filename="../app.py" line="702"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hubはトレイで動作し続けます。終了するにはトレイメニューを使ってください。</translation>
     </message>
@@ -2588,309 +2772,228 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../pages/settings.py" line="24"/>
+        <location filename="../pages/settings.py" line="71"/>
         <source>SETTINGS</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="29"/>
+        <location filename="../pages/settings.py" line="86"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="34"/>
-        <source>Show the tour</source>
-        <translation>ツアーを表示</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="35"/>
-        <source>A quick walk through what each page does</source>
-        <translation>各ページでできることを簡単にご紹介します</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="42"/>
+        <location filename="../pages/settings.py" line="114"/>
         <source>Language</source>
         <translation>言語</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="46"/>
+        <location filename="../pages/settings.py" line="104"/>
         <source>System default ({language})</source>
         <translation>システムのデフォルト（{language}）</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="56"/>
+        <location filename="../pages/settings.py" line="100"/>
+        <source>General</source>
+        <translation>全般</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="115"/>
         <source>Restart required. Please quit G502 Hub from the tray menu and open it again to apply.</source>
         <translation>再起動が必要です。適用するには、トレイメニューからG502 Hubを終了して、もう一度開いてください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="60"/>
-        <source>Startup</source>
-        <translation>起動</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="61"/>
+        <location filename="../pages/settings.py" line="122"/>
         <source>Start G502 Hub when I log in (in the tray)</source>
         <translation>ログイン時にG502 Hubを起動（トレイに常駐）</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="65"/>
+        <location filename="../pages/settings.py" line="127"/>
         <source>Keep running in the tray when I close the window</source>
         <translation>ウィンドウを閉じてもトレイで動作を続ける</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="69"/>
+        <location filename="../pages/settings.py" line="128"/>
         <source>Game rules, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
         <translation>ゲームのルール、アプリで実行するマクロ、ライブエフェクト、DPIポップアップは、G502 Hubの実行中のみ動作します。マウスに保存した設定は常に動作します。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="73"/>
+        <location filename="../pages/settings.py" line="139"/>
         <source>Updates</source>
         <translation>アップデート</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="80"/>
-        <source>What&apos;s new</source>
-        <translation>新機能</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="85"/>
-        <source>Check for updates once a day</source>
-        <translation>1日1回アップデートを確認</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="89"/>
-        <source>Asks GitHub for the latest release. Nothing else is sent.</source>
-        <translation>GitHubに最新リリースを問い合わせます。それ以外の情報は送信しません。</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="94"/>
-        <source>On-screen popup</source>
-        <translation>画面上のポップアップ</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="95"/>
+        <location filename="../pages/settings.py" line="135"/>
         <source>Show DPI and profile changes on screen</source>
         <translation>DPIとプロファイルの変更を画面に表示</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="100"/>
+        <location filename="../pages/settings.py" line="137"/>
+        <source>Updates in About</source>
+        <translation>アップデートは「情報」に</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="143"/>
         <source>Mouse picture</source>
         <translation>マウスの画像</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="111"/>
+        <location filename="../pages/settings.py" line="158"/>
         <source>Device access</source>
         <translation>デバイスへのアクセス</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="114"/>
-        <location filename="../pages/settings.py" line="241"/>
+        <location filename="../pages/settings.py" line="164"/>
+        <location filename="../pages/settings.py" line="253"/>
         <source>Allow access (asks for your password)</source>
         <translation>アクセスを許可（パスワードが必要）</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="125"/>
+        <location filename="../pages/settings.py" line="179"/>
         <source>Game integrations</source>
         <translation>ゲーム連携</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="126"/>
+        <location filename="../pages/settings.py" line="180"/>
         <source>Used by rules with “Game-driven” lighting (Games &amp; apps).</source>
         <translation>「ゲーム連動」ライティングのルールで使用します（ゲーム&amp;アプリ）。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="135"/>
+        <location filename="../pages/settings.py" line="191"/>
         <source>Restart the game after setting this up. Dota 2 also needs -gamestateintegration in its Steam launch options.</source>
         <translation>設定後にゲームを再起動してください。Dota 2では、Steamの起動オプションに -gamestateintegration も追加する必要があります。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="139"/>
+        <location filename="../pages/settings.py" line="195"/>
         <source>LIGHTSYNC bridge for Proton games</source>
         <translation>Protonゲーム用LIGHTSYNCブリッジ</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="140"/>
+        <location filename="../pages/settings.py" line="196"/>
         <source>Windows games with Logitech lighting (like Uncharted, The Last of Us or GTA V) can drive the mouse through Proton, like with G HUB on Windows. Turn it on per game; it adds a small LogitechLed.dll to that game&apos;s Proton prefix, nothing in the game itself.</source>
         <translation>Logitechライティング対応のWindowsゲーム（Uncharted、The Last of Us、GTA Vなど）は、WindowsのG HUBと同じように、Proton経由でマウスを制御できます。ゲームごとにオンにしてください。そのゲームのProtonプレフィックスに小さなLogitechLed.dllを追加するだけで、ゲーム本体には何も変更を加えません。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="160"/>
-        <location filename="../pages/settings.py" line="216"/>
+        <location filename="../pages/settings.py" line="230"/>
         <source>Restart G502 Hub?</source>
         <translation>G502 Hubを再起動しますか？</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="161"/>
+        <location filename="../pages/settings.py" line="231"/>
         <source>The new language shows after a restart. Restart now?</source>
         <translation>新しい言語は再起動後に反映されます。今すぐ再起動しますか？</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="168"/>
-        <source>Checking for updates…</source>
-        <translation>アップデートを確認しています…</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="170"/>
-        <source>Updating…</source>
-        <translation>アップデートしています…</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="172"/>
-        <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
-        <translation>G502 Hub {version}をインストールしました。使用するにはG502 Hubを再起動してください。</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="174"/>
-        <source>Couldn&apos;t update: {error}</source>
-        <translation>アップデートできませんでした: {error}</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="176"/>
+        <location filename="../pages/settings.py" line="213"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>G502 Hub {version}が公開されました（現在のバージョン: {current}）。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="178"/>
-        <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
-        <translation>パッケージマネージャーまたはAURヘルパーでアップデートしてください（例: yay -Syu）。</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="180"/>
-        <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
-        <translation>「新機能」から新しい .deb をダウンロードし、前回と同じ方法でインストールしてください。</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="182"/>
-        <source>Run git pull in {path} to update.</source>
-        <translation>アップデートするには、{path}でgit pullを実行してください。</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="184"/>
-        <source>Couldn&apos;t check for updates: {error}</source>
-        <translation>アップデートを確認できませんでした: {error}</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="186"/>
+        <location filename="../pages/settings.py" line="215"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version}は最新バージョンです。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="188"/>
+        <location filename="../pages/settings.py" line="216"/>
         <source>You have G502 Hub {version}.</source>
         <translation>現在のバージョンはG502 Hub {version}です。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="191"/>
-        <source>Restart now</source>
-        <translation>今すぐ再起動</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="193"/>
-        <source>Update now</source>
-        <translation>今すぐアップデート</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="195"/>
-        <source>Check now</source>
-        <translation>今すぐ確認</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="217"/>
-        <source>G502 Hub {version} is installed. Restart now to use it?</source>
-        <translation>G502 Hub {version}をインストールしました。今すぐ再起動して使用しますか？</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="224"/>
+        <location filename="../pages/settings.py" line="236"/>
         <source>Logitech&apos;s product photo of the {model}. It&apos;s their image, so G502 Hub doesn&apos;t include it: it was downloaded from logitechg.com the first time the app saw this mouse, and is kept in {path}.</source>
         <translation>Logitechによる{model}の製品写真です。Logitechの画像のため、G502 Hubには含まれていません。アプリがこのマウスを初めて検出したときにlogitechg.comからダウンロードされ、{path}に保存されています。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="229"/>
+        <location filename="../pages/settings.py" line="241"/>
         <source>Downloading…</source>
         <translation>ダウンロードしています…</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="229"/>
+        <location filename="../pages/settings.py" line="241"/>
         <source>Download it again</source>
         <translation>再ダウンロード</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="235"/>
+        <location filename="../pages/settings.py" line="247"/>
         <source>Your user can configure the mouse without root.</source>
         <translation>このユーザーはroot権限なしでマウスを設定できます。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="236"/>
+        <location filename="../pages/settings.py" line="248"/>
         <source>The permission rule is from an older version. Update it so macros run by the app can always type.</source>
         <translation>権限ルールが古いバージョンのものです。アプリで実行するマクロが常に入力できるよう、ルールを更新してください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="238"/>
+        <location filename="../pages/settings.py" line="250"/>
         <source>The permission rule isn&apos;t installed, so the app can&apos;t open the mouse.</source>
         <translation>権限ルールがインストールされていないため、アプリからマウスにアクセスできません。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="240"/>
+        <location filename="../pages/settings.py" line="252"/>
         <source>Update the rule (asks for your password)</source>
         <translation>ルールを更新（パスワードが必要）</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="255"/>
+        <location filename="../pages/settings.py" line="269"/>
         <source>CS2 and Dota 2 live lighting: neither game is installed.</source>
         <translation>CS2とDota 2の連動ライティング: どちらのゲームもインストールされていません。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="261"/>
+        <location filename="../pages/settings.py" line="275"/>
         <source>✓ set up</source>
         <translation>✓ 設定済み</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="261"/>
+        <location filename="../pages/settings.py" line="275"/>
         <source>not set up</source>
         <translation>未設定</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="278"/>
         <source>CS2 and Dota 2 live lighting: {state}.</source>
         <translation>CS2とDota 2の連動ライティング: {state}。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="266"/>
+        <location filename="../pages/settings.py" line="280"/>
         <source>Remove CS2 / Dota 2 setup</source>
         <translation>CS2 / Dota 2の設定を解除</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="266"/>
+        <location filename="../pages/settings.py" line="280"/>
         <source>Set up CS2 / Dota 2 lighting</source>
         <translation>CS2 / Dota 2のライティングを設定</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="278"/>
+        <location filename="../pages/settings.py" line="292"/>
         <source>Couldn&apos;t change the game config: {error}</source>
         <translation>ゲームの設定ファイルを変更できませんでした: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="291"/>
+        <location filename="../pages/settings.py" line="305"/>
         <source>Not available: {error}</source>
         <translation>利用できません: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="294"/>
+        <location filename="../pages/settings.py" line="308"/>
         <source>No Proton games found yet. Run a Windows game through Steam once, then come back here.</source>
         <translation>Protonゲームがまだ見つかりません。SteamでWindowsゲームを一度起動してから、もう一度ここを開いてください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="299"/>
+        <location filename="../pages/settings.py" line="313"/>
         <source>The bridge DLL isn&apos;t built in this copy yet: install lld (sudo pacman -S lld) and run bridge/logitechled/build.sh.</source>
         <translation>このコピーにはブリッジDLLがまだビルドされていません。lldをインストール（sudo pacman -S lld）してから、bridge/logitechled/build.shを実行してください。</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="306"/>
+        <location filename="../pages/settings.py" line="322"/>
+        <source>On</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="325"/>
         <source>Turn off</source>
         <translation>オフにする</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="306"/>
+        <location filename="../pages/settings.py" line="325"/>
         <source>Turn on</source>
         <translation>オンにする</translation>
     </message>

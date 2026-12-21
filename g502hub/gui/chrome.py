@@ -121,6 +121,7 @@ class RailButton(QAbstractButton):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFixedSize(88, 62)
         self._hover = False
+        self.badge = False  # a dot on the icon: something new on that page (an update, on About)
 
     def enterEvent(self, e):
         self._hover = True
@@ -141,6 +142,8 @@ class RailButton(QAbstractButton):
             p.drawRoundedRect(QRectF(self.rect()), 12, 12)
         color = theme.ACCENT if on else "#4a5161" if not enabled else theme.TEXT if self._hover else theme.MUTED
         paint_icon(p, self.icon_name, QRectF((self.width() - 22) / 2, 11, 22, 22), color)
+        if self.badge:
+            dot(p, QPointF(self.width() / 2 + 11, 12), 8, theme.ACCENT)
         f, text = self.label_font()
         p.setFont(f)
         p.setPen(QColor(theme.TEXT if on else "#5a6272" if not enabled else theme.TEXT if self._hover else theme.MUTED))
@@ -406,6 +409,31 @@ class BatteryPill(Flip, QWidget):
         p.drawText(self.fr(52, 0, tw + 2, 40), self.lead(), self._text())
         if self.charging:
             paint_icon(p, "powerplay", self.fr(52 + tw + 6, 12, 16, 16), theme.OK)
+
+
+class UpdatePill(_Hover, Flip, QAbstractButton):
+    """In the top bar while a newer G502 Hub is out: says so, and opens About."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setFixedHeight(40)
+
+    def sizeHint(self):
+        return QSize(14 + 16 + 7 + text_width(caps(11, QFont.Weight.Bold, 1.3), self.text()) + 16, 40)
+
+    def minimumSizeHint(self):
+        return self.sizeHint()
+
+    def paintEvent(self, _):
+        p = _painter(self)
+        fill = QColor(theme.ACCENT)
+        fill.setAlphaF(0.20 if self._hover else 0.14)
+        pill(p, self.rect(), fill.name(QColor.NameFormat.HexArgb), theme.ACCENT)
+        paint_icon(p, "history", self.fr(14, 12, 16, 16), theme.ACCENT)
+        p.setFont(caps(11, QFont.Weight.Bold, 1.3))
+        p.setPen(QColor(theme.TEXT))
+        p.drawText(self.fr(37, 0, self.width() - 50, 40), self.lead(), self.text())
 
 
 class HelpButton(_Hover, QAbstractButton):

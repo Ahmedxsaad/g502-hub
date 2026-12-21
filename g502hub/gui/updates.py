@@ -27,6 +27,26 @@ DEB_LIST = Path("/var/lib/dpkg/info/g502-hub.list")
 class Release:
     version: str
     url: str
+    notes: tuple = ()  # its highlights, for About's "What's new"
+
+
+def highlights(body, count=3):
+    """The first few bullets of release notes, by their bold lead ("- **Newer firmware.** It…" ->
+    "Newer firmware."), or their first sentence."""
+    out = []
+    for line in (body or "").splitlines():
+        line = line.strip()
+        if not line.startswith(("- ", "* ")):
+            continue
+        text = line[2:].strip()
+        if text.startswith("**") and "**" in text[2:]:
+            text = text[2:text.index("**", 2)]
+        else:
+            text = text.split(". ")[0].rstrip(".") + "."
+        out.append(text.replace("`", ""))
+        if len(out) == count:
+            break
+    return tuple(out)
 
 
 def parse_version(text):
@@ -47,7 +67,7 @@ def fetch_latest():
                                                       "User-Agent": f"g502-hub/{about.VERSION}"})
     with urllib.request.urlopen(req, timeout=15) as r:
         data = json.load(r)
-    return Release(data["tag_name"].removeprefix("v"), data["html_url"])
+    return Release(data["tag_name"].removeprefix("v"), data["html_url"], highlights(data.get("body")))
 
 
 def install_kind(root=ROOT):

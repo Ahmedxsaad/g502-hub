@@ -4,49 +4,223 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../pages/about.py" line="39"/>
+        <location filename="../pages/about.py" line="70"/>
         <source>ABOUT</source>
         <translation>정보</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="53"/>
-        <source>MADE BY</source>
-        <translation>제작</translation>
+        <location filename="../pages/about.py" line="89"/>
+        <source>Free software under the GNU GPL v3 or later.</source>
+        <translation>GNU GPL v3 이상으로 배포되는 자유 소프트웨어예요.</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="76"/>
-        <source>Version {version}   ·   Free software under the GNU GPL v3 or later</source>
-        <translation>버전 {version}   ·   GNU GPL v3 이상 버전에 따른 자유 소프트웨어</translation>
+        <location filename="../pages/about.py" line="116"/>
+        <source>Version {version}</source>
+        <translation>버전 {version}</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="79"/>
-        <source>BUILT ON THE WORK OF</source>
-        <translation>기반이 된 프로젝트</translation>
+        <location filename="../pages/about.py" line="174"/>
+        <location filename="../pages/about.py" line="224"/>
+        <source>Updates</source>
+        <translation>업데이트</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="91"/>
-        <source>About</source>
-        <translation>정보</translation>
+        <location filename="../pages/about.py" line="196"/>
+        <source>Release notes</source>
+        <translation>릴리스 노트</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="94"/>
+        <location filename="../pages/about.py" line="207"/>
+        <source>Check for updates once a day</source>
+        <translation>하루에 한 번 업데이트 확인</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="211"/>
+        <source>Asks GitHub for the latest release. Nothing else is sent.</source>
+        <translation>GitHub에서 최신 릴리스를 확인해요. 그 밖의 정보는 전송하지 않아요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="226"/>
+        <source>Checking for updates…</source>
+        <translation>업데이트 확인 중…</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="227"/>
+        <source>Checking…</source>
+        <translation>확인 중…</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="229"/>
+        <source>Updating…</source>
+        <translation>업데이트하는 중…</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="232"/>
+        <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
+        <translation>G502 Hub {version} 버전을 설치했어요. 사용하려면 G502 Hub를 다시 시작하세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="233"/>
+        <source>Ready to restart</source>
+        <translation>다시 시작할 준비가 됐어요</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="235"/>
+        <source>Couldn&apos;t update: {error}</source>
+        <translation>업데이트하지 못했어요: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="236"/>
+        <source>The update didn&apos;t go through</source>
+        <translation>업데이트하지 못했어요</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="238"/>
+        <source>G502 Hub {version} is out (you have {current}).</source>
+        <translation>G502 Hub {version} 버전이 나왔어요(현재 버전: {current}).</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="240"/>
+        <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
+        <translation>패키지 관리자나 AUR 헬퍼로 업데이트하세요(예: yay -Syu).</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="242"/>
+        <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
+        <translation>&apos;새로운 기능&apos;에서 새 .deb를 내려받아 지난번처럼 설치하세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="244"/>
+        <source>Run git pull in {path} to update.</source>
+        <translation>업데이트하려면 {path}에서 git pull을 실행하세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="245"/>
+        <location filename="../pages/about.py" line="286"/>
+        <source>{version} is out</source>
+        <translation>{version} 출시</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="247"/>
+        <source>Couldn&apos;t check for updates: {error}</source>
+        <translation>업데이트를 확인하지 못했어요: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="248"/>
+        <source>Couldn&apos;t check</source>
+        <translation>확인하지 못했어요</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="250"/>
+        <source>G502 Hub {version} is the latest version.</source>
+        <translation>G502 Hub {version} 버전이 최신이에요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="251"/>
+        <source>You&apos;re up to date</source>
+        <translation>최신 버전이에요</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="253"/>
+        <source>You have G502 Hub {version}.</source>
+        <translation>G502 Hub {version} 버전을 사용 중이에요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="258"/>
+        <source>Checked today at {time}.</source>
+        <translation>오늘 {time}에 확인했어요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="265"/>
+        <source>Restart now</source>
+        <translation>지금 다시 시작</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="267"/>
+        <source>Update now</source>
+        <translation>지금 업데이트</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="269"/>
+        <source>Check now</source>
+        <translation>지금 확인</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="281"/>
+        <source>New in {version}</source>
+        <translation>{version}의 새로운 점</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="287"/>
+        <source>Up to date</source>
+        <translation>최신</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="311"/>
+        <source>Restart G502 Hub?</source>
+        <translation>G502 Hub를 다시 시작할까요?</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="312"/>
+        <source>G502 Hub {version} is installed. Restart now to use it?</source>
+        <translation>G502 Hub {version} 버전을 설치했어요. 지금 다시 시작해서 사용할까요?</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="319"/>
         <source>This computer</source>
         <translation>이 컴퓨터</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="98"/>
+        <location filename="../pages/about.py" line="327"/>
         <source>Copy for a bug report</source>
         <translation>버그 신고용으로 복사</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="112"/>
+        <location filename="../pages/about.py" line="341"/>
+        <source>Kernel</source>
+        <translation>커널</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="344"/>
+        <source>Desktop</source>
+        <translation>데스크톱</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="347"/>
+        <location filename="../pages/about.py" line="350"/>
+        <source>Mouse</source>
+        <translation>마우스</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="348"/>
+        <source>Firmware</source>
+        <translation>펌웨어</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="350"/>
+        <location filename="../pages/about.py" line="360"/>
         <source>Mouse not connected</source>
         <translation>마우스 연결 안 됨</translation>
     </message>
     <message>
-        <location filename="../pages/about.py" line="120"/>
+        <location filename="../pages/about.py" line="383"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>복사했어요. 버그 신고에 붙여넣어 주세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="388"/>
+        <source>Credits</source>
+        <translation>만든 사람들</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="391"/>
+        <source>Made by</source>
+        <translation>제작</translation>
+    </message>
+    <message>
+        <location filename="../pages/about.py" line="404"/>
+        <source>Built on the work of</source>
+        <translation>기반이 된 프로젝트</translation>
     </message>
 </context>
 <context>
@@ -443,57 +617,57 @@ Continue?</source>
 <context>
     <name>Chrome</name>
     <message>
-        <location filename="../chrome.py" line="201"/>
+        <location filename="../chrome.py" line="204"/>
         <source>Cable</source>
         <translation>케이블</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="202"/>
+        <location filename="../chrome.py" line="205"/>
         <source>LIGHTSPEED receiver</source>
         <translation>LIGHTSPEED 수신기</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="203"/>
+        <location filename="../chrome.py" line="206"/>
         <source>POWERPLAY</source>
         <translation>POWERPLAY</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="204"/>
+        <location filename="../chrome.py" line="207"/>
         <source>Wireless</source>
         <translation>무선</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="309"/>
+        <location filename="../chrome.py" line="312"/>
         <source>Current DPI on the mouse: level {level} of {total}</source>
         <translation>마우스의 현재 DPI: {total}단계 중 {level}단계</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="360"/>
+        <location filename="../chrome.py" line="363"/>
         <source>Battery: {percent} %, charging</source>
         <translation>배터리: {percent}%, 충전 중</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="361"/>
+        <location filename="../chrome.py" line="364"/>
         <source>Battery: {percent} %</source>
         <translation>배터리: {percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="370"/>
+        <location filename="../chrome.py" line="373"/>
         <source>{percent}%</source>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="561"/>
+        <location filename="../chrome.py" line="589"/>
         <source>Battery</source>
         <translation>배터리</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="564"/>
+        <location filename="../chrome.py" line="592"/>
         <source>{percent} %, charging</source>
         <translation>{percent}%, 충전 중</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="565"/>
+        <location filename="../chrome.py" line="593"/>
         <source>{percent} %</source>
         <translation>{percent}%</translation>
     </message>
@@ -1898,177 +2072,182 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="224"/>
+        <location filename="../app.py" line="227"/>
         <source>Active onboard profile</source>
         <translation>사용 중인 온보드 프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="385"/>
+        <location filename="../app.py" line="393"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="483"/>
+        <location filename="../app.py" line="491"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>프로필 {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="484"/>
+        <location filename="../app.py" line="492"/>
         <source>PROFILE {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="218"/>
+        <location filename="../app.py" line="221"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>마우스와 연결 방식</translation>
     </message>
     <message>
-        <location filename="../app.py" line="241"/>
+        <location filename="../app.py" line="244"/>
+        <source>See what&apos;s new and how to update</source>
+        <translation>새로운 점과 업데이트 방법 보기</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="249"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="265"/>
         <source>On the mouse</source>
         <translation>마우스 본체</translation>
     </message>
     <message>
-        <location filename="../app.py" line="260"/>
+        <location filename="../app.py" line="268"/>
         <source>Profile {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="261"/>
+        <location filename="../app.py" line="269"/>
         <source>In the G9 cycle</source>
         <translation>G9 순환에 포함</translation>
     </message>
     <message>
-        <location filename="../app.py" line="261"/>
+        <location filename="../app.py" line="269"/>
         <source>Not in the G9 cycle</source>
         <translation>G9 순환에서 제외</translation>
     </message>
     <message>
-        <location filename="../app.py" line="262"/>
+        <location filename="../app.py" line="270"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="266"/>
+        <location filename="../app.py" line="274"/>
         <source>Manage profiles</source>
         <translation>프로필 관리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="284"/>
+        <location filename="../app.py" line="292"/>
         <source>Firmware</source>
         <translation>펌웨어</translation>
     </message>
     <message>
-        <location filename="../app.py" line="285"/>
+        <location filename="../app.py" line="293"/>
         <source>Onboard memory</source>
         <translation>온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="285"/>
+        <location filename="../app.py" line="293"/>
         <source>Format {format} · {count} profiles</source>
         <translation>형식 {format} · 프로필 {count}개</translation>
     </message>
     <message>
-        <location filename="../app.py" line="291"/>
+        <location filename="../app.py" line="299"/>
         <source>Back up the mouse now</source>
         <translation>지금 마우스 백업</translation>
     </message>
     <message>
-        <location filename="../app.py" line="292"/>
+        <location filename="../app.py" line="300"/>
         <source>Restore a backup…</source>
         <translation>백업 복원…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="293"/>
+        <location filename="../app.py" line="301"/>
         <source>Open the backups folder</source>
         <translation>백업 폴더 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="295"/>
+        <location filename="../app.py" line="303"/>
         <source>Copy details for a bug report</source>
         <translation>버그 신고용으로 정보 복사</translation>
     </message>
     <message>
-        <location filename="../app.py" line="296"/>
+        <location filename="../app.py" line="304"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>복사했어요. 버그 신고에 붙여넣어 주세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="301"/>
+        <location filename="../app.py" line="309"/>
         <source>Backing up…</source>
         <translation>백업하는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="302"/>
+        <location filename="../app.py" line="310"/>
         <source>Backup failed: {error}</source>
         <translation>백업 실패: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="303"/>
+        <location filename="../app.py" line="311"/>
         <source>Saved a backup of the mouse</source>
         <translation>마우스 백업을 저장했어요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="307"/>
+        <location filename="../app.py" line="315"/>
         <source>Take the tour</source>
         <translation>둘러보기 시작</translation>
     </message>
     <message>
-        <location filename="../app.py" line="310"/>
+        <location filename="../app.py" line="318"/>
         <source>Report a bug</source>
         <translation>버그 신고</translation>
     </message>
     <message>
-        <location filename="../app.py" line="312"/>
+        <location filename="../app.py" line="320"/>
         <source>Website and guides</source>
         <translation>웹사이트와 안내서</translation>
     </message>
     <message>
-        <location filename="../app.py" line="314"/>
+        <location filename="../app.py" line="322"/>
         <source>About G502 Hub</source>
         <translation>G502 Hub 정보</translation>
     </message>
     <message>
-        <location filename="../app.py" line="319"/>
+        <location filename="../app.py" line="327"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · 온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="429"/>
+        <location filename="../app.py" line="437"/>
         <source>No mouse</source>
         <translation>마우스 없음</translation>
     </message>
     <message>
-        <location filename="../app.py" line="429"/>
+        <location filename="../app.py" line="437"/>
         <source>Looking for your mouse…</source>
         <translation>마우스를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="493"/>
+        <location filename="../app.py" line="501"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd(Piper)가 실행 중이라 G-Shift 레이어를 덮어쓸 수 있어요. Piper를 닫거나 ratbagd를 중지하세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="505"/>
+        <location filename="../app.py" line="513"/>
         <source>Profile {slot}</source>
         <translation>프로필 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="506"/>
+        <location filename="../app.py" line="514"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="535"/>
+        <location filename="../app.py" line="543"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hub에 오신 것을 환영해요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="536"/>
+        <location filename="../app.py" line="544"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2077,7 +2256,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="540"/>
+        <location filename="../app.py" line="548"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2086,32 +2265,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="543"/>
+        <location filename="../app.py" line="551"/>
         <source>Profiles</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="544"/>
+        <location filename="../app.py" line="552"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>마우스에는 프로필이 {n}개 있어요. 여기 표시된 프로필이 현재 사용 중이에요. 여기서 다른 프로필을 선택하거나 마우스의 G9 버튼을 누르세요. 모든 페이지에서 여기 표시된 프로필을 편집해요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="549"/>
+        <location filename="../app.py" line="557"/>
         <source>Lighting</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../app.py" line="550"/>
+        <location filename="../app.py" line="558"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 조명과 로고의 색상과 효과를 설정하고 마우스에 저장해요. 라이브 효과는 앱이 실행되는 동안 화면, 음악 또는 게임에 맞춰 바뀌어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="554"/>
+        <location filename="../app.py" line="562"/>
         <source>Buttons</source>
         <translation>버튼</translation>
     </message>
     <message>
-        <location filename="../app.py" line="555"/>
+        <location filename="../app.py" line="563"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2120,92 +2299,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어요. G-Shift로 설정한 버튼을 누르고 있는 동안 이 동작이 사용돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="559"/>
+        <location filename="../app.py" line="567"/>
         <source>Sensitivity</source>
         <translation>감도</translation>
     </message>
     <message>
-        <location filename="../app.py" line="560"/>
+        <location filename="../app.py" line="568"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>DPI 레벨은 최대 5개예요. G8과 G7 버튼으로 레벨을 올리고 내리며, G6 버튼을 누르고 있는 동안에는 스나이퍼 레벨이 적용돼요. 사용 중인 레벨은 상단 바에 표시돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="563"/>
+        <location filename="../app.py" line="571"/>
         <source>Onboard profiles</source>
         <translation>온보드 프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="564"/>
-        <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
-        <translation>각 프로필의 이름을 정하고, G9 순환에서 제외하고, 다른 슬롯에 복사하고, 파일로 저장하거나 초기화할 수 있어요. 마우스 메모리 백업은 왼쪽에 있어요.</translation>
+        <location filename="../app.py" line="572"/>
+        <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
+        <translation>각 프로필의 이름을 정하고, G9 순환에서 제외하고, 다른 슬롯에 복사하고, 파일로 저장하거나 초기화할 수 있어요. 마우스 메모리 백업은 카드 아래에 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="567"/>
+        <location filename="../app.py" line="587"/>
+        <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
+        <translation>G502 Hub 자동 시작, 트레이 상주, 언어 변경을 설정해요. 업데이트는 정보에 있고, 상단의 ? 버튼을 누르면 이 둘러보기를 다시 볼 수 있어요.</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="665"/>
+        <source>{version} is out</source>
+        <translation>{version} 출시</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="678"/>
+        <source>G502 Hub {version} is out. See About to update it.</source>
+        <translation>G502 Hub {version} 버전이 나왔어요. 정보에서 업데이트하세요.</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="575"/>
         <source>Macros</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../app.py" line="568"/>
+        <location filename="../app.py" line="576"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>키, 클릭, 스크롤, 대기를 녹화한 다음 매크로를 버튼에 할당하세요. 마우스에 저장한 매크로는 어디서든 작동하고, G502 Hub에서 실행하는 매크로는 텍스트 입력과 버튼을 누르고 있는 동안 반복도 할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="572"/>
+        <location filename="../app.py" line="580"/>
         <source>Games &amp; apps</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../app.py" line="573"/>
+        <location filename="../app.py" line="581"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 조명을 바꾸거나 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="575"/>
+        <location filename="../app.py" line="583"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="578"/>
+        <location filename="../app.py" line="586"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../app.py" line="579"/>
-        <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
-        <translation>G502 Hub 자동 시작, 트레이 상주, 언어 변경, 업데이트 받기를 설정해요. 상단의 ? 버튼을 누르면 이 둘러보기를 다시 볼 수 있어요.</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="606"/>
+        <location filename="../app.py" line="614"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hub 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="608"/>
+        <location filename="../app.py" line="616"/>
         <source>Live lighting</source>
         <translation>라이브 효과</translation>
     </message>
     <message>
-        <location filename="../app.py" line="612"/>
+        <location filename="../app.py" line="620"/>
         <source>Quit</source>
         <translation>종료</translation>
     </message>
     <message>
-        <location filename="../app.py" line="642"/>
+        <location filename="../app.py" line="650"/>
         <source>Live lighting: {effect}</source>
         <translation>라이브 효과: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="643"/>
+        <location filename="../app.py" line="651"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 켜짐</translation>
     </message>
     <message>
-        <location filename="../app.py" line="658"/>
-        <source>G502 Hub {version} is out. Update it from Settings.</source>
-        <translation>G502 Hub {version} 버전이 나왔어요. 설정에서 업데이트하세요.</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="682"/>
+        <location filename="../app.py" line="702"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub는 트레이에서 계속 실행돼요. 종료하려면 트레이 메뉴를 사용하세요.</translation>
     </message>
@@ -2588,309 +2772,228 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../pages/settings.py" line="24"/>
+        <location filename="../pages/settings.py" line="71"/>
         <source>SETTINGS</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="29"/>
+        <location filename="../pages/settings.py" line="86"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="34"/>
-        <source>Show the tour</source>
-        <translation>둘러보기 표시</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="35"/>
-        <source>A quick walk through what each page does</source>
-        <translation>각 페이지의 기능을 간단히 소개해요</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="42"/>
+        <location filename="../pages/settings.py" line="114"/>
         <source>Language</source>
         <translation>언어</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="46"/>
+        <location filename="../pages/settings.py" line="104"/>
         <source>System default ({language})</source>
         <translation>시스템 기본값({language})</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="56"/>
+        <location filename="../pages/settings.py" line="100"/>
+        <source>General</source>
+        <translation>일반</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="115"/>
         <source>Restart required. Please quit G502 Hub from the tray menu and open it again to apply.</source>
         <translation>다시 시작해야 해요. 적용하려면 트레이 메뉴에서 G502 Hub를 종료한 다음 다시 여세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="60"/>
-        <source>Startup</source>
-        <translation>시작</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="61"/>
+        <location filename="../pages/settings.py" line="122"/>
         <source>Start G502 Hub when I log in (in the tray)</source>
         <translation>로그인할 때 G502 Hub 시작(트레이에서)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="65"/>
+        <location filename="../pages/settings.py" line="127"/>
         <source>Keep running in the tray when I close the window</source>
         <translation>창을 닫아도 트레이에서 계속 실행</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="69"/>
+        <location filename="../pages/settings.py" line="128"/>
         <source>Game rules, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
         <translation>게임 규칙, 앱에서 실행하는 매크로, 라이브 효과, DPI 팝업은 G502 Hub가 실행 중일 때만 작동해요. 마우스에 저장된 설정은 항상 작동해요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="73"/>
+        <location filename="../pages/settings.py" line="139"/>
         <source>Updates</source>
         <translation>업데이트</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="80"/>
-        <source>What&apos;s new</source>
-        <translation>새로운 기능</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="85"/>
-        <source>Check for updates once a day</source>
-        <translation>하루에 한 번 업데이트 확인</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="89"/>
-        <source>Asks GitHub for the latest release. Nothing else is sent.</source>
-        <translation>GitHub에서 최신 릴리스를 확인해요. 그 밖의 정보는 전송하지 않아요.</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="94"/>
-        <source>On-screen popup</source>
-        <translation>화면 팝업</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="95"/>
+        <location filename="../pages/settings.py" line="135"/>
         <source>Show DPI and profile changes on screen</source>
         <translation>DPI 및 프로필 변경을 화면에 표시</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="100"/>
+        <location filename="../pages/settings.py" line="137"/>
+        <source>Updates in About</source>
+        <translation>업데이트는 정보에서</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="143"/>
         <source>Mouse picture</source>
         <translation>마우스 이미지</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="111"/>
+        <location filename="../pages/settings.py" line="158"/>
         <source>Device access</source>
         <translation>장치 접근 권한</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="114"/>
-        <location filename="../pages/settings.py" line="241"/>
+        <location filename="../pages/settings.py" line="164"/>
+        <location filename="../pages/settings.py" line="253"/>
         <source>Allow access (asks for your password)</source>
         <translation>접근 허용(비밀번호 필요)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="125"/>
+        <location filename="../pages/settings.py" line="179"/>
         <source>Game integrations</source>
         <translation>게임 통합</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="126"/>
+        <location filename="../pages/settings.py" line="180"/>
         <source>Used by rules with “Game-driven” lighting (Games &amp; apps).</source>
         <translation>“게임 연동” 조명을 사용하는 규칙에서 쓰여요(게임 및 앱).</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="135"/>
+        <location filename="../pages/settings.py" line="191"/>
         <source>Restart the game after setting this up. Dota 2 also needs -gamestateintegration in its Steam launch options.</source>
         <translation>설정한 후 게임을 다시 시작하세요. Dota 2는 Steam 실행 옵션에 -gamestateintegration도 추가해야 해요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="139"/>
+        <location filename="../pages/settings.py" line="195"/>
         <source>LIGHTSYNC bridge for Proton games</source>
         <translation>Proton 게임용 LIGHTSYNC 브리지</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="140"/>
+        <location filename="../pages/settings.py" line="196"/>
         <source>Windows games with Logitech lighting (like Uncharted, The Last of Us or GTA V) can drive the mouse through Proton, like with G HUB on Windows. Turn it on per game; it adds a small LogitechLed.dll to that game&apos;s Proton prefix, nothing in the game itself.</source>
         <translation>Logitech 조명을 지원하는 Windows 게임(Uncharted, The Last of Us, GTA V 등)은 Windows의 G HUB처럼 Proton을 통해 마우스를 제어할 수 있어요. 게임별로 켜세요. 해당 게임의 Proton 프리픽스에 작은 LogitechLed.dll을 추가할 뿐, 게임 자체는 건드리지 않아요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="160"/>
-        <location filename="../pages/settings.py" line="216"/>
+        <location filename="../pages/settings.py" line="230"/>
         <source>Restart G502 Hub?</source>
         <translation>G502 Hub를 다시 시작할까요?</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="161"/>
+        <location filename="../pages/settings.py" line="231"/>
         <source>The new language shows after a restart. Restart now?</source>
         <translation>새 언어는 다시 시작한 후에 적용돼요. 지금 다시 시작할까요?</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="168"/>
-        <source>Checking for updates…</source>
-        <translation>업데이트 확인 중…</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="170"/>
-        <source>Updating…</source>
-        <translation>업데이트하는 중…</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="172"/>
-        <source>G502 Hub {version} is installed. Restart G502 Hub to use it.</source>
-        <translation>G502 Hub {version} 버전을 설치했어요. 사용하려면 G502 Hub를 다시 시작하세요.</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="174"/>
-        <source>Couldn&apos;t update: {error}</source>
-        <translation>업데이트하지 못했어요: {error}</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="176"/>
+        <location filename="../pages/settings.py" line="213"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>G502 Hub {version} 버전이 나왔어요(현재 버전: {current}).</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="178"/>
-        <source>Update it with your package manager or AUR helper, e.g. yay -Syu.</source>
-        <translation>패키지 관리자나 AUR 헬퍼로 업데이트하세요(예: yay -Syu).</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="180"/>
-        <source>Get the new .deb under What&apos;s new and install it like the last one.</source>
-        <translation>&apos;새로운 기능&apos;에서 새 .deb를 내려받아 지난번처럼 설치하세요.</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="182"/>
-        <source>Run git pull in {path} to update.</source>
-        <translation>업데이트하려면 {path}에서 git pull을 실행하세요.</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="184"/>
-        <source>Couldn&apos;t check for updates: {error}</source>
-        <translation>업데이트를 확인하지 못했어요: {error}</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="186"/>
+        <location filename="../pages/settings.py" line="215"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version} 버전이 최신이에요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="188"/>
+        <location filename="../pages/settings.py" line="216"/>
         <source>You have G502 Hub {version}.</source>
         <translation>G502 Hub {version} 버전을 사용 중이에요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="191"/>
-        <source>Restart now</source>
-        <translation>지금 다시 시작</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="193"/>
-        <source>Update now</source>
-        <translation>지금 업데이트</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="195"/>
-        <source>Check now</source>
-        <translation>지금 확인</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="217"/>
-        <source>G502 Hub {version} is installed. Restart now to use it?</source>
-        <translation>G502 Hub {version} 버전을 설치했어요. 지금 다시 시작해서 사용할까요?</translation>
-    </message>
-    <message>
-        <location filename="../pages/settings.py" line="224"/>
+        <location filename="../pages/settings.py" line="236"/>
         <source>Logitech&apos;s product photo of the {model}. It&apos;s their image, so G502 Hub doesn&apos;t include it: it was downloaded from logitechg.com the first time the app saw this mouse, and is kept in {path}.</source>
         <translation>Logitech의 {model} 제품 사진이에요. Logitech의 이미지라서 G502 Hub에는 포함되어 있지 않아요. 앱이 이 마우스를 처음 감지했을 때 logitechg.com에서 다운로드했고, {path}에 보관하고 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="229"/>
+        <location filename="../pages/settings.py" line="241"/>
         <source>Downloading…</source>
         <translation>다운로드하는 중…</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="229"/>
+        <location filename="../pages/settings.py" line="241"/>
         <source>Download it again</source>
         <translation>다시 다운로드</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="235"/>
+        <location filename="../pages/settings.py" line="247"/>
         <source>Your user can configure the mouse without root.</source>
         <translation>현재 사용자는 root 권한 없이 마우스를 설정할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="236"/>
+        <location filename="../pages/settings.py" line="248"/>
         <source>The permission rule is from an older version. Update it so macros run by the app can always type.</source>
         <translation>권한 규칙이 이전 버전의 것이에요. 앱에서 실행하는 매크로가 항상 입력할 수 있도록 규칙을 업데이트하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="238"/>
+        <location filename="../pages/settings.py" line="250"/>
         <source>The permission rule isn&apos;t installed, so the app can&apos;t open the mouse.</source>
         <translation>권한 규칙이 설치되어 있지 않아서 앱이 마우스에 접근할 수 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="240"/>
+        <location filename="../pages/settings.py" line="252"/>
         <source>Update the rule (asks for your password)</source>
         <translation>규칙 업데이트(비밀번호 필요)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="255"/>
+        <location filename="../pages/settings.py" line="269"/>
         <source>CS2 and Dota 2 live lighting: neither game is installed.</source>
         <translation>CS2 및 Dota 2 연동 조명: 두 게임 모두 설치되어 있지 않아요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="261"/>
+        <location filename="../pages/settings.py" line="275"/>
         <source>✓ set up</source>
         <translation>✓ 설정됨</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="261"/>
+        <location filename="../pages/settings.py" line="275"/>
         <source>not set up</source>
         <translation>설정 안 됨</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="264"/>
+        <location filename="../pages/settings.py" line="278"/>
         <source>CS2 and Dota 2 live lighting: {state}.</source>
         <translation>CS2 및 Dota 2 연동 조명: {state}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="266"/>
+        <location filename="../pages/settings.py" line="280"/>
         <source>Remove CS2 / Dota 2 setup</source>
         <translation>CS2 / Dota 2 설정 제거</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="266"/>
+        <location filename="../pages/settings.py" line="280"/>
         <source>Set up CS2 / Dota 2 lighting</source>
         <translation>CS2 / Dota 2 조명 설정</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="278"/>
+        <location filename="../pages/settings.py" line="292"/>
         <source>Couldn&apos;t change the game config: {error}</source>
         <translation>게임 설정 파일을 변경하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="291"/>
+        <location filename="../pages/settings.py" line="305"/>
         <source>Not available: {error}</source>
         <translation>사용할 수 없어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="294"/>
+        <location filename="../pages/settings.py" line="308"/>
         <source>No Proton games found yet. Run a Windows game through Steam once, then come back here.</source>
         <translation>아직 Proton 게임을 찾지 못했어요. Steam에서 Windows 게임을 한 번 실행한 다음 다시 여기로 오세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="299"/>
+        <location filename="../pages/settings.py" line="313"/>
         <source>The bridge DLL isn&apos;t built in this copy yet: install lld (sudo pacman -S lld) and run bridge/logitechled/build.sh.</source>
         <translation>이 사본에는 아직 브리지 DLL이 빌드되지 않았어요. lld를 설치(sudo pacman -S lld)한 다음 bridge/logitechled/build.sh를 실행하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="306"/>
+        <location filename="../pages/settings.py" line="322"/>
+        <source>On</source>
+        <translation>켜짐</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="325"/>
         <source>Turn off</source>
         <translation>끄기</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="306"/>
+        <location filename="../pages/settings.py" line="325"/>
         <source>Turn on</source>
         <translation>켜기</translation>
     </message>

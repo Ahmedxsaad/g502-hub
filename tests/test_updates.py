@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QApplication
 from g502hub import about, settings
 from g502hub.gui import updates
 from g502hub.gui.app import MainWindow
-from g502hub.gui.pages.settings import SettingsPage
+from g502hub.gui.pages.about import AboutPage
 from g502hub.gui.updates import Release, Updates
 
 REAL_FETCH = updates.fetch_latest  # the tests replace it, so nothing reaches the network
@@ -47,14 +47,15 @@ def test_versions_compare_as_numbers():
 
 
 def test_fetch_latest_reads_the_release(monkeypatch):
-    reply = {"tag_name": "v0.4.0", "html_url": "https://github.com/x/releases/tag/v0.4.0"}
+    reply = {"tag_name": "v0.4.0", "html_url": "https://github.com/x/releases/tag/v0.4.0",
+             "body": "## New\n\n- **Lighting for the X PLUS.** It works.\n- Faster wake. More text\n\nintro"}
     seen = {}
 
     def urlopen(req, timeout):
         seen["url"], seen["agent"] = req.full_url, req.get_header("User-agent")
         return io.BytesIO(json.dumps(reply).encode())
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    assert REAL_FETCH() == Release("0.4.0", reply["html_url"])
+    assert REAL_FETCH() == Release("0.4.0", reply["html_url"], ("Lighting for the X PLUS.", "Faster wake."))
     assert seen["url"].endswith(f"/repos/{about.GITHUB}/g502-hub/releases/latest")
     assert seen["agent"] == f"g502-hub/{about.VERSION}"
 
@@ -145,12 +146,12 @@ def test_install_only_for_script_copies(monkeypatch):
 def page_with(kind, latest=None, installed=False):
     u = Updates()
     u.kind, u.latest, u.installed = kind, latest, installed
-    page = SettingsPage(MagicMock(), MagicMock(), MagicMock(), u)
+    page = AboutPage(MagicMock(), MagicMock(), MagicMock(), u)
     page._show_updates()
     return page
 
 
-def test_settings_shows_what_to_do():
+def test_about_shows_what_to_do():
     newer = Release("99.0.0", "https://example.invalid/release")
     page = page_with("script")
     assert page.update_btn.text() == "Check now" and page.notes_btn.isHidden()

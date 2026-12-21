@@ -14,7 +14,7 @@ from .. import about, settings
 from ..keylabels import KeyLabels
 from . import system, theme
 from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
-                     RailMarker, Readout, connection_text)
+                     RailMarker, Readout, UpdatePill, connection_text)
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
 from .macro_engine import MacroEngine
@@ -111,7 +111,7 @@ class MainWindow(QMainWindow):
 
         args = (self.state, self.view, self.keylabels)
         extra = {AssignmentsPage: (self.macros,), LightingPage: (self.live,), MacrosPage: (self.macros,),
-                 GamesPage: (self.rules,), SettingsPage: (self.updates,)}
+                 GamesPage: (self.rules,), SettingsPage: (self.updates,), AboutPage: (self.updates,)}
         self.pages = [page(*args, *extra.get(page, ())) for page in RAIL]
         bottom = set(RAIL_BOTTOM)  # pinned to the bottom of the rail, like G HUB's gear
         divider_after = RAIL_DIVIDER_AFTER
@@ -195,8 +195,11 @@ class MainWindow(QMainWindow):
         settings_page = next(p for p in self.pages if isinstance(p, SettingsPage))
         settings_page.restart_app = self.restart
         settings_page.show_tour = self.start_tour
+        settings_page.open_about = lambda: self.open_page(AboutPage)
+        next(p for p in self.pages if isinstance(p, AboutPage)).restart_app = self.restart
         self.restarting = False
         self.updates.changed.connect(self._update_found)
+        self.updates.changed.connect(self._show_update_signs)
         QTimer.singleShot(15_000, self.updates.check_if_due)  # once startup has settled
         self._update_timer = QTimer(self, interval=3_600_000, timeout=self.updates.check_if_due)
         self._update_timer.start()  # the app can run in the tray for days
@@ -237,6 +240,11 @@ class MainWindow(QMainWindow):
         self.battery = BatteryPill()
         self.battery.hide()
         right.addWidget(self.battery)
+        self.update_pill = UpdatePill()
+        self.update_pill.setToolTip(self.tr("See what's new and how to update"))
+        self.update_pill.clicked.connect(lambda: self.open_page(AboutPage))
+        self.update_pill.hide()
+        right.addWidget(self.update_pill)
         self.help_btn = HelpButton()
         self.help_btn.setToolTip(self.tr("Help"))
         self.help_btn.clicked.connect(self._help_menu)
@@ -562,7 +570,7 @@ class MainWindow(QMainWindow):
                  lambda: self.side, page(SensitivityPage)),
             Step(self.tr("Onboard profiles"),
                  self.tr("Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to "
-                         "a file or reset it. Backups of the mouse's memory are on the left."),
+                         "a file or reset it. Backups of the mouse's memory are under the cards."),
                  lambda: self.center, page(ProfilesPage)),
             Step(self.tr("Macros"),
                  self.tr("Record keys, clicks, scrolling and waits, then put the macro on a button. Macros "
@@ -576,8 +584,8 @@ class MainWindow(QMainWindow):
                           "when it's gone.")),
                  lambda: self.side, page(GamesPage)),
             Step(self.tr("Settings"),
-                 self.tr("Start G502 Hub with your computer, keep it in the tray, change the language and get "
-                         "updates. The ? button at the top shows this tour again."),
+                 self.tr("Start G502 Hub with your computer, keep it in the tray and change the language. "
+                         "Updates are in About, and the ? button at the top shows this tour again."),
                  lambda: self.side, page(SettingsPage)),
         ]
         return steps
@@ -649,13 +657,25 @@ class MainWindow(QMainWindow):
         self.state.shutdown()
         QApplication.quit()
 
+    def _show_update_signs(self):
+        """While a newer version is out: a pill in the top bar and a dot on About in the rail."""
+        u = self.updates
+        out = bool(u.available) and not u.installed
+        if out:
+            self.update_pill.setText(self.tr("{version} is out").format(version=u.latest.version).upper())
+            self.update_pill.updateGeometry()
+        self.update_pill.setVisible(out)
+        about_button = self.rail_group.button(next(i for i, p in enumerate(self.pages) if isinstance(p, AboutPage)))
+        about_button.badge = out
+        about_button.update()
+
     def _update_found(self):
         """Say once per version that a newer one is out; Settings shows how to get it."""
         u = self.updates
         if not u.available or u.installed or settings.load().get("update_notified") == u.latest.version:
             return
         settings.update(update_notified=u.latest.version)
-        text = self.tr("G502 Hub {version} is out. Update it from Settings.").format(version=u.latest.version)
+        text = self.tr("G502 Hub {version} is out. See About to update it.").format(version=u.latest.version)
         self._status("info", text)
         if self.tray is not None:
             self.tray.showMessage("G502 Hub", text, QSystemTrayIcon.MessageIcon.Information, 6000)

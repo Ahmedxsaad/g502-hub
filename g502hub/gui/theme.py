@@ -120,6 +120,22 @@ QPushButton#Record {{ background: {BG}; padding: 0 16px; }}
 #RuleCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 14px; }}
 #RuleCard:hover {{ border: 1px solid {BORDER}; }}
 #NowCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
+#Hero {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 22px; }}
+QLabel#HeroTitle {{ font-size: 40px; font-weight: 800; letter-spacing: 2.5px; }}
+QLabel#Chip, QLabel#OkChip, QLabel#NewChip {{
+    border-radius: 11px; padding: 3px 11px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+}}
+QLabel#Chip {{ border: 1px solid {BORDER}; }}
+QLabel#OkChip {{ background: rgba(61, 220, 132, 36); color: {OK}; }}
+QLabel#NewChip {{ background: rgba(20, 180, 255, 40); color: {ACCENT}; }}
+#AboutCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 18px; }}
+QLabel#FactValue {{ font-weight: 600; }}
+QLabel#SettingTitle {{ font-size: 14px; font-weight: 500; }}
+QLabel#AuthorName {{ font-size: 20px; font-weight: 600; }}
+QPushButton#PlainLink {{ background: transparent; border: none; color: {TEXT}; text-align: left; padding: 4px 0; font-weight: 500; }}
+QPushButton#PlainLink:hover {{ color: {ACCENT}; }}
+QPushButton#CreditChip {{ background: {RAISED}; border: 1px solid {BORDER}; border-radius: 10px; padding: 4px 10px; font-size: 12px; font-weight: 500; }}
+QPushButton#CreditChip:hover {{ border-color: {ACCENT}; }}
 #Strip {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
 QLabel#StripTitle {{ font-size: 14px; font-weight: 600; }}
 QLabel#OkTile {{ background: rgba(61, 220, 132, 36); border-radius: 11px; }}
@@ -455,6 +471,15 @@ def _icon_path(name):
         p.arcTo(QRectF(3.5, 4.5, 17, 17), 200, -220)
         p.moveTo(12, 13)
         p.lineTo(15.5, 9)
+    elif name == "code":  # </>
+        p.moveTo(8, 7)
+        p.lineTo(3, 12)
+        p.lineTo(8, 17)
+        p.moveTo(16, 7)
+        p.lineTo(21, 12)
+        p.lineTo(16, 17)
+        p.moveTo(13.5, 5)
+        p.lineTo(10.5, 19)
     elif name == "chevron":
         p.moveTo(7, 9.5)
         p.lineTo(12, 14.5)
