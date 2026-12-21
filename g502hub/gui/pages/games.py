@@ -4,7 +4,7 @@ import copy
 from dataclasses import replace
 
 from PySide6.QtCore import QPoint, QRectF, Qt, QUrl
-from PySide6.QtGui import QColor, QIcon, QImage, QLinearGradient, QPainter, QPainterPath, QPen
+from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QToolButton, QVBoxLayout, QWidget)
 
@@ -99,11 +99,10 @@ class Cover(QWidget):
         elif self.icon is not None and not self.icon.isNull():
             p.fillRect(r, QColor(theme.RAISED))
             p.drawPixmap(8, 8, self.icon.pixmap(self.SIZE - 16, self.SIZE - 16))
-        else:
-            g = QLinearGradient(r.topLeft(), r.bottomRight())
-            g.setColorAt(0, QColor("#ff2a4d"))
-            g.setColorAt(1, QColor("#7a1bff"))
-            p.fillRect(r, g)
+        else:  # nothing to show: a quiet tile with a screen
+            p.fillRect(r, QColor(theme.RAISED))
+            p.drawPixmap(11, 11, theme.icon("monitor-play", color=theme.FAINT, active=theme.FAINT,
+                                            size=self.SIZE - 22).pixmap(self.SIZE - 22, self.SIZE - 22))
         p.setClipping(False)
         p.setPen(QPen(QColor(255, 255, 255, 22), 1))
         p.setBrush(Qt.BrushStyle.NoBrush)

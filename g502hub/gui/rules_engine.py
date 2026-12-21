@@ -1,11 +1,17 @@
 """Runs the rules: watches what's happening and applies the first matching rule."""
 
+import time
+
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from .. import rules, settings
 from ..rules import Rule
 
 TICK_MS = 300
+# How long a rule stays on after what it matched goes away. A song changing, a pause between
+# tracks or a notification taking the focus for a moment then doesn't flip the lights (and the
+# profile) back to the usual ones and back again.
+GRACE_S = 3.0
 
 
 class RulesEngine(QObject):
@@ -23,6 +29,7 @@ class RulesEngine(QObject):
         self.seen_apps = []    # recently active window classes, newest first
         self.seen_media = []   # recently playing media titles, newest first
         self._slot_before = None  # where to go back to when a rule that switched slots ends
+        self._gone_since = None  # when the active rule stopped matching (it ends after GRACE_S)
         self._timer = QTimer(self, interval=TICK_MS)
         self._timer.timeout.connect(self._tick)
 
@@ -81,13 +88,34 @@ class RulesEngine(QObject):
                 if m.status == "Playing":
                     self._remember(self.seen_media, m.title)
             self.changed.emit()
-        rule = rules.first_match(self.rules, ctx)
+        rule = self._settled(rules.first_match(self.rules, ctx))
         if (rule.to_dict() if rule else None) != (self.active.to_dict() if self.active else None):
             self._switch(rule)
-        # Recomputed every tick, so e.g. "any game" follows the game that's running
+        # Recomputed every tick, so e.g. "any game" follows the game that's running; while a rule
+        # waits out its grace, it keeps the game it had (no flash of the fallback color)
+        game = ctx.game
+        if game is None and self._gone_since is not None and self.live.override:
+            game = self.live.override.get("game")
         self.live.set_override(None if rule is None or not rule.lighting else {
             "lighting": rule.lighting, "color": rule.color, "period_ms": rule.period_ms,
-            "game": ctx.game, "name": rule.name})
+            "game": game, "name": rule.name})
+
+    def _settled(self, rule):
+        """The rule to apply: the one that matches, but the active one for GRACE_S more seconds when
+        nothing does (another rule matching takes over at once, and so does turning a rule off)."""
+        active = self.active
+        if rule is not None or active is None:
+            self._gone_since = None
+            return rule
+        still_on = any(r.id == active.id and r.enabled for r in self.rules)
+        now = time.monotonic()
+        if self._gone_since is None:
+            self._gone_since = now
+        if still_on and now - self._gone_since < GRACE_S:
+            current = next(r for r in self.rules if r.id == active.id)
+            return current  # as it is now, should it have been edited meanwhile
+        self._gone_since = None
+        return None
 
     @staticmethod
     def _remember(seen, value, keep=12):

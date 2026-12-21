@@ -136,6 +136,8 @@ class LightingPage(Page):
         self.layout.addWidget(self.stack)
         self.layout.addStretch()
         live.runningChanged.connect(lambda _: self._show_live_state())
+        if hasattr(live, "overrideChanged"):
+            live.overrideChanged.connect(self._show_live_state)
         live.status.connect(self._live_status)
 
     # ------------------------------------------------------------ onboard
@@ -430,8 +432,14 @@ class LightingPage(Page):
         self.live_options.setCurrentIndex([k for k, _ in LIVE_EFFECTS].index(self.live.selected))
         name = dict(LIVE_EFFECTS)[self.live.effect] if running else None
         banner = self.tr("{name} (a live effect) is showing on the mouse right now. Changing anything here turns it off.")
-        self.live_banner.setText(banner.format(name=name) if running else "")
-        self.live_banner.setVisible(running)
+        rule = (self.live.override or {}).get("name") if isinstance(self.live.override, dict) else None
+        if rule:  # a rule's lighting wins over the saved one while it lasts
+            text = self.tr("The rule “{name}” is showing its lighting right now. What you set here is saved, "
+                           "and shows once the rule ends.").format(name=rule)
+        else:
+            text = banner.format(name=name) if running else ""
+        self.live_banner.setText(text)
+        self.live_banner.setVisible(bool(text))
 
     def _mode_changed(self, i):
         self.stack.setCurrentIndex(i)

@@ -50,14 +50,33 @@ def test_drift_is_caught_up_only_after_a_while(app):
 
 def test_a_restart_on_the_mouse_restarts_the_picture(app):
     sent = []
-    s = SimpleNamespace(_led_pending={0: "cycle"}, connected=True, led_epoch={}, ledsSynced=MagicMock())
-    s.bridge = SimpleNamespace(call=lambda job, done=None: (job(SimpleNamespace(
-        set_led=lambda z, e, persistence: sent.append((z, e, persistence)))), done and done(None, None)))
+    s = SimpleNamespace(_led_pending={0: "cycle"}, connected=True, led_epoch={}, ledsSynced=MagicMock(),
+                        live_leds=False)
+    dev = SimpleNamespace(set_led=lambda z, e, persistence: sent.append((z, e, persistence)))
+    s.bridge = SimpleNamespace(call=lambda job, done=None: done(job(dev), None))
     before = time.monotonic()
     MouseState._send_led_preview(s)
     assert sent == [(0, "cycle", 0)]  # RAM only: nothing saved
     assert s.led_epoch[0] >= before
     s.ledsSynced.emit.assert_called_once()
+
+
+def test_the_saved_lighting_never_pushes_a_rule_off_the_mouse(app):
+    sent = []
+    s = SimpleNamespace(_led_pending={0: "fixed"}, connected=True, led_epoch={}, ledsSynced=MagicMock(),
+                        live_leds=True)  # a rule's lighting is showing
+    dev = SimpleNamespace(set_led=lambda z, e, persistence: sent.append(z))
+    s.bridge = SimpleNamespace(call=lambda job, done=None: done(job(dev), None))
+    MouseState._send_led_preview(s)
+    assert sent == [] and s.led_epoch == {}
+
+
+def test_a_profile_load_makes_live_lighting_resend_at_once(app):
+    from g502hub.gui.live import LiveLighting
+    live = LiveLighting.__new__(LiveLighting)
+    live._sent = {0: (255, 0, 0), 1: (255, 0, 0)}
+    LiveLighting._resend(live)
+    assert live._sent == {}  # the next frame sends the rule's color again, not a second later
 
 
 def test_the_picture_counts_from_when_the_mouse_started(app):

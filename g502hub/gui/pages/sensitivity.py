@@ -146,7 +146,7 @@ class DpiTrack(QWidget):
         if active is not None:
             fill = QRectF(r.left() - 9, r.top(), self._x(active) - r.left() + 9, r.height())
             g = QLinearGradient(fill.topLeft(), fill.topRight())
-            g.setColorAt(0, QColor("#7a4dff"))
+            g.setColorAt(0, QColor(theme.ACCENT).darker(220))
             g.setColorAt(1, QColor(theme.ACCENT))
             glow(p, QPointF(self._x(active), r.center().y()), 10, theme.ACCENT, 0.25)
             p.setBrush(g)

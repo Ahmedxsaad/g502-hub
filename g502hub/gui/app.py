@@ -63,7 +63,7 @@ class Searching(QWidget):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         c = QPointF(160, 160)
-        tint = "#9b5cff" if self.asleep else theme.ACCENT
+        tint = theme.FAINT if self.asleep else theme.ACCENT
         for r, alpha in ((159, 0.10), (123, 0.18), (87, 0.30)):
             col = QColor(tint)
             col.setAlphaF(alpha)
@@ -88,12 +88,12 @@ class Searching(QWidget):
             p.drawPixmap(136, 136, theme.icon("assignments", color=theme.FAINT, size=48).pixmap(48, 48))
         if self.asleep:
             moon = QPointF(232, 70)
-            glow(p, moon, 40, "#7a4dff", 0.45)
+            glow(p, moon, 40, theme.MUTED, 0.25)
             p.setPen(QPen(QColor(theme.BORDER), 1))
             p.setBrush(QColor("#151821"))
             p.drawEllipse(moon, 28, 28)
             p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(QColor("#c4a3ff"))
+            p.setBrush(QColor(theme.TEXT))
             p.drawEllipse(moon, 11, 11)
             p.setBrush(QColor("#151821"))
             p.drawEllipse(QPointF(moon.x() + 6, moon.y() - 5), 10, 10)

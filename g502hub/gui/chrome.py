@@ -658,13 +658,10 @@ class Backdrop(QWidget):
             p = QPainter(pix)
             p.setRenderHint(QPainter.RenderHint.Antialiasing)
             g = self.strength
-            if self.scene == "mouse":
-                _pool(p, QPointF(s.left() + s.width() * 0.9, s.top() + s.height() * 0.12), 340, "#7a4dff", 0.20 * g)
-                _pool(p, QPointF(s.left() + s.width() * 0.05, s.top() + s.height() * 0.95), 320, "#1e5bff", 0.10 * g)
+            if self.scene == "mouse":  # only the mouse's own light, around it
                 _pool(p, QPointF(s.center().x(), s.top() + s.height() * 0.6), s.height() * 0.55, self.color, 0.26 * g)
-            else:
-                _pool(p, QPointF(self.width() * 0.55, -40), 460, theme.ACCENT, 0.14)
-                _pool(p, QPointF(self.width() * 0.95, self.height() * 0.88), 380, "#7a4dff", 0.10)
+            else:  # a faint light from the top
+                _pool(p, QPointF(self.width() * 0.55, -40), 460, theme.ACCENT, 0.12)
             # a thin lit edge along the top of the window
             from PySide6.QtGui import QLinearGradient
             edge = QLinearGradient(0, 0, self.width(), 0)

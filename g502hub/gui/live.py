@@ -61,6 +61,7 @@ class LiveLighting(QObject):
     colors = Signal(object)     # {zone: QColor} while something live shows, {} when not
     status = Signal(str, str)   # kind (busy, ok, error, info), text
     runningChanged = Signal(bool)
+    overrideChanged = Signal()  # a rule's lighting started, changed kind or ended
 
     def __init__(self, state):
         super().__init__()
@@ -83,6 +84,12 @@ class LiveLighting(QObject):
         self._screen_state = None
         self._timer = QTimer(self, interval=1000 // FPS)
         self._timer.timeout.connect(self._tick)
+        if hasattr(state, "lightsReset"):
+            state.lightsReset.connect(self._resend)
+
+    def _resend(self):
+        """The mouse went back to its saved lighting (a profile loaded): send ours again next frame."""
+        self._sent = {}
 
     @property
     def running(self):
@@ -127,8 +134,11 @@ class LiveLighting(QObject):
         """Show a rule's lighting instead (None to end it)."""
         if spec == self.override:
             return
+        before = (self.override or {}).get("name"), (self.override or {}).get("lighting")
         self.override = spec
         self._refresh()
+        if before != ((spec or {}).get("name"), (spec or {}).get("lighting")):
+            self.overrideChanged.emit()
 
     def resume(self):
         """Turn the last live effect back on if it was on when the app closed."""

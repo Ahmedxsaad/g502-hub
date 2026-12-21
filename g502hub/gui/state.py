@@ -97,6 +97,7 @@ class MouseState(QObject):
     batteryChanged = Signal()
     status = Signal(str, str)  # kind (busy, ok, error, info), text
     ledsSynced = Signal()  # an animated effect on the mouse restarted: led_epoch says when
+    lightsReset = Signal()  # the mouse just showed its saved lighting again (a profile (re)loaded)
 
     def __init__(self):
         super().__init__()
@@ -226,7 +227,7 @@ class MouseState(QObject):
         self._set_connected(True)
         self.batteryChanged.emit()
         self.loaded.emit()
-        self.sync_leds()
+        self._lights_reset()
         self.status.emit("ok", self.tr("Copied the factory profiles to the mouse's memory, so they can be edited")
                          if data["copied"] else self.tr("Ready"))
 
@@ -294,7 +295,7 @@ class MouseState(QObject):
             self.active_slot, self.dpi_index = slot, dpi_index
             self.activeChanged.emit()
             if switched:  # G9 on the mouse: its new profile's lights started at some point we missed
-                self.sync_leds()
+                self._lights_reset()
 
     # ------------------------------------------------------------ editing
 
@@ -348,7 +349,7 @@ class MouseState(QObject):
             self._backed_up = True
             self.status.emit("ok", self.tr("Saved to mouse"))
             if any(reload for _, _, reload in jobs):
-                self.sync_leds()  # reloading the profile restarted its lights
+                self._lights_reset()  # reloading the profile restarted its lights
 
         self.status.emit("busy", self.tr("Saving to mouse…"))
         self.bridge.call(job, done)
@@ -373,7 +374,7 @@ class MouseState(QObject):
                 return
             self.active_slot, self.dpi_index = slot, self.profile(slot).default_dpi_index
             self.activeChanged.emit()
-            self.sync_leds()
+            self._lights_reset()
 
         self.bridge.call(lambda dev: dev.set_current_profile(sector), done)
 
@@ -511,17 +512,26 @@ class MouseState(QObject):
         pending, self._led_pending = self._led_pending, {}
 
         def job(dev):
+            if self.live_leds:
+                return False  # a rule or a live effect took the lights meanwhile: leave them to it
             for zone, effect in pending.items():
                 dev.set_led(zone, effect, persistence=0)
+            return True
 
-        def done(_, error):
-            if not error:
+        def done(sent, error):
+            if not error and sent:
                 now = time.monotonic()
                 self.led_epoch.update({zone: now for zone in pending})
                 self.ledsSynced.emit()
 
         if self.connected:
             self.bridge.call(job, done)
+
+    def _lights_reset(self):
+        """The mouse is showing its saved lighting again: a live effect or a rule takes it back right
+        away, otherwise the picture gets in step with it."""
+        self.lightsReset.emit()
+        self.sync_leds()
 
     def sync_leds(self, older_than=None):
         """Start the active profile's color cycle or breathing over (in RAM: nothing is saved) and
