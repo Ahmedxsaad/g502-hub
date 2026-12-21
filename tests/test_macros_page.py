@@ -105,3 +105,10 @@ def test_macros_and_steps_are_described_in_the_window_language(app):
     assert labels.macro_summary(Macro("m", steps[:1])) == "1 step · plays once · run by the app"
     seq = Macro("m", steps[:2], mode="sequence", hold_steps=steps[:1], release_steps=steps[:2])
     assert labels.macro_summary(seq).startswith("2 + 1 + 2 steps · plays on press")
+
+
+def test_a_macro_card_leaves_where_it_runs_to_its_tag(app):
+    from g502hub.gui import labels
+    from g502hub.macros import Macro, Step
+    m = Macro("m", [Step("delay", {"ms": 30})], target="mouse")
+    assert labels.macro_summary(m, where=False) == "1 step · plays once"

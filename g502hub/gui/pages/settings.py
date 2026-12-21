@@ -52,8 +52,10 @@ def setting(title, detail=None, control=None):
     t.setObjectName("SettingTitle")
     t.setWordWrap(True)
     texts.addWidget(t)
-    if detail:
-        texts.addWidget(muted(detail))
+    w.detail = None
+    if detail is not None:
+        w.detail = muted(detail)
+        texts.addWidget(w.detail)
     row.addLayout(texts, 1)
     if control is not None:
         row.addWidget(control, 0, Qt.AlignmentFlag.AlignVCenter)
@@ -119,20 +121,22 @@ class SettingsPage(Page):
         self.autostart = Switch()
         self.autostart.setChecked(system.autostart_enabled())
         self.autostart.toggled.connect(system.set_autostart)
-        col.addWidget(setting(self.tr("Start G502 Hub when I log in (in the tray)"), None, self.autostart))
+        col.addWidget(setting(self.tr("Start G502 Hub when I log in"),
+                              self.tr("In the tray, ready for your rules and live effects."), self.autostart))
         col.addWidget(line())
         self.close_to_tray = Switch()
         self.close_to_tray.setChecked(settings.load().get("close_to_tray", True))
         self.close_to_tray.toggled.connect(lambda on: settings.update(close_to_tray=on))
-        col.addWidget(setting(self.tr("Keep running in the tray when I close the window"),
-                              self.tr("Game rules, macros run by the app, live lighting and the DPI popup only "
-                                      "work while G502 Hub runs. Settings saved on the mouse work either way."),
-                              self.close_to_tray))
+        tray = setting(self.tr("Keep running in the tray when I close the window"), None, self.close_to_tray)
+        tray.setToolTip(self.tr("Game rules, macros run by the app, live lighting and the DPI popup only "
+                                "work while G502 Hub runs. Settings saved on the mouse work either way."))
+        col.addWidget(tray)
         col.addWidget(line())
         self.osd = Switch()
         self.osd.setChecked(settings.load().get("osd", True))
         self.osd.toggled.connect(lambda on: settings.update(osd=on))
-        col.addWidget(setting(self.tr("Show DPI and profile changes on screen"), None, self.osd))
+        col.addWidget(setting(self.tr("Show DPI and profile changes on screen"),
+                              self.tr("Uses the KDE Plasma on-screen display."), self.osd))
         col.addWidget(line())
         to_about = LinkButton(self.tr("Updates in About") + "  ›")
         to_about.clicked.connect(lambda: self.open_about and self.open_about())
@@ -141,16 +145,13 @@ class SettingsPage(Page):
         left.addWidget(general)
 
         picture, col = section(self.tr("Mouse picture"), "monitor")
-        self.picture = muted("")
-        col.addWidget(self.picture)
-        row = QHBoxLayout()
         self.picture_btn = QPushButton()
         self.picture_btn.setObjectName("Quiet")
         self.picture_btn.setIcon(theme.icon("history"))
         self.picture_btn.clicked.connect(self._toggle_photo)
-        row.addWidget(self.picture_btn)
-        row.addStretch()
-        col.addLayout(row)
+        self.picture_row = setting(self.tr("Logitech's photo of your mouse"), "", self.picture_btn)
+        self.picture = self.picture_row.detail
+        col.addWidget(self.picture_row)
         self.view.photoChanged.connect(self.refresh)
         left.addWidget(picture)
         left.addStretch()
@@ -214,10 +215,7 @@ class SettingsPage(Page):
                 if u.available else
                 self.tr("G502 Hub {version} is the latest version.").format(version=about.VERSION) if u.latest else
                 self.tr("You have G502 Hub {version}.").format(version=about.VERSION))
-        if not hasattr(self, "_update_detail"):
-            self._update_detail = muted("")
-            self.update_row.layout().itemAt(0).layout().addWidget(self._update_detail)
-        self._update_detail.setText(text)
+        self.update_row.detail.setText(text)
 
     def _lang_changed(self, idx):
         code = self.lang_box.itemData(idx)
@@ -236,9 +234,13 @@ class SettingsPage(Page):
         photo_desc = self.tr("Logitech's product photo of the {model}. It's their image, so G502 Hub doesn't include "
                              "it: it was downloaded from logitechg.com the first time the app saw this mouse, and is "
                              "kept in {path}.")
-        self.picture.setText(photo_desc.format(model=self.view.model, path=photo.DATA_DIR)
+        home = os.path.expanduser("~")
+        path = str(photo.DATA_DIR)
+        path = "~" + path[len(home):] if path.startswith(home + os.sep) else path
+        self.picture.setText(self.tr("Downloaded once from logitechg.com and kept in {path}.").format(path=path)
                              if ready else self.view.skin.message)
-        self.picture_btn.setText(self.tr("Downloading…") if self.view.fetcher.busy else self.tr("Download it again"))
+        self.picture_row.setToolTip(photo_desc.format(model=self.view.model, path=photo.DATA_DIR) if ready else "")
+        self.picture_btn.setText(self.tr("Downloading…") if self.view.fetcher.busy else self.tr("Download again"))
         self.picture_btn.setEnabled(not self.view.fetcher.busy)
         rule = system.udev_rule_status()
         if rule == "old" and os.access("/dev/uinput", os.W_OK):

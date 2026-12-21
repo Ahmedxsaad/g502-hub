@@ -702,15 +702,44 @@ class SegmentBar(QFrame):
 
 
 class Tag(QLabel):
-    """A small lit label in a row: SNIPER in red, DEFAULT in cyan."""
+    """A small lit label in a row, with an icon before it: ⊘ SNIPER in red, ☆ DEFAULT in cyan."""
 
-    def __init__(self, text, color, parent=None):
+    def __init__(self, text, color, icon=None, text_color=None, parent=None):
         super().__init__(text.upper(), parent)
-        c = QColor(color)
-        self.setStyleSheet(f"background: rgba({c.red()}, {c.green()}, {c.blue()}, 36); color: {color};"
-                           "border-radius: 12px; padding: 0 10px; font-size: 10px; font-weight: 700;"
-                           "letter-spacing: 1.2px;")
+        self.color, self.text_color, self.icon_name = QColor(color), QColor(text_color or color), icon
+        f = QFont(self.font())
+        f.setPixelSize(10)
+        f.setWeight(QFont.Weight.Bold)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.2)
+        self.setFont(f)
         self.setFixedHeight(24)
+
+    def sizeHint(self):
+        icon = 17 if self.icon_name else 0
+        return QSize(self.fontMetrics().horizontalAdvance(self.text()) + 20 + icon, 24)
+
+    minimumSizeHint = sizeHint
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        bg = QColor(self.color)
+        bg.setAlpha(36)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(bg)
+        p.drawRoundedRect(QRectF(self.rect()), 12, 12)
+        rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        text_w = self.fontMetrics().horizontalAdvance(self.text())
+        x = 10
+        if self.icon_name:
+            ix = self.width() - 10 - 12 if rtl else x
+            p.drawPixmap(ix, 6, theme.icon(self.icon_name, color=self.text_color.name(),
+                                           active=self.text_color.name(), size=12).pixmap(12, 12))
+            x += 17
+        tx = self.width() - x - text_w if rtl else x
+        p.setPen(self.text_color)
+        p.setFont(self.font())
+        p.drawText(QRectF(tx, 0, text_w + 2, self.height()), Qt.AlignmentFlag.AlignVCenter, self.text())
 
 
 class Hint(QFrame):

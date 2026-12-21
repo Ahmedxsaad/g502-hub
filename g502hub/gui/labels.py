@@ -152,8 +152,9 @@ def duration(ms):
     return QCoreApplication.translate("Labels", "{ms} ms").format(ms=ms)
 
 
-def macro_summary(macro):
-    """"4 steps · plays once · stored in the mouse", in the window's language."""
+def macro_summary(macro, where=True):
+    """"4 steps · plays once · stored in the mouse", in the window's language (where=False: without
+    the last part, for a card whose tag already says it)."""
     counts = [len(p) for p in macro.parts()] if macro.mode == "sequence" else [len(macro.steps)]
     n = sum(counts)
     if len(counts) > 1:
@@ -162,7 +163,8 @@ def macro_summary(macro):
         count = QCoreApplication.translate("Labels", "1 step")
     else:
         count = QCoreApplication.translate("Labels", "{count} steps").format(count=n)
-    return " · ".join((count, _tr(MACRO_MODES[macro.mode]), _tr(MACRO_TARGETS[macro.target])))
+    parts = (count, _tr(MACRO_MODES[macro.mode])) + ((_tr(MACRO_TARGETS[macro.target]),) if where else ())
+    return " · ".join(parts)
 
 
 def step_text(step, key_name):

@@ -31,12 +31,12 @@ def test_a_sleeping_mouse_is_remembered_until_it_wakes(app):
 
 def test_the_placeholder_says_a_mouse_is_asleep_and_what_it_had_left(app):
     p = Placeholder()
-    assert p.title.text() == "Connect your G502" and not p.models.isHidden()
+    assert p.title.text() == "Connect your mouse" and not p.models.isHidden()
     p.show_asleep("G502 X LIGHTSPEED", (72, False), None)
     assert "asleep" in p.title.text() and p.models.isHidden() and "72" in p.last_seen.text()
     assert p.art.asleep and not p.art.grab().isNull()
     p.show_asleep(None)
-    assert p.title.text() == "Connect your G502" and not p.art.asleep
+    assert p.title.text() == "Connect your mouse" and not p.art.asleep
 
 
 def test_the_fix_button_comes_with_its_explanation(app):

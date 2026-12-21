@@ -8,7 +8,7 @@ from PySide6.QtCore import QPoint, Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, QLabel,
-                               QMainWindow, QMenu, QPushButton, QStackedWidget, QSystemTrayIcon,
+                               QMainWindow, QMenu, QPushButton, QSizePolicy, QStackedWidget, QSystemTrayIcon,
                                QVBoxLayout, QWidget)
 
 from .. import about, settings
@@ -109,7 +109,7 @@ class Placeholder(QWidget):
         self.art = Searching(view)
         col.addWidget(self.art, 0, Qt.AlignmentFlag.AlignHCenter)
         col.addSpacing(20)
-        self.title = QLabel(self.tr("Connect your G502"))
+        self.title = QLabel(self.tr("Connect your mouse"))
         self.title.setObjectName("EmptyTitle")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         col.addWidget(self.title)
@@ -127,16 +127,21 @@ class Placeholder(QWidget):
         col.addWidget(self.detail)
         col.addSpacing(18)
         from .. import device
-        self.models = QWidget()
-        chips = QHBoxLayout(self.models)
-        chips.setContentsMargins(0, 0, 0, 0)
-        chips.setSpacing(6)
-        chips.addStretch()
-        for m in device.ALL_MODELS:
-            chip = QLabel(m.name)
-            chip.setObjectName("ModelChip")
-            chips.addWidget(chip)
-        chips.addStretch()
+        self.models = QWidget()  # the mice it knows: the G502s, then the Proteus ones on a second row
+        rows = QVBoxLayout(self.models)
+        rows.setContentsMargins(0, 0, 0, 0)
+        rows.setSpacing(6)
+        for proteus in (False, True):
+            chips = QHBoxLayout()
+            chips.setSpacing(6)
+            chips.addStretch()
+            for m in device.ALL_MODELS:
+                if ("Proteus" in m.name) == proteus:
+                    chip = QLabel(m.name.removeprefix("G502 ") if proteus else m.name)
+                    chip.setObjectName("ModelChip")
+                    chips.addWidget(chip)
+            chips.addStretch()
+            rows.addLayout(chips)
         col.addWidget(self.models)
         self.last_seen = QLabel()
         self.last_seen.setObjectName("ModelChip")
@@ -145,7 +150,7 @@ class Placeholder(QWidget):
         col.addSpacing(28)
         self.help = QFrame()
         self.help.setObjectName("HelpCard")
-        self.help.setMaximumWidth(600)
+        self.help.setFixedWidth(580)  # a known width, so its wrapped lines get their height
         row = QHBoxLayout(self.help)
         row.setContentsMargins(18, 16, 16, 16)
         row.setSpacing(16)
@@ -161,16 +166,22 @@ class Placeholder(QWidget):
         q.setObjectName("CardTitle")
         q.setStyleSheet("font-size: 14px;")
         texts.addWidget(q)
-        why = QLabel(self.tr("The mouse is plugged in, but this user isn't allowed to open it yet."))
+        self.why = why = QLabel(self.tr("Linux needs a device rule before G502 Hub can open the mouse."))
         why.setObjectName("Muted")
         why.setWordWrap(True)
         texts.addWidget(why)
         row.addLayout(texts, 1)
-        self.fix = QPushButton(self.tr("Allow access (asks for your password)"))
+        self.fix = QPushButton(self.tr("Allow access"))
         self.fix.setObjectName("Primary")
+        self.fix.setToolTip(self.tr("Installs the device rule. It asks for your password."))
+        self.fix.setIcon(theme.icon("shield", color=theme.INK, active=theme.INK))
         row.addWidget(self.fix)
         self.help.hide()
-        col.addWidget(self.help, 0, Qt.AlignmentFlag.AlignHCenter)
+        holder = QHBoxLayout()  # centered by stretches, so the card gets the height its wrapped lines need
+        holder.addStretch()
+        holder.addWidget(self.help)
+        holder.addStretch()
+        col.addLayout(holder)
         # the fix button shows and hides with the card
         self.fix.setVisible = lambda on, _set=self.help.setVisible: _set(on)
         col.addStretch()
@@ -184,6 +195,8 @@ class Placeholder(QWidget):
         self.models.setVisible(not asleep)
         self.detail.setVisible(not asleep)
         if asleep:
+            self.help.hide()  # it's there, just sleeping
+        if asleep:
             self.title.setText(self.tr("Your {model} is asleep").format(model=model))
             self.hint.setText(self.tr("Move it or click a button to wake it up. Everything you set is saved on the mouse."))
             if battery is not None:
@@ -192,7 +205,7 @@ class Placeholder(QWidget):
                     percent=battery[0], minutes=minutes))
             self.last_seen.setVisible(battery is not None)
         else:
-            self.title.setText(self.tr("Connect your G502"))
+            self.title.setText(self.tr("Connect your mouse"))
             self.hint.setText(self.tr("Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up."))
             self.last_seen.hide()
 
@@ -216,9 +229,13 @@ class MainWindow(QMainWindow):
         self._shown_slot = None
         self._resumed = False
 
+        # the rail runs the whole height, the mark at its top; the top bar and the pages sit beside it
         root = self.backdrop = Backdrop()
         self.setCentralWidget(root)
-        col = QVBoxLayout(root)
+        frame = QHBoxLayout(root)
+        frame.setContentsMargins(0, 0, 0, 0)
+        frame.setSpacing(0)
+        col = QVBoxLayout()
         col.setContentsMargins(0, 0, 0, 0)
         col.setSpacing(0)
         col.addWidget(self._top_bar())
@@ -238,10 +255,10 @@ class MainWindow(QMainWindow):
         rail.setObjectName("Rail")
         rail.setFixedWidth(96)
         rail_col = QVBoxLayout(rail)
-        rail_col.setContentsMargins(4, 17, 4, 14)
+        rail_col.setContentsMargins(4, 16, 4, 14)  # the mark centered on the top bar's height
         rail_col.setSpacing(4)
         rail_col.addWidget(Mark(), 0, Qt.AlignmentFlag.AlignHCenter)
-        rail_col.addSpacing(18)
+        rail_col.addSpacing(16)
         self.rail_group = QButtonGroup(self)
         bottom_buttons = []
         for i, page in enumerate(self.pages):
@@ -262,7 +279,8 @@ class MainWindow(QMainWindow):
         for b in bottom_buttons:
             rail_col.addWidget(b, 0, Qt.AlignmentFlag.AlignHCenter)
         self.rail_marker = RailMarker(rail)
-        body.addWidget(rail)
+        frame.addWidget(rail)
+        frame.addLayout(col, 1)
 
         # G HUB layout: section rail, then the settings panel, then the device
         self.side = QStackedWidget()
@@ -337,7 +355,7 @@ class MainWindow(QMainWindow):
         bar.setObjectName("TopBar")
         bar.setFixedHeight(72)
         row = QHBoxLayout(bar)
-        row.setContentsMargins(22, 0, 20, 0)
+        row.setContentsMargins(32, 0, 20, 0)  # the chip lines up with the page's title below it
         left = QHBoxLayout()
         self.device_chip = DeviceChip()
         self.device_chip.setToolTip(self.tr("The mouse, and how it's connected"))
@@ -351,10 +369,18 @@ class MainWindow(QMainWindow):
         row.addWidget(self.profile_box)
         right = QHBoxLayout()
         right.setSpacing(10)
-        self.status_label = ElideLabel()
+        right.addStretch(1)
+        self.status_icon = QLabel()  # ✓ saved, ! a problem, just before the words
+        self.status_icon.setFixedSize(16, 16)
+        self.status_icon.hide()
+        status = QHBoxLayout()
+        status.setSpacing(6)
+        status.addWidget(self.status_icon)
+        self.status_label = ElideLabel()  # as wide as its text, shorter (with "…") when there's no room
         self.status_label.setObjectName("Status")
-        self.status_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        right.addWidget(self.status_label, 1)
+        self.status_label.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+        status.addWidget(self.status_label)
+        right.addLayout(status)
         right.addSpacing(6)
         self.live_dpi = Readout()
         self.live_dpi.hide()
@@ -568,6 +594,7 @@ class MainWindow(QMainWindow):
         self.rail_marker.follow(checked if checked is not None and checked.isEnabled() else None, animate=False)
         self.profile_box.setVisible(connected)
         self.status_label.setVisible(connected)  # with no mouse, the middle of the window says why
+        self.status_icon.setVisible(connected and not self.status_icon.isHidden())
         self._sync_center()
 
     def _show_away(self):
@@ -612,6 +639,10 @@ class MainWindow(QMainWindow):
 
     def _status(self, kind, text):
         self.status_label.setText(text)
+        icon = {"ok": ("check", theme.OK), "error": ("alert", theme.DANGER)}.get(kind)
+        if icon and text:
+            self.status_icon.setPixmap(theme.icon(icon[0], color=icon[1], active=icon[1], size=16).pixmap(16, 16))
+        self.status_icon.setVisible(bool(icon and text) and self.state.connected)  # with no mouse, the middle says it
         self.status_label.setProperty("kind", kind)
         self.status_label.style().unpolish(self.status_label)
         self.status_label.style().polish(self.status_label)
@@ -622,11 +653,13 @@ class MainWindow(QMainWindow):
             self._status_timer.stop()
         if not self.state.connected:
             self.placeholder.detail.setText(text)
-            self.placeholder.fix.setVisible(self.state.no_permission)
+            # the way out when Linux won't open the mouse, or can't yet (no device rule)
+            self.placeholder.fix.setVisible(self.state.no_permission or system.udev_rule_status() == "missing")
             self._show_away()
 
     def _clear_status(self):
         self.status_label.clear()
+        self.status_icon.hide()
 
     def _fill_profile_box(self):
         s = self.state

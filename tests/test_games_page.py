@@ -32,7 +32,7 @@ def test_right_now_names_whats_playing_once(app):
         player="x", identity="Firefox", title="Song", artist="", album="", url="", status="Playing"),))
     page, _ = page_with([youtube], ctx, youtube)
     assert page.now_title.text() == "Song"
-    assert page.now.text().splitlines() == ["Playing in Firefox", "Rule: YouTube"]
+    assert page.now.text().splitlines() == ["Playing in Firefox · YouTube"]  # where, then the rule on it
 
 
 def test_a_rule_card_opens_its_rule_and_the_editor_can_delete_it(app):

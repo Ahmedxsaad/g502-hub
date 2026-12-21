@@ -406,6 +406,16 @@ def _icon_path(name):
         p.addEllipse(QPointF(12, 12), 3.8, 8.5)
         p.moveTo(3.5, 12)
         p.lineTo(20.5, 12)
+    elif name == "check":
+        p.moveTo(5, 12.5)
+        p.lineTo(10, 17.5)
+        p.lineTo(19.5, 7)
+    elif name == "alert":
+        p.addEllipse(QPointF(12, 12), 8.5, 8.5)
+        p.moveTo(12, 7.5)
+        p.lineTo(12, 12.8)
+        p.moveTo(12, 16.2)
+        p.lineTo(12, 16.4)
     elif name == "star":
         for i in range(10):
             a = -pi / 2 + i * pi / 5

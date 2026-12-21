@@ -144,7 +144,8 @@ class AboutPage(Page):
         top.addLayout(names)
         top.addStretch()
         col.addLayout(top)
-        tagline = QLabel(_t(about.TAGLINE) + ".")
+        tagline = QLabel(_t(about.TAGLINE) + ". " + self.tr("Your DPI, buttons, lighting and profiles are saved "
+                                                             "on the mouse, so they work everywhere."))
         tagline.setObjectName("Lead")
         tagline.setWordWrap(True)
         tagline.setMaximumWidth(560)

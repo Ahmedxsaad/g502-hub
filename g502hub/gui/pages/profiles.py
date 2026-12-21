@@ -94,7 +94,9 @@ class SlotCard(QFrame):
         self.body.addSpacing(14)
         self.name = QLineEdit()
         self.name.setObjectName("ProfileName")
-        self.name.setPlaceholderText(self.tr("Profile {slot}").format(slot=slot))
+        # an unnamed profile shows its default name as plain text (not a gray placeholder): it is its name
+        self.default_name = self.tr("Profile {slot}").format(slot=slot)
+        self.name.setPlaceholderText(self.default_name)
         self.name.setMaxLength(24)
         self.name.editingFinished.connect(self._renamed)
         self.body.addWidget(self.name)
@@ -165,6 +167,8 @@ class SlotCard(QFrame):
 
     def _renamed(self):
         text = self.name.text().strip() or None  # empty = the firmware's default name
+        if text == self.default_name:
+            text = None  # left as it was shown
         profile = self.page.state.profile(self.slot)
         if profile is not None and profile.label != text:
             self.page.state.edit(lambda p: setattr(p, "name", text), slot=self.slot, reload=False)
@@ -227,7 +231,7 @@ class SlotCard(QFrame):
         self.activate_btn.setVisible(not active)
         self.edit_btn.setVisible(active)
         if not self.name.hasFocus():
-            self.name.setText(profile.label or "")
+            self.name.setText(profile.label or self.default_name)
         levels = profile.dpi_levels()
         if empty:
             self.summary.setText(self.tr("Empty. Activating it fills it with the factory profile."))

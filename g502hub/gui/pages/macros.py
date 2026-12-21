@@ -101,17 +101,26 @@ class MacroCard(QFrame):
         tag.setObjectName("MouseTag" if on_mouse else "AppTag")
         top.addWidget(tag)
         col.addLayout(top)
-        col.addWidget(muted(labels.macro_summary(macro)))
+        col.addWidget(muted(labels.macro_summary(macro, where=False)))  # the tag says where it runs
         uses = page.engine.uses(macro.id)
         where_parts = []
         for slot, layer, b in uses:
             positions = page.state.positions
             b_name = BUTTON_NAMES.get(positions[b] if b < len(positions) else b, b)
-            gshift = " " + self.tr("with G-Shift") if layer else ""
-            where_parts.append(self.tr("{button}{gshift} on slot {slot}").format(button=b_name, gshift=gshift, slot=slot))
-        where = ", ".join(where_parts)
-        uses_text = self.tr("On {where}").format(where=where) if uses else self.tr("Not on any button yet: pick it under Assignments.")
-        col.addWidget(muted(uses_text, "Faint"))
+            if layer:
+                where_parts.append(self.tr("{button} with G-Shift · slot {slot}").format(button=b_name, slot=slot))
+            else:
+                where_parts.append(self.tr("{button} · slot {slot}").format(button=b_name, slot=slot))
+        on = QHBoxLayout()
+        on.setSpacing(6)
+        icon = QLabel()
+        icon.setPixmap(theme.icon("assignments" if uses else "off", color=theme.FAINT, size=13).pixmap(13, 13))
+        on.addWidget(icon)
+        uses_text = self.tr("On {where}").format(where=", ".join(where_parts)) if uses else self.tr("Not on a button yet")
+        text = muted(uses_text, "Faint")
+        text.setToolTip("" if uses else self.tr("Pick it for a button under Buttons."))
+        on.addWidget(text, 1)
+        col.addLayout(on)
 
     def mouseReleaseEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton:

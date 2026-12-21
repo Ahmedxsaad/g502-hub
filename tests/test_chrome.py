@@ -130,3 +130,21 @@ def test_an_update_shows_in_the_top_bar_and_on_about(app):
     u.latest = Release("99.0.0", "https://example.invalid/release")
     app_mod.MainWindow._show_update_signs(window)
     assert not window.update_pill.isHidden() and about.badge and "99.0.0" in window.update_pill.text()
+
+
+def test_the_status_gets_a_check_when_saved_and_none_when_cleared(app):
+    from types import SimpleNamespace
+    from g502hub.gui.app import MainWindow
+    from g502hub.gui.widgets import ElideLabel
+    from PySide6.QtWidgets import QLabel
+    from PySide6.QtCore import QTimer
+    w = SimpleNamespace(status_label=ElideLabel(), status_icon=QLabel(), _status_timer=QTimer(),
+                        state=SimpleNamespace(connected=True))
+    MainWindow._status(w, "ok", "Saved to the mouse")
+    assert not w.status_icon.isHidden() and w.status_label.text() == "Saved to the mouse"
+    MainWindow._status(w, "info", "Reading the mouse…")
+    assert w.status_icon.isHidden()
+    MainWindow._status(w, "error", "Couldn't save")
+    assert not w.status_icon.isHidden()
+    MainWindow._clear_status(w)
+    assert w.status_icon.isHidden() and w.status_label.text() == ""

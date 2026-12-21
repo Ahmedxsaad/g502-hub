@@ -120,7 +120,7 @@ class GamesPage(Page):
         title.setObjectName("Title")
         title.setWordWrap(True)  # a long title wraps rather than widen the column
         head.addWidget(title, 1)
-        self.add_btn = QPushButton(self.tr("+  Add rule"))
+        self.add_btn = QPushButton(self.tr("+  New rule"))
         self.add_btn.setObjectName("Primary")
         self.add_menu = QMenu(self.add_btn)
         self.add_menu.aboutToShow.connect(self._fill_add_menu)
@@ -252,7 +252,10 @@ class GamesPage(Page):
             for m in playing[1:]:
                 lines.append(self.tr("Playing: {title} · {player}").format(title=m.title or self.tr("(untitled)"),
                                                                            player=m.identity or m.player))
-        lines.append(self.tr("Rule: {name}").format(name=e.active.name) if e.active else self.tr("No rule matches"))
+        if e.active and lines:
+            lines[0] = f"{lines[0]} · {e.active.name}"  # "Playing in Firefox · YouTube", as designed
+        else:
+            lines.append(self.tr("Rule: {name}").format(name=e.active.name) if e.active else self.tr("No rule matches"))
         for source, problem in (e.watcher.errors or {}).items():
             lines.append(f"({source}: {problem})")
         self.now_title.setText(title if len(title) <= 70 else title[:69] + "…")
@@ -460,12 +463,8 @@ class GamesPage(Page):
             self._show_rules()
 
     def _show_intro(self):
-        self.intro.setText(
-            self.tr("Make the mouse react to what you're doing: a game, an app, a YouTube video or an anime. "
-                    "The first rule that matches wins; when none does, your normal lighting and profile come back.")
-            if self._has_lights() else
-            self.tr("Switch the mouse's profile for what you're doing: a game, an app, a YouTube video or an "
-                    "anime. The first rule that matches wins; when none does, your normal profile comes back."))
+        self.intro.setText(self.tr("The mouse follows what you do: a game, an app, a video. The first rule that "
+                                   "matches wins; when none does, your profile comes back."))
 
     def slot_names(self):
         count = len(self.state.profiles) or 5  # the HERO's 5 until a mouse is read

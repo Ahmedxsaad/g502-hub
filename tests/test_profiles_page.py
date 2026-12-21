@@ -54,3 +54,19 @@ def test_the_page_takes_the_whole_width_and_edit_opens_the_editor(app):
     page.open_editor = lambda: opened.append(1)
     page.cards[0].edit_btn.click()
     assert opened == [1]
+
+
+def test_an_unnamed_profile_shows_its_default_name_and_keeps_it_unnamed():
+    from unittest.mock import MagicMock
+    from g502hub.gui.pages.profiles import SlotCard
+    card = SlotCard.__new__(SlotCard)
+    card.default_name, card.slot = "Profile 2", 2
+    card.name = MagicMock()
+    card.page = MagicMock()
+    card.page.state.profile.return_value = MagicMock(label=None)
+    card.name.text.return_value = "Profile 2"
+    SlotCard._renamed(card)
+    card.page.state.edit.assert_not_called()  # showing the default name doesn't save it as a name
+    card.name.text.return_value = "Aim"
+    SlotCard._renamed(card)
+    card.page.state.edit.assert_called_once()
