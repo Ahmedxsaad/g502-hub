@@ -49,5 +49,6 @@ def links():
 
 def author_links():
     """(label, url) for the person who made it."""
-    return [(label, url) for label, url in (("ahmedxsaad.me", AUTHOR_SITE), ("GitHub", f"https://github.com/{GITHUB}"
-                                             if GITHUB else ""), ("LinkedIn", LINKEDIN)) if url]
+    return [(label, url) for label, url in (("ahmedxsaad.me", AUTHOR_SITE),
+                                            (f"github.com/{GITHUB}", f"https://github.com/{GITHUB}" if GITHUB else ""),
+                                            ("LinkedIn", LINKEDIN)) if url]

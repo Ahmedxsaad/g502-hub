@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (QFrame, QGridLayout, QHBoxLayout, QLabel, QMessag
 
 from ... import about, settings
 from .. import system, theme
-from ..chrome import Mark
+from ..chrome import Mark, connection_text
 from ..updates import Updates
 from ..widgets import LinkButton, Switch, heading, muted
 from . import Page
@@ -30,6 +30,15 @@ ABOUT_TEXT = (
                       "of Valve Corporation. The mouse photo is Logitech's, downloaded from logitechg.com on "
                       "first start."),
 )
+
+
+def desktop_name(env=os.environ):
+    """"Plasma 6 · Wayland", "GNOME · X11": the desktop and its display server, as people call them."""
+    desktop = (env.get("XDG_CURRENT_DESKTOP") or "?").split(":")[-1].removeprefix("X-")  # "ubuntu:GNOME"
+    if desktop == "KDE":
+        desktop = f"Plasma {env.get('KDE_SESSION_VERSION', '')}".strip()
+    session = env.get("XDG_SESSION_TYPE") or "?"
+    return f"{desktop} · " + {"wayland": "Wayland", "x11": "X11", "tty": "TTY"}.get(session, session)
 
 
 def _t(text):
@@ -363,10 +372,9 @@ class AboutPage(Page):
             facts.append((self.tr("Kernel"), os.uname().release))
         except AttributeError:
             pass
-        facts.append((self.tr("Desktop"), f"{os.environ.get('XDG_CURRENT_DESKTOP', '?')} · "
-                                          f"{os.environ.get('XDG_SESSION_TYPE', '?')}"))
+        facts.append((self.tr("Desktop"), desktop_name()))
         if s.connected:
-            facts.append((self.tr("Mouse"), s.name))
+            facts.append((self.tr("Mouse"), f"{s.name} · {connection_text(s.connection)}"))
             facts.append((self.tr("Firmware"), ", ".join(f for _, f in s.firmware)))
         else:
             facts.append((self.tr("Mouse"), self.tr("Mouse not connected")))
@@ -418,7 +426,8 @@ class AboutPage(Page):
         for label, url in about.author_links():
             link = LinkButton(label)
             link.setObjectName("PlainLink")
-            link.setIcon(theme.icon("code" if label == "GitHub" else "globe", color=theme.MUTED, active=theme.TEXT))
+            link.setIcon(theme.icon("code" if label.startswith("github.com") else "globe", color=theme.MUTED,
+                                    active=theme.TEXT))
             link.setToolTip(url)
             link.clicked.connect(lambda _=False, u=url: QDesktopServices.openUrl(QUrl(u)))
             col.addWidget(link)

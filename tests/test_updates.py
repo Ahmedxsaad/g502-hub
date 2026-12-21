@@ -184,3 +184,12 @@ def test_the_about_page_translates_the_words_from_about_py():
     labels = [label for label, _ in about.links()] + ["Support the project"]
     for text in [about.TAGLINE, about.DISCLAIMER, *labels]:
         assert text in ABOUT_TEXT
+
+
+def test_the_desktop_is_named_as_people_call_it():
+    from g502hub.gui.pages.about import desktop_name
+    assert desktop_name({"XDG_CURRENT_DESKTOP": "KDE", "KDE_SESSION_VERSION": "6", "XDG_SESSION_TYPE": "wayland"}) \
+        == "Plasma 6 · Wayland"
+    assert desktop_name({"XDG_CURRENT_DESKTOP": "ubuntu:GNOME", "XDG_SESSION_TYPE": "x11"}) == "GNOME · X11"
+    assert desktop_name({"XDG_CURRENT_DESKTOP": "X-Cinnamon", "XDG_SESSION_TYPE": "x11"}) == "Cinnamon · X11"
+    assert desktop_name({}) == "? · ?"
