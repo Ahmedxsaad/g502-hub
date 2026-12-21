@@ -328,9 +328,11 @@ class MainWindow(QMainWindow):
         self.rules.start()
         self.placeholder.fix.clicked.connect(self._fix_permissions)
         next(p for p in self.pages if isinstance(p, ProfilesPage)).open_editor = lambda: self.open_page(SensitivityPage)
-        for page in self.pages:
+        for i, page in enumerate(self.pages):
             if isinstance(page, (MacrosPage, GamesPage)):
                 page.toast = self.toast.show_message
+            if isinstance(page, SensitivityPage):  # a dot on its rail button while changes wait for Apply
+                page.on_pending = lambda on, b=self.rail_group.button(i): (setattr(b, "badge", on), b.update())
         assignments = next(p for p in self.pages if isinstance(p, AssignmentsPage))
         assignments.open_macros = lambda: self.open_page(MacrosPage)
         settings_page = next(p for p in self.pages if isinstance(p, SettingsPage))

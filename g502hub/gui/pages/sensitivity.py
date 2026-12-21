@@ -1,10 +1,11 @@
 """SENSITIVITY page: DPI levels, default and sniper level, report rate."""
 
+import copy
 from math import log
 
 from PySide6.QtCore import QPoint, QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSpinBox, QToolButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QSpinBox, QToolButton, QVBoxLayout, QWidget
 
 from ...device import dpi_range_summary, snap_dpi, step_dpi
 from ...onboard import SPECIAL_CODES, Special
@@ -315,11 +316,26 @@ class SensitivityPage(Page):
 
     def __init__(self, *args):
         super().__init__(*args)
+        # Changes wait in a draft until Apply: trying values doesn't keep changing the mouse's DPI
+        self.pending = []  # edits to the profile, in order
+        self.pending_index = None  # the level the mouse should be on once they're applied
+        self.pending_slot = None
+        self._draft = None
+        self.on_pending = None  # set by the window: a dot on the rail while changes wait
+        scroll = self.panel
+        self.panel = QWidget()
+        outer = QVBoxLayout(self.panel)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+        outer.addWidget(scroll, 1)
+        self.apply_bar = self._apply_bar()
+        outer.addWidget(self.apply_bar)
+        if hasattr(self.state, "activeChanged"):
+            self.state.activeChanged.connect(self._slot_changed)
         page_heading(self.layout, self.tr("Sensitivity"), self.tr("G7 and G8 step through your levels. Hold G6 for sniper."))
         self.now = DpiNow()
         self.layout.addWidget(self.now)
         self.track = DpiTrack()
-        self.track.dragging.connect(self._dragging)
         self.track.committed.connect(self._set_dpi)
         self.track.add.connect(self._add_at)
         self.layout.addWidget(self.track)
@@ -344,8 +360,8 @@ class SensitivityPage(Page):
         for _ in range(5):
             row = LevelRow()
             row.changed.connect(self._set_dpi)
-            row.make_default.connect(lambda s: self.state.edit(lambda p: setattr(p, "default_dpi_index", s)))
-            row.make_shift.connect(lambda s: self.state.edit(lambda p: setattr(p, "shift_dpi_index", s)))
+            row.make_default.connect(lambda s: self._edit(lambda p: setattr(p, "default_dpi_index", s)))
+            row.make_shift.connect(lambda s: self._edit(lambda p: setattr(p, "shift_dpi_index", s)))
             row.remove.connect(self._remove)
             self.rows.append(row)
             col.addWidget(row)
@@ -360,7 +376,7 @@ class SensitivityPage(Page):
         rcol.setSpacing(10)
         rcol.addWidget(section(self.tr("Report rate")))
         self.rate = SegmentBar([(8, "125"), (4, "250"), (2, "500"), (1, "1000 Hz")])
-        self.rate.changed.connect(lambda ms: self.state.edit(lambda p: setattr(p, "report_interval_ms", ms)))
+        self.rate.changed.connect(lambda ms: self._edit(lambda p: setattr(p, "report_interval_ms", ms)))
         rcol.addWidget(self.rate)
         note = QLabel(self.tr("1000 Hz is the most responsive. Lower rates use slightly less CPU."))
         note.setObjectName("Faint")
@@ -369,16 +385,108 @@ class SensitivityPage(Page):
         self.layout.addWidget(rate)
         self.layout.addStretch()
 
-    def _dragging(self, slot, dpi):
-        if slot == self.state.dpi_index:
-            self.state.preview_dpi(dpi)
+    # ------------------------------------------------------------ the draft
+
+    def _apply_bar(self):
+        bar = QFrame()
+        bar.setObjectName("ApplyBar")
+        row = QHBoxLayout(bar)
+        row.setContentsMargins(16, 12, 12, 12)
+        row.setSpacing(10)
+        mark = QLabel()
+        mark.setFixedSize(8, 8)
+        mark.setStyleSheet(f"background: {theme.AMBER}; border-radius: 4px;")
+        row.addWidget(mark)
+        text = QLabel(self.tr("Not applied yet"))
+        text.setObjectName("SettingTitle")
+        text.setWordWrap(True)
+        row.addWidget(text, 1)
+        self.discard_btn = QPushButton(self.tr("Discard"))
+        self.discard_btn.setObjectName("Quiet")
+        self.discard_btn.clicked.connect(self.discard)
+        row.addWidget(self.discard_btn)
+        self.apply_btn = QPushButton(self.tr("Apply"))
+        self.apply_btn.setObjectName("Primary")
+        self.apply_btn.clicked.connect(self.apply)
+        row.addWidget(self.apply_btn)
+        holder = QWidget()
+        h = QVBoxLayout(holder)
+        h.setContentsMargins(24, 8, 24, 16)
+        h.addWidget(bar)
+        holder.hide()
+        return holder
+
+    def _profile(self):
+        """The profile as it will be once applied: the mouse's, with the draft's changes."""
+        base = self.state.profile()
+        if base is None or not self.pending:
+            return base
+        if self._draft is None:
+            self._draft = copy.deepcopy(base)
+            for change in self.pending:
+                change(self._draft)
+        return self._draft
+
+    def _active_index(self):
+        return self.pending_index if self.pending and self.pending_index is not None else self.state.dpi_index
+
+    def _edit(self, change, dpi_index=None):
+        if not self.pending:
+            self.pending_slot = self.state.active_slot
+        self.pending.append(change)
+        if dpi_index is not None:
+            self.pending_index = dpi_index
+        self._draft = None
+        self.refresh()
+        self._show_pending()
+
+    def apply(self):
+        """Save the draft to the mouse: one write, right away."""
+        if not self.pending:
+            return
+        changes, index = list(self.pending), self.pending_index
+
+        def change(p):
+            for c in changes:
+                c(p)
+        self._clear()
+        self.state.edit(change, dpi_index=index)
+        if callable(getattr(self.state, "flush", None)):
+            self.state.flush()
+        self.refresh()
+
+    def discard(self):
+        self._clear()
+        self.refresh()
+
+    def _clear(self):
+        self.pending, self.pending_index, self.pending_slot, self._draft = [], None, None, None
+        self._show_pending()
+
+    def _show_pending(self):
+        self.apply_bar.setVisible(bool(self.pending))
+        if self.on_pending is not None:
+            self.on_pending(bool(self.pending))
+
+    def _slot_changed(self):
+        """Another profile came up (G9, the picker, a rule): the draft was for the one before."""
+        if self.pending and self.state.active_slot != self.pending_slot:
+            self._clear()
+            self.state.status.emit("info", self.tr("The DPI changes weren't applied: the profile changed."))
+            self.refresh()
+
+    def reset(self):
+        self._slot_changed()
+        self.refresh()
+
+    # ------------------------------------------------------------ edits
 
     def _set_dpi(self, slot, dpi):
-        self.state.edit(lambda p: p.dpi.__setitem__(slot, dpi))
+        self._edit(lambda p: p.dpi.__setitem__(slot, dpi))
 
     def _relevel(self, values):
         """Store levels contiguously, keeping default, sniper and the active level on the same DPI."""
-        profile = self.state.profile()
+        profile = self._profile()
         remap = {s: i for i, (s, _) in enumerate(values)}
         default = remap.get(profile.default_dpi_index, 0)
         shift = remap.get(profile.shift_dpi_index, 0)
@@ -386,10 +494,10 @@ class SensitivityPage(Page):
         def change(p):
             p.dpi = [d for _, d in values] + [0] * (5 - len(values))
             p.default_dpi_index, p.shift_dpi_index = default, shift
-        self.state.edit(change, dpi_index=remap.get(self.state.dpi_index, default))
+        self._edit(change, dpi_index=remap.get(self._active_index(), default))
 
     def _remove(self, slot):
-        self._relevel([(s, d) for s, d in self.state.profile().dpi_levels() if s != slot])
+        self._relevel([(s, d) for s, d in self._profile().dpi_levels() if s != slot])
 
     def _dpi_ranges(self):
         ranges = getattr(self.state, "dpi_ranges", None)
@@ -398,36 +506,37 @@ class SensitivityPage(Page):
         return [self.state.dpi_range]
 
     def _add(self):
-        levels = self.state.profile().dpi_levels()
+        levels = self._profile().dpi_levels()
         last = levels[-1][1] if levels else 800
         self._relevel(levels + [(10, snap_dpi(last * 2, self._dpi_ranges()))])
 
     def _add_at(self, dpi):
-        levels = self.state.profile().dpi_levels()
+        levels = self._profile().dpi_levels()
         at = next((i for i, (_, d) in enumerate(levels) if d > dpi), len(levels))
         self._relevel(levels[:at] + [(10, dpi)] + levels[at:])
 
     def refresh(self):
-        profile = self.state.profile()
+        profile = self._profile()
         if profile is None:
             return
+        active = self._active_index()
         levels = profile.dpi_levels()
         ranges = self._dpi_ranges()
         t = self.track
         t.set_ranges(ranges)
         t.levels = levels
-        t.default, t.shift, t.active = profile.default_dpi_index, profile.shift_dpi_index, self.state.dpi_index
+        t.default, t.shift, t.active = profile.default_dpi_index, profile.shift_dpi_index, active
         t.update()
         slots = [s for s, _ in levels]
-        if self.state.dpi_index in slots:
-            n = slots.index(self.state.dpi_index)
-            self.now.show_dpi(levels[n][1], n + 1, len(levels), self.state.dpi_index == profile.default_dpi_index)
+        if active in slots:
+            n = slots.index(active)
+            self.now.show_dpi(levels[n][1], n + 1, len(levels), active == profile.default_dpi_index)
         self.levels_heading.setText(self.tr("DPI levels · {count} of 5").format(count=len(levels)).upper())
         for i, row in enumerate(self.rows):
             if i < len(levels):
                 slot, dpi = levels[i]
                 row.show_level(i + 1, slot, dpi, ranges, slot == profile.default_dpi_index,
-                               slot == profile.shift_dpi_index, slot == self.state.dpi_index, len(levels) > 1)
+                               slot == profile.shift_dpi_index, slot == active, len(levels) > 1)
                 row.show()
             else:
                 row.hide()

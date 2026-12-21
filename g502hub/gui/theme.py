@@ -136,6 +136,7 @@ QPushButton#PlainLink {{ background: transparent; border: none; color: {TEXT}; t
 QPushButton#PlainLink:hover {{ color: {ACCENT}; }}
 QPushButton#CreditChip {{ background: {RAISED}; border: 1px solid {BORDER}; border-radius: 10px; padding: 4px 10px; font-size: 12px; font-weight: 500; }}
 QPushButton#CreditChip:hover {{ border-color: {ACCENT}; }}
+#ApplyBar {{ background: #151821; border: 1px solid {BORDER}; border-radius: 14px; }}
 #Toast {{ background: #151821; border: 1px solid {BORDER}; border-radius: 22px; }}
 QPushButton#UndoButton {{
     background: rgba(20, 180, 255, 36); border: none; border-radius: 15px; color: {ACCENT};

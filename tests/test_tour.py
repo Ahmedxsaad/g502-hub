@@ -189,4 +189,6 @@ def test_sensitivity_page_handles_piecewise_44k_dpi(app):
     page.refresh()
     assert page.track.hi == 44000 and page.rows[0].spin.maximum() == 44000
     page._add()
+    assert profile.dpi[:3] == [800, 24000, 0]  # a draft until Apply
+    page.apply()
     assert profile.dpi[:3] == [800, 24000, 44000]

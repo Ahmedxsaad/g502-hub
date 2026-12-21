@@ -58,3 +58,65 @@ def test_the_big_number_says_which_level_it_is(app):
     now.show_dpi(1600, 3, 4, True)
     assert (now.dpi, now.level, now.total, now.default) == (1600, 3, 4, True)
     assert not now.grab().isNull()
+
+
+def draft_page():
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+    from g502hub.gui.pages.sensitivity import SensitivityPage
+    from g502hub.onboard import Unassigned
+
+    class Profile(SimpleNamespace):
+        def dpi_levels(self):
+            return [(i, d) for i, d in enumerate(self.dpi) if d not in (0, 0xFFFF)]
+    profile = Profile(dpi=[800, 1600, 3200, 0, 0], default_dpi_index=1, shift_dpi_index=0,
+                      report_interval_ms=1, buttons=[Unassigned()] * 11)
+    state = MagicMock(dpi_ranges=[(100, 25600, 50)], dpi_range=(100, 25600, 50), dpi_index=1, active_slot=1)
+    state.profile.return_value = profile
+    state.edit.side_effect = lambda fn, **kw: fn(profile)
+    page = SensitivityPage(state, MagicMock(), MagicMock())
+    page.refresh()
+    return page, profile, state
+
+
+def test_dpi_changes_wait_for_apply(app):
+    page, profile, state = draft_page()
+    pending = []
+    page.on_pending = pending.append
+    page._set_dpi(1, 2000)
+    page._set_dpi(1, 2400)  # trying values: the mouse isn't touched
+    page.rate.changed.emit(2)
+    state.edit.assert_not_called()
+    state.preview_dpi.assert_not_called()
+    assert profile.dpi[1] == 1600 and not page.apply_bar.isHidden() and pending[-1] is True
+    assert page.rows[1].spin.value() == 2400  # the page shows the draft
+    page.apply()
+    state.edit.assert_called_once()  # one write with everything
+    state.flush.assert_called_once()
+    assert profile.dpi[1] == 2400 and profile.report_interval_ms == 2
+    assert page.apply_bar.isHidden() and pending[-1] is False
+
+
+def test_discard_goes_back_to_whats_on_the_mouse(app):
+    page, profile, state = draft_page()
+    page._remove(0)
+    assert [d for _, d in page._profile().dpi_levels()] == [1600, 3200]
+    page.discard()
+    state.edit.assert_not_called()
+    assert page.rows[0].spin.value() == 800 and page.apply_bar.isHidden()
+
+
+def test_a_profile_switch_drops_the_draft(app):
+    page, profile, state = draft_page()
+    page._set_dpi(0, 1000)
+    state.active_slot = 2
+    page._slot_changed()
+    assert not page.pending and page.apply_bar.isHidden()
+    state.status.emit.assert_called()
+    state.edit.assert_not_called()
+
+
+def test_dragging_a_level_no_longer_changes_the_mouse(app):
+    page, profile, state = draft_page()
+    page.track.dragging.emit(1, 5000)
+    state.preview_dpi.assert_not_called()
