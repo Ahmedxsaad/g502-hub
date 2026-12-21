@@ -87,7 +87,7 @@ QT_QPA_PLATFORM=offscreen python3 -m pytest -q  # tests
 tools/update-translations.sh                    # lupdate + lrelease for every language
 sudo python3 tools/hidpp_probe.py --report      # what a user runs for a new mouse or a bug
 tools/new_mouse.py report.md --buttons b.md     # triage a new mouse from what they sent
-QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (reads the real mouse, LEDs untouched)
+QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (a simulated HERO, no mouse needed)
 QT_QPA_PLATFORM=offscreen tools/screenshots.py --models  # one picture per model, simulated from tests/fixtures
 sh bridge/logitechled/build.sh                  # LogitechLed.dll (clang, llvm, lld)
 sh tools/deploy-site.sh                         # publish website/ + install.sh (Cloudflare)

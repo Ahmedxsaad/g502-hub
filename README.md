@@ -74,7 +74,7 @@ G-Shift layer whenever it saves.
 
 ## What it does
 
-**Lightsync**
+**Lighting**
 - *On the mouse*: Fixed, Breathing, Color cycle or Off for the DPI lights and
   the logo, together or separately. Saved in the mouse, so it works without
   the app and on any computer.
@@ -91,7 +91,7 @@ default and sniper level, report rate up to 1000 Hz. While you drag the level
 you're on, the mouse's DPI follows so you can feel it. An on-screen popup
 shows the new DPI when you change it.
 
-**Assignments**: all 11 buttons, on the primary layer and the G-Shift layer:
+**Buttons**: all 11 buttons, on the primary layer and the G-Shift layer:
 mouse buttons, scrolling, DPI and profile controls, any key combination
 (labelled for your keyboard layout), F13 to F24, media keys. A key or mouse
 button can also be a toggle: press once to hold it down, again to let go (the
@@ -132,14 +132,14 @@ playing contains something (browsers, mpv, VLC, Spotify, anime apps…).
 **Internationalization (i18n)**
 - In 13 languages: English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe, Русский, العربية, 日本語, 한국어 and 简体中文. It follows your system language, or pick one in Settings.
   Fixes from native speakers are welcome (`g502hub/gui/translations/*.ts`, opened with Qt Linguist).
-- A rule's one-line summary on the Games & apps page is still in English.
 
 ## Screenshots
 
 | | |
 |---|---|
 | ![Games & apps rules](docs/screenshots/games.webp) | ![Lighting saved on the mouse](docs/screenshots/lighting.webp) |
-| ![Sensitivity](docs/screenshots/sensitivity.webp) | ![Assignments](docs/screenshots/assignments.webp) |
+| ![Sensitivity](docs/screenshots/sensitivity.webp) | ![Buttons](docs/screenshots/assignments.webp) |
+| ![Onboard profiles](docs/screenshots/profiles.webp) | ![Macros](docs/screenshots/macros.webp) |
 
 The mouse in the app is Logitech's product photo, which the app downloads from
 logitechg.com the first time it starts ([NOTICE.md](NOTICE.md)).

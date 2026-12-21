@@ -120,7 +120,7 @@ For a G502-like mouse (11 buttons, known format), most of it is two entries:
    - the names `positions` gives;
    - if it's wireless, the battery, asleep and receiver paths with `FakeHidpp`.
 6. **Pictures**: `QT_QPA_PLATFORM=offscreen tools/screenshots.py --models` saves the
-   Assignments page of every model to `docs/screenshots/models/<model.slug>.webp`, simulated
+   Buttons page of every model to `docs/screenshots/models/<model.slug>.webp`, simulated
    from its fixture (no mouse needed). Add a column for it to the "Supported mice" table in
    `README.md` and a card to the "mice" section of `website/index.html`. The website links
    Logitech's photo on `resource.logitechg.com` (same crop as its `Photo`) and hosts none.
@@ -151,7 +151,7 @@ To try it, quit G502 Hub first (tray icon > Quit), then:
     python3 -m g502hub.gui
 
 If it asks for access, click "Allow access". It backs up the mouse's memory before
-it changes anything. Could you check that each button on the Assignments page sits in
+it changes anything. Could you check that each button on the Buttons page sits in
 the right place on the picture, that a change (a DPI level, say) sticks, and paste
 anything odd it prints in the terminal? `git checkout main` takes you back afterwards.
 ```

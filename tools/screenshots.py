@@ -4,18 +4,15 @@
     QT_QPA_PLATFORM=offscreen tools/screenshots.py
     QT_QPA_PLATFORM=offscreen tools/screenshots.py --models
 
-Needs the mouse plugged in (the pages show its real profiles), but never
-changes it: LED writes are switched off and the rules use made-up activity.
-Settings go to a throwaway folder. Every page is saved as the full window in
-docs/screenshots/ (for the README). For the website, pages that show the mouse
-are saved as just the rail and settings panel (website/screenshots/NAME-panel.webp),
-shown there next to Logitech's photo loaded live from logitechg.com, and pages
-without the mouse as the full window.
+Needs no mouse and opens no /dev: a G502 HERO is simulated from its memory dump in
+tests/fixtures, with made-up macros, rules, activity and screen (no screen sharing). Settings
+go to a throwaway folder. Every page is saved as the full window in docs/screenshots/ (for the
+README). For the website, pages that show the mouse are saved as just the rail and settings
+panel (website/screenshots/NAME-panel.webp), shown there next to Logitech's photo loaded live
+from logitechg.com, and Profiles as the full window.
 
---models saves the Assignments page of every supported model, for the README's
-"Supported mice" table (docs/screenshots/models/<model.slug>.webp). It needs no
-mouse: each model is simulated from its memory dump in tests/fixtures, and nothing
-opens /dev. --model SLUG does one of them.
+--models saves the Buttons page of every supported model, for the README's "Supported mice"
+table (docs/screenshots/models/<model.slug>.webp). --model SLUG does one of them.
 """
 
 import json
@@ -31,11 +28,14 @@ sys.path.insert(0, str(ROOT))
 os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp(prefix="g502hub-shots-")
 os.environ.setdefault("QT_SCALE_FACTOR", "2")
 
+import numpy as np  # noqa: E402
 from PySide6.QtCore import Qt, QTimer  # noqa: E402
-from PySide6.QtGui import QColor  # noqa: E402
+from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from g502hub import backup, context, device, onboard, settings  # noqa: E402
+from g502hub.effects import screen  # noqa: E402
+from g502hub.macros import Macro, Step  # noqa: E402
 from g502hub.rules import Rule  # noqa: E402
 
 FULL = ROOT / "docs" / "screenshots"
@@ -47,7 +47,8 @@ if "--models" in sys.argv:
     for m in device.ALL_MODELS:
         subprocess.run([sys.executable, __file__, "--model", m.slug], check=True)
     sys.exit()
-MODEL = None
+ONE = "--model" in sys.argv
+MODEL = device.ALL_MODELS[0]
 if "--model" in sys.argv:
     MODEL = next((m for m in device.ALL_MODELS if m.slug == sys.argv[sys.argv.index("--model") + 1]), None)
     if MODEL is None:
@@ -55,7 +56,7 @@ if "--model" in sys.argv:
 
 
 class FixtureMouse(device.G502):
-    """A model simulated from its memory dump in tests/fixtures (--model). Slots the dump doesn't
+    """A model simulated from its memory dump in tests/fixtures . Slots the dump doesn't
     hold get a copy of its first profile; writes stay in memory."""
 
     def __init__(self, *a, **k):
@@ -106,7 +107,7 @@ class FixtureMouse(device.G502):
         return MODEL.name
 
     def firmware(self):
-        return [(0, "U1  01.00.B0001")]
+        return [(0, "U1  69.00.B0009" if MODEL is device.ALL_MODELS[0] else "U1  01.00.B0001")]
 
     def dpi_ranges(self, sensor=0):
         return [(100, 25600, 50)]
@@ -160,17 +161,60 @@ class FixtureMouse(device.G502):
         pass
 
 
-if MODEL:
-    from g502hub.gui import state as gui_state
-    gui_state.G502 = FixtureMouse
-    backup.save = lambda *a, **k: None  # never into the real backups folder
+from g502hub.gui import state as gui_state  # noqa: E402
+
+gui_state.G502 = FixtureMouse
+backup.save = lambda *a, **k: None  # never into the real backups folder
+
+
+class DemoScreen:
+    """A made-up screen for the sampler: a sunset, pink at the left and blue in the middle."""
+
+    def __init__(self, restore_token=None, size=(64, 36), fps=30):
+        self.restore_token, self.state, self.error, self.source_size = None, "running", None, (2560, 1440)
+        y, x = np.mgrid[0:36, 0:64]
+        middle = np.exp(-(((x - 34) / 15) ** 2 + ((y - 18) / 11) ** 2))[..., None]
+        side = np.stack([255 - x * 1.5, 30 + y * 1.0, 130 + x * 1.2], -1)
+        self._frame = (side * (1 - middle) + np.array([0, 190, 255]) * middle).clip(0, 255).astype(np.uint8)
+
+    def start(self):
+        pass
+
+    stop = start
+
+    def frame(self):
+        return self._frame
+
+
+screen.ScreenCapture = DemoScreen
+
+
+def demo_art():
+    """A drawn cover for the video that "plays" (nobody's artwork)."""
+    art = QImage(240, 240, QImage.Format.Format_RGB32)
+    p = QPainter(art)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    sky = QLinearGradient(0, 0, 0, 240)
+    for at, color in ((0, "#2b1b4d"), (0.55, "#c2476b"), (1, "#ffb067")):
+        sky.setColorAt(at, QColor(color))
+    p.fillRect(art.rect(), sky)
+    p.setPen(Qt.PenStyle.NoPen)
+    p.setBrush(QColor("#ffe2a8"))
+    p.drawEllipse(80, 90, 80, 80)
+    p.setBrush(QColor("#1a1230"))
+    p.drawRect(0, 172, 240, 68)
+    p.end()
+    path = Path(os.environ["XDG_CONFIG_HOME"]) / "art.png"
+    art.save(str(path))
+    return path.as_uri()
+
 
 DEMO = context.Context(
     app="firefox", title="lofi hip hop radio 📚 beats to relax/study to - YouTube — Mozilla Firefox", pid=None,
     game=None, media=(context.Media(player="plasma-browser-integration", identity="Firefox",
                                     title="lofi hip hop radio 📚 beats to relax/study to", artist="Lofi Girl",
                                     album="", url="https://www.youtube.com/watch?v=jfKfPfyJRdk",
-                                    status="Playing"),))
+                                    status="Playing", art=demo_art()),))
 
 
 IDLE = context.Context(app="firefox", title="Mozilla Firefox", pid=None, game=None, media=())
@@ -191,15 +235,22 @@ class DemoWatcher:
 
 
 context.ContextWatcher = DemoWatcher
-settings.update(rules=[
+settings.update(tour_done=True, macros=[m.to_dict() for m in (
+    Macro("Copy line", [Step("key", {"combo": "home"}), Step("key", {"combo": "shift+end"}),
+                        Step("delay", {"ms": 30}), Step("key", {"combo": "ctrl+c"})], target="mouse"),
+    Macro("Build and edit", [Step("key", {"combo": "q"}), Step("delay", {"ms": 40}), Step("key", {"combo": "f"})],
+          mode="while-held", target="app"),
+    Macro("GG", [Step("text", {"text": "gg wp"})], target="app"))], rules=[
     Rule("YouTube", "media", "youtube", lighting="color", color="#ff1e1e").to_dict(),
     Rule("Anime night", "media", "one piece", lighting="breathing", color="#ff8a00").to_dict(),
     Rule("Any Steam game", "game", "any", lighting="art", slot=1).to_dict(),
     Rule("Counter-Strike 2", "game", "730", lighting="game").to_dict(),
-], live={"effect": "screen", "on": False}, colors=["#ff2d95", "#7c4dff", "#00e5ff"])
+], live={"effect": "screen", "on": False, "options": {"screen": {"dpi_area": "left"}}}, colors=["#ff2d95", "#7c4dff", "#00e5ff"])
 
-from g502hub.gui import theme  # noqa: E402
-from g502hub.gui.app import MainWindow  # noqa: E402
+from g502hub.gui import theme, updates  # noqa: E402
+
+updates.Updates.check_if_due = lambda self: None  # no network
+from g502hub.gui.app import RAIL, MainWindow  # noqa: E402
 
 app = QApplication(sys.argv[:1])
 app.setStyle("Fusion")
@@ -210,31 +261,31 @@ w.resize(1280, 800)
 w.show()
 (FULL / "models").mkdir(parents=True, exist_ok=True)
 SITE.mkdir(parents=True, exist_ok=True)
-NEON = {0: QColor("#ff2d95"), 1: QColor("#00e5ff")}
 
 
 def shots():
-    page = {type(p).__name__: i for i, p in enumerate(w.pages)}
-    if MODEL:
-        yield f"models/{MODEL.slug}", lambda: w.rail_group.button(page["AssignmentsPage"]).click()
+    pages = {k.__name__.removesuffix("Page").lower(): k for k in RAIL}
+
+    def show(name):
+        w.open_page(pages[name])
+        return w.page_of(pages[name])
+    if ONE:
+        yield f"models/{MODEL.slug}", lambda: show("assignments")
         return
-    lp = w.pages[page["LightingPage"]]
-    yield "lighting-live", lambda: (w.rail_group.button(page["LightingPage"]).click(), lp.mode.group.button(1).click(),
-                                    lp.live_effects.set_value("screen"), lp._live_selected("screen"),
-                                    w.view.set_live(NEON), lp.live_toggle.setText("Turn off"),
-                                    lp.live_toggle.setObjectName(""), lp.live_toggle.style().polish(lp.live_toggle))
-    yield "lighting", lambda: (lp.mode.group.button(0).click(), lp.stack.setCurrentIndex(0), w.view.set_live({}))
-    yield "games", lambda: (NOW.__setitem__(0, DEMO), w.rail_group.button(page["GamesPage"]).click())
-    yield "sensitivity", lambda: (NOW.__setitem__(0, IDLE), w.rail_group.button(page["SensitivityPage"]).click())
-    yield "assignments", lambda: w.rail_group.button(page["AssignmentsPage"]).click()
-    yield "profiles", lambda: w.rail_group.button(page["ProfilesPage"]).click()
-    yield "about", lambda: w.rail_group.button(page["AboutPage"]).click()
+    yield "lighting-live", lambda: (w.live.start("screen"), show("lighting").mode.group.button(1).click())
+    yield "lighting", lambda: (w.live.stop(), show("lighting").mode.group.button(0).click())
+    yield "games", lambda: (NOW.__setitem__(0, DEMO), show("games"))
+    yield "sensitivity", lambda: (NOW.__setitem__(0, IDLE), w.rules.live.set_override(None), show("sensitivity"))
+    yield "assignments", lambda: show("assignments")
+    yield "profiles", lambda: show("profiles")
+    yield "macros", lambda: (m := show("macros")).edit(m.engine.macros[0])
+    yield "about", lambda: show("about")
 
 
 def run(it=None, wait=0):
     if not (w.state.connected and w.state.profiles):
         if wait > 60:
-            sys.exit("The mouse isn't connected; plug it in and try again.")
+            sys.exit("The simulated mouse didn't load.")
         QTimer.singleShot(250, lambda: run(it, wait + 1))
         return
     it = it or shots()
@@ -249,24 +300,27 @@ def run(it=None, wait=0):
         if not w.view.skin.ready and tries < 60:  # the photo is still downloading
             QTimer.singleShot(500, lambda: save(tries + 1))
             return
+        if name not in ("games", "lighting-live"):
+            w._clear_status()  # what the shot before left there
         image = w.grab().toImage()
         full = image.scaledToWidth(1920, Qt.TransformationMode.SmoothTransformation)
         full.save(str(FULL / f"{name}.webp"), "WEBP", 88)
         print(f"saved {FULL / name}.webp")
-        if MODEL:
-            pass  # the README only
+        if ONE or name in ("macros", "about"):
+            pass  # the README only (About shows Logitech's photo, which the site never hosts)
         elif w.center.currentWidget() is w.view:
             # The rail and settings panel alone: the website puts Logitech's photo next to it, live
             ratio = image.devicePixelRatio()
-            panel = w.side.geometry().right() + 1
-            crop = image.copy(0, round(64 * ratio), round(panel * ratio), round((w.height() - 64) * ratio))
+            panel = w.rail.width() + w.side.width()
+            crop = image.copy(0, round(72 * ratio), round(panel * ratio), round((w.height() - 72) * ratio))
             crop.save(str(SITE / f"{name}-panel.webp"), "WEBP", 88)
             print(f"saved {SITE / name}-panel.webp")
         else:
             full.save(str(SITE / f"{name}.webp"), "WEBP", 88)
             print(f"saved {SITE / name}.webp")
         run(it)
-    QTimer.singleShot(900, save)
+    # a rule stays 3 s after what it matched ends: let YouTube's color go
+    QTimer.singleShot(4500 if name == "sensitivity" else 1200, save)
 
 
 QTimer.singleShot(300, run)
