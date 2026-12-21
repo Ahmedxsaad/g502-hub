@@ -1,5 +1,6 @@
 """The dark theme, in G HUB's spirit: palette, fonts, stylesheet and painted icons."""
 
+from functools import lru_cache
 from math import cos, pi, sin
 from pathlib import Path
 
@@ -540,6 +541,14 @@ def _lucide(name):
 
 
 def icon(name, color=MUTED, active=TEXT, size=24):
+    """A design icon in two colors (normal, hovered/checked). Drawn once per look: pages ask for the
+    same ones over and over, and Qt shares the pixmaps of a QIcon."""
+    return _icon(name, QColor(color).name(QColor.NameFormat.HexArgb), QColor(active).name(QColor.NameFormat.HexArgb),
+                 int(size))
+
+
+@lru_cache(maxsize=256)
+def _icon(name, color, active, size):
     from PySide6.QtCore import QByteArray
     from PySide6.QtSvg import QSvgRenderer
     svg = _lucide(name)
