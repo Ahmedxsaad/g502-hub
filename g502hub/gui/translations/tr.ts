@@ -1861,177 +1861,177 @@ Devam edilsin mi?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="220"/>
+        <location filename="../app.py" line="221"/>
         <source>Active onboard profile</source>
         <translation>Etkin dahili profil</translation>
     </message>
     <message>
-        <location filename="../app.py" line="369"/>
+        <location filename="../app.py" line="370"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="467"/>
+        <location filename="../app.py" line="468"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>PROFİL {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="469"/>
         <source>PROFILE {n}</source>
         <translation>PROFİL {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="214"/>
+        <location filename="../app.py" line="215"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>Fare ve nasıl bağlı olduğu</translation>
     </message>
     <message>
-        <location filename="../app.py" line="237"/>
+        <location filename="../app.py" line="238"/>
         <source>Help</source>
         <translation>Yardım</translation>
     </message>
     <message>
-        <location filename="../app.py" line="253"/>
+        <location filename="../app.py" line="254"/>
         <source>On the mouse</source>
         <translation>Farede</translation>
     </message>
     <message>
-        <location filename="../app.py" line="256"/>
+        <location filename="../app.py" line="257"/>
         <source>Profile {n}</source>
         <translation>Profil {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="258"/>
         <source>In the G9 cycle</source>
         <translation>G9 döngüsünde</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="258"/>
         <source>Not in the G9 cycle</source>
         <translation>G9 döngüsünde değil</translation>
     </message>
     <message>
-        <location filename="../app.py" line="258"/>
+        <location filename="../app.py" line="259"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="262"/>
+        <location filename="../app.py" line="263"/>
         <source>Manage profiles</source>
         <translation>Profilleri yönet</translation>
     </message>
     <message>
-        <location filename="../app.py" line="280"/>
+        <location filename="../app.py" line="281"/>
         <source>Firmware</source>
         <translation>Üretici yazılımı</translation>
     </message>
     <message>
-        <location filename="../app.py" line="281"/>
+        <location filename="../app.py" line="282"/>
         <source>Onboard memory</source>
         <translation>Dahili bellek</translation>
     </message>
     <message>
-        <location filename="../app.py" line="281"/>
+        <location filename="../app.py" line="282"/>
         <source>Format {format} · {count} profiles</source>
         <translation>Biçim {format} · {count} profil</translation>
     </message>
     <message>
-        <location filename="../app.py" line="287"/>
+        <location filename="../app.py" line="288"/>
         <source>Back up the mouse now</source>
         <translation>Fareyi şimdi yedekle</translation>
     </message>
     <message>
-        <location filename="../app.py" line="288"/>
+        <location filename="../app.py" line="289"/>
         <source>Restore a backup…</source>
         <translation>Yedeği geri yükle…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="289"/>
+        <location filename="../app.py" line="290"/>
         <source>Open the backups folder</source>
         <translation>Yedek klasörünü aç</translation>
     </message>
     <message>
-        <location filename="../app.py" line="291"/>
+        <location filename="../app.py" line="292"/>
         <source>Copy details for a bug report</source>
         <translation>Hata raporu için ayrıntıları kopyala</translation>
     </message>
     <message>
-        <location filename="../app.py" line="292"/>
+        <location filename="../app.py" line="293"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Kopyalandı. Hata raporunuza yapıştırın.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="297"/>
+        <location filename="../app.py" line="298"/>
         <source>Backing up…</source>
         <translation>Yedekleniyor…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="298"/>
+        <location filename="../app.py" line="299"/>
         <source>Backup failed: {error}</source>
         <translation>Yedekleme başarısız: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="299"/>
+        <location filename="../app.py" line="300"/>
         <source>Saved a backup of the mouse</source>
         <translation>Farenin yedeği kaydedildi</translation>
     </message>
     <message>
-        <location filename="../app.py" line="303"/>
+        <location filename="../app.py" line="304"/>
         <source>Take the tour</source>
         <translation>Turu başlat</translation>
     </message>
     <message>
-        <location filename="../app.py" line="306"/>
+        <location filename="../app.py" line="307"/>
         <source>Report a bug</source>
         <translation>Hata bildir</translation>
     </message>
     <message>
-        <location filename="../app.py" line="308"/>
+        <location filename="../app.py" line="309"/>
         <source>Website and guides</source>
         <translation>Web sitesi ve kılavuzlar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="310"/>
+        <location filename="../app.py" line="311"/>
         <source>About G502 Hub</source>
         <translation>G502 Hub hakkında</translation>
     </message>
     <message>
-        <location filename="../app.py" line="315"/>
+        <location filename="../app.py" line="316"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · dahili bellek</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="414"/>
         <source>No mouse</source>
         <translation>Fare yok</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="414"/>
         <source>Looking for your mouse…</source>
         <translation>Faren aranıyor…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="477"/>
+        <location filename="../app.py" line="478"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd (Piper) çalışıyor ve G-Shift katmanınızın üzerine yazabilir. Piper&apos;ı kapatın / ratbagd&apos;yi durdurun.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="489"/>
+        <location filename="../app.py" line="490"/>
         <source>Profile {slot}</source>
         <translation>Profil {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="490"/>
+        <location filename="../app.py" line="491"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  yuva {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="519"/>
+        <location filename="../app.py" line="520"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hub&apos;a hoş geldiniz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="520"/>
+        <location filename="../app.py" line="521"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2040,7 +2040,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Yaptığınız değişiklikler farenin kendisine kaydedilir; böylece bu uygulama olmadan bile her bilgisayarda çalışmaya devam eder. Bu kısa tur her şeyin nerede olduğunu gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="524"/>
+        <location filename="../app.py" line="525"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2049,32 +2049,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Yaptığınız değişiklikler farenin kendisine kaydedilir; böylece bu uygulama olmadan bile her bilgisayarda çalışmaya devam eder. Bu kısa tur her şeyin nerede olduğunu gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="527"/>
+        <location filename="../app.py" line="528"/>
         <source>Profiles</source>
         <translation>Profiller</translation>
     </message>
     <message>
-        <location filename="../app.py" line="528"/>
+        <location filename="../app.py" line="529"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Farenizde {n} profil bulunur. Kullanımdaki profil budur: buradan başka birini seçin veya faredeki G9&apos;a basın. Her sayfa burada gösterilen profili düzenler.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="533"/>
+        <location filename="../app.py" line="534"/>
         <source>Lighting</source>
         <translation>Aydınlatma</translation>
     </message>
     <message>
-        <location filename="../app.py" line="534"/>
+        <location filename="../app.py" line="535"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI ışıkları ve logo için renkler ve efektler, farede kayıtlı. Canlı efektler, uygulama çalışırken ekranınızı, müziğinizi veya oyununuzu izler.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="538"/>
+        <location filename="../app.py" line="539"/>
         <source>Buttons</source>
         <translation>Düğmeler</translation>
     </message>
     <message>
-        <location filename="../app.py" line="539"/>
+        <location filename="../app.py" line="540"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2083,92 +2083,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift sekmesi her düğmeye ikinci bir işlev verir; bu işlev, G-Shift atanmış düğmeyi basılı tuttuğunuzda kullanılır.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="543"/>
+        <location filename="../app.py" line="544"/>
         <source>Sensitivity</source>
         <translation>Hassasiyet</translation>
     </message>
     <message>
-        <location filename="../app.py" line="544"/>
+        <location filename="../app.py" line="545"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>En fazla 5 DPI seviyesi: G8 ve G7 bunlar arasında yukarı ve aşağı geçiş yapar, G6&apos;yı basılı tuttuğunuzda keskin nişancı seviyesi geçerli olur. Üst çubuk kullanımdaki seviyeyi gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="547"/>
+        <location filename="../app.py" line="548"/>
         <source>Onboard profiles</source>
         <translation>Dahili profiller</translation>
     </message>
     <message>
-        <location filename="../app.py" line="548"/>
+        <location filename="../app.py" line="549"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>Her profile ad verin, G9 döngüsünden çıkarın, başka bir yuvaya kopyalayın, bir dosyaya kaydedin veya sıfırlayın. Fare belleğinin yedekleri soldadır.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="551"/>
+        <location filename="../app.py" line="552"/>
         <source>Macros</source>
         <translation>Makrolar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="552"/>
+        <location filename="../app.py" line="553"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Tuşları, tıklamaları, kaydırmayı ve beklemeleri kaydedin, ardından makroyu bir düğmeye atayın. Farede kayıtlı makrolar her yerde çalışır; G502 Hub&apos;ın çalıştırdıkları ayrıca metin yazabilir ve düğmeyi basılı tuttuğunuz sürece tekrarlayabilir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="556"/>
+        <location filename="../app.py" line="557"/>
         <source>Games &amp; apps</source>
         <translation>Oyunlar ve uygulamalar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="557"/>
+        <location filename="../app.py" line="558"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Kurallar, bir oyun, uygulama veya video öndeyken aydınlatmayı ya da profili değiştirir; o kapanınca her şey eski hâline döner.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="559"/>
+        <location filename="../app.py" line="560"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Kurallar, bir oyun, uygulama veya video öndeyken profili değiştirir; o kapanınca önceki profile geri döner.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="562"/>
+        <location filename="../app.py" line="563"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="563"/>
+        <location filename="../app.py" line="564"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>G502 Hub&apos;ı bilgisayarınızla başlatın, sistem tepsisinde tutun, dili değiştirin ve güncellemeleri alın. Üstteki ? düğmesi bu turu yeniden gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="590"/>
+        <location filename="../app.py" line="591"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hub&apos;ı aç</translation>
     </message>
     <message>
-        <location filename="../app.py" line="592"/>
+        <location filename="../app.py" line="593"/>
         <source>Live lighting</source>
         <translation>Canlı aydınlatma</translation>
     </message>
     <message>
-        <location filename="../app.py" line="596"/>
+        <location filename="../app.py" line="597"/>
         <source>Quit</source>
         <translation>Çık</translation>
     </message>
     <message>
-        <location filename="../app.py" line="626"/>
+        <location filename="../app.py" line="627"/>
         <source>Live lighting: {effect}</source>
         <translation>Canlı aydınlatma: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="627"/>
+        <location filename="../app.py" line="628"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} açık</translation>
     </message>
     <message>
-        <location filename="../app.py" line="642"/>
+        <location filename="../app.py" line="643"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>G502 Hub {version} çıktı. Ayarlar&apos;dan güncelleyin.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="666"/>
+        <location filename="../app.py" line="667"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub sistem tepsisinde çalışmaya devam ediyor. Tepsi menüsünden çıkabilirsiniz.</translation>
     </message>
@@ -2332,57 +2332,57 @@ G-Shift sekmesi her düğmeye ikinci bir işlev verir; bu işlev, G-Shift atanm�
 <context>
     <name>ProfilesPage</name>
     <message>
-        <location filename="../pages/profiles.py" line="152"/>
+        <location filename="../pages/profiles.py" line="277"/>
         <source>PROFILES</source>
         <translation>PROFİLLER</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="162"/>
-        <source>Onboard memory</source>
-        <translation>Dahili bellek</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="165"/>
+        <location filename="../pages/profiles.py" line="288"/>
         <source>These profiles live on the mouse and work on any computer. G9 switches between the included ones.</source>
         <translation>Bu profiller farede bulunur ve her bilgisayarda çalışır. G9, döngüye dahil olanlar arasında geçiş yapar.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="173"/>
+        <location filename="../pages/profiles.py" line="288"/>
         <source>Profiles</source>
         <translation>Profiller</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="176"/>
-        <source>Device</source>
-        <translation>Cihaz</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="181"/>
-        <source>Backups</source>
-        <translation>Yedekler</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="182"/>
+        <location filename="../pages/profiles.py" line="310"/>
         <source>A full backup is taken automatically before the first change each session.</source>
         <translation>Her oturumda ilk değişiklikten önce otomatik olarak tam yedek alınır.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="185"/>
+        <location filename="../pages/profiles.py" line="323"/>
         <source>Back up now</source>
         <translation>Şimdi yedekle</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="186"/>
+        <location filename="../pages/profiles.py" line="320"/>
         <source>Restore a backup…</source>
         <translation>Yedeği geri yükle…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="187"/>
+        <location filename="../pages/profiles.py" line="315"/>
         <source>Open backups folder</source>
         <translation>Yedek klasörünü aç</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="202"/>
+        <location filename="../pages/profiles.py" line="338"/>
+        <source>No backup yet</source>
+        <translation>Henüz yedek yok</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="343"/>
+        <source>Backed up today at {time}</source>
+        <translation>Bugün {time} itibarıyla yedeklendi</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="345"/>
+        <source>Last backup: {date}</source>
+        <translation>Son yedek: {date}</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="352"/>
         <source>{name}
 Firmware {fw}
 Profile format {format}, {sectors} × {size} B onboard memory</source>
@@ -2391,43 +2391,43 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="215"/>
+        <location filename="../pages/profiles.py" line="368"/>
         <source>Backing up…</source>
         <translation>Yedekleniyor…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="217"/>
-        <location filename="../pages/profiles.py" line="231"/>
+        <location filename="../pages/profiles.py" line="371"/>
+        <location filename="../pages/profiles.py" line="388"/>
         <source>Failed: {error}</source>
         <translation>Başarısız: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="217"/>
+        <location filename="../pages/profiles.py" line="372"/>
         <source>Saved {path}</source>
         <translation>Kaydedildi: {path}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="221"/>
+        <location filename="../pages/profiles.py" line="378"/>
         <source>Restore backup</source>
         <translation>Yedeği geri yükle</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="225"/>
+        <location filename="../pages/profiles.py" line="382"/>
         <source>Write this backup to the mouse? A backup of the current state is taken first.</source>
         <translation>Bu yedek fareye yazılsın mı? Önce mevcut durumun yedeği alınır.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="228"/>
+        <location filename="../pages/profiles.py" line="385"/>
         <source>Restoring…</source>
         <translation>Geri yükleniyor…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="233"/>
+        <location filename="../pages/profiles.py" line="390"/>
         <source>Restored {count} sector(s)</source>
         <translation>{count} sektör geri yüklendi</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="235"/>
+        <location filename="../pages/profiles.py" line="392"/>
         <source>The mouse already matches that backup</source>
         <translation>Fare zaten bu yedekle aynı</translation>
     </message>
@@ -2848,127 +2848,137 @@ Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
 <context>
     <name>SlotCard</name>
     <message>
-        <location filename="../pages/profiles.py" line="22"/>
+        <location filename="../pages/profiles.py" line="81"/>
         <source>Slot {slot}</source>
         <translation>Yuva {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="24"/>
+        <location filename="../pages/profiles.py" line="83"/>
         <source>ACTIVE</source>
         <translation>ETKİN</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="29"/>
+        <location filename="../pages/profiles.py" line="97"/>
         <source>Profile {slot}</source>
         <translation>Profil {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="42"/>
-        <source>DPI</source>
-        <translation>DPI</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="42"/>
-        <source>Logo</source>
-        <translation>Logo</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="53"/>
+        <location filename="../pages/profiles.py" line="127"/>
         <source>Included when G9 cycles profiles</source>
         <translation>G9 profil döngüsüne dahil</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="57"/>
+        <location filename="../pages/profiles.py" line="132"/>
         <source>Activate</source>
         <translation>Etkinleştir</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="61"/>
-        <source>More  ▾</source>
-        <translation>Diğer  ▾</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="63"/>
+        <location filename="../pages/profiles.py" line="140"/>
         <source>Export to a file…</source>
         <translation>Dosyaya dışa aktar…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="64"/>
+        <location filename="../pages/profiles.py" line="141"/>
         <source>Import from a file…</source>
         <translation>Dosyadan içe aktar…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="66"/>
+        <location filename="../pages/profiles.py" line="147"/>
         <source>Reset to factory profile</source>
         <translation>Fabrika profiline sıfırla</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="67"/>
+        <location filename="../pages/profiles.py" line="143"/>
         <source>Copy this profile to</source>
         <translation>Bu profili şuraya kopyala</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="68"/>
+        <location filename="../pages/profiles.py" line="124"/>
+        <source>In G9 cycle</source>
+        <translation>G9 döngüsünde</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="135"/>
+        <source>Edit</source>
+        <translation>Düzenle</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="136"/>
+        <source>Change its DPI, buttons and lighting</source>
+        <translation>DPI, düğme ve aydınlatmayı değiştir</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="144"/>
         <source>Slot {other}</source>
         <translation>Yuva {other}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="85"/>
+        <location filename="../pages/profiles.py" line="175"/>
         <source>Export profile</source>
         <translation>Profili dışa aktar</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="95"/>
+        <location filename="../pages/profiles.py" line="185"/>
         <source>Couldn&apos;t save the file: {error}</source>
         <translation>Dosya kaydedilemedi: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="97"/>
+        <location filename="../pages/profiles.py" line="187"/>
         <source>Exported slot {slot} to {path}</source>
         <translation>Yuva {slot} şuraya dışa aktarıldı: {path}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="100"/>
+        <location filename="../pages/profiles.py" line="190"/>
         <source>Import profile</source>
         <translation>Profili içe aktar</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="109"/>
+        <location filename="../pages/profiles.py" line="199"/>
         <source>Couldn&apos;t import {filename}: {error}</source>
         <translation>{filename} içe aktarılamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="112"/>
+        <location filename="../pages/profiles.py" line="202"/>
         <source>Replace slot {slot} with &quot;{name}&quot;? Your backup keeps the current one.</source>
         <translation>Yuva {slot}, “{name}” ile değiştirilsin mi? Mevcut profil yedeğinizde kalır.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="119"/>
+        <location filename="../pages/profiles.py" line="209"/>
         <source>Replace slot {slot} with its factory profile? Your backup keeps the current one.</source>
         <translation>Yuva {slot} fabrika profiliyle değiştirilsin mi? Mevcut profil yedeğinizde kalır.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="120"/>
+        <location filename="../pages/profiles.py" line="210"/>
         <source>Reset slot</source>
         <translation>Yuvayı sıfırla</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="124"/>
+        <location filename="../pages/profiles.py" line="214"/>
         <source>Overwrite slot {target} with slot {slot}?</source>
         <translation>Yuva {target} üzerine yuva {slot} yazılsın mı?</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="125"/>
+        <location filename="../pages/profiles.py" line="215"/>
         <source>Copy profile</source>
         <translation>Profili kopyala</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="137"/>
+        <location filename="../pages/profiles.py" line="233"/>
         <source>Empty. Activating it fills it with the factory profile.</source>
         <translation>Boş. Etkinleştirildiğinde fabrika profiliyle doldurulur.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="142"/>
+        <location filename="../pages/profiles.py" line="235"/>
+        <source>{hz} Hz · 1 DPI level</source>
+        <translation>{hz} Hz · 1 DPI seviyesi</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="237"/>
+        <source>{hz} Hz · {count} DPI levels</source>
+        <translation>{hz} Hz · {count} DPI seviyesi</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="243"/>
         <source>custom</source>
         <translation>özel</translation>
     </message>

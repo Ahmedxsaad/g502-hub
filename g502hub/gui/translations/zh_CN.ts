@@ -1861,177 +1861,177 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="220"/>
+        <location filename="../app.py" line="221"/>
         <source>Active onboard profile</source>
         <translation>当前激活的板载配置文件</translation>
     </message>
     <message>
-        <location filename="../app.py" line="369"/>
+        <location filename="../app.py" line="370"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="467"/>
+        <location filename="../app.py" line="468"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>配置 {n}：{name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="469"/>
         <source>PROFILE {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="214"/>
+        <location filename="../app.py" line="215"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>鼠标及其连接方式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="237"/>
+        <location filename="../app.py" line="238"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../app.py" line="253"/>
+        <location filename="../app.py" line="254"/>
         <source>On the mouse</source>
         <translation>鼠标板载灯效</translation>
     </message>
     <message>
-        <location filename="../app.py" line="256"/>
+        <location filename="../app.py" line="257"/>
         <source>Profile {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="258"/>
         <source>In the G9 cycle</source>
         <translation>在 G9 循环中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="258"/>
         <source>Not in the G9 cycle</source>
         <translation>不在 G9 循环中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="258"/>
+        <location filename="../app.py" line="259"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="262"/>
+        <location filename="../app.py" line="263"/>
         <source>Manage profiles</source>
         <translation>管理配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="280"/>
+        <location filename="../app.py" line="281"/>
         <source>Firmware</source>
         <translation>固件版本</translation>
     </message>
     <message>
-        <location filename="../app.py" line="281"/>
+        <location filename="../app.py" line="282"/>
         <source>Onboard memory</source>
         <translation>板载配置管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="281"/>
+        <location filename="../app.py" line="282"/>
         <source>Format {format} · {count} profiles</source>
         <translation>格式 {format} · {count} 个配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="287"/>
+        <location filename="../app.py" line="288"/>
         <source>Back up the mouse now</source>
         <translation>立即备份鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="288"/>
+        <location filename="../app.py" line="289"/>
         <source>Restore a backup…</source>
         <translation>从备份文件恢复…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="289"/>
+        <location filename="../app.py" line="290"/>
         <source>Open the backups folder</source>
         <translation>打开备份文件夹</translation>
     </message>
     <message>
-        <location filename="../app.py" line="291"/>
+        <location filename="../app.py" line="292"/>
         <source>Copy details for a bug report</source>
         <translation>复制详细信息（用于反馈 Bug）</translation>
     </message>
     <message>
-        <location filename="../app.py" line="292"/>
+        <location filename="../app.py" line="293"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>已复制到剪贴板，可在提交 Issue 时直接粘贴。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="297"/>
+        <location filename="../app.py" line="298"/>
         <source>Backing up…</source>
         <translation>正在备份板载内存…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="298"/>
+        <location filename="../app.py" line="299"/>
         <source>Backup failed: {error}</source>
         <translation>备份失败：{error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="299"/>
+        <location filename="../app.py" line="300"/>
         <source>Saved a backup of the mouse</source>
         <translation>已保存鼠标备份</translation>
     </message>
     <message>
-        <location filename="../app.py" line="303"/>
+        <location filename="../app.py" line="304"/>
         <source>Take the tour</source>
         <translation>开始功能导览</translation>
     </message>
     <message>
-        <location filename="../app.py" line="306"/>
+        <location filename="../app.py" line="307"/>
         <source>Report a bug</source>
         <translation>反馈 Bug</translation>
     </message>
     <message>
-        <location filename="../app.py" line="308"/>
+        <location filename="../app.py" line="309"/>
         <source>Website and guides</source>
         <translation>网站与指南</translation>
     </message>
     <message>
-        <location filename="../app.py" line="310"/>
+        <location filename="../app.py" line="311"/>
         <source>About G502 Hub</source>
         <translation>关于 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="315"/>
+        <location filename="../app.py" line="316"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · 板载内存</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="414"/>
         <source>No mouse</source>
         <translation>未连接鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="414"/>
         <source>Looking for your mouse…</source>
         <translation>正在查找鼠标…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="477"/>
+        <location filename="../app.py" line="478"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>检测到 ratbagd (Piper) 正在后台运行，可能会覆盖 G-Shift 按键层。建议关闭 Piper 或停止 ratbagd 服务。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="489"/>
+        <location filename="../app.py" line="490"/>
         <source>Profile {slot}</source>
         <translation>配置文件 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="490"/>
+        <location filename="../app.py" line="491"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  槽位 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="519"/>
+        <location filename="../app.py" line="520"/>
         <source>Welcome to G502 Hub</source>
         <translation>欢迎使用 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="520"/>
+        <location filename="../app.py" line="521"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2040,7 +2040,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="524"/>
+        <location filename="../app.py" line="525"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2049,32 +2049,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="527"/>
+        <location filename="../app.py" line="528"/>
         <source>Profiles</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="528"/>
+        <location filename="../app.py" line="529"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>你的鼠标可保存 {n} 个配置。这里显示的是当前使用的配置：可在此选择其他配置，或按鼠标上的 G9 键切换。每个页面编辑的都是这里显示的配置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="533"/>
+        <location filename="../app.py" line="534"/>
         <source>Lighting</source>
         <translation>灯光控制</translation>
     </message>
     <message>
-        <location filename="../app.py" line="534"/>
+        <location filename="../app.py" line="535"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 指示灯和 Logo 的颜色与效果，保存在鼠标上。应用运行时，实时灯效可以跟随你的屏幕、音乐或游戏变化。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="538"/>
+        <location filename="../app.py" line="539"/>
         <source>Buttons</source>
         <translation>按键功能分配</translation>
     </message>
     <message>
-        <location filename="../app.py" line="539"/>
+        <location filename="../app.py" line="540"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2083,92 +2083,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 的按键时生效。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="543"/>
+        <location filename="../app.py" line="544"/>
         <source>Sensitivity</source>
         <translation>灵敏度设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="544"/>
+        <location filename="../app.py" line="545"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>最多 5 个 DPI 档位：G8 和 G7 用于升降档位，按住 G6 时使用狙击档位。顶部栏会显示当前使用的档位。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="547"/>
+        <location filename="../app.py" line="548"/>
         <source>Onboard profiles</source>
         <translation>板载配置管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="548"/>
+        <location filename="../app.py" line="549"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>为每个配置命名、将其排除在 G9 循环之外、复制到其他槽位、保存为文件或恢复出厂设置。鼠标内存的备份功能在左侧。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="551"/>
+        <location filename="../app.py" line="552"/>
         <source>Macros</source>
         <translation>宏指令管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="552"/>
+        <location filename="../app.py" line="553"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>录制按键、点击、滚动和等待，然后把宏分配给某个按键。保存在鼠标上的宏在任何电脑上都能使用；由 G502 Hub 运行的宏还可以输入文本，并在按住按键时重复执行。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="556"/>
+        <location filename="../app.py" line="557"/>
         <source>Games &amp; apps</source>
         <translation>游戏与应用情景模式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="557"/>
+        <location filename="../app.py" line="558"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会更改灯光或切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="559"/>
+        <location filename="../app.py" line="560"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="562"/>
+        <location filename="../app.py" line="563"/>
         <source>Settings</source>
         <translation>常规设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="563"/>
+        <location filename="../app.py" line="564"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>设置开机启动 G502 Hub、最小化到托盘、更改语言和获取更新。点击顶部的 ? 按钮可再次查看此导览。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="590"/>
+        <location filename="../app.py" line="591"/>
         <source>Open G502 Hub</source>
         <translation>打开主界面</translation>
     </message>
     <message>
-        <location filename="../app.py" line="592"/>
+        <location filename="../app.py" line="593"/>
         <source>Live lighting</source>
         <translation>实时联动灯效</translation>
     </message>
     <message>
-        <location filename="../app.py" line="596"/>
+        <location filename="../app.py" line="597"/>
         <source>Quit</source>
         <translation>退出 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="626"/>
+        <location filename="../app.py" line="627"/>
         <source>Live lighting: {effect}</source>
         <translation>实时联动灯效：{effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="627"/>
+        <location filename="../app.py" line="628"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 运行中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="642"/>
+        <location filename="../app.py" line="643"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>G502 Hub {version} 已发布，可在设置中更新。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="666"/>
+        <location filename="../app.py" line="667"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub 将在系统托盘保持后台运行。可通过托盘右键菜单彻底退出。</translation>
     </message>
@@ -2332,57 +2332,57 @@ G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 
 <context>
     <name>ProfilesPage</name>
     <message>
-        <location filename="../pages/profiles.py" line="152"/>
+        <location filename="../pages/profiles.py" line="277"/>
         <source>PROFILES</source>
         <translation>板载配置</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="162"/>
-        <source>Onboard memory</source>
-        <translation>板载配置管理</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="165"/>
+        <location filename="../pages/profiles.py" line="288"/>
         <source>These profiles live on the mouse and work on any computer. G9 switches between the included ones.</source>
         <translation>这些配置文件保存在鼠标上，可在任何电脑上使用。G9 键可在包含的配置之间切换。</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="173"/>
+        <location filename="../pages/profiles.py" line="288"/>
         <source>Profiles</source>
         <translation>板载配置</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="176"/>
-        <source>Device</source>
-        <translation>鼠标设备信息</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="181"/>
-        <source>Backups</source>
-        <translation>板载数据备份</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="182"/>
+        <location filename="../pages/profiles.py" line="310"/>
         <source>A full backup is taken automatically before the first change each session.</source>
         <translation>每次打开应用并在首次修改前，程序都会自动为鼠标内存创建完整镜像备份。</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="185"/>
+        <location filename="../pages/profiles.py" line="323"/>
         <source>Back up now</source>
         <translation>立即创建完整备份</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="186"/>
+        <location filename="../pages/profiles.py" line="320"/>
         <source>Restore a backup…</source>
         <translation>从备份文件恢复…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="187"/>
+        <location filename="../pages/profiles.py" line="315"/>
         <source>Open backups folder</source>
         <translation>打开备份文件目录</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="202"/>
+        <location filename="../pages/profiles.py" line="338"/>
+        <source>No backup yet</source>
+        <translation>尚无备份</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="343"/>
+        <source>Backed up today at {time}</source>
+        <translation>今天 {time} 已备份</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="345"/>
+        <source>Last backup: {date}</source>
+        <translation>上次备份：{date}</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="352"/>
         <source>{name}
 Firmware {fw}
 Profile format {format}, {sectors} × {size} B onboard memory</source>
@@ -2391,43 +2391,43 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 配置格式 {format}，板载内存 {sectors} × {size} 字节</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="215"/>
+        <location filename="../pages/profiles.py" line="368"/>
         <source>Backing up…</source>
         <translation>正在备份板载内存…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="217"/>
-        <location filename="../pages/profiles.py" line="231"/>
+        <location filename="../pages/profiles.py" line="371"/>
+        <location filename="../pages/profiles.py" line="388"/>
         <source>Failed: {error}</source>
         <translation>操作失败：{error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="217"/>
+        <location filename="../pages/profiles.py" line="372"/>
         <source>Saved {path}</source>
         <translation>已成功保存备份至 {path}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="221"/>
+        <location filename="../pages/profiles.py" line="378"/>
         <source>Restore backup</source>
         <translation>恢复配置备份</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="225"/>
+        <location filename="../pages/profiles.py" line="382"/>
         <source>Write this backup to the mouse? A backup of the current state is taken first.</source>
         <translation>是否将此备份写入鼠标板载内存？写入前会自动为当前状态再创建一份安全备份。</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="228"/>
+        <location filename="../pages/profiles.py" line="385"/>
         <source>Restoring…</source>
         <translation>正在恢复到鼠标…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="233"/>
+        <location filename="../pages/profiles.py" line="390"/>
         <source>Restored {count} sector(s)</source>
         <translation>已成功恢复 {count} 个内存扇区</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="235"/>
+        <location filename="../pages/profiles.py" line="392"/>
         <source>The mouse already matches that backup</source>
         <translation>鼠标板载数据与该备份完全一致，无需重复写入</translation>
     </message>
@@ -2848,127 +2848,137 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>SlotCard</name>
     <message>
-        <location filename="../pages/profiles.py" line="22"/>
+        <location filename="../pages/profiles.py" line="81"/>
         <source>Slot {slot}</source>
         <translation>槽位 {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="24"/>
+        <location filename="../pages/profiles.py" line="83"/>
         <source>ACTIVE</source>
         <translation>已激活</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="29"/>
+        <location filename="../pages/profiles.py" line="97"/>
         <source>Profile {slot}</source>
         <translation>配置文件 {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="42"/>
-        <source>DPI</source>
-        <translation>DPI 指示灯</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="42"/>
-        <source>Logo</source>
-        <translation>LOGO 灯</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="53"/>
+        <location filename="../pages/profiles.py" line="127"/>
         <source>Included when G9 cycles profiles</source>
         <translation>使用 G9 键循环切换时包含此配置</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="57"/>
+        <location filename="../pages/profiles.py" line="132"/>
         <source>Activate</source>
         <translation>激活此槽位</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="61"/>
-        <source>More  ▾</source>
-        <translation>更多选项  ▾</translation>
-    </message>
-    <message>
-        <location filename="../pages/profiles.py" line="63"/>
+        <location filename="../pages/profiles.py" line="140"/>
         <source>Export to a file…</source>
         <translation>导出到文件…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="64"/>
+        <location filename="../pages/profiles.py" line="141"/>
         <source>Import from a file…</source>
         <translation>从文件导入…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="66"/>
+        <location filename="../pages/profiles.py" line="147"/>
         <source>Reset to factory profile</source>
         <translation>恢复出厂预设配置</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="67"/>
+        <location filename="../pages/profiles.py" line="143"/>
         <source>Copy this profile to</source>
         <translation>复制此配置到</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="68"/>
+        <location filename="../pages/profiles.py" line="124"/>
+        <source>In G9 cycle</source>
+        <translation>G9 循环</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="135"/>
+        <source>Edit</source>
+        <translation>编辑</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="136"/>
+        <source>Change its DPI, buttons and lighting</source>
+        <translation>修改 DPI、按键和灯效</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="144"/>
         <source>Slot {other}</source>
         <translation>槽位 {other}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="85"/>
+        <location filename="../pages/profiles.py" line="175"/>
         <source>Export profile</source>
         <translation>导出配置文件</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="95"/>
+        <location filename="../pages/profiles.py" line="185"/>
         <source>Couldn&apos;t save the file: {error}</source>
         <translation>无法保存文件：{error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="97"/>
+        <location filename="../pages/profiles.py" line="187"/>
         <source>Exported slot {slot} to {path}</source>
         <translation>已将槽位 {slot} 导出至 {path}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="100"/>
+        <location filename="../pages/profiles.py" line="190"/>
         <source>Import profile</source>
         <translation>导入配置文件</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="109"/>
+        <location filename="../pages/profiles.py" line="199"/>
         <source>Couldn&apos;t import {filename}: {error}</source>
         <translation>无法导入 {filename}：{error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="112"/>
+        <location filename="../pages/profiles.py" line="202"/>
         <source>Replace slot {slot} with &quot;{name}&quot;? Your backup keeps the current one.</source>
         <translation>是否使用“{name}”覆盖槽位 {slot}？备份中仍会保留当前配置。</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="119"/>
+        <location filename="../pages/profiles.py" line="209"/>
         <source>Replace slot {slot} with its factory profile? Your backup keeps the current one.</source>
         <translation>是否将槽位 {slot} 恢复为出厂预设配置？备份中仍会保留当前配置。</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="120"/>
+        <location filename="../pages/profiles.py" line="210"/>
         <source>Reset slot</source>
         <translation>重置槽位</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="124"/>
+        <location filename="../pages/profiles.py" line="214"/>
         <source>Overwrite slot {target} with slot {slot}?</source>
         <translation>是否使用槽位 {slot} 覆盖槽位 {target}？</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="125"/>
+        <location filename="../pages/profiles.py" line="215"/>
         <source>Copy profile</source>
         <translation>复制配置文件</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="137"/>
+        <location filename="../pages/profiles.py" line="233"/>
         <source>Empty. Activating it fills it with the factory profile.</source>
         <translation>空槽位。激活后将写入出厂配置。</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="142"/>
+        <location filename="../pages/profiles.py" line="235"/>
+        <source>{hz} Hz · 1 DPI level</source>
+        <translation>{hz} Hz · 1 个 DPI 档位</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="237"/>
+        <source>{hz} Hz · {count} DPI levels</source>
+        <translation>{hz} Hz · {count} 个 DPI 档位</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="243"/>
         <source>custom</source>
         <translation>自定义</translation>
     </message>

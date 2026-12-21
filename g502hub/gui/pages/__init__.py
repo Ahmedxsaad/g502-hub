@@ -11,6 +11,7 @@ class Page:
     center = None  # a widget to show instead of the mouse view
     needs_mouse = True  # False: usable with no mouse connected (Settings, About)
     spacing = 24  # between the panel's blocks
+    full = False  # True: the page's center takes the whole width (no settings column)
 
     def __init__(self, state, view, keylabels):
         self.state = state

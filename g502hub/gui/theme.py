@@ -92,6 +92,22 @@ QPushButton#SegmentCell:checked {{
 }}
 
 #Hint {{ background: #1a1609; border-radius: 10px; }}
+#SlotCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 18px; }}
+#SlotCard[active="true"] {{ background: {RAISED}; border: 1px solid {ACCENT}; }}
+QLabel#ActivePill {{
+    background: rgba(20, 180, 255, 40); color: {ACCENT}; border-radius: 9px; padding: 2px 9px;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.3px;
+}}
+QLineEdit#ProfileName {{
+    background: transparent; border: 1px solid transparent; padding: 2px 4px; margin-left: -5px;
+    font-size: 20px; font-weight: 600;
+}}
+QLineEdit#ProfileName:hover {{ border: 1px solid {BORDER}; }}
+QLineEdit#ProfileName:focus {{ border: 1px solid {ACCENT}; background: {SURFACE}; }}
+#Strip {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
+QLabel#StripTitle {{ font-size: 14px; font-weight: 600; }}
+QLabel#OkTile {{ background: rgba(61, 220, 132, 36); border-radius: 11px; }}
+QLabel#DeviceLine {{ color: {FAINT}; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; }}
 #InfoNote {{ background: {ACCENT_SOFT}; border-radius: 10px; }}
 #InfoNote QLabel#HintIcon {{ border-color: {ACCENT}; color: {ACCENT}; }}
 QLabel#HintIcon {{ border: 1.5px solid {AMBER}; border-radius: 8px; color: {AMBER}; font-size: 10px; font-weight: 800; }}
@@ -106,6 +122,7 @@ QSpinBox#LevelDpi:hover {{ border: 1px solid {BORDER}; }}
 QSpinBox#LevelDpi:focus {{ border: 1px solid {ACCENT}; background: {SURFACE}; }}
 QToolButton#More {{ background: transparent; border: none; border-radius: 8px; color: {MUTED}; font-size: 16px; font-weight: 700; }}
 QToolButton#More:hover {{ background: {HOVER}; color: {TEXT}; }}
+QToolButton#More::menu-indicator {{ image: none; width: 0; }}
 
 #Tabs {{ border-bottom: 1px solid {LINE}; }}
 QLabel#KeyCap {{

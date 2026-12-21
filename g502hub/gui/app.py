@@ -186,6 +186,7 @@ class MainWindow(QMainWindow):
         self.tray = self._make_tray()
         self.rules.start()
         self.placeholder.fix.clicked.connect(self._fix_permissions)
+        next(p for p in self.pages if isinstance(p, ProfilesPage)).open_editor = lambda: self.open_page(SensitivityPage)
         assignments = next(p for p in self.pages if isinstance(p, AssignmentsPage))
         assignments.open_macros = lambda: self.open_page(MacrosPage)
         settings_page = next(p for p in self.pages if isinstance(p, SettingsPage))
@@ -333,7 +334,7 @@ class MainWindow(QMainWindow):
     def _sync_center(self):
         """With no mouse, only Settings and About open; the other pages wait for it."""
         usable = self.state.connected or not self.page.needs_mouse
-        self.side.setVisible(usable)
+        self.side.setVisible(usable and not self.page.full)
         if self.state.connected:
             self.center.setCurrentWidget(self.page.center or self.view)
         elif usable and self.page.center is not None:
