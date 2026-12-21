@@ -1652,287 +1652,282 @@ Continue?</source>
 <context>
     <name>LightingPage</name>
     <message>
-        <location filename="../pages/lighting.py" line="17"/>
+        <location filename="../pages/lighting.py" line="18"/>
         <source>Whole screen</source>
         <translation>Весь экран</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="18"/>
+        <location filename="../pages/lighting.py" line="19"/>
         <source>Center (video)</source>
         <translation>Центр (видео)</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="19"/>
+        <location filename="../pages/lighting.py" line="20"/>
         <source>Left edge</source>
         <translation>Левый край</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="20"/>
+        <location filename="../pages/lighting.py" line="21"/>
         <source>Right edge</source>
         <translation>Правый край</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="21"/>
+        <location filename="../pages/lighting.py" line="22"/>
         <source>Top edge</source>
         <translation>Верхний край</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="22"/>
+        <location filename="../pages/lighting.py" line="23"/>
         <source>Bottom edge</source>
         <translation>Нижний край</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="40"/>
+        <location filename="../pages/lighting.py" line="122"/>
         <source>LIGHTING</source>
         <translation>ПОДСВЕТКА</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="46"/>
+        <location filename="../pages/lighting.py" line="128"/>
         <source>Lighting</source>
         <translation>Подсветка</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="47"/>
+        <location filename="../pages/lighting.py" line="129"/>
         <source>On the mouse</source>
         <translation>В памяти мыши</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="47"/>
+        <location filename="../pages/lighting.py" line="129"/>
         <source>Live effects</source>
         <translation>Живые эффекты</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="63"/>
+        <location filename="../pages/lighting.py" line="146"/>
         <source>Saved on the mouse, so it works without this app and on any computer.</source>
         <translation>Хранится в памяти мыши, поэтому работает без этого приложения и на любом компьютере.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="67"/>
+        <location filename="../pages/lighting.py" line="150"/>
         <source>DPI lights</source>
         <translation>Индикаторы DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="67"/>
+        <location filename="../pages/lighting.py" line="150"/>
         <source>Logo</source>
         <translation>Логотип</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="78"/>
+        <location filename="../pages/lighting.py" line="161"/>
         <source>Effect</source>
         <translation>Эффект</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="80"/>
+        <location filename="../pages/lighting.py" line="163"/>
         <source>Fixed</source>
         <translation>Статичный</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="81"/>
+        <location filename="../pages/lighting.py" line="164"/>
         <source>Breathing</source>
         <translation>Дыхание</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="82"/>
+        <location filename="../pages/lighting.py" line="165"/>
         <source>Color cycle</source>
         <translation>Смена цветов</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="83"/>
+        <location filename="../pages/lighting.py" line="166"/>
         <source>Off</source>
         <translation>Выкл.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="94"/>
+        <location filename="../pages/lighting.py" line="177"/>
         <source>Color</source>
         <translation>Цвет</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="67"/>
+        <location filename="../pages/lighting.py" line="150"/>
         <source>Both zones</source>
         <translation>Обе зоны</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="101"/>
+        <location filename="../pages/lighting.py" line="184"/>
         <source>Speed</source>
         <translation>Скорость</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="101"/>
+        <location filename="../pages/lighting.py" line="184"/>
         <source>{seconds} s</source>
         <translation>{seconds} с</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="106"/>
-        <location filename="../pages/lighting.py" line="252"/>
-        <location filename="../pages/lighting.py" line="269"/>
-        <location filename="../pages/lighting.py" line="282"/>
+        <location filename="../pages/lighting.py" line="189"/>
+        <location filename="../pages/lighting.py" line="335"/>
+        <location filename="../pages/lighting.py" line="349"/>
+        <location filename="../pages/lighting.py" line="362"/>
         <source>Brightness</source>
         <translation>Яркость</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="176"/>
+        <location filename="../pages/lighting.py" line="259"/>
         <source>Made by G502 Hub while it runs. It keeps running in the tray when you close the window. Turn it off and the mouse goes back to its saved lighting.</source>
         <translation>Их создаёт G502 Hub во время работы. Когда вы закрываете окно, приложение продолжает работать в трее. Выключите эффект, и мышь вернётся к сохранённой подсветке.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="179"/>
+        <location filename="../pages/lighting.py" line="262"/>
         <source>Follows your screen</source>
         <translation>Следует за экраном</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="179"/>
+        <location filename="../pages/lighting.py" line="262"/>
         <source>Pulses to your sound</source>
         <translation>Пульсирует под звук</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="180"/>
+        <location filename="../pages/lighting.py" line="263"/>
         <source>A flowing rainbow</source>
         <translation>Бегущая радуга</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="180"/>
+        <location filename="../pages/lighting.py" line="263"/>
         <source>A color per DPI level</source>
         <translation>Свой цвет для уровня DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="182"/>
+        <location filename="../pages/lighting.py" line="265"/>
         <source>Screen sampler</source>
         <translation>Цвета экрана</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="182"/>
+        <location filename="../pages/lighting.py" line="265"/>
         <source>Audio visualizer</source>
         <translation>Аудиовизуализатор</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="183"/>
+        <location filename="../pages/lighting.py" line="266"/>
         <source>Color wave</source>
         <translation>Цветовая волна</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="183"/>
+        <location filename="../pages/lighting.py" line="266"/>
         <source>DPI colors</source>
         <translation>Цвета DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="240"/>
+        <location filename="../pages/lighting.py" line="323"/>
         <source>Follows what&apos;s on your screen: the film or video you&apos;re watching, or the game you&apos;re playing.</source>
         <translation>Подстраивается под то, что на экране: фильм или видео, которое вы смотрите, или игру, в которую вы играете.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="245"/>
+        <location filename="../pages/lighting.py" line="328"/>
         <source>DPI lights follow</source>
         <translation>Область для индикаторов DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="245"/>
+        <location filename="../pages/lighting.py" line="328"/>
         <source>Logo follows</source>
         <translation>Область для логотипа</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="250"/>
-        <location filename="../pages/lighting.py" line="267"/>
+        <location filename="../pages/lighting.py" line="333"/>
+        <location filename="../pages/lighting.py" line="347"/>
         <source>Style</source>
         <translation>Стиль</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="250"/>
+        <location filename="../pages/lighting.py" line="333"/>
         <source>Vivid</source>
         <translation>Яркий</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="250"/>
+        <location filename="../pages/lighting.py" line="333"/>
         <source>Average</source>
         <translation>Средний</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="251"/>
-        <location filename="../pages/lighting.py" line="281"/>
+        <location filename="../pages/lighting.py" line="334"/>
+        <location filename="../pages/lighting.py" line="361"/>
         <source>Saturation</source>
         <translation>Насыщенность</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="253"/>
+        <location filename="../pages/lighting.py" line="336"/>
         <source>Smoothing</source>
         <translation>Сглаживание</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="254"/>
-        <source>Choose another screen…</source>
-        <translation>Выбрать другой экран…</translation>
-    </message>
-    <message>
-        <location filename="../pages/lighting.py" line="261"/>
+        <location filename="../pages/lighting.py" line="341"/>
         <source>Reacts to the sound your computer is playing.</source>
         <translation>Реагирует на звук, который воспроизводит компьютер.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="263"/>
+        <location filename="../pages/lighting.py" line="343"/>
         <source>Pulse</source>
         <translation>Пульс</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="264"/>
+        <location filename="../pages/lighting.py" line="344"/>
         <source>Spectrum</source>
         <translation>Спектр</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="265"/>
+        <location filename="../pages/lighting.py" line="345"/>
         <source>Rainbow beats</source>
         <translation>Радужный ритм</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="268"/>
+        <location filename="../pages/lighting.py" line="348"/>
         <source>Sensitivity</source>
         <translation>Чувствительность</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="270"/>
+        <location filename="../pages/lighting.py" line="350"/>
         <source>Pulse color</source>
         <translation>Цвет пульса</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="279"/>
+        <location filename="../pages/lighting.py" line="359"/>
         <source>A rainbow that flows from the DPI lights to the logo.</source>
         <translation>Радуга, которая перетекает от индикаторов DPI к логотипу.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="280"/>
+        <location filename="../pages/lighting.py" line="360"/>
         <source>Cycle time</source>
         <translation>Время цикла</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="284"/>
+        <location filename="../pages/lighting.py" line="364"/>
         <source>Flow from the logo to the DPI lights</source>
         <translation>От логотипа к индикаторам DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="296"/>
+        <location filename="../pages/lighting.py" line="376"/>
         <source>Both zones light up in the color of the DPI level you&apos;re on, so you can see it at a glance.</source>
         <translation>Обе зоны светятся цветом текущего уровня DPI, чтобы его было видно с первого взгляда.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="298"/>
+        <location filename="../pages/lighting.py" line="378"/>
         <source>Color for DPI level</source>
         <translation>Цвет уровня DPI</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="340"/>
+        <location filename="../pages/lighting.py" line="420"/>
         <source>On now</source>
         <translation>Включён</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="343"/>
+        <location filename="../pages/lighting.py" line="423"/>
         <source>Turn off</source>
         <translation>Выключить</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="343"/>
+        <location filename="../pages/lighting.py" line="423"/>
         <source>Turn on</source>
         <translation>Включить</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="350"/>
+        <location filename="../pages/lighting.py" line="430"/>
         <source>{name} (a live effect) is showing on the mouse right now. Changing anything here turns it off.</source>
         <translation>Сейчас на мыши работает {name} (живой эффект). Любое изменение здесь его выключит.</translation>
     </message>
@@ -2327,187 +2322,187 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="363"/>
+        <location filename="../app.py" line="368"/>
         <source>Active onboard profile</source>
         <translation>Активный встроенный профиль</translation>
     </message>
     <message>
-        <location filename="../app.py" line="537"/>
+        <location filename="../app.py" line="560"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="665"/>
+        <location filename="../app.py" line="688"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>ПРОФИЛЬ {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="666"/>
+        <location filename="../app.py" line="689"/>
         <source>PROFILE {n}</source>
         <translation>ПРОФИЛЬ {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="357"/>
+        <location filename="../app.py" line="362"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>Мышь и способ подключения</translation>
     </message>
     <message>
-        <location filename="../app.py" line="388"/>
+        <location filename="../app.py" line="393"/>
         <source>See what&apos;s new and how to update</source>
         <translation>Что нового и как обновить</translation>
     </message>
     <message>
-        <location filename="../app.py" line="393"/>
+        <location filename="../app.py" line="398"/>
         <source>Help</source>
         <translation>Справка</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="414"/>
         <source>On the mouse</source>
         <translation>В памяти мыши</translation>
     </message>
     <message>
-        <location filename="../app.py" line="412"/>
+        <location filename="../app.py" line="417"/>
         <source>Profile {n}</source>
         <translation>Профиль {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="418"/>
         <source>In the G9 cycle</source>
         <translation>В переборе по G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="418"/>
         <source>Not in the G9 cycle</source>
         <translation>Не в переборе по G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="419"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Гц</translation>
     </message>
     <message>
-        <location filename="../app.py" line="418"/>
+        <location filename="../app.py" line="423"/>
         <source>Manage profiles</source>
         <translation>Управление профилями</translation>
     </message>
     <message>
-        <location filename="../app.py" line="436"/>
+        <location filename="../app.py" line="441"/>
         <source>Firmware</source>
         <translation>Прошивка</translation>
     </message>
     <message>
-        <location filename="../app.py" line="437"/>
+        <location filename="../app.py" line="442"/>
         <source>Onboard memory</source>
         <translation>Встроенная память</translation>
     </message>
     <message>
-        <location filename="../app.py" line="437"/>
+        <location filename="../app.py" line="442"/>
         <source>Format {format} · {count} profiles</source>
         <translation>Формат {format} · профилей: {count}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="443"/>
+        <location filename="../app.py" line="448"/>
         <source>Back up the mouse now</source>
         <translation>Создать копию мыши</translation>
     </message>
     <message>
-        <location filename="../app.py" line="444"/>
+        <location filename="../app.py" line="449"/>
         <source>Restore a backup…</source>
         <translation>Восстановить из копии…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="445"/>
+        <location filename="../app.py" line="450"/>
         <source>Open the backups folder</source>
         <translation>Открыть папку с копиями</translation>
     </message>
     <message>
-        <location filename="../app.py" line="447"/>
+        <location filename="../app.py" line="452"/>
         <source>Copy details for a bug report</source>
         <translation>Копировать данные для отчёта об ошибке</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="453"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Скопировано. Вставьте это в отчёт об ошибке.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="458"/>
         <source>Backing up…</source>
         <translation>Резервное копирование…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="459"/>
         <source>Backup failed: {error}</source>
         <translation>Не удалось создать копию: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="455"/>
+        <location filename="../app.py" line="460"/>
         <source>Saved a backup of the mouse</source>
         <translation>Копия мыши сохранена</translation>
     </message>
     <message>
-        <location filename="../app.py" line="459"/>
+        <location filename="../app.py" line="464"/>
         <source>Take the tour</source>
         <translation>Пройти обзор</translation>
     </message>
     <message>
-        <location filename="../app.py" line="462"/>
+        <location filename="../app.py" line="467"/>
         <source>Report a bug</source>
         <translation>Сообщить об ошибке</translation>
     </message>
     <message>
-        <location filename="../app.py" line="464"/>
+        <location filename="../app.py" line="469"/>
         <source>Website and guides</source>
         <translation>Сайт и руководства</translation>
     </message>
     <message>
-        <location filename="../app.py" line="466"/>
+        <location filename="../app.py" line="471"/>
         <source>About G502 Hub</source>
         <translation>О G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="471"/>
+        <location filename="../app.py" line="476"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · встроенная память</translation>
     </message>
     <message>
-        <location filename="../app.py" line="603"/>
+        <location filename="../app.py" line="626"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · спит</translation>
     </message>
     <message>
-        <location filename="../app.py" line="613"/>
+        <location filename="../app.py" line="636"/>
         <source>No mouse</source>
         <translation>Нет мыши</translation>
     </message>
     <message>
-        <location filename="../app.py" line="613"/>
+        <location filename="../app.py" line="636"/>
         <source>Looking for your mouse…</source>
         <translation>Поиск мыши…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="675"/>
+        <location filename="../app.py" line="698"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>Запущен ratbagd (Piper): он может перезаписать ваш слой G-Shift. Закройте Piper / остановите ratbagd.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="687"/>
+        <location filename="../app.py" line="710"/>
         <source>Profile {slot}</source>
         <translation>Профиль {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="688"/>
+        <location filename="../app.py" line="711"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  слот {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="717"/>
+        <location filename="../app.py" line="740"/>
         <source>Welcome to G502 Hub</source>
         <translation>Добро пожаловать в G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="718"/>
+        <location filename="../app.py" line="741"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2516,7 +2511,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Все изменения сохраняются в самой мыши, поэтому она работает на любом компьютере, даже без этого приложения. Этот краткий обзор покажет, где что находится.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="722"/>
+        <location filename="../app.py" line="745"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2525,32 +2520,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Все изменения сохраняются в самой мыши, поэтому она работает на любом компьютере, даже без этого приложения. Этот краткий обзор покажет, где что находится.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="725"/>
+        <location filename="../app.py" line="748"/>
         <source>Profiles</source>
         <translation>Профили</translation>
     </message>
     <message>
-        <location filename="../app.py" line="726"/>
+        <location filename="../app.py" line="749"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Профилей в мыши: {n}. Здесь показан текущий: выберите другой или нажмите G9 на мыши. Все страницы изменяют профиль, показанный здесь.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="731"/>
+        <location filename="../app.py" line="754"/>
         <source>Lighting</source>
         <translation>Подсветка</translation>
     </message>
     <message>
-        <location filename="../app.py" line="732"/>
+        <location filename="../app.py" line="755"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>Цвета и эффекты для индикаторов DPI и логотипа, которые хранятся в мыши. Живые эффекты реагируют на экран, музыку или игру, пока работает приложение.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="736"/>
+        <location filename="../app.py" line="759"/>
         <source>Buttons</source>
         <translation>Кнопки</translation>
     </message>
     <message>
-        <location filename="../app.py" line="737"/>
+        <location filename="../app.py" line="760"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2559,97 +2554,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 Вкладка G-Shift даёт каждой кнопке второе действие, которое работает, пока зажата кнопка G-Shift.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="741"/>
+        <location filename="../app.py" line="764"/>
         <source>Sensitivity</source>
         <translation>Чувствительность</translation>
     </message>
     <message>
-        <location filename="../app.py" line="742"/>
+        <location filename="../app.py" line="765"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>До 5 уровней DPI: G8 и G7 переключают их вверх и вниз, а снайперский уровень действует, пока зажата G6. Текущий уровень виден на верхней панели.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="745"/>
+        <location filename="../app.py" line="768"/>
         <source>Onboard profiles</source>
         <translation>Встроенные профили</translation>
     </message>
     <message>
-        <location filename="../app.py" line="746"/>
+        <location filename="../app.py" line="769"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>Задайте имя каждому профилю, исключите его из перебора по G9, скопируйте в другой слот, сохраните в файл или сбросьте. Резервные копии памяти мыши — под карточками.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="761"/>
+        <location filename="../app.py" line="784"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>Автозапуск G502 Hub вместе с компьютером, работа в трее и выбор языка. Обновления — в разделе «О программе», а кнопка ? вверху снова покажет этот обзор.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="839"/>
+        <location filename="../app.py" line="862"/>
         <source>{version} is out</source>
         <translation>Вышла {version}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="852"/>
+        <location filename="../app.py" line="875"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>Вышел G502 Hub {version}. Обновите его в разделе «О программе».</translation>
     </message>
     <message>
-        <location filename="../app.py" line="749"/>
+        <location filename="../app.py" line="772"/>
         <source>Macros</source>
         <translation>Макросы</translation>
     </message>
     <message>
-        <location filename="../app.py" line="750"/>
+        <location filename="../app.py" line="773"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Запишите клавиши, клики, прокрутку и паузы, а затем назначьте макрос на кнопку. Макросы в памяти мыши работают везде; макросы через G502 Hub умеют ещё и печатать текст и повторяться, пока кнопка зажата.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="754"/>
+        <location filename="../app.py" line="777"/>
         <source>Games &amp; apps</source>
         <translation>Игры и приложения</translation>
     </message>
     <message>
-        <location filename="../app.py" line="755"/>
+        <location filename="../app.py" line="778"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Правила меняют подсветку или переключают профиль, пока на переднем плане игра, приложение или видео, а потом возвращают всё как было.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="757"/>
+        <location filename="../app.py" line="780"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Правила переключают профиль, пока на переднем плане игра, приложение или видео, а потом возвращают прежний.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="760"/>
+        <location filename="../app.py" line="783"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../app.py" line="788"/>
+        <location filename="../app.py" line="811"/>
         <source>Open G502 Hub</source>
         <translation>Открыть G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="790"/>
+        <location filename="../app.py" line="813"/>
         <source>Live lighting</source>
         <translation>Живая подсветка</translation>
     </message>
     <message>
-        <location filename="../app.py" line="794"/>
+        <location filename="../app.py" line="817"/>
         <source>Quit</source>
         <translation>Выход</translation>
     </message>
     <message>
-        <location filename="../app.py" line="824"/>
+        <location filename="../app.py" line="847"/>
         <source>Live lighting: {effect}</source>
         <translation>Живая подсветка: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="825"/>
+        <location filename="../app.py" line="848"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · включено: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="881"/>
+        <location filename="../app.py" line="904"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub продолжает работать в трее. Выйти можно через меню в трее.</translation>
     </message>
@@ -2749,22 +2744,22 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 <context>
     <name>MouseView</name>
     <message>
-        <location filename="../mouse_view.py" line="114"/>
+        <location filename="../mouse_view.py" line="115"/>
         <source>Getting the picture of your {model} from logitechg.com…</source>
         <translation>Загрузка изображения {model} с logitechg.com…</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="122"/>
+        <location filename="../mouse_view.py" line="123"/>
         <source>damaged file</source>
         <translation>файл повреждён</translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="123"/>
+        <location filename="../mouse_view.py" line="124"/>
         <source>Couldn&apos;t download the picture of the mouse ({error}). </source>
         <translation>Не удалось загрузить изображение мыши ({error}). </translation>
     </message>
     <message>
-        <location filename="../mouse_view.py" line="124"/>
+        <location filename="../mouse_view.py" line="125"/>
         <source>Click here to try again.</source>
         <translation>Нажмите здесь, чтобы повторить.</translation>
     </message>
@@ -2809,13 +2804,13 @@ The G-Shift tab gives every button a second action, used while you hold the butt
     </message>
     <message>
         <location filename="../app.py" line="117"/>
-        <location filename="../app.py" line="205"/>
+        <location filename="../app.py" line="209"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>Подключите кабель или приёмник. Беспроводную мышь, возможно, нужно пошевелить, чтобы она проснулась.</translation>
     </message>
     <message>
         <location filename="../app.py" line="112"/>
-        <location filename="../app.py" line="204"/>
+        <location filename="../app.py" line="208"/>
         <source>Connect your mouse</source>
         <translation>Подключите мышь</translation>
     </message>
@@ -2840,17 +2835,17 @@ The G-Shift tab gives every button a second action, used while you hold the butt
         <translation>Устанавливает правило устройства. Потребуется пароль.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="196"/>
+        <location filename="../app.py" line="200"/>
         <source>Your {model} is asleep</source>
         <translation>{model} спит</translation>
     </message>
     <message>
-        <location filename="../app.py" line="197"/>
+        <location filename="../app.py" line="201"/>
         <source>Move it or click a button to wake it up. Everything you set is saved on the mouse.</source>
         <translation>Подвигайте её или нажмите кнопку, чтобы разбудить. Все настройки сохранены в мыши.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="200"/>
+        <location filename="../app.py" line="204"/>
         <source>{percent} % when it went to sleep, {minutes} min ago</source>
         <translation>{percent}% при засыпании, {minutes} мин назад</translation>
     </message>
@@ -2858,57 +2853,57 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 <context>
     <name>ProfilesPage</name>
     <message>
-        <location filename="../pages/profiles.py" line="280"/>
+        <location filename="../pages/profiles.py" line="281"/>
         <source>PROFILES</source>
         <translation>ПРОФИЛИ</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="291"/>
+        <location filename="../pages/profiles.py" line="292"/>
         <source>These profiles live on the mouse and work on any computer. G9 switches between the included ones.</source>
         <translation>Эти профили хранятся в мыши и работают на любом компьютере. G9 переключает между теми, что включены в перебор.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="291"/>
+        <location filename="../pages/profiles.py" line="292"/>
         <source>Profiles</source>
         <translation>Профили</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="313"/>
+        <location filename="../pages/profiles.py" line="314"/>
         <source>A full backup is taken automatically before the first change each session.</source>
         <translation>Полная резервная копия создаётся автоматически перед первым изменением в каждом сеансе.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="326"/>
+        <location filename="../pages/profiles.py" line="327"/>
         <source>Back up now</source>
         <translation>Создать копию</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="323"/>
+        <location filename="../pages/profiles.py" line="324"/>
         <source>Restore a backup…</source>
         <translation>Восстановить из копии…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="318"/>
+        <location filename="../pages/profiles.py" line="319"/>
         <source>Open backups folder</source>
         <translation>Открыть папку с копиями</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="341"/>
+        <location filename="../pages/profiles.py" line="342"/>
         <source>No backup yet</source>
         <translation>Копий пока нет</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="346"/>
+        <location filename="../pages/profiles.py" line="347"/>
         <source>Backed up today at {time}</source>
         <translation>Копия сделана сегодня в {time}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="348"/>
+        <location filename="../pages/profiles.py" line="349"/>
         <source>Last backup: {date}</source>
         <translation>Последняя копия: {date}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="355"/>
+        <location filename="../pages/profiles.py" line="356"/>
         <source>{name}
 Firmware {fw}
 Profile format {format}, {sectors} × {size} B onboard memory</source>
@@ -2917,43 +2912,43 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 Формат профилей {format}, встроенная память {sectors} × {size} Б</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="371"/>
+        <location filename="../pages/profiles.py" line="372"/>
         <source>Backing up…</source>
         <translation>Резервное копирование…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="374"/>
-        <location filename="../pages/profiles.py" line="391"/>
+        <location filename="../pages/profiles.py" line="375"/>
+        <location filename="../pages/profiles.py" line="392"/>
         <source>Failed: {error}</source>
         <translation>Ошибка: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="375"/>
+        <location filename="../pages/profiles.py" line="376"/>
         <source>Saved {path}</source>
         <translation>Сохранено: {path}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="381"/>
+        <location filename="../pages/profiles.py" line="382"/>
         <source>Restore backup</source>
         <translation>Восстановление из копии</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="385"/>
+        <location filename="../pages/profiles.py" line="386"/>
         <source>Write this backup to the mouse? A backup of the current state is taken first.</source>
         <translation>Записать эту резервную копию в мышь? Сначала будет создана копия текущего состояния.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="388"/>
+        <location filename="../pages/profiles.py" line="389"/>
         <source>Restoring…</source>
         <translation>Восстановление…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="393"/>
+        <location filename="../pages/profiles.py" line="394"/>
         <source>Restored {count} sector(s)</source>
         <translation>Восстановлено секторов: {count}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="395"/>
+        <location filename="../pages/profiles.py" line="396"/>
         <source>The mouse already matches that backup</source>
         <translation>Мышь уже совпадает с этой копией</translation>
     </message>
@@ -3016,6 +3011,24 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <location filename="../rules_engine.py" line="117"/>
         <source>Rule “{name}” ended</source>
         <translation>Правило «{name}» завершено</translation>
+    </message>
+</context>
+<context>
+    <name>ScreenMap</name>
+    <message>
+        <location filename="../pages/lighting.py" line="46"/>
+        <source>Choose another…</source>
+        <translation>Выбрать другой…</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="48"/>
+        <source>Pick the screen to sample</source>
+        <translation>Выбрать экран для захвата цвета</translation>
+    </message>
+    <message>
+        <location filename="../pages/lighting.py" line="113"/>
+        <source>Your screen</source>
+        <translation>Ваш экран</translation>
     </message>
 </context>
 <context>
@@ -3150,7 +3163,7 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
     <message>
         <location filename="../pages/settings.py" line="165"/>
-        <location filename="../pages/settings.py" line="258"/>
+        <location filename="../pages/settings.py" line="255"/>
         <source>Allow access (asks for your password)</source>
         <translation>Разрешить доступ (запросит пароль)</translation>
     </message>
@@ -3180,12 +3193,12 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>Игры для Windows с подсветкой Logitech (например, Uncharted, The Last of Us или GTA V) могут управлять мышью через Proton, как с G HUB в Windows. Включается для каждой игры отдельно: в префикс Proton этой игры добавляется небольшой файл LogitechLed.dll, а сама игра не меняется.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="231"/>
+        <location filename="../pages/settings.py" line="228"/>
         <source>Restart G502 Hub?</source>
         <translation>Перезапустить G502 Hub?</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="232"/>
+        <location filename="../pages/settings.py" line="229"/>
         <source>The new language shows after a restart. Restart now?</source>
         <translation>Новый язык появится после перезапуска. Перезапустить сейчас?</translation>
     </message>
@@ -3205,107 +3218,107 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>У вас G502 Hub {version}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="237"/>
+        <location filename="../pages/settings.py" line="234"/>
         <source>Logitech&apos;s product photo of the {model}. It&apos;s their image, so G502 Hub doesn&apos;t include it: it was downloaded from logitechg.com the first time the app saw this mouse, and is kept in {path}.</source>
         <translation>Фотография {model} от Logitech. Это их изображение, поэтому G502 Hub его не включает: оно было загружено с logitechg.com, когда приложение впервые увидело эту мышь, и хранится в {path}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="243"/>
+        <location filename="../pages/settings.py" line="240"/>
         <source>Downloaded once from logitechg.com and kept in {path}.</source>
         <translation>Скачано один раз с logitechg.com и хранится в {path}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="246"/>
+        <location filename="../pages/settings.py" line="243"/>
         <source>Downloading…</source>
         <translation>Загрузка…</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="246"/>
+        <location filename="../pages/settings.py" line="243"/>
         <source>Download again</source>
         <translation>Скачать заново</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="252"/>
+        <location filename="../pages/settings.py" line="249"/>
         <source>Your user can configure the mouse without root.</source>
         <translation>Ваш пользователь может настраивать мышь без прав root.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="253"/>
+        <location filename="../pages/settings.py" line="250"/>
         <source>The permission rule is from an older version. Update it so macros run by the app can always type.</source>
         <translation>Правило доступа осталось от старой версии. Обновите его, чтобы макросы через приложение всегда могли печатать.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="255"/>
+        <location filename="../pages/settings.py" line="252"/>
         <source>The permission rule isn&apos;t installed, so the app can&apos;t open the mouse.</source>
         <translation>Правило доступа не установлено, поэтому приложение не может открыть мышь.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="257"/>
+        <location filename="../pages/settings.py" line="254"/>
         <source>Update the rule (asks for your password)</source>
         <translation>Обновить правило (запросит пароль)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="274"/>
+        <location filename="../pages/settings.py" line="271"/>
         <source>CS2 and Dota 2 live lighting: neither game is installed.</source>
         <translation>Живая подсветка CS2 и Dota 2: ни одна из игр не установлена.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="280"/>
+        <location filename="../pages/settings.py" line="277"/>
         <source>✓ set up</source>
         <translation>✓ настроено</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="280"/>
+        <location filename="../pages/settings.py" line="277"/>
         <source>not set up</source>
         <translation>не настроено</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="283"/>
+        <location filename="../pages/settings.py" line="280"/>
         <source>CS2 and Dota 2 live lighting: {state}.</source>
         <translation>Живая подсветка CS2 и Dota 2: {state}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="285"/>
+        <location filename="../pages/settings.py" line="282"/>
         <source>Remove CS2 / Dota 2 setup</source>
         <translation>Удалить настройку CS2 / Dota 2</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="285"/>
+        <location filename="../pages/settings.py" line="282"/>
         <source>Set up CS2 / Dota 2 lighting</source>
         <translation>Настроить подсветку CS2 / Dota 2</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="297"/>
+        <location filename="../pages/settings.py" line="294"/>
         <source>Couldn&apos;t change the game config: {error}</source>
         <translation>Не удалось изменить конфигурацию игры: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="310"/>
+        <location filename="../pages/settings.py" line="307"/>
         <source>Not available: {error}</source>
         <translation>Недоступно: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="313"/>
+        <location filename="../pages/settings.py" line="310"/>
         <source>No Proton games found yet. Run a Windows game through Steam once, then come back here.</source>
         <translation>Игры Proton пока не найдены. Запустите игру для Windows через Steam хотя бы раз и вернитесь сюда.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="318"/>
+        <location filename="../pages/settings.py" line="315"/>
         <source>The bridge DLL isn&apos;t built in this copy yet: install lld (sudo pacman -S lld) and run bridge/logitechled/build.sh.</source>
         <translation>DLL моста в этой копии ещё не собрана: установите lld (sudo pacman -S lld) и запустите bridge/logitechled/build.sh.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="327"/>
+        <location filename="../pages/settings.py" line="324"/>
         <source>On</source>
         <translation>Вкл.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="330"/>
+        <location filename="../pages/settings.py" line="327"/>
         <source>Turn off</source>
         <translation>Выключить</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="330"/>
+        <location filename="../pages/settings.py" line="327"/>
         <source>Turn on</source>
         <translation>Включить</translation>
     </message>
@@ -3323,127 +3336,127 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>АКТИВЕН</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="97"/>
+        <location filename="../pages/profiles.py" line="98"/>
         <source>Profile {slot}</source>
         <translation>Профиль {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="130"/>
+        <location filename="../pages/profiles.py" line="129"/>
         <source>Included when G9 cycles profiles</source>
         <translation>Включён в перебор профилей по G9</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="135"/>
+        <location filename="../pages/profiles.py" line="134"/>
         <source>Activate</source>
         <translation>Активировать</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="143"/>
+        <location filename="../pages/profiles.py" line="142"/>
         <source>Export to a file…</source>
         <translation>Экспорт в файл…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="144"/>
+        <location filename="../pages/profiles.py" line="143"/>
         <source>Import from a file…</source>
         <translation>Импорт из файла…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="150"/>
+        <location filename="../pages/profiles.py" line="149"/>
         <source>Reset to factory profile</source>
         <translation>Сбросить до заводского профиля</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="146"/>
+        <location filename="../pages/profiles.py" line="145"/>
         <source>Copy this profile to</source>
         <translation>Копировать профиль в</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="127"/>
+        <location filename="../pages/profiles.py" line="126"/>
         <source>In G9 cycle</source>
         <translation>В переборе по G9</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="138"/>
+        <location filename="../pages/profiles.py" line="137"/>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="139"/>
+        <location filename="../pages/profiles.py" line="138"/>
         <source>Change its DPI, buttons and lighting</source>
         <translation>Изменить DPI, кнопки и подсветку</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="147"/>
+        <location filename="../pages/profiles.py" line="146"/>
         <source>Slot {other}</source>
         <translation>Слот {other}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="178"/>
+        <location filename="../pages/profiles.py" line="179"/>
         <source>Export profile</source>
         <translation>Экспорт профиля</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="188"/>
+        <location filename="../pages/profiles.py" line="189"/>
         <source>Couldn&apos;t save the file: {error}</source>
         <translation>Не удалось сохранить файл: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="190"/>
+        <location filename="../pages/profiles.py" line="191"/>
         <source>Exported slot {slot} to {path}</source>
         <translation>Слот {slot} экспортирован в {path}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="193"/>
+        <location filename="../pages/profiles.py" line="194"/>
         <source>Import profile</source>
         <translation>Импорт профиля</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="202"/>
+        <location filename="../pages/profiles.py" line="203"/>
         <source>Couldn&apos;t import {filename}: {error}</source>
         <translation>Не удалось импортировать {filename}: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="205"/>
+        <location filename="../pages/profiles.py" line="206"/>
         <source>Replace slot {slot} with &quot;{name}&quot;? Your backup keeps the current one.</source>
         <translation>Заменить слот {slot} профилем «{name}»? Текущий профиль останется в резервной копии.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="212"/>
+        <location filename="../pages/profiles.py" line="213"/>
         <source>Replace slot {slot} with its factory profile? Your backup keeps the current one.</source>
         <translation>Заменить слот {slot} заводским профилем? Текущий профиль останется в резервной копии.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="213"/>
+        <location filename="../pages/profiles.py" line="214"/>
         <source>Reset slot</source>
         <translation>Сбросить слот</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="217"/>
+        <location filename="../pages/profiles.py" line="218"/>
         <source>Overwrite slot {target} with slot {slot}?</source>
         <translation>Перезаписать слот {target} слотом {slot}?</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="218"/>
+        <location filename="../pages/profiles.py" line="219"/>
         <source>Copy profile</source>
         <translation>Копировать профиль</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="236"/>
+        <location filename="../pages/profiles.py" line="237"/>
         <source>Empty. Activating it fills it with the factory profile.</source>
         <translation>Пусто. При активации сюда запишется заводской профиль.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="238"/>
+        <location filename="../pages/profiles.py" line="239"/>
         <source>{hz} Hz · 1 DPI level</source>
         <translation>{hz} Гц · 1 уровень DPI</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="240"/>
+        <location filename="../pages/profiles.py" line="241"/>
         <source>{hz} Hz · {count} DPI levels</source>
         <translation>{hz} Гц · уровней DPI: {count}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="246"/>
+        <location filename="../pages/profiles.py" line="247"/>
         <source>custom</source>
         <translation>свой</translation>
     </message>

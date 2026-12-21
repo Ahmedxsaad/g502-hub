@@ -1,11 +1,12 @@
 """LIGHTSYNC page: onboard lighting per zone, plus live effects streamed by the app."""
 
-from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
-from PySide6.QtGui import QColor
+from PySide6.QtCore import QRectF, QT_TRANSLATE_NOOP, Qt, QTimer
+from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from ... import lightfx
 from ...onboard import LedEffect
-from .. import labels
+from .. import labels, theme
 from ..live import EFFECTS as LIVE_EFFECTS
 from ..widgets import (ColorPicker, InfoNote, LinkButton, SegmentBar, Segmented, SliderRow, Switch, Switcher, TileList,
                        heading, muted, page_heading)
@@ -31,6 +32,87 @@ def _column():
     return w, col
 
 
+class ScreenMap(QWidget):
+    """On the stage while the screen sampler runs: what it sees (small), the areas the DPI lights and
+    the logo follow, each outlined in the color it gives, and a link to pick another screen."""
+
+    SCREEN = QRectF(1, 1, 238, 134)
+
+    def __init__(self, page):
+        super().__init__(page.view if isinstance(page.view, QWidget) else None)  # over the mouse picture
+        self.page = page
+        self.setFixedSize(240, 166)
+        self._image = self._frame = None
+        self.other = LinkButton(self.tr("Choose another…"), self)
+        self.other.setIcon(theme.icon("monitor", color=theme.ACCENT, active=theme.ACCENT))
+        self.other.setToolTip(self.tr("Pick the screen to sample"))
+        self.other.clicked.connect(lambda: self.page.live.choose_another_screen())
+        self.other.adjustSize()
+        self.hide()
+        self._timer = QTimer(self, interval=100, timeout=self._tick)
+        self._timer.start()
+
+    def wanted(self):
+        p, live = self.page, self.page.live
+        screen = getattr(live, "screen", None)
+        return (p.panel.isVisible() and p.mode.index() == 1 and live.active == "screen"
+                and screen is not None and screen.frame() is not None)
+
+    def _tick(self):
+        if not self.wanted():
+            self.hide()
+            return
+        if self.parentWidget() is None:
+            return  # no stage to sit on
+        frame = self.page.live.screen.frame()
+        h, w = frame.shape[:2]
+        self._frame = frame
+        self._image = QImage(frame.tobytes(), w, h, 3 * w, QImage.Format.Format_RGB888).copy()
+        view = self.parentWidget()
+        rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        self.move(28 if rtl else view.width() - self.width() - 28, 24)
+        self.other.move(0 if rtl else self.width() - self.other.width(), 140)
+        self.show()
+        self.raise_()
+        self.update()
+
+    def paintEvent(self, _):
+        if self._image is None:
+            return
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        r = self.SCREEN
+        clip = QPainterPath()
+        clip.addRoundedRect(r, 10, 10)
+        p.save()
+        p.setClipPath(clip)
+        p.drawImage(r, self._image)
+        p.restore()
+        p.setPen(QPen(QColor(theme.BORDER), 1))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawRoundedRect(r, 10, 10)
+        options = self.page.live.options["screen"]
+        inner = r.adjusted(5, 5, -5, -5)
+        for key in ("dpi_area", "logo_area"):
+            x, y, aw, ah = lightfx.AREAS[options[key]]
+            area = QRectF(inner.x() + x * inner.width(), inner.y() + y * inner.height(),
+                          aw * inner.width(), ah * inner.height())
+            rgb = lightfx.sample(self._frame, options[key], options.get("vivid", True))
+            c = QColor.fromRgbF(*(min(1.0, v * 1.3 + 0.15) for v in rgb))
+            p.setPen(QPen(c, 2))
+            p.drawRoundedRect(area.adjusted(1, 1, -1, -1), 5, 5)
+        f = QFont(self.font())
+        f.setPixelSize(10)
+        f.setWeight(QFont.Weight.Bold)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.3)
+        p.setFont(f)
+        p.setPen(QColor(theme.FAINT))
+        rtl = self.layoutDirection() == Qt.LayoutDirection.RightToLeft
+        align = (Qt.AlignmentFlag.AlignRight if rtl else Qt.AlignmentFlag.AlignLeft) | Qt.AlignmentFlag.AlignVCenter
+        p.drawText(QRectF(2, 140, self.width() - 4, self.other.height()), align, self.tr("Your screen").upper())
+
+
 class LightingPage(Page):
     icon = "lighting"
     mouse_mode = "light"
@@ -46,6 +128,7 @@ class LightingPage(Page):
         page_heading(self.layout, self.tr("Lighting"))
         self.mode = Segmented([self.tr("On the mouse"), self.tr("Live effects")])
         self.mode.changed.connect(self._mode_changed)
+        self.screen_map = ScreenMap(self)  # on the stage while the screen sampler runs
         self.layout.addWidget(self.mode)
         self.stack = Switcher()
         self.stack.addWidget(self._onboard_panel())
@@ -251,9 +334,6 @@ class LightingPage(Page):
         self._slider(col, "screen", "saturation", self.tr("Saturation"), 50, 200, "{} %")
         self._slider(col, "screen", "brightness", self.tr("Brightness"), 10, 150, "{} %")
         self._slider(col, "screen", "smoothing", self.tr("Smoothing"), 0, 100, "{} %")
-        other = LinkButton(self.tr("Choose another screen…"))
-        other.clicked.connect(self.live.choose_another_screen)
-        col.addWidget(other, 0, Qt.AlignmentFlag.AlignLeft)
         return w
 
     def _audio_options(self):

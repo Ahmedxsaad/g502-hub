@@ -65,3 +65,47 @@ def test_a_running_live_effect_says_so_on_its_card(app):
     tiles = dict(zip(page.live_effects.values, page.live_effects.group.buttons()))
     assert tiles["audio"].property("live") and not tiles["screen"].property("live")
     assert page.live_toggle.text() == "Turn off"
+
+
+def test_the_stage_shows_what_the_screen_sampler_sees(app):
+    import numpy as np
+    from unittest.mock import MagicMock
+    from g502hub.gui.pages.lighting import ScreenMap
+    page = MagicMock()
+    page.panel.isVisible.return_value = True
+    page.mode.index.return_value = 1
+    page.live.active = "screen"
+    page.live.options = {"screen": {"dpi_area": "left", "logo_area": "center", "vivid": True}}
+    frame = np.zeros((36, 64, 3), np.uint8)
+    frame[:, :20] = (200, 40, 160)
+    page.live.screen.frame.return_value = frame
+    from PySide6.QtWidgets import QWidget
+    page.view = QWidget()
+    page.view.resize(900, 700)
+    m = ScreenMap(page)
+    assert m.wanted()
+    m._tick()
+    assert not m.isHidden() and m.x() == 900 - m.width() - 28 and not m.grab().isNull()
+    m.other.click()
+    page.live.choose_another_screen.assert_called_once()
+    page.mode.index.return_value = 0  # the saved lighting tab: no screen to show
+    m._tick()
+    assert m.isHidden()
+    page.mode.index.return_value = 1
+    page.live.active = "audio"
+    assert not m.wanted()
+
+
+def test_while_live_the_picture_says_what_each_light_follows(app):
+    from types import SimpleNamespace
+    from g502hub.gui.app import MainWindow
+    view = MagicMock()
+    w = SimpleNamespace(live=SimpleNamespace(active="screen", options={"screen": {"dpi_area": "left", "logo_area": "center"}}),
+                        view=view)
+    MainWindow._live_notes(w, {0: "red", 1: "blue"})
+    view.set_notes.assert_called_with({0: "Left edge", 1: "Center (video)"})
+    w.live.active = "audio"
+    MainWindow._live_notes(w, {0: "red", 1: "blue"})
+    view.set_notes.assert_called_with({0: "Audio visualizer", 1: "Audio visualizer"})
+    MainWindow._live_notes(w, {})  # back to the saved lighting: its own effect names
+    view.set_notes.assert_called_with({})

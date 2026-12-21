@@ -4,7 +4,7 @@ import os
 import sys
 import time
 
-from PySide6.QtCore import QPoint, Qt, QTimer, QUrl
+from PySide6.QtCore import QCoreApplication, QPoint, Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, QLabel,
@@ -318,6 +318,7 @@ class MainWindow(QMainWindow):
         self.state.connectedChanged.connect(self._connected)
         self.state.batteryChanged.connect(self._show_battery)
         self.live.colors.connect(self.view.set_live)
+        self.live.colors.connect(self._live_notes)
         self._live_color = None  # the logo's color while a live effect or a rule drives the lights
         self._light_timer = QTimer(self, singleShot=True, interval=300, timeout=self._sync_light)
         self.live.colors.connect(self._live_light)
@@ -511,6 +512,24 @@ class MainWindow(QMainWindow):
             self._live_color = color
             if not self._light_timer.isActive():
                 self._light_timer.start()
+
+    def _live_notes(self, colors):
+        """Under each light's name on the picture, what the live effect makes it follow."""
+        from .live import EFFECT_NAMES, effect_name
+        from .pages.lighting import SCREEN_AREAS
+        kind = self.live.active
+        notes = {}
+        if colors and kind == "screen":
+            areas = dict(SCREEN_AREAS)
+            o = self.live.options["screen"]
+            notes = {zone: QCoreApplication.translate("LightingPage", areas[o[key]])
+                     for zone, key in ((0, "dpi_area"), (1, "logo_area")) if o.get(key) in areas}
+        elif colors and kind:
+            from ..rules import LIGHTING
+            name = (effect_name(kind) if kind in EFFECT_NAMES else
+                    QCoreApplication.translate("GamesPage", LIGHTING[kind]) if kind in LIGHTING else "")
+            notes = {zone: name for zone in colors}
+        self.view.set_notes(notes)
 
     def _sync_light(self):
         """The room light: the color the mouse's logo shows, around the mouse; a wash elsewhere."""

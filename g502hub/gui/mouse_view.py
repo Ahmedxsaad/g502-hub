@@ -56,6 +56,7 @@ class MouseView(QWidget):
         self.badges = dict(BADGES)
         self.leds = {0: None, 1: None}
         self.live = {}  # zone -> QColor streamed by a live effect, overriding self.leds
+        self.notes = {}  # zone -> what a live effect makes that light follow, under its name
         self._t0 = time.monotonic()
         self._timer = QTimer(self, interval=33)
         self._timer.timeout.connect(self._update_lights)
@@ -126,6 +127,12 @@ class MouseView(QWidget):
             self.skin.set_image(image)
         self.update()
         self.photoChanged.emit()
+
+    def set_notes(self, notes):
+        """notes: {zone: text} said under a light's name while a live effect shows on it."""
+        if notes != self.notes:
+            self.notes = dict(notes)
+            self.update()
 
     def set_live(self, colors):
         """colors: {zone: QColor} from a live effect; {} to show the saved effects again."""
@@ -375,7 +382,10 @@ class MouseView(QWidget):
         f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.4 * s)
         p.setFont(f)
         p.setPen(color.lighter(125))
-        note = labels.effect_label(effect.effect) if effect is not None else None
+        if zone in self.live and self.notes.get(zone):
+            note = self.notes[zone]  # what the live effect follows, not the saved effect under it
+        else:
+            note = labels.effect_label(effect.effect) if effect is not None else None
         name_bottom = end.y() - (14 * s if note else 5 * s)
         p.drawText(QRectF(left, name_bottom - 16 * s, width, 16 * s), flags, text)
         if note:
