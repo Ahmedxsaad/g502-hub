@@ -619,3 +619,111 @@ class KeyCapture(QPushButton):
             mods = self._mods  # modifier-only binding, e.g. a held Shift
             self.setChecked(False)
             self.captured.emit(mods, 0)
+
+
+# ------------------------------------------------------------------------------ the redesign's parts
+
+def page_heading(layout, title, lead=None):
+    """A page's title (24 px) and the line that says what it's for, as one block."""
+    block = QWidget()
+    col = QVBoxLayout(block)
+    col.setContentsMargins(0, 0, 0, 0)
+    col.setSpacing(8)
+    t = QLabel(title)
+    t.setObjectName("Title")
+    col.addWidget(t)
+    if lead:
+        label = QLabel(lead)
+        label.setObjectName("Lead")
+        label.setWordWrap(True)
+        col.addWidget(label)
+        block.lead = label
+    layout.addWidget(block)
+    return t
+
+
+def section(text, right=None):
+    """A section's small-capitals label, with an optional control at its right (a link)."""
+    w = QWidget()
+    row = QHBoxLayout(w)
+    row.setContentsMargins(0, 0, 0, 0)
+    row.addWidget(heading(text))
+    row.addStretch()
+    if right is not None:
+        row.addWidget(right)
+    return w
+
+
+class SegmentBar(QFrame):
+    """One boxed row of exclusive choices; the chosen one is lit (report rate, zones…).
+    Same interface as ChoiceList: `changed(value)`, `value()`, `set_value(value)`."""
+
+    changed = Signal(object)
+
+    def __init__(self, choices, height=44, parent=None):
+        super().__init__(parent)
+        self.setObjectName("SegmentBar")
+        self.setFixedHeight(height)
+        row = QHBoxLayout(self)
+        row.setContentsMargins(4, 4, 4, 4)
+        row.setSpacing(4)
+        self.group = QButtonGroup(self)
+        self.values = []
+        for i, (value, label) in enumerate(choices):
+            b = ElideButton(label)
+            b.setObjectName("SegmentCell")
+            b.setCheckable(True)
+            b.setCursor(Qt.CursorShape.PointingHandCursor)
+            b.setFixedHeight(height - 8)
+            b.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+            self.group.addButton(b, i)
+            self.values.append(value)
+            row.addWidget(b, 1)
+        self.group.idClicked.connect(lambda i: self.changed.emit(self.values[i]))
+
+    value = ChoiceList.value
+    set_value = ChoiceList.set_value
+
+
+class Tag(QLabel):
+    """A small lit label in a row: SNIPER in red, DEFAULT in cyan."""
+
+    def __init__(self, text, color, parent=None):
+        super().__init__(text.upper(), parent)
+        c = QColor(color)
+        self.setStyleSheet(f"background: rgba({c.red()}, {c.green()}, {c.blue()}, 36); color: {color};"
+                           "border-radius: 12px; padding: 0 10px; font-size: 10px; font-weight: 700;"
+                           "letter-spacing: 1.2px;")
+        self.setFixedHeight(24)
+
+
+class Hint(QFrame):
+    """A note that something needs doing elsewhere, in amber."""
+
+    def __init__(self, text="", parent=None):
+        super().__init__(parent)
+        self.setObjectName("Hint")
+        row = QHBoxLayout(self)
+        row.setContentsMargins(12, 10, 12, 10)
+        row.setSpacing(10)
+        icon = QLabel("!")
+        icon.setObjectName("HintIcon")
+        icon.setFixedSize(16, 16)
+        icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        row.addWidget(icon, 0, Qt.AlignmentFlag.AlignTop)
+        self.label = QLabel(text)
+        self.label.setObjectName("HintText")
+        self.label.setWordWrap(True)
+        row.addWidget(self.label, 1)
+
+    def setText(self, text):
+        self.label.setText(text)
+
+
+class LinkButton(QPushButton):
+    """A cyan text action, like "+ Add level"."""
+
+    def __init__(self, text, parent=None):
+        super().__init__(text, parent)
+        self.setObjectName("Link")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)

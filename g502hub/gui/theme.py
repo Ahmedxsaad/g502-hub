@@ -44,7 +44,8 @@ QMainWindow, #Root {{ background: {BG}; }}
 #Card {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 14px; }}
 #Card[active="true"] {{ border: 1px solid {ACCENT}; background: {RAISED}; }}
 
-QLabel#Title {{ font-size: 22px; font-weight: 600; }}
+QLabel#Title {{ font-size: 24px; font-weight: 600; }}
+QLabel#Lead {{ color: {MUTED}; font-size: 14px; }}
 QLabel#Heading {{ color: {MUTED}; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }}
 QLabel#Muted {{ color: {MUTED}; }}
 QLabel#Faint {{ color: {FAINT}; font-size: 12px; }}
@@ -74,6 +75,34 @@ QPushButton#Segment {{
 }}
 QPushButton#Segment:hover {{ color: {TEXT}; }}
 QPushButton#Segment:checked {{ color: {TEXT}; border-bottom: 2px solid {ACCENT}; }}
+
+QPushButton#Link {{ background: transparent; border: none; color: {ACCENT}; padding: 4px 4px; font-weight: 600; }}
+QPushButton#Link:hover {{ color: #6fd2ff; }}
+QPushButton#Link:disabled {{ color: {FAINT}; }}
+
+#SegmentBar {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 12px; }}
+QPushButton#SegmentCell {{
+    background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 0 8px;
+    color: {MUTED}; font-weight: 500;
+}}
+QPushButton#SegmentCell:hover {{ color: {TEXT}; }}
+QPushButton#SegmentCell:checked {{
+    background: {ACCENT_SOFT}; border: 1px solid {ACCENT}; color: {TEXT}; font-weight: 600;
+}}
+
+#Hint {{ background: #1a1609; border-radius: 10px; }}
+QLabel#HintIcon {{ border: 1.5px solid {AMBER}; border-radius: 8px; color: {AMBER}; font-size: 10px; font-weight: 800; }}
+QLabel#HintText {{ color: {MUTED}; font-size: 12px; }}
+
+#LevelRow {{ background: transparent; border: 1px solid transparent; border-radius: 10px; }}
+#LevelRow[active="true"] {{ background: {ACCENT_SOFT}; border: 1px solid #0f4e6e; }}
+QSpinBox#LevelDpi {{
+    background: transparent; border: 1px solid transparent; padding: 2px 4px; font-size: 15px; font-weight: 500;
+}}
+QSpinBox#LevelDpi:hover {{ border: 1px solid {BORDER}; }}
+QSpinBox#LevelDpi:focus {{ border: 1px solid {ACCENT}; background: {SURFACE}; }}
+QToolButton#More {{ background: transparent; border: none; border-radius: 8px; color: {MUTED}; font-size: 16px; font-weight: 700; }}
+QToolButton#More:hover {{ background: {HOVER}; color: {TEXT}; }}
 
 QPushButton#Choice {{
     background: {SURFACE}; text-align: left; padding: 10px 12px; border-radius: 10px; font-weight: 500;
@@ -289,6 +318,23 @@ def _icon_path(name):
         p.addEllipse(QPointF(12, 12), 3.8, 8.5)
         p.moveTo(3.5, 12)
         p.lineTo(20.5, 12)
+    elif name == "star":
+        for i in range(10):
+            a = -pi / 2 + i * pi / 5
+            r = 8.5 if i % 2 == 0 else 3.8
+            (p.moveTo if i == 0 else p.lineTo)(12 + r * cos(a), 12.6 + r * sin(a))
+        p.closeSubpath()
+    elif name == "trash":
+        p.moveTo(4.5, 6.5)
+        p.lineTo(19.5, 6.5)
+        p.moveTo(9.5, 6.5)
+        p.lineTo(9.5, 4)
+        p.lineTo(14.5, 4)
+        p.lineTo(14.5, 6.5)
+        p.moveTo(6.5, 6.5)
+        p.lineTo(7.5, 20)
+        p.lineTo(16.5, 20)
+        p.lineTo(17.5, 6.5)
     elif name == "chevron":
         p.moveTo(7, 9.5)
         p.lineTo(12, 14.5)

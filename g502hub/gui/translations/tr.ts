@@ -505,9 +505,22 @@ Devam edilsin mi?</translation>
     </message>
 </context>
 <context>
+    <name>DpiNow</name>
+    <message>
+        <location filename="../pages/sensitivity.py" line="62"/>
+        <source>Level {level} of {total} · default</source>
+        <translation>Seviye {level}/{total} · varsayılan</translation>
+    </message>
+    <message>
+        <location filename="../pages/sensitivity.py" line="63"/>
+        <source>Level {level} of {total}</source>
+        <translation>Seviye {level}/{total}</translation>
+    </message>
+</context>
+<context>
     <name>DpiTrack</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="37"/>
+        <location filename="../pages/sensitivity.py" line="83"/>
         <source>Drag a level to change it. Click the track to add a level there.</source>
         <translation>Değiştirmek için bir seviyeyi sürükleyin. Oraya seviye eklemek için çubuğa tıklayın.</translation>
     </message>
@@ -1153,22 +1166,37 @@ Devam edilsin mi?</translation>
 <context>
     <name>LevelRow</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="188"/>
+        <location filename="../pages/sensitivity.py" line="253"/>
         <source>Default</source>
         <translation>Varsayılan</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="192"/>
+        <location filename="../pages/sensitivity.py" line="250"/>
         <source>Sniper</source>
         <translation>Nişancı</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="198"/>
+        <location filename="../pages/sensitivity.py" line="260"/>
+        <source>More for this level</source>
+        <translation>Bu seviye için diğer seçenekler</translation>
+    </message>
+    <message>
+        <location filename="../pages/sensitivity.py" line="266"/>
+        <source>Make it the default level</source>
+        <translation>Varsayılan seviye yap</translation>
+    </message>
+    <message>
+        <location filename="../pages/sensitivity.py" line="268"/>
+        <source>Use it as the sniper level</source>
+        <translation>Nişancı seviyesi olarak kullan</translation>
+    </message>
+    <message>
+        <location filename="../pages/sensitivity.py" line="271"/>
         <source>Remove this level</source>
         <translation>Bu seviyeyi kaldır</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="213"/>
+        <location filename="../pages/sensitivity.py" line="293"/>
         <source>Level {n}</source>
         <translation>Seviye {n}</translation>
     </message>
@@ -1787,177 +1815,177 @@ Devam edilsin mi?</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="219"/>
+        <location filename="../app.py" line="220"/>
         <source>Active onboard profile</source>
         <translation>Etkin dahili profil</translation>
     </message>
     <message>
-        <location filename="../app.py" line="356"/>
+        <location filename="../app.py" line="357"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="452"/>
+        <location filename="../app.py" line="453"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>PROFİL {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="454"/>
         <source>PROFILE {n}</source>
         <translation>PROFİL {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="213"/>
+        <location filename="../app.py" line="214"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>Fare ve nasıl bağlı olduğu</translation>
     </message>
     <message>
-        <location filename="../app.py" line="236"/>
+        <location filename="../app.py" line="237"/>
         <source>Help</source>
         <translation>Yardım</translation>
     </message>
     <message>
-        <location filename="../app.py" line="252"/>
+        <location filename="../app.py" line="253"/>
         <source>On the mouse</source>
         <translation>Farede</translation>
     </message>
     <message>
-        <location filename="../app.py" line="255"/>
+        <location filename="../app.py" line="256"/>
         <source>Profile {n}</source>
         <translation>Profil {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="256"/>
+        <location filename="../app.py" line="257"/>
         <source>In the G9 cycle</source>
         <translation>G9 döngüsünde</translation>
     </message>
     <message>
-        <location filename="../app.py" line="256"/>
+        <location filename="../app.py" line="257"/>
         <source>Not in the G9 cycle</source>
         <translation>G9 döngüsünde değil</translation>
     </message>
     <message>
-        <location filename="../app.py" line="257"/>
+        <location filename="../app.py" line="258"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="261"/>
+        <location filename="../app.py" line="262"/>
         <source>Manage profiles</source>
         <translation>Profilleri yönet</translation>
     </message>
     <message>
-        <location filename="../app.py" line="279"/>
+        <location filename="../app.py" line="280"/>
         <source>Firmware</source>
         <translation>Üretici yazılımı</translation>
     </message>
     <message>
-        <location filename="../app.py" line="280"/>
+        <location filename="../app.py" line="281"/>
         <source>Onboard memory</source>
         <translation>Dahili bellek</translation>
     </message>
     <message>
-        <location filename="../app.py" line="280"/>
+        <location filename="../app.py" line="281"/>
         <source>Format {format} · {count} profiles</source>
         <translation>Biçim {format} · {count} profil</translation>
     </message>
     <message>
-        <location filename="../app.py" line="286"/>
+        <location filename="../app.py" line="287"/>
         <source>Back up the mouse now</source>
         <translation>Fareyi şimdi yedekle</translation>
     </message>
     <message>
-        <location filename="../app.py" line="287"/>
+        <location filename="../app.py" line="288"/>
         <source>Restore a backup…</source>
         <translation>Yedeği geri yükle…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="288"/>
+        <location filename="../app.py" line="289"/>
         <source>Open the backups folder</source>
         <translation>Yedek klasörünü aç</translation>
     </message>
     <message>
-        <location filename="../app.py" line="290"/>
+        <location filename="../app.py" line="291"/>
         <source>Copy details for a bug report</source>
         <translation>Hata raporu için ayrıntıları kopyala</translation>
     </message>
     <message>
-        <location filename="../app.py" line="291"/>
+        <location filename="../app.py" line="292"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Kopyalandı. Hata raporunuza yapıştırın.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="296"/>
+        <location filename="../app.py" line="297"/>
         <source>Backing up…</source>
         <translation>Yedekleniyor…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="297"/>
+        <location filename="../app.py" line="298"/>
         <source>Backup failed: {error}</source>
         <translation>Yedekleme başarısız: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="298"/>
+        <location filename="../app.py" line="299"/>
         <source>Saved a backup of the mouse</source>
         <translation>Farenin yedeği kaydedildi</translation>
     </message>
     <message>
-        <location filename="../app.py" line="302"/>
+        <location filename="../app.py" line="303"/>
         <source>Take the tour</source>
         <translation>Turu başlat</translation>
     </message>
     <message>
-        <location filename="../app.py" line="305"/>
+        <location filename="../app.py" line="306"/>
         <source>Report a bug</source>
         <translation>Hata bildir</translation>
     </message>
     <message>
-        <location filename="../app.py" line="307"/>
+        <location filename="../app.py" line="308"/>
         <source>Website and guides</source>
         <translation>Web sitesi ve kılavuzlar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="309"/>
+        <location filename="../app.py" line="310"/>
         <source>About G502 Hub</source>
         <translation>G502 Hub hakkında</translation>
     </message>
     <message>
-        <location filename="../app.py" line="314"/>
+        <location filename="../app.py" line="315"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · dahili bellek</translation>
     </message>
     <message>
-        <location filename="../app.py" line="398"/>
+        <location filename="../app.py" line="399"/>
         <source>No mouse</source>
         <translation>Fare yok</translation>
     </message>
     <message>
-        <location filename="../app.py" line="398"/>
+        <location filename="../app.py" line="399"/>
         <source>Looking for your mouse…</source>
         <translation>Faren aranıyor…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="462"/>
+        <location filename="../app.py" line="463"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd (Piper) çalışıyor ve G-Shift katmanınızın üzerine yazabilir. Piper&apos;ı kapatın / ratbagd&apos;yi durdurun.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="474"/>
+        <location filename="../app.py" line="475"/>
         <source>Profile {slot}</source>
         <translation>Profil {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="475"/>
+        <location filename="../app.py" line="476"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  yuva {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="504"/>
+        <location filename="../app.py" line="505"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hub&apos;a hoş geldiniz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="505"/>
+        <location filename="../app.py" line="506"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1966,7 +1994,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Yaptığınız değişiklikler farenin kendisine kaydedilir; böylece bu uygulama olmadan bile her bilgisayarda çalışmaya devam eder. Bu kısa tur her şeyin nerede olduğunu gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="509"/>
+        <location filename="../app.py" line="510"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1975,32 +2003,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Yaptığınız değişiklikler farenin kendisine kaydedilir; böylece bu uygulama olmadan bile her bilgisayarda çalışmaya devam eder. Bu kısa tur her şeyin nerede olduğunu gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="512"/>
+        <location filename="../app.py" line="513"/>
         <source>Profiles</source>
         <translation>Profiller</translation>
     </message>
     <message>
-        <location filename="../app.py" line="513"/>
+        <location filename="../app.py" line="514"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Farenizde {n} profil bulunur. Kullanımdaki profil budur: buradan başka birini seçin veya faredeki G9&apos;a basın. Her sayfa burada gösterilen profili düzenler.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="518"/>
+        <location filename="../app.py" line="519"/>
         <source>Lighting</source>
         <translation>Aydınlatma</translation>
     </message>
     <message>
-        <location filename="../app.py" line="519"/>
+        <location filename="../app.py" line="520"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI ışıkları ve logo için renkler ve efektler, farede kayıtlı. Canlı efektler, uygulama çalışırken ekranınızı, müziğinizi veya oyununuzu izler.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="523"/>
+        <location filename="../app.py" line="524"/>
         <source>Buttons</source>
         <translation>Düğmeler</translation>
     </message>
     <message>
-        <location filename="../app.py" line="524"/>
+        <location filename="../app.py" line="525"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2009,92 +2037,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift sekmesi her düğmeye ikinci bir işlev verir; bu işlev, G-Shift atanmış düğmeyi basılı tuttuğunuzda kullanılır.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="528"/>
+        <location filename="../app.py" line="529"/>
         <source>Sensitivity</source>
         <translation>Hassasiyet</translation>
     </message>
     <message>
-        <location filename="../app.py" line="529"/>
+        <location filename="../app.py" line="530"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>En fazla 5 DPI seviyesi: G8 ve G7 bunlar arasında yukarı ve aşağı geçiş yapar, G6&apos;yı basılı tuttuğunuzda keskin nişancı seviyesi geçerli olur. Üst çubuk kullanımdaki seviyeyi gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="532"/>
+        <location filename="../app.py" line="533"/>
         <source>Onboard profiles</source>
         <translation>Dahili profiller</translation>
     </message>
     <message>
-        <location filename="../app.py" line="533"/>
+        <location filename="../app.py" line="534"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>Her profile ad verin, G9 döngüsünden çıkarın, başka bir yuvaya kopyalayın, bir dosyaya kaydedin veya sıfırlayın. Fare belleğinin yedekleri soldadır.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="536"/>
+        <location filename="../app.py" line="537"/>
         <source>Macros</source>
         <translation>Makrolar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="537"/>
+        <location filename="../app.py" line="538"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Tuşları, tıklamaları, kaydırmayı ve beklemeleri kaydedin, ardından makroyu bir düğmeye atayın. Farede kayıtlı makrolar her yerde çalışır; G502 Hub&apos;ın çalıştırdıkları ayrıca metin yazabilir ve düğmeyi basılı tuttuğunuz sürece tekrarlayabilir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="541"/>
+        <location filename="../app.py" line="542"/>
         <source>Games &amp; apps</source>
         <translation>Oyunlar ve uygulamalar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="542"/>
+        <location filename="../app.py" line="543"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Kurallar, bir oyun, uygulama veya video öndeyken aydınlatmayı ya da profili değiştirir; o kapanınca her şey eski hâline döner.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="544"/>
+        <location filename="../app.py" line="545"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Kurallar, bir oyun, uygulama veya video öndeyken profili değiştirir; o kapanınca önceki profile geri döner.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="547"/>
+        <location filename="../app.py" line="548"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="548"/>
+        <location filename="../app.py" line="549"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>G502 Hub&apos;ı bilgisayarınızla başlatın, sistem tepsisinde tutun, dili değiştirin ve güncellemeleri alın. Üstteki ? düğmesi bu turu yeniden gösterir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="575"/>
+        <location filename="../app.py" line="576"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hub&apos;ı aç</translation>
     </message>
     <message>
-        <location filename="../app.py" line="577"/>
+        <location filename="../app.py" line="578"/>
         <source>Live lighting</source>
         <translation>Canlı aydınlatma</translation>
     </message>
     <message>
-        <location filename="../app.py" line="581"/>
+        <location filename="../app.py" line="582"/>
         <source>Quit</source>
         <translation>Çık</translation>
     </message>
     <message>
-        <location filename="../app.py" line="611"/>
+        <location filename="../app.py" line="612"/>
         <source>Live lighting: {effect}</source>
         <translation>Canlı aydınlatma: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="612"/>
+        <location filename="../app.py" line="613"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} açık</translation>
     </message>
     <message>
-        <location filename="../app.py" line="627"/>
+        <location filename="../app.py" line="628"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>G502 Hub {version} çıktı. Ayarlar&apos;dan güncelleyin.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="651"/>
+        <location filename="../app.py" line="652"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub sistem tepsisinde çalışmaya devam ediyor. Tepsi menüsünden çıkabilirsiniz.</translation>
     </message>
@@ -2235,22 +2263,22 @@ G-Shift sekmesi her düğmeye ikinci bir işlev verir; bu işlev, G-Shift atanm�
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="58"/>
+        <location filename="../app.py" line="59"/>
         <source>Connect your G502</source>
         <translation>G502&apos;nizi bağlayın</translation>
     </message>
     <message>
-        <location filename="../app.py" line="62"/>
+        <location filename="../app.py" line="63"/>
         <source>Looking for the mouse…</source>
         <translation>Fare aranıyor…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="67"/>
+        <location filename="../app.py" line="68"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>Kablosunu veya alıcısını takın. Kablosuz bir farenin uyanması için biraz hareket ettirilmesi gerekebilir.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="73"/>
+        <location filename="../app.py" line="74"/>
         <source>Allow access (asks for your password)</source>
         <translation>Erişime izin ver (parolanızı sorar)</translation>
     </message>
@@ -2421,44 +2449,44 @@ Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
 <context>
     <name>SensitivityPage</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="236"/>
+        <location filename="../pages/sensitivity.py" line="315"/>
         <source>SENSITIVITY</source>
         <translation>HASSASİYET</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="240"/>
+        <location filename="../pages/sensitivity.py" line="319"/>
         <source>Sensitivity</source>
         <translation>Hassasiyet</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="243"/>
-        <source>Up to 5 DPI levels. G7/G8 step through them by default; the sniper level applies while DPI shift is held.</source>
-        <translation>En fazla 5 DPI seviyesi. Varsayılan olarak G7/G8 bunlar arasında geçiş yapar; DPI kaydırma düğmesi basılı tutulurken keskin nişancı seviyesi geçerli olur.</translation>
+        <location filename="../pages/sensitivity.py" line="319"/>
+        <source>G7 and G8 step through your levels. Hold G6 for sniper.</source>
+        <translation>G7 ve G8 seviyeler arasında geçiş yapar. Nişancı için G6&apos;yı basılı tut.</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="251"/>
-        <source>DPI levels</source>
-        <translation>DPI seviyeleri</translation>
-    </message>
-    <message>
-        <location filename="../pages/sensitivity.py" line="261"/>
+        <location filename="../pages/sensitivity.py" line="339"/>
         <source>+  Add level</source>
         <translation>+  Seviye ekle</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="267"/>
+        <location filename="../pages/sensitivity.py" line="362"/>
         <source>Report rate</source>
         <translation>Raporlama hızı</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="271"/>
+        <location filename="../pages/sensitivity.py" line="366"/>
         <source>1000 Hz is the most responsive. Lower rates use slightly less CPU.</source>
         <translation>1000 Hz en hızlı tepkiyi verir. Daha düşük hızlar biraz daha az CPU kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="336"/>
-        <source>No button is set to DPI shift in this profile, so the sniper level isn&apos;t used. Assign DPI shift to G6 under Assignments.</source>
-        <translation>Bu profilde hiçbir düğmeye DPI kaydırma atanmamış, bu yüzden keskin nişancı seviyesi kullanılmıyor. Düğmeler bölümünden G6&apos;ya DPI kaydırma atayın.</translation>
+        <location filename="../pages/sensitivity.py" line="426"/>
+        <source>DPI levels · {count} of 5</source>
+        <translation>DPI seviyeleri · {count}/5</translation>
+    </message>
+    <message>
+        <location filename="../pages/sensitivity.py" line="440"/>
+        <source>No button is set to DPI shift in this profile, so the sniper level isn&apos;t used. Set one under Buttons.</source>
+        <translation>Bu profilde hiçbir düğmeye DPI kaydırma atanmamış, bu yüzden nişancı seviyesi kullanılmıyor. Düğmeler bölümünden bir tane ata.</translation>
     </message>
 </context>
 <context>

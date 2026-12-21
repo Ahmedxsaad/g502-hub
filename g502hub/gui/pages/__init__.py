@@ -10,6 +10,7 @@ class Page:
     mouse_mode = "plain"
     center = None  # a widget to show instead of the mouse view
     needs_mouse = True  # False: usable with no mouse connected (Settings, About)
+    spacing = 24  # between the panel's blocks
 
     def __init__(self, state, view, keylabels):
         self.state = state
@@ -20,8 +21,8 @@ class Page:
         self.panel.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         inner = QWidget()
         self.layout = QVBoxLayout(inner)
-        self.layout.setContentsMargins(22, 20, 22, 20)
-        self.layout.setSpacing(16)
+        self.layout.setContentsMargins(32, 16, 32, 24)
+        self.layout.setSpacing(self.spacing)
         self.panel.setWidget(inner)
 
     def tr(self, text, disambiguation=None, n=-1):

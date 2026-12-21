@@ -76,13 +76,13 @@ class Flip:
     def fp(self, x, y):
         return QPointF(self.width() - x, y) if self.rtl() else QPointF(x, y)
 
-    def lead(self):
+    def lead(self, v=Qt.AlignmentFlag.AlignVCenter):
         side = Qt.AlignmentFlag.AlignRight if self.rtl() else Qt.AlignmentFlag.AlignLeft
-        return side | Qt.AlignmentFlag.AlignAbsolute | Qt.AlignmentFlag.AlignVCenter
+        return side | Qt.AlignmentFlag.AlignAbsolute | v
 
-    def trail(self):
+    def trail(self, v=Qt.AlignmentFlag.AlignVCenter):
         side = Qt.AlignmentFlag.AlignLeft if self.rtl() else Qt.AlignmentFlag.AlignRight
-        return side | Qt.AlignmentFlag.AlignAbsolute | Qt.AlignmentFlag.AlignVCenter
+        return side | Qt.AlignmentFlag.AlignAbsolute | v
 
 
 def _painter(widget):

@@ -40,6 +40,7 @@ STATUS_CLEAR_MS = {"ok": 5000, "info": 12000}  # errors and work in progress sta
 RAIL = (SensitivityPage, AssignmentsPage, LightingPage, ProfilesPage, MacrosPage, GamesPage, SettingsPage, AboutPage)
 RAIL_DIVIDER_AFTER = ProfilesPage
 RAIL_BOTTOM = (SettingsPage, AboutPage)
+PANEL_WIDTH = 440  # the settings column
 
 
 class Placeholder(QWidget):
@@ -85,7 +86,7 @@ class MainWindow(QMainWindow):
         self._first_run = not settings.PATH.exists()
         self._tour = None
         self.setWindowTitle("G502 Hub")
-        self.resize(1180, 760)
+        self.resize(1280, 800)
         self.setMinimumSize(980, 640)
         self.state = MouseState()
         self.live = LiveLighting(self.state)
@@ -149,7 +150,7 @@ class MainWindow(QMainWindow):
         # G HUB layout: section rail, then the settings panel, then the device
         self.side = QStackedWidget()
         self.side.setObjectName("SidePanel")
-        self.side.setFixedWidth(410)
+        self.side.setFixedWidth(PANEL_WIDTH)
         for page in self.pages:
             self.side.addWidget(page.panel)
         body.addWidget(self.side)

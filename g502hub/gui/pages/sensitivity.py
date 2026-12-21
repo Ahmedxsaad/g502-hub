@@ -2,21 +2,66 @@
 
 from math import log
 
-from PySide6.QtCore import QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QPen
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSpinBox, QWidget
+from PySide6.QtCore import QPoint, QPointF, QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPen
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QSpinBox, QToolButton, QVBoxLayout, QWidget
 
 from ...device import dpi_range_summary, snap_dpi, step_dpi
 from ...onboard import SPECIAL_CODES, Special
 from .. import theme
-from ..widgets import ChoiceList, ElideButton, heading, muted
+from ..chrome import Flip, Menu, caps, dot, glow, text_width
+from ..widgets import Hint, LinkButton, SegmentBar, Tag, page_heading, section
 from . import Page
 
 TICKS = [100, 400, 800, 1600, 3200, 6400, 12800, 25600]
 SNIPER_RED = "#ff5a5f"
-
-
+TICK_GAP = 50  # px between the track's labels
 MARKER_GAP = 21  # px between level markers (18 px wide), so close levels never cover each other
+
+
+def dpi_label(dpi):
+    """100, 1600, 25.6k, 44k: the track's labels."""
+    if dpi < 10000:
+        return str(dpi)
+    k = dpi / 1000
+    return f"{k:.0f}k" if k == int(k) else f"{k:.1f}k"
+
+
+class DpiNow(Flip, QWidget):
+    """The one big thing on the page: the DPI the mouse is at, and which level that is."""
+
+    def __init__(self):
+        super().__init__()
+        self.dpi, self.level, self.total, self.default = 0, 0, 0, False
+        self.setFixedHeight(104)
+
+    def show_dpi(self, dpi, level, total, default):
+        self.dpi, self.level, self.total, self.default = dpi, level, total, default
+        self.update()
+
+    def sizeHint(self):
+        return QSize(300, 104)
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        number = theme.font(72, QFont.Weight.Light)
+        number.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, -3)
+        p.setFont(number)
+        p.setPen(QColor(theme.TEXT))
+        text = str(self.dpi)
+        nw = text_width(number, text)
+        p.drawText(self.fr(-4, 0, nw + 8, 76), self.lead(Qt.AlignmentFlag.AlignBottom), text)
+        unit = caps(13, QFont.Weight.Bold, 2)
+        p.setFont(unit)
+        p.setPen(QColor(theme.ACCENT))
+        p.drawText(self.fr(nw + 10, 0, 60, 66), self.lead(Qt.AlignmentFlag.AlignBottom), "DPI")
+        dot(p, self.fp(4, 94), 7, theme.ACCENT)
+        p.setFont(theme.font(13, QFont.Weight.Medium))
+        p.setPen(QColor(theme.MUTED))
+        line = (self.tr("Level {level} of {total} · default") if self.default
+                else self.tr("Level {level} of {total}")).format(level=self.level, total=self.total)
+        p.drawText(self.fr(15, 84, self.width() - 15, 20), self.lead(), line)
 
 
 class DpiTrack(QWidget):
@@ -28,12 +73,13 @@ class DpiTrack(QWidget):
 
     def __init__(self):
         super().__init__()
-        self.setMinimumHeight(96)
+        self.setFixedHeight(52)
         self.ranges = [(100, 25600, 50)]
         self.lo, self.hi, self.step = 100, 25600, 50
         self.levels = []  # [(slot, dpi)]
         self.default = self.shift = self.active = None
         self._drag = None
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setToolTip(self.tr("Drag a level to change it. Click the track to add a level there."))
 
     def set_ranges(self, ranges):
@@ -56,16 +102,16 @@ class DpiTrack(QWidget):
     def _ticks(self):
         ticks = [self.lo]
         for t in TICKS:
-            if self.lo < t < self.hi and self._x(t) - self._x(ticks[-1]) >= 26:
+            if self.lo < t < self.hi and self._x(t) - self._x(ticks[-1]) >= TICK_GAP:
                 ticks.append(t)
         if self.hi > self.lo:
-            if len(ticks) > 1 and self._x(self.hi) - self._x(ticks[-1]) < 26:
+            if len(ticks) > 1 and self._x(self.hi) - self._x(ticks[-1]) < TICK_GAP:
                 ticks.pop()
             ticks.append(self.hi)
         return ticks
 
     def _track(self):
-        return QRectF(14, 40, self.width() - 28, 4)
+        return QRectF(9, 13, self.width() - 18, 2)
 
     def _positions(self):
         """{slot: x} of each level's marker: at its DPI, nudged apart where levels sit close together."""
@@ -94,36 +140,42 @@ class DpiTrack(QWidget):
         r = self._track()
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(QColor(theme.BORDER))
-        p.drawRoundedRect(r, 2, 2)
-        f = QFont(theme.FONT_FAMILY)
-        f.setPixelSize(10)
+        p.drawRoundedRect(r, 1, 1)
+        active = dict(self.levels).get(self.active)
+        if active is not None:
+            fill = QRectF(r.left() - 9, r.top(), self._x(active) - r.left() + 9, r.height())
+            g = QLinearGradient(fill.topLeft(), fill.topRight())
+            g.setColorAt(0, QColor("#7a4dff"))
+            g.setColorAt(1, QColor(theme.ACCENT))
+            glow(p, QPointF(self._x(active), r.center().y()), 10, theme.ACCENT, 0.25)
+            p.setBrush(g)
+            p.drawRoundedRect(fill, 1, 1)
+        f = theme.font(11, QFont.Weight.Medium)
         p.setFont(f)
-        for t in self._ticks():
+        p.setPen(QColor(theme.FAINT))
+        ticks = self._ticks()
+        for t in ticks:
             x = self._x(t)
-            p.setPen(QPen(QColor(theme.FAINT), 1))
-            p.drawLine(QPointF(x, r.bottom() + 4), QPointF(x, r.bottom() + 8))
-            label = f"{t // 1000}k" if t >= 10000 else str(t)
-            p.drawText(QRectF(x - 20, r.bottom() + 10, 40, 14), Qt.AlignmentFlag.AlignCenter, label)
-        f.setPixelSize(10)
-        f.setWeight(QFont.Weight.Bold)
-        p.setFont(f)
+            label = dpi_label(t)
+            if t == ticks[0]:
+                rect, align = QRectF(r.left() - 9, 30, 60, 16), Qt.AlignmentFlag.AlignLeft
+            elif t == ticks[-1]:
+                rect, align = QRectF(r.right() + 9 - 60, 30, 60, 16), Qt.AlignmentFlag.AlignRight
+            else:
+                rect, align = QRectF(x - 30, 30, 60, 16), Qt.AlignmentFlag.AlignHCenter
+            p.drawText(rect, align | Qt.AlignmentFlag.AlignAbsolute | Qt.AlignmentFlag.AlignVCenter, label)
         spots = self._positions()
-        for n, (slot, dpi) in enumerate(self.levels):
+        for slot, dpi in self.levels:
             c = QPointF(spots[slot], r.center().y())
-            if slot == self.shift:
-                p.setPen(QPen(QColor(SNIPER_RED), 2))
-                p.setBrush(Qt.BrushStyle.NoBrush)
-                p.drawEllipse(c, 13, 13)
-            is_default = slot == self.default
-            p.setPen(QPen(QColor(theme.ACCENT if is_default else "#5c6470"), 1.4))
-            p.setBrush(QColor(theme.ACCENT if is_default else theme.RAISED))
-            p.drawEllipse(c, 9, 9)
-            p.setPen(QColor("#001018" if is_default else theme.TEXT))
-            p.drawText(QRectF(c.x() - 9, c.y() - 9, 18, 18), Qt.AlignmentFlag.AlignCenter, str(n + 1))
             if slot == self.active:
-                p.setPen(QColor(theme.ACCENT))
-                p.drawText(QRectF(c.x() - 30, c.y() - 34, 60, 14), Qt.AlignmentFlag.AlignCenter, f"{dpi}")
-                p.drawText(QRectF(c.x() - 30, c.y() - 24, 60, 12), Qt.AlignmentFlag.AlignCenter, "▼")
+                glow(p, c, 18, theme.ACCENT, 0.55)
+                p.setPen(QPen(QColor("#ffffff"), 2))
+                p.setBrush(QColor(theme.ACCENT))
+                p.drawEllipse(c, 8, 8)
+            else:
+                p.setPen(QPen(QColor(SNIPER_RED if slot == self.shift else "#5b6273"), 1.5))
+                p.setBrush(QColor(theme.BG))
+                p.drawEllipse(c, 5.25, 5.25)
 
     def mousePressEvent(self, e):
         x = e.position().x()
@@ -163,7 +215,9 @@ class DpiSpinBox(QSpinBox):
         self.setValue(step_dpi(self.value(), steps, self.ranges))
 
 
-class LevelRow(QWidget):
+class LevelRow(QFrame):
+    """One DPI level: its number, its DPI (type over it), its tags, and a ⋯ menu for the rest."""
+
     changed = Signal(int, int)
     make_default = Signal(int)
     make_shift = Signal(int)
@@ -171,33 +225,58 @@ class LevelRow(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.setObjectName("LevelRow")
+        self.setFixedHeight(44)
         self.slot = 0
+        self.is_default = self.is_shift = False
+        self.removable = True
         row = QHBoxLayout(self)
-        row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(6)
-        self.name = QLabel()  # the level's number, like its marker on the track
-        self.name.setFixedSize(22, 22)
-        self.name.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        row.setContentsMargins(14, 0, 8, 0)
+        row.setSpacing(8)
+        self.name = QLabel()  # the level's number
+        self.name.setFixedWidth(12)
         row.addWidget(self.name)
         self.spin = DpiSpinBox()
+        self.spin.setObjectName("LevelDpi")
         self.spin.setKeyboardTracking(False)
-        self.spin.setSuffix(" DPI")
-        self.spin.setMinimumWidth(90)
+        self.spin.setButtonSymbols(QSpinBox.ButtonSymbols.NoButtons)
+        self.spin.setFixedWidth(72)
         self.spin.valueChanged.connect(self._on_value)
         row.addWidget(self.spin)
-        self.default_btn = ElideButton(self.tr("Default"))
-        self.default_btn.setCheckable(True)
-        self.default_btn.clicked.connect(lambda: self.make_default.emit(self.slot))
-        row.addWidget(self.default_btn)
-        self.shift_btn = ElideButton(self.tr("Sniper"))
-        self.shift_btn.setCheckable(True)
-        self.shift_btn.clicked.connect(lambda: self.make_shift.emit(self.slot))
-        row.addWidget(self.shift_btn)
-        self.remove_btn = QPushButton("✕")
-        self.remove_btn.setObjectName("Flat")
-        self.remove_btn.setToolTip(self.tr("Remove this level"))
-        self.remove_btn.clicked.connect(lambda: self.remove.emit(self.slot))
-        row.addWidget(self.remove_btn)
+        unit = QLabel("DPI")
+        unit.setObjectName("Faint")
+        row.addWidget(unit)
+        row.addStretch()
+        self.sniper_tag = Tag(self.tr("Sniper"), SNIPER_RED)
+        self.sniper_tag.setStyleSheet(self.sniper_tag.styleSheet().replace(f"color: {SNIPER_RED}", "color: #ff8a8e"))
+        row.addWidget(self.sniper_tag)
+        self.default_tag = Tag(self.tr("Default"), theme.ACCENT)
+        row.addWidget(self.default_tag)
+        self.more = QToolButton()
+        self.more.setObjectName("More")
+        self.more.setText("···")
+        self.more.setFixedSize(30, 30)
+        self.more.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.more.setToolTip(self.tr("More for this level"))
+        self.more.clicked.connect(self._menu)
+        row.addWidget(self.more)
+
+    def _menu(self):
+        menu = Menu(self)
+        menu.row(self.tr("Make it the default level"), lambda: self.make_default.emit(self.slot),
+                 icon="star", checked=self.is_default)
+        menu.row(self.tr("Use it as the sniper level"), lambda: self.make_shift.emit(self.slot),
+                 icon="sensitivity", checked=self.is_shift)
+        menu.addSeparator()
+        menu.row(self.tr("Remove this level"), (lambda: self.remove.emit(self.slot)) if self.removable else None,
+                 icon="trash", danger=self.removable)
+        menu.adjustSize()
+        menu.popup(self.more.mapToGlobal(QPoint(self.more.width() - menu.sizeHint().width(), self.more.height() + 4)))
+        self._open_menu = menu
+
+    def _fit(self):
+        """As wide as the number it shows, so DPI sits right after it."""
+        self.spin.setFixedWidth(text_width(theme.font(15, QFont.Weight.Medium), str(self.spin.value())) + 14)
 
     def _on_value(self, value):
         snapped = snap_dpi(value, self.spin.ranges)
@@ -205,31 +284,31 @@ class LevelRow(QWidget):
             self.spin.blockSignals(True)
             self.spin.setValue(snapped)
             self.spin.blockSignals(False)
+        self._fit()
         self.changed.emit(self.slot, snapped)
 
     def show_level(self, n, slot, dpi, rng, is_default, is_shift, active, removable):
-        self.slot = slot
+        self.slot, self.is_default, self.is_shift, self.removable = slot, is_default, is_shift, removable
         self.name.setText(str(n))
         self.name.setToolTip(self.tr("Level {n}").format(n=n))
-        self.name.setStyleSheet(
-            f"border-radius: 11px; font-size: 11px; font-weight: 700; border: 1px solid "
-            + (f"{theme.ACCENT}; background: {theme.ACCENT}; color: #001018;" if active
-               else f"#5c6470; background: {theme.RAISED}; color: {theme.TEXT};"))
+        self.name.setStyleSheet(f"font-size: 13px; font-weight: 700; color: {theme.ACCENT if active else theme.FAINT};")
+        self.setProperty("active", "true" if active else "false")
+        self.style().unpolish(self)
+        self.style().polish(self)
         ranges = [rng] if (len(rng) == 3 and isinstance(rng[0], int)) else list(rng)
         self.spin.blockSignals(True)
         self.spin.set_ranges(ranges)
         self.spin.setValue(dpi)
         self.spin.blockSignals(False)
-        self.default_btn.setChecked(is_default)
-        self.default_btn.setStyleSheet(f"color: {theme.ACCENT};" if is_default else "")
-        self.shift_btn.setChecked(is_shift)
-        self.shift_btn.setStyleSheet(f"color: {SNIPER_RED};" if is_shift else "")
-        self.remove_btn.setEnabled(removable)
+        self._fit()
+        self.default_tag.setVisible(is_default)
+        self.sniper_tag.setVisible(is_shift)
 
 
 class SensitivityPage(Page):
     icon = "sensitivity"
     mouse_mode = "plain"
+    spacing = 28
 
     @property
     def title(self):
@@ -237,18 +316,31 @@ class SensitivityPage(Page):
 
     def __init__(self, *args):
         super().__init__(*args)
-        title = QLabel(self.tr("Sensitivity"))
-        title.setObjectName("Title")
-        self.layout.addWidget(title)
-        self.layout.addWidget(muted(self.tr("Up to 5 DPI levels. G7/G8 step through them by default; "
-                                            "the sniper level applies while DPI shift is held."), "Faint"))
+        page_heading(self.layout, self.tr("Sensitivity"), self.tr("G7 and G8 step through your levels. Hold G6 for sniper."))
+        self.now = DpiNow()
+        self.layout.addWidget(self.now)
         self.track = DpiTrack()
         self.track.dragging.connect(self._dragging)
         self.track.committed.connect(self._set_dpi)
         self.track.add.connect(self._add_at)
         self.layout.addWidget(self.track)
 
-        self.layout.addWidget(heading(self.tr("DPI levels")))
+        levels = QWidget()
+        col = QVBoxLayout(levels)
+        col.setContentsMargins(0, 0, 0, 0)
+        col.setSpacing(2)
+        head = QWidget()
+        hrow = QHBoxLayout(head)
+        hrow.setContentsMargins(0, 0, 0, 0)
+        self.levels_heading = QLabel()
+        self.levels_heading.setObjectName("Heading")
+        hrow.addWidget(self.levels_heading)
+        hrow.addStretch()
+        self.add_btn = LinkButton(self.tr("+  Add level"))
+        self.add_btn.clicked.connect(self._add)
+        hrow.addWidget(self.add_btn)
+        col.addWidget(head)
+        col.addSpacing(6)
         self.rows = []
         for _ in range(5):
             row = LevelRow()
@@ -257,18 +349,25 @@ class SensitivityPage(Page):
             row.make_shift.connect(lambda s: self.state.edit(lambda p: setattr(p, "shift_dpi_index", s)))
             row.remove.connect(self._remove)
             self.rows.append(row)
-            self.layout.addWidget(row)
-        self.add_btn = QPushButton(self.tr("+  Add level"))
-        self.add_btn.clicked.connect(self._add)
-        self.layout.addWidget(self.add_btn)
-        self.shift_hint = muted("", "Faint")
-        self.layout.addWidget(self.shift_hint)
+            col.addWidget(row)
+        col.addSpacing(8)
+        self.shift_hint = Hint()
+        col.addWidget(self.shift_hint)
+        self.layout.addWidget(levels)
 
-        self.layout.addWidget(heading(self.tr("Report rate")))
-        self.rate = ChoiceList([(ms, f"{1000 // ms} Hz") for ms in (8, 4, 2, 1)], columns=4)
+        rate = QWidget()
+        rcol = QVBoxLayout(rate)
+        rcol.setContentsMargins(0, 0, 0, 0)
+        rcol.setSpacing(10)
+        rcol.addWidget(section(self.tr("Report rate")))
+        self.rate = SegmentBar([(8, "125"), (4, "250"), (2, "500"), (1, "1000 Hz")])
         self.rate.changed.connect(lambda ms: self.state.edit(lambda p: setattr(p, "report_interval_ms", ms)))
-        self.layout.addWidget(self.rate)
-        self.layout.addWidget(muted(self.tr("1000 Hz is the most responsive. Lower rates use slightly less CPU."), "Faint"))
+        rcol.addWidget(self.rate)
+        note = QLabel(self.tr("1000 Hz is the most responsive. Lower rates use slightly less CPU."))
+        note.setObjectName("Faint")
+        note.setWordWrap(True)
+        rcol.addWidget(note)
+        self.layout.addWidget(rate)
         self.layout.addStretch()
 
     def _dragging(self, slot, dpi):
@@ -320,6 +419,11 @@ class SensitivityPage(Page):
         t.levels = levels
         t.default, t.shift, t.active = profile.default_dpi_index, profile.shift_dpi_index, self.state.dpi_index
         t.update()
+        slots = [s for s, _ in levels]
+        if self.state.dpi_index in slots:
+            n = slots.index(self.state.dpi_index)
+            self.now.show_dpi(levels[n][1], n + 1, len(levels), self.state.dpi_index == profile.default_dpi_index)
+        self.levels_heading.setText(self.tr("DPI levels · {count} of 5").format(count=len(levels)).upper())
         for i, row in enumerate(self.rows):
             if i < len(levels):
                 slot, dpi = levels[i]
@@ -333,6 +437,6 @@ class SensitivityPage(Page):
         has_shift = any(isinstance(b, Special) and b.function == SPECIAL_CODES["dpi-shift"]
                         for b in profile.buttons)
         self.shift_hint.setText("" if has_shift else
-                                self.tr("No button is set to DPI shift in this profile, so the sniper "
-                                        "level isn't used. Assign DPI shift to G6 under Assignments."))
+                                self.tr("No button is set to DPI shift in this profile, so the sniper level "
+                                        "isn't used. Set one under Buttons."))
         self.shift_hint.setVisible(not has_shift)

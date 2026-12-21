@@ -124,7 +124,7 @@ def test_sensitivity_page_handles_piecewise_44k_dpi(app):
     # Track scales ticks up to 44k and snaps drags to valid piecewise DPI values
     track = DpiTrack()
     track.resize(360, 96)
-    assert track._ticks() == [100, 400, 800, 1600, 3200, 6400, 12800, 25600]
+    assert track._ticks() == [100, 400, 1600, 6400, 25600]  # every other octave: room for each label
     track.set_ranges(ranges)
     assert track._ticks()[-1] == 44000
     track.levels = [(0, 150), (1, 1600), (2, 25625), (3, 44000)]
