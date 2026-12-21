@@ -148,3 +148,9 @@ def test_the_status_gets_a_check_when_saved_and_none_when_cleared(app):
     assert not w.status_icon.isHidden()
     MainWindow._clear_status(w)
     assert w.status_icon.isHidden() and w.status_label.text() == ""
+
+
+def test_the_rail_names_pages_without_building_them(app):
+    from g502hub.gui.app import RAIL
+    assert [k.rail_title() for k in RAIL][:2] == ["SENSITIVITY", "BUTTONS"]
+    assert all(k.rail_title() for k in RAIL)

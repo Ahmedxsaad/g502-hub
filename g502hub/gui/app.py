@@ -245,10 +245,11 @@ class MainWindow(QMainWindow):
         body.setSpacing(0)
         col.addLayout(body, 1)
 
-        args = (self.state, self.view, self.keylabels)
-        extra = {AssignmentsPage: (self.macros,), LightingPage: (self.live,), MacrosPage: (self.macros,),
-                 GamesPage: (self.rules,), SettingsPage: (self.updates,), AboutPage: (self.updates,)}
-        self.pages = [page(*args, *extra.get(page, ())) for page in RAIL]
+        self._page_extra = {AssignmentsPage: (self.macros,), LightingPage: (self.live,), MacrosPage: (self.macros,),
+                            GamesPage: (self.rules,), SettingsPage: (self.updates,), AboutPage: (self.updates,)}
+        # Pages are built the first time they open: most of the window's memory, and the app often
+        # runs for days in the tray without opening them
+        self.pages = [None] * len(RAIL)
         bottom = set(RAIL_BOTTOM)  # pinned to the bottom of the rail, like G HUB's gear
         divider_after = RAIL_DIVIDER_AFTER
 
@@ -262,14 +263,14 @@ class MainWindow(QMainWindow):
         rail_col.addSpacing(16)
         self.rail_group = QButtonGroup(self)
         bottom_buttons = []
-        for i, page in enumerate(self.pages):
-            b = RailButton(page.title.replace("&", "&&"), page.icon)  # a lone & would mark a shortcut key
+        for i, kind in enumerate(RAIL):
+            b = RailButton(kind.rail_title().replace("&", "&&"), kind.icon)  # a lone & would mark a shortcut key
             self.rail_group.addButton(b, i)
-            if type(page) in bottom:
+            if kind in bottom:
                 bottom_buttons.append(b)
             else:
                 rail_col.addWidget(b, 0, Qt.AlignmentFlag.AlignHCenter)
-            if type(page) is divider_after:
+            if kind is divider_after:
                 line = QFrame()
                 line.setFixedSize(32, 1)
                 line.setStyleSheet(f"background: {theme.BORDER};")
@@ -287,8 +288,8 @@ class MainWindow(QMainWindow):
         self.side = QStackedWidget()
         self.side.setObjectName("SidePanel")
         self.side.setFixedWidth(PANEL_WIDTH)
-        for page in self.pages:
-            self.side.addWidget(page.panel)
+        for _ in RAIL:
+            self.side.addWidget(QWidget())  # until the page is built
         body.addWidget(self.side)
 
         self.placeholder = Placeholder(self.view)
@@ -296,9 +297,6 @@ class MainWindow(QMainWindow):
         self.center.setObjectName("Stage")
         self.center.addWidget(self.placeholder)
         self.center.addWidget(self.view)
-        for page in self.pages:
-            if page.center is not None:
-                self.center.addWidget(page.center)
         body.addWidget(self.center, 1)
         self.backdrop.stage = self.center
         self.toast = Toast(self.backdrop)
@@ -311,7 +309,7 @@ class MainWindow(QMainWindow):
             self._shortcuts.append(shortcut)
         self._name_rail()
         self._status_timer = QTimer(self, singleShot=True, timeout=self._clear_status)
-        self.view.clicked.connect(lambda key: self.page.on_view_click(key))
+        self.view.clicked.connect(lambda key: self.page is not None and self.page.on_view_click(key))
         self.state.loaded.connect(self._loaded)
         self.state.activeChanged.connect(self._active_changed)
         self.state.profileEdited.connect(self._profile_edited)
@@ -330,19 +328,6 @@ class MainWindow(QMainWindow):
         self.tray = self._make_tray()
         self.rules.start()
         self.placeholder.fix.clicked.connect(self._fix_permissions)
-        next(p for p in self.pages if isinstance(p, ProfilesPage)).open_editor = lambda: self.open_page(SensitivityPage)
-        for i, page in enumerate(self.pages):
-            if isinstance(page, (MacrosPage, GamesPage)):
-                page.toast = self.toast.show_message
-            if isinstance(page, SensitivityPage):  # a dot on its rail button while changes wait for Apply
-                page.on_pending = lambda on, b=self.rail_group.button(i): (setattr(b, "badge", on), b.update())
-        assignments = next(p for p in self.pages if isinstance(p, AssignmentsPage))
-        assignments.open_macros = lambda: self.open_page(MacrosPage)
-        settings_page = next(p for p in self.pages if isinstance(p, SettingsPage))
-        settings_page.restart_app = self.restart
-        settings_page.show_tour = self.start_tour
-        settings_page.open_about = lambda: self.open_page(AboutPage)
-        next(p for p in self.pages if isinstance(p, AboutPage)).restart_app = self.restart
         self.restarting = False
         self.updates.changed.connect(self._update_found)
         self.updates.changed.connect(self._show_update_signs)
@@ -350,7 +335,7 @@ class MainWindow(QMainWindow):
         self._update_timer = QTimer(self, interval=3_600_000, timeout=self.updates.check_if_due)
         self._update_timer.start()  # the app can run in the tray for days
         self.rail_group.button(0).setChecked(True)
-        self.show_page(0)
+        self.side.setCurrentIndex(0)  # built when the window first shows
         self._connected(False)
         self.state.start()
         self._warn_ratbagd()
@@ -448,15 +433,14 @@ class MainWindow(QMainWindow):
                      format=s.info.profile_format, count=len(s.profiles)))]
         menu.widget(DeviceCard(s.model, (s.connection, self._connection_line()), s.battery, facts))
         menu.addSeparator()
-        profiles = next(p for p in self.pages if isinstance(p, ProfilesPage))
-        about_page = next(p for p in self.pages if isinstance(p, AboutPage))
         menu.row(self.tr("Back up the mouse now"), self._backup_now, icon="shield")
-        menu.row(self.tr("Restore a backup…"), lambda: (self.open_page(ProfilesPage), profiles._restore()), icon="history")
-        menu.row(self.tr("Open the backups folder"), profiles._open_folder, icon="folder")
+        menu.row(self.tr("Restore a backup…"), lambda: (self.open_page(ProfilesPage),
+                                                        self.page_of(ProfilesPage)._restore()), icon="history")
+        menu.row(self.tr("Open the backups folder"), lambda: self.page_of(ProfilesPage)._open_folder(), icon="folder")
         menu.addSeparator()
         menu.row(self.tr("Copy details for a bug report"),
-                 lambda: (about_page._copy(), self._status("ok", self.tr("Copied. Paste it into your bug report."))),
-                 icon="copy")
+                 lambda: (self.page_of(AboutPage)._copy(),
+                          self._status("ok", self.tr("Copied. Paste it into your bug report."))), icon="copy")
         self._popup(menu, self.device_chip)
 
     def _backup_now(self):
@@ -482,9 +466,48 @@ class MainWindow(QMainWindow):
 
     @property
     def page(self):
+        """The page shown, or None before it's been built."""
         return self.pages[self.side.currentIndex()]
 
+    def page_at(self, i):
+        """The page at rail position i, built (and wired to the window) the first time it's asked for."""
+        page = self.pages[i]
+        if page is None:
+            kind = RAIL[i]
+            page = self.pages[i] = kind(self.state, self.view, self.keylabels, *self._page_extra.get(kind, ()))
+            current = self.side.currentIndex()
+            stub = self.side.widget(i)
+            self.side.insertWidget(i, page.panel)
+            self.side.removeWidget(stub)
+            stub.deleteLater()
+            self.side.setCurrentIndex(current)
+            if page.center is not None:
+                self.center.addWidget(page.center)
+            self._wire(page, i)
+        return page
+
+    def page_of(self, kind):
+        return self.page_at(RAIL.index(kind))
+
+    def _wire(self, page, i):
+        """What a page asks of the window."""
+        if isinstance(page, ProfilesPage):
+            page.open_editor = lambda: self.open_page(SensitivityPage)
+        if isinstance(page, (MacrosPage, GamesPage)):
+            page.toast = self.toast.show_message
+        if isinstance(page, SensitivityPage):  # a dot on its rail button while changes wait for Apply
+            page.on_pending = lambda on, b=self.rail_group.button(i): (setattr(b, "badge", on), b.update())
+        if isinstance(page, AssignmentsPage):
+            page.open_macros = lambda: self.open_page(MacrosPage)
+        if isinstance(page, SettingsPage):
+            page.restart_app = self.restart
+            page.show_tour = self.start_tour
+            page.open_about = lambda: self.open_page(AboutPage)
+        if isinstance(page, AboutPage):
+            page.restart_app = self.restart
+
     def show_page(self, i):
+        self.page_at(i)
         self.side.setCurrentIndex(i)
         self.rail_marker.follow(self.rail_group.button(i))
         self._sync_center()
@@ -492,18 +515,20 @@ class MainWindow(QMainWindow):
             self.page.activate()
 
     def open_page(self, page_type):
-        i = next(i for i, p in enumerate(self.pages) if isinstance(p, page_type))
+        i = RAIL.index(page_type)
         self.rail_group.button(i).setChecked(True)
         self.show_page(i)
 
     def _sync_center(self):
         """With no mouse, only Settings and About open; the other pages wait for it."""
-        usable = self.state.connected or not self.page.needs_mouse
-        self.side.setVisible(usable and not self.page.full)
+        kind, page = RAIL[self.side.currentIndex()], self.page
+        center = page.center if page is not None else None
+        usable = self.state.connected or not kind.needs_mouse
+        self.side.setVisible(usable and not kind.full)
         if self.state.connected:
-            self.center.setCurrentWidget(self.page.center or self.view)
-        elif usable and self.page.center is not None:
-            self.center.setCurrentWidget(self.page.center)  # About doesn't need the mouse
+            self.center.setCurrentWidget(center or self.view)
+        elif usable and center is not None:
+            self.center.setCurrentWidget(center)  # About doesn't need the mouse
         else:
             self.center.setCurrentWidget(self.placeholder)
         self._sync_light()
@@ -567,8 +592,7 @@ class MainWindow(QMainWindow):
 
     def _name_rail(self):
         for n, b in enumerate(self._rail_buttons(), 1):
-            page = self.pages[self.rail_group.id(b)]
-            name = page.title.replace("&", "&&").capitalize()
+            name = RAIL[self.rail_group.id(b)].rail_title().replace("&", "&&").capitalize()
             b.setToolTip(self.tr("{page}  (Ctrl+{n})").format(page=name, n=n))
 
     # ------------------------------------------------------------ state signals
@@ -581,7 +605,8 @@ class MainWindow(QMainWindow):
         self._fill_profile_box()
         self._shown_slot = self.state.active_slot
         self._sync_center()
-        self.page.activate()
+        if self.page is not None:
+            self.page.activate()
         if not self._resumed:
             self._resumed = True
             self.live.resume()
@@ -598,12 +623,13 @@ class MainWindow(QMainWindow):
         self._sync_light()
         if self.state.active_slot != self._shown_slot:
             self._shown_slot = self.state.active_slot
-            self.page.reset()
-        else:
+            if self.page is not None:
+                self.page.reset()
+        elif self.page is not None:
             self.page.refresh()
 
     def _profile_edited(self, slot):
-        if slot == self.state.active_slot or isinstance(self.page, ProfilesPage):
+        if self.page is not None and (slot == self.state.active_slot or isinstance(self.page, ProfilesPage)):
             self.page.refresh()
         self._fill_profile_box()
         self._sync_light()
@@ -619,8 +645,8 @@ class MainWindow(QMainWindow):
         self.device_chip.setEnabled(connected)
         self._show_battery()
         self._show_away()
-        for i, page in enumerate(self.pages):
-            self.rail_group.button(i).setEnabled(connected or not page.needs_mouse)
+        for i, kind in enumerate(RAIL):
+            self.rail_group.button(i).setEnabled(connected or not kind.needs_mouse)
         checked = self.rail_group.checkedButton()
         self.rail_marker.follow(checked if checked is not None and checked.isEnabled() else None, animate=False)
         self.profile_box.setVisible(connected)
@@ -650,7 +676,7 @@ class MainWindow(QMainWindow):
 
     def _show_lighting(self, has_lights):
         """A mouse without RGB (the G502 X) gets no lighting page or live lighting."""
-        lighting = next(i for i, p in enumerate(self.pages) if isinstance(p, LightingPage))
+        lighting = RAIL.index(LightingPage)
         self.rail_group.button(lighting).setVisible(has_lights)
         self._name_rail()
         QTimer.singleShot(0, lambda: self.rail_marker.follow(self.rail_group.checkedButton(), animate=False))
@@ -878,7 +904,7 @@ class MainWindow(QMainWindow):
             self.update_pill.setText(self.tr("{version} is out").format(version=u.latest.version).upper())
             self.update_pill.updateGeometry()
         self.update_pill.setVisible(out)
-        about_button = self.rail_group.button(next(i for i, p in enumerate(self.pages) if isinstance(p, AboutPage)))
+        about_button = self.rail_group.button(RAIL.index(AboutPage))
         about_button.badge = out
         about_button.update()
 
@@ -905,6 +931,8 @@ class MainWindow(QMainWindow):
 
     def showEvent(self, e):
         super().showEvent(e)
+        if self.page is None:  # the first time the window opens: build the page it shows
+            self.show_page(self.side.currentIndex())
         self.state.sync_leds(older_than=LED_RESYNC_S)  # back from the tray: catch up with any drift
         if getattr(self, "_tour_pending", False):
             self._tour_pending = False

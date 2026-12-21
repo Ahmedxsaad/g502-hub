@@ -145,7 +145,9 @@ minutes) checks that every AUR commit matches the tag byte for byte.
      a Steam /proc scan) switches profile and/or lighting.
 6. **Window** (`gui/app.py`, painted parts in `gui/chrome.py`):
    - a full-height rail of pages (the mark at its top), each a `Page` with a side `panel` and an
-     optional `center` (otherwise the `MouseView` photo); a `full` page hides the panel;
+     optional `center` (otherwise the `MouseView` photo); a `full` page hides the panel. Pages are
+     built the first time they open (`MainWindow.page_at`, wired in `_wire`); until then
+     `self.pages[i]` is None, so read per-page facts from the classes in `RAIL`;
    - beside it, the top bar: the device chip (its menu: backups, details), the profile pill, the
      status, the DPI readout, the battery pill, an update pill and the ? menu (tour, bug, About);
    - the `Backdrop` paints the room light (the logo's color) behind everything;

@@ -29,6 +29,11 @@ class Page:
     def tr(self, text, disambiguation=None, n=-1):
         return QCoreApplication.translate(type(self).__name__, text, disambiguation, n)
 
+    @classmethod
+    def rail_title(cls):
+        """The page's name for the rail, without building the page (pages are built when opened)."""
+        return cls.__new__(cls).title  # title only uses tr()
+
     def activate(self):
         self.view.set_mode(self.mouse_mode)
         self.reset()
