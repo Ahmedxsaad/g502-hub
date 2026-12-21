@@ -175,6 +175,7 @@ class LiveLighting(QObject):
         if kind != self._shown:
             self._current, self._sent = {}, {}
         self._sync_sources(kind)
+        self.state.live_leds = bool(kind)  # the saved lights aren't showing: don't restart them
         self.state.set_poll_ms(FAST_POLL_MS if kind == "dpi" else POLL_MS)
         if kind:
             self._timer.start()

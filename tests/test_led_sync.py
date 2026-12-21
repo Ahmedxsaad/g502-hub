@@ -1,0 +1,69 @@
+"""The picture's color cycle and breathing run in step with the mouse's."""
+
+import time
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import pytest
+
+pytest.importorskip("PySide6")
+from PySide6.QtWidgets import QApplication  # noqa: E402
+
+from g502hub.gui import mouse_view  # noqa: E402
+from g502hub.gui.state import MouseState  # noqa: E402
+from g502hub.onboard import LedEffect  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def app():
+    return QApplication.instance() or QApplication([])
+
+
+def fake_state(leds, live=False):
+    profile = SimpleNamespace(leds=leds)
+    s = SimpleNamespace(connected=True, zones=[0, 1], live_leds=live, led_epoch={}, preview_led=MagicMock())
+    s.profile = lambda: profile
+    return s
+
+
+def test_only_animated_lights_are_restarted(app):
+    cycle = LedEffect.cycle(4000)
+    fixed = LedEffect.fixed((255, 0, 0))
+    s = fake_state([fixed, cycle])
+    MouseState.sync_leds(s)
+    s.preview_led.assert_called_once_with(1, cycle)  # the logo's cycle starts over; a fixed color has no phase
+
+
+def test_live_lighting_is_left_alone(app):
+    s = fake_state([SimpleNamespace(effect=0x0A)] * 2, live=True)
+    MouseState.sync_leds(s)
+    s.preview_led.assert_not_called()
+
+
+def test_drift_is_caught_up_only_after_a_while(app):
+    breathing = SimpleNamespace(effect=0x0A)
+    s = fake_state([breathing, breathing])
+    s.led_epoch = {0: time.monotonic(), 1: time.monotonic() - 3600}
+    MouseState.sync_leds(s, older_than=900)
+    s.preview_led.assert_called_once_with(1, breathing)
+
+
+def test_a_restart_on_the_mouse_restarts_the_picture(app):
+    sent = []
+    s = SimpleNamespace(_led_pending={0: "cycle"}, connected=True, led_epoch={}, ledsSynced=MagicMock())
+    s.bridge = SimpleNamespace(call=lambda job, done=None: (job(SimpleNamespace(
+        set_led=lambda z, e, persistence: sent.append((z, e, persistence)))), done and done(None, None)))
+    before = time.monotonic()
+    MouseState._send_led_preview(s)
+    assert sent == [(0, "cycle", 0)]  # RAM only: nothing saved
+    assert s.led_epoch[0] >= before
+    s.ledsSynced.emit.assert_called_once()
+
+
+def test_the_picture_counts_from_when_the_mouse_started(app):
+    view = mouse_view.MouseView()
+    effect = SimpleNamespace(effect=0x03, period_ms=4000, brightness=100, color=(255, 0, 0))
+    now = time.monotonic()
+    view.set_epochs({1: now - 1.0})  # a quarter of the way around
+    hue = mouse_view.effect_color(effect, time.monotonic() - view.epochs[1]).hueF()
+    assert abs(hue - 0.25) < 0.02

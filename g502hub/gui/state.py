@@ -96,6 +96,7 @@ class MouseState(QObject):
     activeChanged = Signal()
     batteryChanged = Signal()
     status = Signal(str, str)  # kind (busy, ok, error, info), text
+    ledsSynced = Signal()  # an animated effect on the mouse restarted: led_epoch says when
 
     def __init__(self):
         super().__init__()
@@ -129,6 +130,10 @@ class MouseState(QObject):
         self._backed_up = False
         self._loading = False
         self._led_pending = {}
+        # zone -> time.monotonic() when the mouse's effect on it last started, so the picture's
+        # color cycle and breathing run in step with the real lights
+        self.led_epoch = {}
+        self.live_leds = False  # a live effect drives the lights: leave them alone
         self._dpi_pending = None  # the DPI the slider is on, until it's sent
         self._dpi_sending = False
         self._dpi_live = True  # False once the mouse refuses live DPI on this connection
@@ -221,6 +226,7 @@ class MouseState(QObject):
         self._set_connected(True)
         self.batteryChanged.emit()
         self.loaded.emit()
+        self.sync_leds()
         self.status.emit("ok", self.tr("Copied the factory profiles to the mouse's memory, so they can be edited")
                          if data["copied"] else self.tr("Ready"))
 
@@ -284,8 +290,11 @@ class MouseState(QObject):
             return
         slot, dpi_index = self.slot_of(result[0]), result[1]
         if (slot, dpi_index) != (self.active_slot, self.dpi_index):
+            switched = slot != self.active_slot
             self.active_slot, self.dpi_index = slot, dpi_index
             self.activeChanged.emit()
+            if switched:  # G9 on the mouse: its new profile's lights started at some point we missed
+                self.sync_leds()
 
     # ------------------------------------------------------------ editing
 
@@ -338,6 +347,8 @@ class MouseState(QObject):
                 return
             self._backed_up = True
             self.status.emit("ok", self.tr("Saved to mouse"))
+            if any(reload for _, _, reload in jobs):
+                self.sync_leds()  # reloading the profile restarted its lights
 
         self.status.emit("busy", self.tr("Saving to mouse…"))
         self.bridge.call(job, done)
@@ -362,6 +373,7 @@ class MouseState(QObject):
                 return
             self.active_slot, self.dpi_index = slot, self.profile(slot).default_dpi_index
             self.activeChanged.emit()
+            self.sync_leds()
 
         self.bridge.call(lambda dev: dev.set_current_profile(sector), done)
 
@@ -502,8 +514,29 @@ class MouseState(QObject):
             for zone, effect in pending.items():
                 dev.set_led(zone, effect, persistence=0)
 
+        def done(_, error):
+            if not error:
+                now = time.monotonic()
+                self.led_epoch.update({zone: now for zone in pending})
+                self.ledsSynced.emit()
+
         if self.connected:
-            self.bridge.call(job)
+            self.bridge.call(job, done)
+
+    def sync_leds(self, older_than=None):
+        """Start the active profile's color cycle or breathing over (in RAM: nothing is saved) and
+        note when, so the picture can run in step with the mouse. older_than: only if the last
+        start is at least that many seconds ago (clocks drift a little)."""
+        profile = self.profile()
+        if not (self.connected and profile is not None and self.zones) or self.live_leds:
+            return
+        animated = {z: e for z, e in enumerate(profile.leds[:len(self.zones)]) if e is not None
+                    and e.effect in (0x03, 0x0A)}
+        if older_than is not None:
+            now = time.monotonic()
+            animated = {z: e for z, e in animated.items() if now - self.led_epoch.get(z, 0) >= older_than}
+        for zone, effect in animated.items():
+            self.preview_led(zone, effect)
 
     def preview_dpi(self, dpi):
         """Set the mouse to `dpi` right away, without saving, while a DPI level is dragged.

@@ -34,7 +34,8 @@ from .state import MouseState
 from .tour import Step, Tour
 from .updates import Updates
 
-STATUS_CLEAR_MS = {"ok": 5000, "info": 12000}  # errors and work in progress stay until replaced
+STATUS_CLEAR_MS = {"ok": 5000, "info": 12000}
+LED_RESYNC_S = 15 * 60  # the picture's color cycle and the mouse's drift apart this slowly  # errors and work in progress stay until replaced
 
 # The rail, top to bottom. What's saved in the profile comes first, Lighting third, so a mouse
 # without lights loses it without moving the others; then what the app does while it runs; then
@@ -316,6 +317,7 @@ class MainWindow(QMainWindow):
         self.state.profileEdited.connect(self._profile_edited)
         self.state.status.connect(self._status)
         self.state.connectedChanged.connect(self._connected)
+        self.state.ledsSynced.connect(lambda: self.view.set_epochs(self.state.led_epoch))
         self.state.batteryChanged.connect(self._show_battery)
         self.live.colors.connect(self.view.set_live)
         self.live.colors.connect(self._live_notes)
@@ -895,6 +897,7 @@ class MainWindow(QMainWindow):
 
     def showEvent(self, e):
         super().showEvent(e)
+        self.state.sync_leds(older_than=LED_RESYNC_S)  # back from the tray: catch up with any drift
         if getattr(self, "_tour_pending", False):
             self._tour_pending = False
             QTimer.singleShot(400, self.start_tour)

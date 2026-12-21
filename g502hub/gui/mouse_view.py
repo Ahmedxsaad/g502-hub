@@ -56,6 +56,7 @@ class MouseView(QWidget):
         self.badges = dict(BADGES)
         self.leds = {0: None, 1: None}
         self.live = {}  # zone -> QColor streamed by a live effect, overriding self.leds
+        self.epochs = {}  # zone -> time.monotonic() when the mouse started that zone's effect
         self.notes = {}  # zone -> what a live effect makes that light follow, under its name
         self._t0 = time.monotonic()
         self._timer = QTimer(self, interval=33)
@@ -127,6 +128,11 @@ class MouseView(QWidget):
             self.skin.set_image(image)
         self.update()
         self.photoChanged.emit()
+
+    def set_epochs(self, epochs):
+        """{zone: time.monotonic()} when the mouse (re)started each zone's effect: animate from there."""
+        self.epochs = dict(epochs)
+        self.update()
 
     def set_notes(self, notes):
         """notes: {zone: text} said under a light's name while a live effect shows on it."""
@@ -261,8 +267,9 @@ class MouseView(QWidget):
         p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         transform = self._transform()
         p.setTransform(transform)
-        t = time.monotonic() - self._t0
-        colors = {z: self.live[z] if z in self.live else effect_color(e, t) for z, e in self.leds.items()}
+        now = time.monotonic()
+        colors = {z: self.live[z] if z in self.live else effect_color(e, now - self.epochs.get(z, self._t0))
+                  for z, e in self.leds.items()}
 
         self.skin.paint_overlays(p, colors, self)
 

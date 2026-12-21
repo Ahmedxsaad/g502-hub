@@ -131,6 +131,11 @@ minutes) checks that every AUR commit matches the tag byte for byte.
 4. **Editing.** Pages call `state.edit(mutate)`: the profile changes in memory, and 700 ms
    later `flush()` backs up (once a session), writes and reloads the active profile. LED/DPI
    previews are RAM-only and never saved.
+   - The Sensitivity page edits a draft: nothing reaches the mouse (no live DPI) until Apply,
+     which replays the draft's changes in one `state.edit`.
+   - The picture's color cycle and breathing count from `MouseState.led_epoch`: `sync_leds()`
+     restarts the saved effect in RAM (on connect, a profile switch, a reload, a preview, or the
+     window shown again after 15 min) and notes when; it leaves the lights alone during live effects.
 5. **Engines** (all optional, all from the tray):
    - `LiveLighting`: a 30 fps timer, RAM-only `set_led`, sources started lazily (screen
      portal, audio via `parec`, CS2/Dota GSI on :41502, the LIGHTSYNC UDP bridge on :41503).
