@@ -662,6 +662,7 @@ class MainWindow(QMainWindow):
         if icon and text:
             self.status_icon.setPixmap(theme.icon(icon[0], color=icon[1], active=icon[1], size=16).pixmap(16, 16))
         self.status_icon.setVisible(bool(icon and text) and self.state.connected)  # with no mouse, the middle says it
+        self.status_icon.setToolTip(text)  # what it means when a narrow window leaves no room for the words
         self.status_label.setProperty("kind", kind)
         self.status_label.style().unpolish(self.status_label)
         self.status_label.style().polish(self.status_label)
@@ -736,6 +737,9 @@ class MainWindow(QMainWindow):
 
         def page(page_type):
             return lambda: self.open_page(page_type)
+
+        def settings_area():
+            return self.center if self.page.full else self.side  # a full-width page has no side column
         steps = [
             Step(self.tr("Welcome to G502 Hub"),
                  self.tr("Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.\n\n"
@@ -754,7 +758,7 @@ class MainWindow(QMainWindow):
             steps.append(Step(self.tr("Lighting"),
                               self.tr("Colors and effects for the DPI lights and the logo, saved on the mouse. "
                                       "Live effects follow your screen, your music or your game while the app runs."),
-                              lambda: self.side, page(LightingPage)))
+                              settings_area, page(LightingPage)))
         steps += [
             Step(self.tr("Buttons"),
                  self.tr("Click a button on the picture, then choose what it does on the left: a click, a key, "
@@ -764,7 +768,7 @@ class MainWindow(QMainWindow):
             Step(self.tr("Sensitivity"),
                  self.tr("Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level "
                          "applies while you hold G6. The top bar shows the level in use."),
-                 lambda: self.side, page(SensitivityPage)),
+                 settings_area, page(SensitivityPage)),
             Step(self.tr("Onboard profiles"),
                  self.tr("Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to "
                          "a file or reset it. Backups of the mouse's memory are under the cards."),
@@ -773,17 +777,17 @@ class MainWindow(QMainWindow):
                  self.tr("Record keys, clicks, scrolling and waits, then put the macro on a button. Macros "
                          "saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat "
                          "while you hold the button."),
-                 lambda: self.side, page(MacrosPage)),
+                 settings_area, page(MacrosPage)),
             Step(self.tr("Games & apps"),
                  (self.tr("Rules change the lighting or switch profile while a game, an app or a video is in "
                           "front, and switch back when it's gone.") if has_lights else
                   self.tr("Rules switch profile while a game, an app or a video is in front, and switch back "
                           "when it's gone.")),
-                 lambda: self.side, page(GamesPage)),
+                 settings_area, page(GamesPage)),
             Step(self.tr("Settings"),
                  self.tr("Start G502 Hub with your computer, keep it in the tray and change the language. "
                          "Updates are in About, and the ? button at the top shows this tour again."),
-                 lambda: self.side, page(SettingsPage)),
+                 settings_area, page(SettingsPage)),
         ]
         return steps
 

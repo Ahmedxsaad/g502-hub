@@ -195,6 +195,7 @@ class Tour(QWidget):
             self._anim.stop()
             self._set_hole(target)
         self.card.move(self._card_position(target))
+        self._update_mask()  # the card may sit inside the lit area: keep it shown
 
     def _card_position(self, target):
         size = self.card.size()
@@ -225,14 +226,18 @@ class Tour(QWidget):
 
     def _set_hole(self, rect):
         self.hole = QRectF(rect)
+        self._update_mask()
+        self.update()
+
+    def _update_mask(self):
         if self.hole.isEmpty():
             self.clearMask()
-        else:
-            # The lit area lets clicks through to the app, so you can try what the step shows
-            lit = QPainterPath()
-            lit.addRoundedRect(self.hole, RADIUS, RADIUS)
-            self.setMask(QRegion(self.rect()) - QRegion(lit.toFillPolygon().toPolygon()))
-        self.update()
+            return
+        # The lit area lets clicks through to the app, so you can try what the step shows; the card
+        # stays part of the tour even when it sits inside the lit area (a page as wide as the window)
+        lit = QPainterPath()
+        lit.addRoundedRect(self.hole, RADIUS, RADIUS)
+        self.setMask(QRegion(self.rect()) - QRegion(lit.toFillPolygon().toPolygon()) + QRegion(self.card.geometry()))
 
     # ------------------------------------------------------------ events
 

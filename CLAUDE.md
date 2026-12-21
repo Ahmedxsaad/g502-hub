@@ -58,10 +58,11 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
   compiles the `.qm` files. Then translate the new `type="unfinished"` entries in **every**
   language and run the script again. The `.qm` files are committed and ship. `tests/test_i18n.py`
   fails while any language is incomplete or a translation drops a `{placeholder}`.
-- Long translations must never widen the side panel (410 px). Use `widgets.CheckBox`, whose
-  label wraps, rather than `QCheckBox`, and `widgets.ElideButton` for buttons in rows and grids
-  (it ends with "…" and shows the full text in a tooltip). Rail labels stay at about 11
-  characters. Check German, Russian and Spanish renders after layout changes.
+- Long translations must never widen the side panel (440 px). Titles and headings wrap; use
+  `widgets.Switch` in a row with a wrapping label rather than `QCheckBox`, `widgets.ElideButton`
+  for buttons in rows and grids and `widgets.ElideLabel` for one-line text (both end with "…" and
+  show the full text in a tooltip). Rail labels stay at about 11 characters (they shrink to fit).
+  Check German, Russian, Spanish and Arabic renders after layout changes.
 - UI copy is short and plain: sentence case, says what happens to the mouse, no jargon.
 
 **Must stay in sync**
@@ -137,10 +138,13 @@ minutes) checks that every AUR commit matches the tag byte for byte.
      its own hidraw fd and thread) then tells `MacroPlayer` (evdev uinput) to play.
    - `RulesEngine`: a 300 ms tick over `ContextWatcher` (KWin script and MPRIS over D-Bus,
      a Steam /proc scan) switches profile and/or lighting.
-6. **Window** (`gui/app.py`):
-   - a rail of pages, each a `Page` with a side `panel` and an optional `center`
-     (otherwise the `MouseView` photo);
-   - the top bar: profile picker, status, DPI or battery pill, the ? tour button;
+6. **Window** (`gui/app.py`, painted parts in `gui/chrome.py`):
+   - a full-height rail of pages (the mark at its top), each a `Page` with a side `panel` and an
+     optional `center` (otherwise the `MouseView` photo); a `full` page hides the panel;
+   - beside it, the top bar: the device chip (its menu: backups, details), the profile pill, the
+     status, the DPI readout, the battery pill, an update pill and the ? menu (tour, bug, About);
+   - the `Backdrop` paints the room light (the logo's color) behind everything;
+   - with no mouse, or a wireless one asleep, `Placeholder` fills the middle;
    - `gui/tour.py`: the first-run tour (`settings["tour_done"]`);
    - single instance through `QLocalServer`;
    - close-to-tray.

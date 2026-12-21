@@ -67,6 +67,21 @@ def test_the_tour_lights_each_part_and_puts_its_card_beside_it(app, window):
     assert ends == [True] and tour.isHidden()
 
 
+def test_a_step_as_big_as_the_window_keeps_its_card_on_top(app, window):
+    """A full-width page leaves no room beside it: the card sits inside the lit area, and still shows."""
+    whole = QPushButton("page", window)
+    whole.setGeometry(0, 0, 1000, 700)
+    whole.show()
+    tour = Tour(window, [Step("Page", "all of it", lambda: whole)])
+    tour.start()
+    tour._anim.stop()
+    card = tour.card.geometry()
+    assert QRectF(card).intersects(tour.hole)
+    assert tour.mask().contains(card.center())  # not cut out with the lit area
+    assert not tour.mask().contains(QPoint(card.left() - 30, card.top() - 30))  # the rest lets clicks through
+    tour.skip()
+
+
 def test_escape_skips_the_tour(app, window):
     tour = Tour(window, steps(window, []))
     ends = []
