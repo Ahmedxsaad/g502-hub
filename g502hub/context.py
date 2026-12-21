@@ -36,6 +36,7 @@ class Media:
     album: str
     url: str
     status: str
+    art: str = ""  # mpris:artUrl: a file:// or https:// picture of what's playing
 
 
 @dataclass(frozen=True)
@@ -313,7 +314,7 @@ def media_from_props(player, identity, props):
         return str(v) if v is not None else ""
 
     return Media(player, identity or "", text("xesam:title"), text("xesam:artist"), text("xesam:album"),
-                 text("xesam:url"), str(props.get("PlaybackStatus") or "Stopped"))
+                 text("xesam:url"), str(props.get("PlaybackStatus") or "Stopped"), text("mpris:artUrl"))
 
 
 def kwin_script_source(service):

@@ -3,8 +3,8 @@
 import copy
 from dataclasses import replace
 
-from PySide6.QtCore import QPoint, Qt
-from PySide6.QtGui import QColor
+from PySide6.QtCore import QPoint, QRectF, Qt, QUrl
+from PySide6.QtGui import QColor, QIcon, QImage, QLinearGradient, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QToolButton, QVBoxLayout, QWidget)
 
@@ -14,6 +14,108 @@ from .. import labels, theme
 from ..chrome import Menu
 from ..widgets import ColorPicker, Dropdown, SliderRow, Switch, Switcher, heading, muted
 from . import Page
+
+
+class Cover(QWidget):
+    """The picture of what's in front: the playing track's or video's art, the game's cover from the
+    Steam library, or the app's icon; the colored tile only when there's none."""
+
+    SIZE = 44
+    CACHE = 24  # pictures kept, so going back to a song doesn't fetch it again
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(self.SIZE, self.SIZE)
+        self.image = None  # a QImage that fills the tile
+        self.icon = None  # or a QIcon drawn on a dark tile
+        self.source = None
+        self._cache = {}
+        self._net = None
+        self._pending = None
+
+    def show_art(self, source, fallback_icon=None):
+        """source: a file:// or https:// URL, or a path. Until (or unless) it loads, the icon."""
+        if source == self.source and (self.image is not None or self._pending == source):
+            return
+        self.source, self.image, self.icon = source, None, fallback_icon
+        if source:
+            if source in self._cache:
+                self.image = self._cache[source]
+            elif source.startswith(("https://", "http://")):
+                self._fetch(source)
+            else:
+                path = QUrl(source).toLocalFile() if source.startswith("file://") else source
+                self._keep(source, QImage(path))
+        self.update()
+
+    def show_icon(self, icon):
+        self.source, self.image, self.icon = None, None, icon
+        self.update()
+
+    def _keep(self, source, image):
+        if image.isNull():
+            return
+        image = image.scaled(self.SIZE * 3, self.SIZE * 3, Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                             Qt.TransformationMode.SmoothTransformation)
+        self._cache[source] = image
+        while len(self._cache) > self.CACHE:
+            self._cache.pop(next(iter(self._cache)))
+        if source == self.source:
+            self.image = image
+            self.update()
+
+    def _fetch(self, url):
+        """The player's own picture host (Spotify's, say); once per track, only while this shows."""
+        from PySide6.QtNetwork import QNetworkAccessManager, QNetworkRequest
+        if self._net is None:
+            self._net = QNetworkAccessManager(self)
+        request = QNetworkRequest(QUrl(url))
+        request.setTransferTimeout(8000)
+        self._pending = url
+        reply = self._net.get(request)
+
+        def done():
+            if self._pending == url:
+                self._pending = None
+            if reply.error() == reply.NetworkError.NoError:
+                data = reply.read(8 * 1024 * 1024)
+                self._keep(url, QImage.fromData(data))
+            reply.deleteLater()
+        reply.finished.connect(done)
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        r = QRectF(self.rect())
+        clip = QPainterPath()
+        clip.addRoundedRect(r, 9, 9)
+        p.setClipPath(clip)
+        if self.image is not None:
+            img = self.image  # cropped to fill the square, from the middle
+            side = min(img.width(), img.height())
+            src = QRectF((img.width() - side) / 2, (img.height() - side) / 2, side, side)
+            p.drawImage(r, img, src)
+        elif self.icon is not None and not self.icon.isNull():
+            p.fillRect(r, QColor(theme.RAISED))
+            p.drawPixmap(8, 8, self.icon.pixmap(self.SIZE - 16, self.SIZE - 16))
+        else:
+            g = QLinearGradient(r.topLeft(), r.bottomRight())
+            g.setColorAt(0, QColor("#ff2a4d"))
+            g.setColorAt(1, QColor("#7a1bff"))
+            p.fillRect(r, g)
+        p.setClipping(False)
+        p.setPen(QPen(QColor(255, 255, 255, 22), 1))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), 9, 9)
+
+
+def app_icon(name):
+    """The icon theme's picture for an app ("firefox", "org.kde.dolphin", "Spotify"), or None."""
+    for candidate in (name, name.lower(), name.lower().rsplit(".", 1)[-1]):
+        if candidate and QIcon.hasThemeIcon(candidate):
+            return QIcon.fromTheme(candidate)
+    return None
 
 
 class RuleCard(QFrame):
@@ -148,11 +250,8 @@ class GamesPage(Page):
         ncol.addLayout(nhead)
         playing = QHBoxLayout()
         playing.setSpacing(12)
-        self.cover = QLabel()
-        self.cover.setFixedSize(40, 40)
-        self.cover.setStyleSheet("border-radius: 8px; background: qlineargradient(x1:0, y1:0, x2:1, y2:1, "
-                                 "stop:0 #ff2a4d, stop:1 #7a1bff);")
-        playing.addWidget(self.cover)
+        self.cover = Cover()
+        playing.addWidget(self.cover, 0, Qt.AlignmentFlag.AlignTop)
         ptexts = QVBoxLayout()
         ptexts.setSpacing(2)
         self.now_title = QLabel()
@@ -240,13 +339,17 @@ class GamesPage(Page):
                 m = playing[0]
                 title = m.title or self.tr("(untitled)")
                 lines.append(self.tr("Playing in {player}").format(player=m.identity or m.player))
+                self.cover.show_art(m.art or (ctx.game.art if ctx.game else None),
+                                    app_icon(m.identity) or app_icon(m.player.rsplit(".", 1)[-1]))
             elif ctx.game:
                 title = ctx.game.name
                 lines.append(self.tr("Game: {name}").format(name=ctx.game.name))
+                self.cover.show_art(ctx.game.art, app_icon("steam"))
             elif ctx.app:
                 win = ctx.title if len(ctx.title) <= 60 else ctx.title[:59] + "…"
                 title = win or ctx.app
                 lines.append(self.tr("In front: {app}{sub}").format(app=ctx.app, sub=""))
+                self.cover.show_icon(app_icon(ctx.app))
             if playing and ctx.game:
                 lines.append(self.tr("Game: {name}").format(name=ctx.game.name))
             for m in playing[1:]:
@@ -259,7 +362,7 @@ class GamesPage(Page):
         for source, problem in (e.watcher.errors or {}).items():
             lines.append(f"({source}: {problem})")
         self.now_title.setText(title if len(title) <= 70 else title[:69] + "…")
-        self.cover.setVisible(ctx is not None and bool(ctx.media or ctx.game))
+        self.cover.setVisible(ctx is not None and bool(ctx.media or ctx.game or ctx.app))
         self.now.setText("\n".join(lines))
 
     def _engine_changed(self):

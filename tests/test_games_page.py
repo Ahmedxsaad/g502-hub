@@ -68,3 +68,37 @@ def test_rules_are_described_in_the_window_language(app):
     assert labels.rule_action(Rule("a", "media", "x", slot=3)) == "Profile slot 3"
     assert labels.rule_action(Rule("a", "media", "x", lighting="audio")) == "Audio visualizer"
     assert labels.rule_action(Rule("a", "media", "x")) == "Nothing yet"
+
+
+def test_right_now_shows_the_picture_of_what_plays(app, tmp_path):
+    from PySide6.QtGui import QColor, QIcon, QImage
+    from g502hub.gui.pages.games import Cover, app_icon
+    art = QImage(120, 90, QImage.Format.Format_RGB32)
+    art.fill(QColor("#22aa66"))
+    path = tmp_path / "artwork.png"
+    art.save(str(path))
+    cover = Cover()
+    cover.show_art(f"file://{path}")
+    assert cover.image is not None and not cover.grab().isNull()
+    cover.show_art(str(path))  # a plain path works too
+    assert cover.image is not None
+    icon = QIcon(str(path))
+    cover.show_art("", icon)  # no picture: the player's icon on a tile
+    assert cover.image is None and cover.icon is icon
+    cover.show_art(f"file://{tmp_path}/gone.png", icon)  # a picture that's gone: the icon still
+    assert cover.image is None and cover.icon is icon
+    cover.show_icon(None)  # nothing at all: the colored tile
+    assert cover.image is None and cover.icon is None and not cover.grab().isNull()
+    assert app_icon("") is None
+
+
+def test_right_now_takes_the_cover_of_whats_playing(app, tmp_path):
+    from PySide6.QtGui import QColor, QImage
+    art = QImage(64, 64, QImage.Format.Format_RGB32)
+    art.fill(QColor("#ff0000"))
+    art.save(str(tmp_path / "a.png"))
+    ctx = context.Context(app="firefox", title="Song - YouTube", pid=None, game=None, media=(context.Media(
+        player="x", identity="Firefox", title="Song", artist="", album="", url="", status="Playing",
+        art=f"file://{tmp_path}/a.png"),))
+    page, _ = page_with([], ctx, None)
+    assert page.cover.image is not None and not page.cover.isHidden()

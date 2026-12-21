@@ -165,6 +165,9 @@ def test_media_from_props_and_order():
     stopped = Media("b", "", "", "", "", "", "Stopped")
     assert context.order_media([stopped, paused, m]) == (m, paused, stopped)
     assert context.media_from_props("x", None, {}).status == "Stopped"
+    spotify = context.media_from_props("spotify", "Spotify", {"Metadata": {
+        "mpris:artUrl": "https://i.scdn.co/image/ab67"}})
+    assert spotify.art == "https://i.scdn.co/image/ab67" and m.art == ""
 
 
 def test_kwin_script_template():
