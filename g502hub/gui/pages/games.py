@@ -12,7 +12,7 @@ from ... import context, rules
 from ...rules import LIGHTING, TRIGGERS, Rule
 from .. import labels, theme
 from ..chrome import Menu
-from ..widgets import ColorPicker, Dropdown, SliderRow, Switch, Switcher, heading, muted, page_heading
+from ..widgets import ColorPicker, Dropdown, SliderRow, Switch, Switcher, heading, muted
 from . import Page
 
 

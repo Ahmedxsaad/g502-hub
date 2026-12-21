@@ -3,7 +3,6 @@
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from .. import rules, settings
-from . import labels
 from ..rules import Rule
 
 TICK_MS = 300
