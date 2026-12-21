@@ -3,15 +3,24 @@
 import copy
 import time
 
-from PySide6.QtWidgets import (QAbstractItemView, QHBoxLayout, QLabel, QLineEdit, QListWidget,
-                               QPushButton, QSpinBox, QVBoxLayout, QWidget)
+from PySide6.QtCore import QRectF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter
+from PySide6.QtWidgets import (QAbstractItemView, QFrame, QHBoxLayout, QLabel, QLineEdit, QListWidget,
+                               QListWidgetItem, QPushButton, QScrollArea, QSpinBox, QToolButton, QVBoxLayout,
+                               QWidget)
 
 from ... import keys, macros
 from ...buttons import HERO_BUTTONS
 from ...macros import Macro, Step
-from .. import labels
-from ..widgets import Card, ChoiceList, KeyCapture, Segmented, Switcher, heading, muted
+from .. import labels, theme
+from ..chrome import paint_icon
+from ..widgets import (ChoiceList, Dropdown, KeyCapture, LinkButton, SegmentBar, Switcher, heading, key_chips,
+                       muted, page_heading)
 from . import Page
+
+STEP_ICONS = {"key": "keyboard", "key-down": "keyboard", "key-up": "keyboard", "text": "keyboard", "delay": "history",
+              "click": "assignments", "button-down": "assignments", "button-up": "assignments", "scroll": "assignments",
+              "hscroll": "assignments", "move": "assignments", "media": "audio"}
 
 MEDIA = ["play-pause", "next", "previous", "stop", "volume-up", "volume-down", "mute"]
 # By the HERO's slot number for each spot (device.Model.positions)
@@ -70,16 +79,29 @@ class Recorder(QPushButton):
             super().keyReleaseEvent(e)
 
 
-class MacroCard(Card):
-    def __init__(self, page, macro):
+class MacroCard(QFrame):
+    """A macro in the list: its name, where it runs, what it does and which button it's on.
+    Clicking it opens it in the editor."""
+
+    def __init__(self, page, macro, selected=False):
         super().__init__()
+        self.setObjectName("MacroCard")
+        self.setProperty("selected", "true" if selected else "false")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.page, self.macro = page, macro
+        col = QVBoxLayout(self)
+        col.setContentsMargins(16, 14, 14, 14)
+        col.setSpacing(6)
         top = QHBoxLayout()
         name = QLabel(macro.name)
-        name.setStyleSheet("font-weight: 600; font-size: 14px;")
-        top.addWidget(name)
-        top.addStretch()
-        self.body.addLayout(top)
-        self.body.addWidget(muted(macro.describe()))
+        name.setObjectName("CardTitle")
+        top.addWidget(name, 1)
+        on_mouse = macro.target == "mouse"
+        tag = QLabel((self.tr("On the mouse") if on_mouse else self.tr("Run by the app")).upper())
+        tag.setObjectName("MouseTag" if on_mouse else "AppTag")
+        top.addWidget(tag)
+        col.addLayout(top)
+        col.addWidget(muted(macro.describe()))
         uses = page.engine.uses(macro.id)
         where_parts = []
         for slot, layer, b in uses:
@@ -89,17 +111,89 @@ class MacroCard(Card):
             where_parts.append(self.tr("{button}{gshift} on slot {slot}").format(button=b_name, gshift=gshift, slot=slot))
         where = ", ".join(where_parts)
         uses_text = self.tr("On {where}").format(where=where) if uses else self.tr("Not on any button yet: pick it under Assignments.")
-        self.body.addWidget(muted(uses_text, "Faint"))
-        row = QHBoxLayout()
-        edit = QPushButton(self.tr("Edit"))
-        edit.clicked.connect(lambda: page.edit(macro))
-        row.addWidget(edit)
-        row.addStretch()
-        delete = QPushButton(self.tr("Delete"))
-        delete.setObjectName("Flat")
-        delete.clicked.connect(lambda: page.engine.delete(macro.id))
-        row.addWidget(delete)
-        self.body.addLayout(row)
+        col.addWidget(muted(uses_text, "Faint"))
+
+    def mouseReleaseEvent(self, e):
+        if e.button() == Qt.MouseButton.LeftButton:
+            self.page.edit(self.macro)
+
+
+class StepRow(QWidget):
+    """A step in the editor's list: its number, an icon, what it does (keys as caps) and how
+    long it holds, with × to remove it."""
+
+    removed = Signal()
+
+    def __init__(self, n, step, combo):
+        super().__init__()
+        row = QHBoxLayout(self)
+        row.setContentsMargins(10, 0, 8, 0)
+        row.setSpacing(12)
+        grip = QLabel("⋮⋮")
+        grip.setObjectName("Faint")
+        grip.setToolTip(self.tr("Drag to reorder"))
+        row.addWidget(grip)
+        index = QLabel(str(n))
+        index.setObjectName("StepIndex")
+        index.setFixedWidth(14)
+        row.addWidget(index)
+        icon = QLabel()
+        icon.setPixmap(theme.icon(STEP_ICONS.get(step.kind, "macros"), size=16).pixmap(16, 16))
+        row.addWidget(icon)
+        if step.kind == "key":
+            mods, usage = macros.parse_combo(step.args["combo"])
+            row.addWidget(key_chips(combo(mods, usage)), 1)
+        else:
+            text = QLabel(step.describe(combo))
+            text.setMinimumWidth(40)
+            row.addWidget(text, 1)
+        if step.kind in ("key", "click"):
+            hold = QLabel(f"{step.hold_ms} ms" if step.hold_ms else self.tr("tap"))
+            hold.setObjectName("Faint")
+            row.addWidget(hold)
+        x = QToolButton()
+        x.setObjectName("More")
+        x.setText("×")
+        x.setFixedSize(24, 24)
+        x.setToolTip(self.tr("Remove"))
+        x.clicked.connect(self.removed)
+        row.addWidget(x)
+
+    def sizeHint(self):
+        return QSize(300, 46)
+
+
+class MemoryBar(QWidget):
+    """How much of the mouse's macro memory this macro uses."""
+
+    def __init__(self):
+        super().__init__()
+        self.size, self.capacity = 0, 1
+        self.setFixedSize(220, 30)
+
+    def show_size(self, size, capacity):
+        self.size, self.capacity = size, max(1, capacity)
+        self.update()
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        f = theme.font(10, QFont.Weight.Bold)
+        f.setCapitalization(QFont.Capitalization.AllUppercase)
+        f.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.4)
+        p.setFont(f)
+        p.setPen(QColor(theme.FAINT))
+        p.drawText(QRectF(0, 0, 220, 16), Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, self.tr("Mouse memory"))
+        p.setFont(theme.font(12, QFont.Weight.DemiBold))
+        p.setPen(QColor(theme.TEXT))
+        p.drawText(QRectF(0, 0, 220, 16), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                   self.tr("{size} of {capacity} bytes").format(size=self.size, capacity=self.capacity))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(theme.BORDER))
+        p.drawRoundedRect(QRectF(0, 22, 220, 6), 3, 3)
+        share = min(1.0, self.size / self.capacity)
+        p.setBrush(QColor(theme.ACCENT if share < 0.85 else theme.AMBER))
+        p.drawRoundedRect(QRectF(0, 22, max(6.0, 220 * share), 6), 3, 3)
 
 
 class MacrosPage(Page):
@@ -109,38 +203,80 @@ class MacrosPage(Page):
     def title(self):
         return self.tr("MACROS")
 
+    full = True  # the list and the editor side by side, no settings column
+
     def __init__(self, state, view, keylabels, engine):
         super().__init__(state, view, keylabels)
         self.engine = engine
-        self.editing = None
+        self.editing, self.editing_new = None, False
         self._showing_sequence = False
+        self.center = QWidget()
+        row = QHBoxLayout(self.center)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(0)
+        left = QScrollArea()
+        left.setWidgetResizable(True)
+        left.setFixedWidth(412)
+        left.setWidget(self._list_page())
+        row.addWidget(left)
+        self.right = QScrollArea()
+        self.right.setWidgetResizable(True)
         self.pages = Switcher()
-        self.pages.addWidget(self._list_page())
+        self.pages.addWidget(self._empty_page())
         self.pages.addWidget(self._editor_page())
-        self.layout.addWidget(self.pages)
-        self.layout.addStretch()
-        engine.changed.connect(lambda: self.pages.currentIndex() == 0 and self._show_list())
+        holder = QWidget()
+        hcol = QVBoxLayout(holder)
+        hcol.setContentsMargins(0, 12, 24, 24)
+        hcol.addWidget(self.pages)
+        self.right.setWidget(holder)
+        row.addWidget(self.right, 1)
+        engine.changed.connect(self._show_list)
 
     # ------------------------------------------------------------ list
 
     def _list_page(self):
         w = QWidget()
         col = QVBoxLayout(w)
-        col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(14)
+        col.setContentsMargins(32, 16, 24, 24)
+        col.setSpacing(16)
+        head = QHBoxLayout()
         title = QLabel(self.tr("Macros"))
         title.setObjectName("Title")
-        col.addWidget(title)
-        col.addWidget(muted(self.tr("Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, "
-                                    "scrolling and waits. Run by G502 Hub, it can also type text, repeat while you "
-                                    "hold the button and play steps when you let go, but needs the app running."), "Faint"))
-        self.list_col = QVBoxLayout()
-        self.list_col.setSpacing(10)
-        col.addLayout(self.list_col)
+        head.addWidget(title)
+        head.addStretch()
         new = QPushButton(self.tr("+  New macro"))
         new.setObjectName("Primary")
         new.clicked.connect(lambda: self.edit(Macro(self.tr("New macro"), []), new=True))
-        col.addWidget(new)
+        head.addWidget(new)
+        col.addLayout(head)
+        lead = QLabel(self.tr("Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, "
+                              "scrolling and waits. Run by G502 Hub, it can also type text, repeat while you "
+                              "hold the button and play steps when you let go, but needs the app running."))
+        lead.setObjectName("Muted")
+        lead.setWordWrap(True)
+        col.addWidget(lead)
+        self.list_col = QVBoxLayout()
+        self.list_col.setSpacing(10)
+        col.addLayout(self.list_col)
+        col.addStretch()
+        return w
+
+    def _empty_page(self):
+        w = QFrame()
+        w.setObjectName("EditorCard")
+        col = QVBoxLayout(w)
+        col.setContentsMargins(24, 24, 24, 24)
+        col.addStretch()
+        icon = QLabel()
+        icon.setPixmap(theme.icon("macros", color=theme.FAINT, size=40).pixmap(40, 40))
+        icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        col.addWidget(icon)
+        hint = QLabel(self.tr("Pick a macro to edit it, or make a new one."))
+        hint.setObjectName("Muted")
+        hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        hint.setWordWrap(True)
+        col.addWidget(hint)
+        col.addStretch()
         return w
 
     def _show_list(self):
@@ -148,59 +284,98 @@ class MacrosPage(Page):
             item = self.list_col.takeAt(0)
             if item.widget():
                 item.widget().deleteLater()
+        open_id = self.editing.id if self.editing is not None and not self.editing_new else None
         for macro in self.engine.macros:
-            self.list_col.addWidget(MacroCard(self, macro))
+            self.list_col.addWidget(MacroCard(self, macro, selected=macro.id == open_id))
         if not self.engine.macros:
             self.list_col.addWidget(muted(self.tr("No macros yet."), "Faint"))
 
     # ------------------------------------------------------------ editor
 
     def _editor_page(self):
-        w = QWidget()
+        w = QFrame()
+        w.setObjectName("EditorCard")
         col = QVBoxLayout(w)
-        col.setContentsMargins(0, 0, 0, 0)
-        col.setSpacing(14)
-        self.editor_title = QLabel(self.tr("Macro"))
-        self.editor_title.setObjectName("Title")
-        col.addWidget(self.editor_title)
-        col.addWidget(heading(self.tr("Name")))
+        col.setContentsMargins(24, 24, 24, 24)
+        col.setSpacing(18)
+        self.editor_title = QLabel(self.tr("Macro"))  # said by the list's selection; kept for the tour
+        self.editor_title.hide()
+        top = QHBoxLayout()
         self.name = QLineEdit()
+        self.name.setObjectName("MacroName")
         self.name.setMaxLength(40)
-        col.addWidget(self.name)
-        col.addWidget(heading(self.tr("Runs")))
+        self.name.setPlaceholderText(self.tr("Name"))
+        self.name.setMinimumWidth(160)
+        self.name.setMaximumWidth(360)
+        top.addWidget(self.name, 1)
+        top.addStretch()
+        self.memory = MemoryBar()
+        top.addWidget(self.memory)
+        col.addLayout(top)
+        modes_row = QHBoxLayout()
+        modes_row.setSpacing(16)
+        runs = QVBoxLayout()
+        runs.setSpacing(8)
+        runs.addWidget(heading(self.tr("Runs")))
         targets = [("mouse", self.tr("Saved on the mouse")), ("app", self.tr("Run by G502 Hub"))]
-        self.target = ChoiceList(targets, columns=2)
+        self.target = SegmentBar(targets, height=40)
         self.target.changed.connect(lambda _: self._update())
-        col.addWidget(self.target)
-        col.addWidget(heading(self.tr("Plays")))
+        runs.addWidget(self.target)
+        modes_row.addLayout(runs, 1)
+        plays = QVBoxLayout()
+        plays.setSpacing(8)
+        plays.addWidget(heading(self.tr("Plays")))
         modes = [
             ("once", self.tr("Once per press")),
             ("while-held", self.tr("Repeats while held")),
             ("toggle", self.tr("Press to start, again to stop")),
             ("sequence", self.tr("On press, while held and on release")),
         ]
-        self.mode = ChoiceList(modes, columns=1)
+        self.mode = Dropdown(modes)
+        self.mode.setFixedHeight(40)
         self.mode.changed.connect(lambda _: self._update())
-        col.addWidget(self.mode)
+        plays.addWidget(self.mode)
+        modes_row.addLayout(plays, 1)
+        col.addLayout(modes_row)
+        self.capacity = muted("", "Faint")
+        col.addWidget(self.capacity)
 
-        col.addWidget(heading(self.tr("Steps")))
-        self.part_tabs = Segmented([self.tr("On press"), self.tr("While held"), self.tr("On release")])
+        steps_head = QHBoxLayout()
+        self.steps_heading = heading(self.tr("Steps"))
+        steps_head.addWidget(self.steps_heading)
+        steps_head.addStretch()
+        drag = QLabel(self.tr("Drag to reorder"))
+        drag.setObjectName("Faint")
+        steps_head.addWidget(drag)
+        col.addLayout(steps_head)
+        self.part_tabs = SegmentBar([(0, self.tr("On press")), (1, self.tr("While held")), (2, self.tr("On release"))],
+                                    height=36)
+        self.part_tabs.set_value(0)
+        self.part_tabs.index = lambda: self.part_tabs.value() or 0
+        self.part_tabs.set_index = self.part_tabs.set_value
         self.part_tabs.changed.connect(lambda _: self._show_steps())
         col.addWidget(self.part_tabs)
         self.part_hint = muted("", "Faint")
         col.addWidget(self.part_hint)
         self.steps = QListWidget()
+        self.steps.setObjectName("Steps")
         self.steps.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
-        self.steps.setMinimumHeight(160)
+        self.steps.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
+        self.steps.setSpacing(2)
+        self.steps.setMinimumHeight(150)
         self.steps.currentRowChanged.connect(self._show_hold)
+        self.steps.model().rowsMoved.connect(self._dragged)
         col.addWidget(self.steps)
         row = QHBoxLayout()
-        for text, fn in (("↑", lambda: self._move(-1)), ("↓", lambda: self._move(1)), (self.tr("Remove"), self._remove)):
+        for text, tip, fn in (("↑", self.tr("Move up"), lambda: self._move(-1)), ("↓", self.tr("Move down"), lambda: self._move(1))):
             b = QPushButton(text)
+            b.setObjectName("Quiet")
+            b.setToolTip(tip)
             b.clicked.connect(fn)
             row.addWidget(b)
         row.addStretch()
         self.hold_label = QLabel(self.tr("Hold for"))
+        self.hold_label.setObjectName("Muted")
         row.addWidget(self.hold_label)
         self.hold = QSpinBox()
         self.hold.setRange(0, 60000)
@@ -212,43 +387,52 @@ class MacrosPage(Page):
         col.addLayout(row)
         self.hold_hint = muted(self.tr("Select a key or click step to set how long it's held down."), "Faint")
         col.addWidget(self.hold_hint)
-        self.capacity = muted("", "Faint")
-        col.addWidget(self.capacity)
 
         col.addWidget(heading(self.tr("Add a step")))
-        self.add_tabs = Segmented([self.tr("Key"), self.tr("Text"), self.tr("Wait"), self.tr("Mouse"), self.tr("Media")])
+        self.add_tabs = SegmentBar([(0, self.tr("Key")), (1, self.tr("Text")), (2, self.tr("Wait")), (3, self.tr("Mouse")),
+                                    (4, self.tr("Media"))], height=38)
+        self.add_tabs.set_value(0)
         col.addWidget(self.add_tabs)
         adders = Switcher()
         self.add_tabs.changed.connect(adders.setCurrentIndex)
         col.addWidget(adders)
 
         key_page, kcol = self._column()
+        krow = QHBoxLayout()
+        krow.setSpacing(10)
         capture = KeyCapture()
         capture.captured.connect(lambda mods, usage: self._add(Step("key", {"combo": keys.combo_name(mods, usage)})))
-        kcol.addWidget(capture)
+        krow.addWidget(capture, 1)
         self.recorder = Recorder(self._recorded)
-        kcol.addWidget(self.recorder)
+        self.recorder.setObjectName("Record")
+        self.recorder.setMinimumHeight(44)
+        krow.addWidget(self.recorder)
+        kcol.addLayout(krow)
         kcol.addWidget(muted(self.tr("Recording keeps the waits between your key presses."), "Faint"))
         adders.addWidget(key_page)
 
         text_page, tcol = self._column()
+        trow = QHBoxLayout()
         self.text = QLineEdit()
         self.text.setPlaceholderText(self.tr("Text to type, e.g. gg wp"))
-        tcol.addWidget(self.text)
+        trow.addWidget(self.text, 1)
         add_text = QPushButton(self.tr("Add text"))
         add_text.clicked.connect(lambda: self.text.text() and self._add(Step("text", {"text": self.text.text()})))
-        tcol.addWidget(add_text)
+        trow.addWidget(add_text)
+        tcol.addLayout(trow)
         adders.addWidget(text_page)
 
         wait_page, wcol = self._column()
+        wrow = QHBoxLayout()
         self.wait = QSpinBox()
         self.wait.setRange(1, 60000)
         self.wait.setValue(100)
         self.wait.setSuffix(" ms")
-        wcol.addWidget(self.wait)
+        wrow.addWidget(self.wait, 1)
         add_wait = QPushButton(self.tr("Add wait"))
         add_wait.clicked.connect(lambda: self._add(Step("delay", {"ms": self.wait.value()})))
-        wcol.addWidget(add_wait)
+        wrow.addWidget(add_wait)
+        wcol.addLayout(wrow)
         adders.addWidget(wait_page)
 
         mouse_page, mcol = self._column()
@@ -259,7 +443,7 @@ class MacrosPage(Page):
             ("back", self.tr("Back")),
             ("forward", self.tr("Forward")),
         ]
-        clicks = ChoiceList(mouse_buttons, columns=2)
+        clicks = ChoiceList(mouse_buttons, columns=3)
         clicks.changed.connect(lambda b: (self._add(Step("click", {"button": b})), clicks.set_value(None)))
         mcol.addWidget(clicks)
         scroll = QHBoxLayout()
@@ -271,23 +455,31 @@ class MacrosPage(Page):
         adders.addWidget(mouse_page)
 
         media_page, ecol = self._column()
-        media = ChoiceList([(m, labels.CONSUMER_LABELS.get(m, m)) for m in MEDIA if m in keys.CONSUMER], columns=2)
+        media = ChoiceList([(m, labels.CONSUMER_LABELS.get(m, m)) for m in MEDIA if m in keys.CONSUMER], columns=3)
         media.changed.connect(lambda m: (self._add(Step("media", {"key": m})), media.set_value(None)))
         ecol.addWidget(media)
         adders.addWidget(media_page)
 
-        row = QHBoxLayout()
+        col.addSpacing(8)
+        foot = QHBoxLayout()
+        self.delete_btn = QPushButton(self.tr("Delete macro"))
+        self.delete_btn.setObjectName("Quiet")
+        self.delete_btn.setIcon(theme.icon("trash"))
+        self.delete_btn.clicked.connect(self._delete)
+        foot.addWidget(self.delete_btn)
+        foot.addStretch()
+        cancel = QPushButton(self.tr("Cancel"))
+        cancel.setObjectName("Quiet")
+        cancel.clicked.connect(self._close)
+        foot.addWidget(cancel)
         save = QPushButton(self.tr("Save macro"))
         save.setObjectName("Primary")
         save.clicked.connect(self._save)
-        row.addWidget(save)
-        cancel = QPushButton(self.tr("Cancel"))
-        cancel.clicked.connect(self._close)
-        row.addWidget(cancel)
-        row.addStretch()
-        col.addLayout(row)
+        foot.addWidget(save)
+        col.addLayout(foot)
         self.error = muted("", "Faint")
         col.addWidget(self.error)
+        col.addStretch()
         return w
 
     @staticmethod
@@ -306,10 +498,12 @@ class MacrosPage(Page):
         self.mode.set_value(macro.mode)
         self.part_tabs.set_index(0)
         self.error.setText("")
+        self.delete_btn.setVisible(not new)
         self._show_steps()
         self._update()
         self.pages.setCurrentIndex(1)
-        self.panel.verticalScrollBar().setValue(0)
+        self.right.verticalScrollBar().setValue(0)
+        self._show_list()
 
     def _part(self):
         """The steps being edited: a sequence's selected part, or all of them."""
@@ -319,8 +513,17 @@ class MacrosPage(Page):
 
     def _show_steps(self, select=None):
         self.steps.clear()
-        for step in self._part():
-            self.steps.addItem(step.describe(self.keylabels.combo))
+        for n, step in enumerate(self._part(), 1):
+            item = QListWidgetItem()
+            item.setData(Qt.ItemDataRole.UserRole, n - 1)
+            item.setSizeHint(QSize(300, 46))
+            item.setToolTip(step.describe(self.keylabels.combo))
+            self.steps.addItem(item)
+            row = StepRow(n, step, self.keylabels.combo)
+            row.removed.connect(lambda i=n - 1: (self.steps.setCurrentRow(i), self._remove()))
+            self.steps.setItemWidget(item, row)
+        self.steps.setFixedHeight(max(150, min(46 * 7, 48 * len(self._part()) + 8)))
+        self.steps_heading.setText(self.tr("Steps · {count}").format(count=len(self._part())).upper())
         if select is not None and 0 <= select < self.steps.count():
             self.steps.setCurrentRow(select)
         self._show_hold()
@@ -351,8 +554,7 @@ class MacrosPage(Page):
             step.args["hold_ms"] = ms
         else:
             step.args.pop("hold_ms", None)
-        self.steps.currentItem().setText(step.describe(self.keylabels.combo))
-        self._update()
+        self._show_steps(select=self.steps.currentRow())
 
     def _add(self, step):
         at = self.steps.currentRow() + 1 if self.steps.currentRow() >= 0 else len(self._part())
@@ -362,6 +564,20 @@ class MacrosPage(Page):
     def _recorded(self, steps):
         for step in steps:
             self._add(step)
+
+    def _dragged(self, *_):
+        """A step was dragged elsewhere: put the steps in the list's new order."""
+        order = [self.steps.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.steps.count())]
+        part = self._part()
+        moved = [part[i] for i in order]
+        part[:] = moved
+        current = self.steps.currentRow()
+        self._show_steps(select=current)
+
+    def _delete(self):
+        if self.editing is not None and not self.editing_new:
+            self.engine.delete(self.editing.id)
+        self._close()
 
     def _move(self, d):
         i = self.steps.currentRow()
@@ -382,8 +598,8 @@ class MacrosPage(Page):
         if self.editing is None:
             return
         on_mouse = self.target.value() == "mouse"
-        for i, button in enumerate(self.mode.group.buttons()):
-            button.setEnabled(not on_mouse or self.mode.values[i] == "once")
+        for value in self.mode.values:
+            self.mode.set_choice_enabled(value, not on_mouse or value == "once")
         if on_mouse and self.mode.value() != "once":
             self.mode.set_value("once")
         sequence = self.mode.value() == "sequence"
@@ -400,16 +616,23 @@ class MacrosPage(Page):
             self.tr("Plays when you let go of the button."),
         ][self.part_tabs.index()])
         if not on_mouse:
+            self.memory.hide()
             self.capacity.setText(self.tr("Runs from the app, so there's no size limit. Its button does nothing "
                                           "while G502 Hub isn't running."))
+            self.capacity.show()
             return
         trial = Macro(self.name.text() or self.tr("Macro"), self.editing.steps, mode="once", target="mouse")
         try:
             size = macros.onboard_size(trial, self.keylabels.typing)
+            self.memory.show_size(size, macros.ONBOARD_CAPACITY)
+            self.memory.show()
             self.capacity.setText(self.tr("Uses {size} of {capacity} bytes of mouse memory.").format(
                 size=size, capacity=macros.ONBOARD_CAPACITY))
+            self.capacity.hide()  # the bar says it
         except macros.MacroError as e:
+            self.memory.hide()
             self.capacity.setText(self.tr("Can't be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.").format(error=e))
+            self.capacity.show()
 
     def _save(self):
         m = self.editing
@@ -432,9 +655,9 @@ class MacrosPage(Page):
         if self.recorder.isChecked():
             self.recorder.setChecked(False)
         self.editing = None
+        self.editing_new = False
         self.pages.setCurrentIndex(0)
         self._show_list()
 
     def refresh(self):
-        if self.pages.currentIndex() == 0:
-            self._show_list()
+        self._show_list()

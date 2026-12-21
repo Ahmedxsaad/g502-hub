@@ -6,7 +6,7 @@ from math import atan2, cos, hypot, pi, sin
 import numpy as np
 from PySide6.QtCore import QPointF, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QConicalGradient, QFont, QFontMetrics, QImage, QLinearGradient, QPainter, QPen
-from PySide6.QtWidgets import (QAbstractButton, QButtonGroup, QCheckBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QAbstractButton, QButtonGroup, QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QSizePolicy, QSlider, QSpinBox, QStyle,
                                QStyleOptionButton, QStylePainter, QVBoxLayout, QWidget)
 
@@ -877,7 +877,8 @@ def key_chips(combo):
     for part in [k.strip() for k in combo.replace(" + ", "+").split("+") if k.strip()] or [combo]:
         k = QLabel(part)
         k.setObjectName("KeyCap")
-        row.addWidget(k)
+        k.setFixedHeight(22)
+        row.addWidget(k, 0, Qt.AlignmentFlag.AlignVCenter)
     row.addStretch()
     return w
 
@@ -986,3 +987,30 @@ class InfoNote(Hint):
     def __init__(self, text="", parent=None):
         super().__init__(text, parent)
         self.setObjectName("InfoNote")
+
+
+class Dropdown(QComboBox):
+    """A dropdown with ChoiceList's interface (`changed(value)`, `value()`, `set_value()`) and
+    choices that can be switched off one by one."""
+
+    changed = Signal(object)
+
+    def __init__(self, choices, parent=None):
+        super().__init__(parent)
+        self.values = []
+        for value, label in choices:
+            self.addItem(label, value)
+            self.values.append(value)
+        self.activated.connect(lambda i: self.changed.emit(self.values[i]))
+
+    def value(self):
+        i = self.currentIndex()
+        return self.values[i] if 0 <= i < len(self.values) else None
+
+    def set_value(self, value):
+        if value in self.values:
+            self.setCurrentIndex(self.values.index(value))
+
+    def set_choice_enabled(self, value, on):
+        item = self.model().item(self.values.index(value))
+        item.setEnabled(on)

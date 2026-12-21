@@ -104,6 +104,19 @@ QLineEdit#ProfileName {{
 }}
 QLineEdit#ProfileName:hover {{ border: 1px solid {BORDER}; }}
 QLineEdit#ProfileName:focus {{ border: 1px solid {ACCENT}; background: {SURFACE}; }}
+#MacroCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 14px; }}
+#MacroCard:hover {{ border: 1px solid {BORDER}; }}
+#MacroCard[selected="true"] {{ background: {ACCENT_SOFT}; border: 1px solid #1f6c94; }}
+QLabel#MouseTag, QLabel#AppTag {{ border-radius: 9px; padding: 2px 8px; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }}
+QLabel#MouseTag {{ background: rgba(20, 180, 255, 40); color: {ACCENT}; }}
+QLabel#AppTag {{ background: rgba(155, 92, 255, 40); color: #c4a3ff; }}
+#EditorCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 18px; }}
+QLineEdit#MacroName {{ background: {BG}; font-size: 16px; font-weight: 600; min-height: 30px; }}
+QListWidget#Steps {{ background: transparent; }}
+QListWidget#Steps::item {{ background: {BG}; border-radius: 10px; padding: 0; margin: 0; }}
+QListWidget#Steps::item:selected {{ background: {ACCENT_SOFT}; border: 1px solid #1f6c94; }}
+QLabel#StepIndex {{ color: {FAINT}; font-size: 12px; font-weight: 700; }}
+QPushButton#Record {{ background: {BG}; padding: 0 16px; }}
 #Strip {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 16px; }}
 QLabel#StripTitle {{ font-size: 14px; font-weight: 600; }}
 QLabel#OkTile {{ background: rgba(61, 220, 132, 36); border-radius: 11px; }}

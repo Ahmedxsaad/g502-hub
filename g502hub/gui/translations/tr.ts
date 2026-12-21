@@ -1562,298 +1562,323 @@ Devam edilsin mi?</translation>
 <context>
     <name>MacroCard</name>
     <message>
-        <location filename="../pages/macros.py" line="88"/>
+        <location filename="../pages/macros.py" line="100"/>
+        <source>On the mouse</source>
+        <translation>Farede</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="100"/>
+        <source>Run by the app</source>
+        <translation>Uygulama çalıştırır</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="110"/>
         <source>with G-Shift</source>
         <translation>G-Shift ile</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="89"/>
+        <location filename="../pages/macros.py" line="111"/>
         <source>{button}{gshift} on slot {slot}</source>
         <translation>{slot}. yuvada {button}{gshift}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="91"/>
+        <location filename="../pages/macros.py" line="113"/>
         <source>On {where}</source>
         <translation>Atandığı yer: {where}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="91"/>
+        <location filename="../pages/macros.py" line="113"/>
         <source>Not on any button yet: pick it under Assignments.</source>
         <translation>Henüz hiçbir düğmeye atanmadı: Düğmeler bölümünden seçin.</translation>
-    </message>
-    <message>
-        <location filename="../pages/macros.py" line="94"/>
-        <source>Edit</source>
-        <translation>Düzenle</translation>
-    </message>
-    <message>
-        <location filename="../pages/macros.py" line="98"/>
-        <source>Delete</source>
-        <translation>Sil</translation>
     </message>
 </context>
 <context>
     <name>MacrosPage</name>
     <message>
-        <location filename="../pages/macros.py" line="110"/>
+        <location filename="../pages/macros.py" line="204"/>
         <source>MACROS</source>
         <translation>MAKROLAR</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="131"/>
+        <location filename="../pages/macros.py" line="243"/>
         <source>Macros</source>
         <translation>Makrolar</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="134"/>
+        <location filename="../pages/macros.py" line="252"/>
         <source>Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, scrolling and waits. Run by G502 Hub, it can also type text, repeat while you hold the button and play steps when you let go, but needs the app running.</source>
         <translation>Farede kayıtlı bir makro her bilgisayarda çalışır: tuşlar, medya tuşları, tıklamalar, kaydırma ve beklemeler. G502 Hub&apos;ın çalıştırdığı bir makro ayrıca metin yazabilir, düğmeyi basılı tuttuğunuz sürece tekrarlayabilir ve bıraktığınızda adımlar oynatabilir, ancak uygulamanın çalışıyor olması gerekir.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="140"/>
+        <location filename="../pages/macros.py" line="247"/>
         <source>+  New macro</source>
         <translation>+  Yeni makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="142"/>
-        <location filename="../pages/macros.py" line="303"/>
+        <location filename="../pages/macros.py" line="249"/>
+        <location filename="../pages/macros.py" line="495"/>
         <source>New macro</source>
         <translation>Yeni makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="154"/>
+        <location filename="../pages/macros.py" line="274"/>
+        <source>Pick a macro to edit it, or make a new one.</source>
+        <translation>Düzenlemek için bir makro seç ya da yenisini oluştur.</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="291"/>
         <source>No macros yet.</source>
         <translation>Henüz makro yok.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="163"/>
-        <location filename="../pages/macros.py" line="406"/>
-        <location filename="../pages/macros.py" line="416"/>
+        <location filename="../pages/macros.py" line="301"/>
+        <location filename="../pages/macros.py" line="624"/>
+        <location filename="../pages/macros.py" line="639"/>
         <source>Macro</source>
         <translation>Makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="166"/>
+        <location filename="../pages/macros.py" line="307"/>
         <source>Name</source>
         <translation>Ad</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="170"/>
+        <location filename="../pages/macros.py" line="319"/>
         <source>Runs</source>
         <translation>Çalıştırma</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="171"/>
+        <location filename="../pages/macros.py" line="320"/>
         <source>Saved on the mouse</source>
         <translation>Farede kayıtlı</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="171"/>
+        <location filename="../pages/macros.py" line="320"/>
         <source>Run by G502 Hub</source>
         <translation>G502 Hub çalıştırır</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="175"/>
+        <location filename="../pages/macros.py" line="327"/>
         <source>Plays</source>
         <translation>Oynatma</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="177"/>
+        <location filename="../pages/macros.py" line="329"/>
         <source>Once per press</source>
         <translation>Her basışta bir kez</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="178"/>
+        <location filename="../pages/macros.py" line="330"/>
         <source>Repeats while held</source>
         <translation>Basılı tutulunca tekrarlar</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="179"/>
+        <location filename="../pages/macros.py" line="331"/>
         <source>Press to start, again to stop</source>
         <translation>Başlatmak için basın, durdurmak için tekrar basın</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="180"/>
+        <location filename="../pages/macros.py" line="332"/>
         <source>On press, while held and on release</source>
         <translation>Basınca, basılı tutarken ve bırakınca</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="186"/>
+        <location filename="../pages/macros.py" line="344"/>
         <source>Steps</source>
         <translation>Adımlar</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="187"/>
+        <location filename="../pages/macros.py" line="347"/>
+        <source>Drag to reorder</source>
+        <translation>Sıralamak için sürükle</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="351"/>
         <source>On press</source>
         <translation>Basınca</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="187"/>
+        <location filename="../pages/macros.py" line="351"/>
         <source>While held</source>
         <translation>Basılı tutarken</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="187"/>
+        <location filename="../pages/macros.py" line="351"/>
         <source>On release</source>
         <translation>Bırakınca</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="198"/>
-        <source>Remove</source>
-        <translation>Kaldır</translation>
-    </message>
-    <message>
-        <location filename="../pages/macros.py" line="203"/>
+        <location filename="../pages/macros.py" line="377"/>
         <source>Hold for</source>
         <translation>Basılı tutma</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="209"/>
+        <location filename="../pages/macros.py" line="384"/>
         <source>a tap</source>
         <translation>kısa basış</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="213"/>
+        <location filename="../pages/macros.py" line="388"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>Ne kadar basılı tutulacağını ayarlamak için bir tuş veya tıklama adımı seçin.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="218"/>
+        <location filename="../pages/macros.py" line="391"/>
         <source>Add a step</source>
         <translation>Adım ekle</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="219"/>
+        <location filename="../pages/macros.py" line="392"/>
         <source>Key</source>
         <translation>Tuş</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="219"/>
+        <location filename="../pages/macros.py" line="392"/>
         <source>Text</source>
         <translation>Metin</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="219"/>
+        <location filename="../pages/macros.py" line="392"/>
         <source>Wait</source>
         <translation>Bekleme</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="219"/>
+        <location filename="../pages/macros.py" line="392"/>
         <source>Mouse</source>
         <translation>Fare</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="219"/>
+        <location filename="../pages/macros.py" line="393"/>
         <source>Media</source>
         <translation>Medya</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="231"/>
+        <location filename="../pages/macros.py" line="411"/>
         <source>Recording keeps the waits between your key presses.</source>
         <translation>Kayıt, tuş basışlarınız arasındaki beklemeleri korur.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="236"/>
+        <location filename="../pages/macros.py" line="417"/>
         <source>Text to type, e.g. gg wp</source>
         <translation>Yazılacak metin, ör. gg wp</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="238"/>
+        <location filename="../pages/macros.py" line="419"/>
         <source>Add text</source>
         <translation>Metin ekle</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="249"/>
+        <location filename="../pages/macros.py" line="432"/>
         <source>Add wait</source>
         <translation>Bekleme ekle</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="256"/>
+        <location filename="../pages/macros.py" line="440"/>
         <source>Left click</source>
         <translation>Sol tık</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="257"/>
+        <location filename="../pages/macros.py" line="441"/>
         <source>Right click</source>
         <translation>Sağ tık</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="258"/>
+        <location filename="../pages/macros.py" line="442"/>
         <source>Middle click</source>
         <translation>Orta tık</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="259"/>
+        <location filename="../pages/macros.py" line="443"/>
         <source>Back</source>
         <translation>Geri</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="260"/>
+        <location filename="../pages/macros.py" line="444"/>
         <source>Forward</source>
         <translation>İleri</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="266"/>
+        <location filename="../pages/macros.py" line="450"/>
         <source>Scroll up</source>
         <translation>Yukarı kaydırma</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="266"/>
+        <location filename="../pages/macros.py" line="450"/>
         <source>Scroll down</source>
         <translation>Aşağı kaydırma</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="280"/>
+        <location filename="../pages/macros.py" line="465"/>
+        <source>Delete macro</source>
+        <translation>Makroyu sil</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="475"/>
         <source>Save macro</source>
         <translation>Makroyu kaydet</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="284"/>
+        <location filename="../pages/macros.py" line="471"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="303"/>
+        <location filename="../pages/macros.py" line="370"/>
+        <source>Move up</source>
+        <translation>Yukarı taşı</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="370"/>
+        <source>Move down</source>
+        <translation>Aşağı taşı</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="495"/>
         <source>Edit macro</source>
         <translation>Makroyu düzenle</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="398"/>
+        <location filename="../pages/macros.py" line="526"/>
+        <source>Steps · {count}</source>
+        <translation>Adımlar · {count}</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="614"/>
         <source>Plays once when you press the button.</source>
         <translation>Düğmeye bastığınızda bir kez oynatılır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="399"/>
+        <location filename="../pages/macros.py" line="615"/>
         <source>Repeats until you let go of the button.</source>
         <translation>Düğmeyi bırakana kadar tekrarlar.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="400"/>
+        <location filename="../pages/macros.py" line="616"/>
         <source>Plays when you let go of the button.</source>
         <translation>Düğmeyi bıraktığınızda oynatılır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="403"/>
+        <location filename="../pages/macros.py" line="620"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>Uygulamadan çalışır, bu yüzden boyut sınırı yoktur. G502 Hub çalışmıyorken düğmesi hiçbir şey yapmaz.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="409"/>
+        <location filename="../pages/macros.py" line="629"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>Fare belleğinin {size} / {capacity} baytını kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="412"/>
+        <location filename="../pages/macros.py" line="634"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>Farede kaydedilemiyor: {error}. Bunun yerine “G502 Hub çalıştırır” seçeneğini seçin.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="420"/>
+        <location filename="../pages/macros.py" line="643"/>
         <source>Add at least one step.</source>
         <translation>En az bir adım ekleyin.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="426"/>
+        <location filename="../pages/macros.py" line="649"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>Farede kaydedilemiyor: {error}</translation>
     </message>
@@ -2174,6 +2199,19 @@ G-Shift sekmesi her düğmeye ikinci bir işlev verir; bu işlev, G-Shift atanm�
     </message>
 </context>
 <context>
+    <name>MemoryBar</name>
+    <message>
+        <location filename="../pages/macros.py" line="186"/>
+        <source>Mouse memory</source>
+        <translation>Fare belleği</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="190"/>
+        <source>{size} of {capacity} bytes</source>
+        <translation>{size}/{capacity} bayt</translation>
+    </message>
+</context>
+<context>
     <name>MouseState</name>
     <message>
         <location filename="../state.py" line="187"/>
@@ -2435,13 +2473,13 @@ Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
 <context>
     <name>Recorder</name>
     <message>
-        <location filename="../pages/macros.py" line="26"/>
-        <location filename="../pages/macros.py" line="34"/>
+        <location filename="../pages/macros.py" line="35"/>
+        <location filename="../pages/macros.py" line="43"/>
         <source>●  Record keys</source>
         <translation>●  Tuşları kaydet</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="34"/>
+        <location filename="../pages/macros.py" line="43"/>
         <source>■  Stop recording (Esc)</source>
         <translation>■  Kaydı durdur (Esc)</translation>
     </message>
@@ -2981,6 +3019,24 @@ Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
         <location filename="../pages/profiles.py" line="243"/>
         <source>custom</source>
         <translation>özel</translation>
+    </message>
+</context>
+<context>
+    <name>StepRow</name>
+    <message>
+        <location filename="../pages/macros.py" line="134"/>
+        <source>Drag to reorder</source>
+        <translation>Sıralamak için sürükle</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="151"/>
+        <source>tap</source>
+        <translation>dokunuş</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="158"/>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
     </message>
 </context>
 <context>

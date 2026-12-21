@@ -1,0 +1,91 @@
+"""The Macros page: the list beside the editor."""
+
+from unittest.mock import MagicMock
+
+import pytest
+
+pytest.importorskip("PySide6")
+from PySide6.QtCore import QObject, Signal  # noqa: E402
+from PySide6.QtWidgets import QApplication  # noqa: E402
+
+from g502hub.gui.pages.macros import MacroCard, MacrosPage  # noqa: E402
+from g502hub.keylabels import KeyLabels  # noqa: E402
+from g502hub.macros import Macro, Step  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def app():
+    return QApplication.instance() or QApplication([])
+
+
+class Engine(QObject):
+    changed = Signal()
+
+    def __init__(self, macros):
+        super().__init__()
+        self.macros, self.deleted, self.saved = macros, [], []
+
+    def uses(self, macro_id):
+        return []
+
+    def delete(self, macro_id):
+        self.deleted.append(macro_id)
+        self.macros = [m for m in self.macros if m.id != macro_id]
+
+    def save(self, macro):
+        self.saved.append(macro)
+
+
+def page_with(*macros):
+    engine = Engine(list(macros))
+    page = MacrosPage(MagicMock(positions=tuple(range(11))), MagicMock(), KeyLabels(), engine)
+    page.refresh()
+    return page, engine
+
+
+def keys(*combos):
+    return [Step("key", {"combo": c}) for c in combos]
+
+
+def test_a_card_opens_its_macro_in_the_editor(app):
+    m = Macro("Copy line", keys("home", "ctrl+c"), target="mouse")
+    page, _ = page_with(m)
+    cards = [page.list_col.itemAt(i).widget() for i in range(page.list_col.count())]
+    assert isinstance(cards[0], MacroCard)
+    page.edit(m)
+    assert page.pages.currentIndex() == 1 and page.name.text() == "Copy line"
+    assert not page.delete_btn.isHidden() and page.steps.count() == 2
+
+
+def test_a_new_macro_has_nothing_to_delete_and_delete_removes_one(app):
+    m = Macro("GG", [Step("text", {"text": "gg"})], target="app")
+    page, engine = page_with(m)
+    page.edit(Macro("New macro", []), new=True)
+    assert page.delete_btn.isHidden()
+    page.edit(m)
+    page.delete_btn.click()
+    assert engine.deleted == [m.id] and page.pages.currentIndex() == 0
+
+
+def test_a_mouse_macro_only_plays_once(app):
+    m = Macro("Spam", keys("q"), mode="while-held", target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    page.target.group.button(0).click()  # Saved on the mouse
+    assert page.mode.value() == "once"
+    disabled = [v for i, v in enumerate(page.mode.values) if not page.mode.model().item(i).isEnabled()]
+    assert disabled == ["while-held", "toggle", "sequence"]
+
+
+def test_steps_can_be_put_in_another_order(app):
+    m = Macro("ABC", keys("a", "b", "c"), target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    page.steps.setCurrentRow(0)
+    page._move(1)
+    assert [s.args["combo"] for s in page.editing.steps] == ["b", "a", "c"]
+    # a drag reorders the list's rows; the steps follow
+    item = page.steps.takeItem(2)
+    page.steps.insertItem(0, item)
+    page._dragged()
+    assert [s.args["combo"] for s in page.editing.steps] == ["c", "b", "a"]
