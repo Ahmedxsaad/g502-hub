@@ -75,8 +75,11 @@ def test_a_profile_load_makes_live_lighting_resend_at_once(app):
     from g502hub.gui.live import LiveLighting
     live = LiveLighting.__new__(LiveLighting)
     live._sent = {0: (255, 0, 0), 1: (255, 0, 0)}
+    ticks = []
+    live._tick = lambda: ticks.append(1)
     LiveLighting._resend(live)
-    assert live._sent == {}  # the next frame sends the rule's color again, not a second later
+    app.processEvents()
+    assert live._sent == {} and ticks  # the rule's color is sent again now, not a second later
 
 
 def test_the_picture_counts_from_when_the_mouse_started(app):
