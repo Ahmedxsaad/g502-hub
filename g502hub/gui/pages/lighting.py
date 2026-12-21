@@ -1,6 +1,6 @@
 """LIGHTSYNC page: onboard lighting per zone, plus live effects streamed by the app."""
 
-from PySide6.QtCore import QRectF, QT_TRANSLATE_NOOP, Qt, QTimer
+from PySide6.QtCore import QEvent, QRectF, QT_TRANSLATE_NOOP, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
@@ -49,8 +49,24 @@ class ScreenMap(QWidget):
         self.other.clicked.connect(lambda: self.page.live.choose_another_screen())
         self.other.adjustSize()
         self.hide()
-        self._timer = QTimer(self, interval=100, timeout=self._tick)
-        self._timer.start()
+        self._timer = QTimer(self, interval=100, timeout=self._tick)  # runs only while it can show
+        if isinstance(page.panel, QWidget):
+            page.panel.installEventFilter(self)  # the page shown or left
+
+    def eventFilter(self, obj, event):
+        if event.type() in (QEvent.Type.Show, QEvent.Type.Hide):
+            self.sync()
+        return False
+
+    def sync(self):
+        """Start or stop following the screen: only while the sampler runs and the page shows."""
+        if self.wanted():
+            if not self._timer.isActive():
+                self._timer.start()
+            self._tick()
+        else:
+            self._timer.stop()
+            self.hide()
 
     def wanted(self):
         p, live = self.page, self.page.live
@@ -440,9 +456,12 @@ class LightingPage(Page):
             text = banner.format(name=name) if running else ""
         self.live_banner.setText(text)
         self.live_banner.setVisible(bool(text))
+        if hasattr(self, "screen_map"):
+            self.screen_map.sync()
 
     def _mode_changed(self, i):
         self.stack.setCurrentIndex(i)
+        self.screen_map.sync()
 
     # ------------------------------------------------------------ refresh
 

@@ -18,6 +18,9 @@ from ..onboard import LedEffect
 from .state import POLL_MS
 
 FPS = 30
+# Frames a second by what shows: following the screen or the sound needs every frame; a slow wave or
+# breathing looks the same at 20; a rule's steady color only needs the keepalive.
+KIND_FPS = {"screen": FPS, "audio": FPS, "game": 20, "wave": 20, "breathing": 20, "art": 10, "dpi": 10, "color": 2}
 KEEPALIVE_S = 1.0  # resend even unchanged colors, e.g. after G9 loads another profile
 FAST_POLL_MS = 120
 
@@ -78,6 +81,7 @@ class LiveLighting(QObject):
         self._shown = None
         self._current = {}
         self._sent = {}
+        self._emitted = {}
         self._sent_at = 0.0
         self._rainbow = lightfx.BeatRainbow()
         self._t0 = time.monotonic()
@@ -183,12 +187,12 @@ class LiveLighting(QObject):
         """Start or stop sources and the frame timer for whatever should show now."""
         kind = self.active if self.has_lights else None
         if kind != self._shown:
-            self._current, self._sent = {}, {}
+            self._current, self._sent, self._emitted = {}, {}, {}
         self._sync_sources(kind)
         self.state.live_leds = bool(kind)  # the saved lights aren't showing: don't restart them
         self.state.set_poll_ms(FAST_POLL_MS if kind == "dpi" else POLL_MS)
         if kind:
-            self._timer.start()
+            self._timer.start(1000 // KIND_FPS.get(kind, FPS))
         else:
             self._timer.stop()
             self.colors.emit({})
@@ -356,7 +360,9 @@ class LiveLighting(QObject):
         for zone, rgb in targets.items():
             self._current[zone] = lightfx.smooth(self._current.get(zone), rgb, response)
         rgb8 = {z: lightfx.to_rgb8(c) for z, c in self._current.items()}
-        self.colors.emit({z: QColor(*c) for z, c in rgb8.items()})
+        if rgb8 != self._emitted:  # the window only hears about colors that changed
+            self._emitted = rgb8
+            self.colors.emit({z: QColor(*c) for z, c in rgb8.items()})
         stale = now - self._sent_at > KEEPALIVE_S
         changed = {z: c for z, c in rgb8.items()
                    if stale or max(abs(a - b) for a, b in zip(c, self._sent.get(z, (999, 999, 999)))) > 1}

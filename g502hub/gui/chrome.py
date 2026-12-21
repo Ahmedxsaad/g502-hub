@@ -638,8 +638,10 @@ class Backdrop(QWidget):
     def set_scene(self, scene, color=None, strength=1.0):
         color = color or theme.ACCENT
         if (scene, color, strength) != (self.scene, self.color, self.strength):
+            only_the_light = scene == self.scene == "mouse"
             self.scene, self.color, self.strength = scene, color, strength
-            self.update()
+            # the mouse's light stays around the mouse: a new color repaints that part, not the pages
+            self.update(self._stage_rect().toAlignedRect() if only_the_light else self.rect())
 
     def _stage_rect(self):
         if self.stage is None or not self.stage.isVisible():
@@ -659,7 +661,10 @@ class Backdrop(QWidget):
             p.setRenderHint(QPainter.RenderHint.Antialiasing)
             g = self.strength
             if self.scene == "mouse":  # only the mouse's own light, around it
+                p.save()
+                p.setClipRect(s)
                 _pool(p, QPointF(s.center().x(), s.top() + s.height() * 0.6), s.height() * 0.55, self.color, 0.26 * g)
+                p.restore()
             else:  # a faint light from the top
                 _pool(p, QPointF(self.width() * 0.55, -40), 460, theme.ACCENT, 0.12)
             # a thin lit edge along the top of the window

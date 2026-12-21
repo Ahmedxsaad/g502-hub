@@ -59,8 +59,9 @@ class MouseView(QWidget):
         self.epochs = {}  # zone -> time.monotonic() when the mouse started that zone's effect
         self.notes = {}  # zone -> what a live effect makes that light follow, under its name
         self._t0 = time.monotonic()
-        self._timer = QTimer(self, interval=33)
+        self._timer = QTimer(self, interval=50)  # 20 fps: a color cycle or breathing looks the same
         self._timer.timeout.connect(self._update_lights)
+        self._photo = self._photo_key = None
         self._backdrop = self._backdrop_key = None  # floor, shadow and photo at the current size
         self._fonts = {}
         self.ambient = None  # the light the mouse sits in: the floor under it is lit with it
@@ -211,13 +212,13 @@ class MouseView(QWidget):
 
     # ------------------------------------------------------------ painting
 
-    def _backdrop_pixmap(self):
-        """The halo and the photo, drawn once per size: scaling the photo every frame of an
-        LED animation was most of the app's idle CPU."""
+    def _photo_pixmap(self):
+        """The photo scaled to the view, drawn once per size: scaling it every frame of an LED
+        animation was most of the app's idle CPU, and every change of the room light's color."""
         dpr = self.devicePixelRatioF()
         skin = self.skin
-        key = (self.width(), self.height(), dpr, skin, skin.base.cacheKey() if skin.ready else skin.message, self.ambient)
-        if key != self._backdrop_key:
+        key = (self.width(), self.height(), dpr, skin, skin.base.cacheKey() if skin.ready else skin.message)
+        if key != self._photo_key:
             pix = QPixmap(max(1, round(self.width() * dpr)), max(1, round(self.height() * dpr)))
             pix.setDevicePixelRatio(dpr)
             pix.fill(Qt.GlobalColor.transparent)
@@ -225,9 +226,26 @@ class MouseView(QWidget):
             p.setRenderHint(QPainter.RenderHint.Antialiasing)
             p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             p.setTransform(self._transform())
-            if skin.ready:
-                self._paint_floor(p)
             skin.paint_base(p)
+            p.end()
+            self._photo, self._photo_key = pix, key
+        return self._photo
+
+    def _backdrop_pixmap(self):
+        """The floor in the light's color under the photo: a new color only redraws the floor."""
+        photo = self._photo_pixmap()
+        key = (self._photo_key, self.ambient)
+        if key != self._backdrop_key:
+            pix = QPixmap(photo.size())
+            pix.setDevicePixelRatio(photo.devicePixelRatio())
+            pix.fill(Qt.GlobalColor.transparent)
+            p = QPainter(pix)
+            if self.skin.ready:
+                p.setRenderHint(QPainter.RenderHint.Antialiasing)
+                p.setTransform(self._transform())
+                self._paint_floor(p)
+                p.resetTransform()
+            p.drawPixmap(0, 0, photo)
             p.end()
             self._backdrop, self._backdrop_key = pix, key
         return self._backdrop

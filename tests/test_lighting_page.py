@@ -83,14 +83,16 @@ def test_the_stage_shows_what_the_screen_sampler_sees(app):
     page.view = QWidget()
     page.view.resize(900, 700)
     m = ScreenMap(page)
+    assert not m._timer.isActive()  # nothing runs until it's wanted
     assert m.wanted()
-    m._tick()
+    m.sync()
+    assert m._timer.isActive()
     assert not m.isHidden() and m.x() == 900 - m.width() - 28 and not m.grab().isNull()
     m.other.click()
     page.live.choose_another_screen.assert_called_once()
     page.mode.index.return_value = 0  # the saved lighting tab: no screen to show
-    m._tick()
-    assert m.isHidden()
+    m.sync()
+    assert m.isHidden() and not m._timer.isActive()
     page.mode.index.return_value = 1
     page.live.active = "audio"
     assert not m.wanted()

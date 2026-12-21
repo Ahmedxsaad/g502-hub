@@ -86,3 +86,25 @@ def test_the_picture_counts_from_when_the_mouse_started(app):
     view.set_epochs({1: now - 1.0})  # a quarter of the way around
     hue = mouse_view.effect_color(effect, time.monotonic() - view.epochs[1]).hueF()
     assert abs(hue - 0.25) < 0.02
+
+
+def test_the_room_follows_live_colors_loosely(app, monkeypatch):
+    from PySide6.QtGui import QColor
+    from g502hub.gui import app as app_mod
+    clock = SimpleNamespace(now=10.0)
+    monkeypatch.setattr(app_mod.time, "monotonic", lambda: clock.now)
+    timer = MagicMock()
+    timer.isActive.return_value = False
+    w = SimpleNamespace(_live_color=None, _live_color_at=0.0, _light_timer=timer)
+    app_mod.MainWindow._live_light(w, {1: QColor("#ff0000")})
+    assert w._live_color == "#ff0000"  # the first color shows at once
+    clock.now += 0.5
+    app_mod.MainWindow._live_light(w, {1: QColor("#00ff00")})
+    assert w._live_color == "#ff0000"  # not twice within 2 s
+    clock.now += 2.0
+    app_mod.MainWindow._live_light(w, {1: QColor("#fa0505")})
+    assert w._live_color == "#ff0000"  # a color this close isn't worth redrawing the room
+    app_mod.MainWindow._live_light(w, {1: QColor("#00ff00")})
+    assert w._live_color == "#00ff00"
+    app_mod.MainWindow._live_light(w, {})
+    assert w._live_color is None  # the live effect ended: back to the saved light

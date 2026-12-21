@@ -5,7 +5,7 @@ import sys
 import time
 
 from PySide6.QtCore import QCoreApplication, QPoint, Qt, QTimer, QUrl
-from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QColor, QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, QLabel,
                                QMainWindow, QMenu, QPushButton, QSizePolicy, QStackedWidget, QSystemTrayIcon,
@@ -321,6 +321,7 @@ class MainWindow(QMainWindow):
         self.state.batteryChanged.connect(self._show_battery)
         self.live.colors.connect(self.view.set_live)
         self.live.colors.connect(self._live_notes)
+        self._live_color_at = 0.0
         self._live_color = None  # the logo's color while a live effect or a rule drives the lights
         self._light_timer = QTimer(self, singleShot=True, interval=300, timeout=self._sync_light)
         self.live.colors.connect(self._live_light)
@@ -512,10 +513,17 @@ class MainWindow(QMainWindow):
         times a second at most (the backdrop is redrawn for each)."""
         logo = colors.get(1) or colors.get(0)
         color = logo.name() if logo is not None and logo.value() > 30 else None
-        if color != self._live_color:
-            self._live_color = color
-            if not self._light_timer.isActive():
-                self._light_timer.start()
+        if color == self._live_color:
+            return
+        if color is not None and self._live_color is not None:
+            # every change redraws the room: follow the live colors loosely, at most every 2 s
+            a, b = QColor(color), QColor(self._live_color)
+            near = abs(a.red() - b.red()) + abs(a.green() - b.green()) + abs(a.blue() - b.blue()) < 60
+            if near or time.monotonic() - self._live_color_at < 2.0:
+                return
+        self._live_color, self._live_color_at = color, time.monotonic()
+        if not self._light_timer.isActive():
+            self._light_timer.start()
 
     def _live_notes(self, colors):
         """Under each light's name on the picture, what the live effect makes it follow."""
