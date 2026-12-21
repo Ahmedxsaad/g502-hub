@@ -16,6 +16,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Qt, Signal, Slot
 
 from .. import lua_keys, scripts, settings
+from ..device import snap_dpi
 from ..effects.kbdmon import KeyboardMonitor, lock_on as led_lock_on
 from ..effects.luaenv import LuaScript, ScriptHost, lua_available
 from ..effects.sink import TrackedSink, UInputSink
@@ -74,7 +75,7 @@ class LuaEngine(QObject, ScriptHost):
 
     _dpi_req = Signal(str, object)
     _profile_req = Signal(object)
-    _load_done = Signal(int, int, object)
+    _load_done = Signal(int, int, object, object)
 
     def __init__(self, state, macro_engine, sink=None, enable_kbdmon=True):
         QObject.__init__(self)
@@ -87,6 +88,7 @@ class LuaEngine(QObject, ScriptHost):
         self._script = None
         self._running_slot = None
         self._running_sig = None
+        self._failed = {}  # slot -> (signature, error_message) for failed loads
         self._gen = 0
         self.error = None
         self._primary_events = False
@@ -147,6 +149,7 @@ class LuaEngine(QObject, ScriptHost):
             changed = True
         if not changed:
             return
+        self._failed.pop(slot, None)
         self._persist()
         if apply_now and slot == self.state.active_slot:
             self.sync()
@@ -211,6 +214,19 @@ class LuaEngine(QObject, ScriptHost):
         sc = self.get(slot)
         sig = sc.signature()
 
+        if force:
+            self._failed.pop(slot, None)
+        elif slot in self._failed:
+            failed_sig, failed_err = self._failed[slot]
+            if failed_sig == sig:
+                if self._script is not None:
+                    self._stop_active(fire_deactivated=True, wait=False)
+                if self.error != failed_err:
+                    self.error = failed_err
+                    self.statusChanged.emit()
+                return
+            self._failed.pop(slot, None)
+
         if not force and self._running_slot == slot and self._running_sig == sig:
             if self.running or (not sig[0] and self.error is None):
                 return
@@ -224,6 +240,7 @@ class LuaEngine(QObject, ScriptHost):
 
         if not self.available:
             self.error = self.tr("lupa (Lua 5.3 runtime) is not installed.")
+            self._failed[slot] = (sig, self.error)
             self.log(f"script error: {self.error}")
             self.statusChanged.emit()
             return
@@ -237,7 +254,7 @@ class LuaEngine(QObject, ScriptHost):
             self,
             name=f"slot-{slot}",
             wait=False,
-            on_loaded=lambda err, g=gen, s=slot: self._load_done.emit(g, s, err),
+            on_loaded=lambda err, g=gen, s=slot, sg=sig: self._load_done.emit(g, s, sg, err),
         )
         self._script = script
         self._running_slot = slot
@@ -245,17 +262,19 @@ class LuaEngine(QObject, ScriptHost):
         script.fire("PROFILE_ACTIVATED", 0, "mouse")
         self.statusChanged.emit()
 
-    @Slot(int, int, object)
-    def _on_load_done(self, gen: int, slot: int, err):
+    @Slot(int, int, object, object)
+    def _on_load_done(self, gen: int, slot: int, sig, err):
         if gen != self._gen:
             return
         if err is None:
+            self._failed.pop(slot, None)
             profile = self.state.profile(slot)
             pname = profile.name if (profile and profile.name) else self.tr("Slot {slot}").format(slot=slot)
             self.log(self.tr("Script loaded for {name} (slot {slot}).").format(name=pname, slot=slot))
         else:
             self._script = None
             self.error = str(err)
+            self._failed[slot] = (sig, self.error)
             self._primary_events = False
             self._ensure_monitors(False)
             self.log(f"script error: {err}")
@@ -360,7 +379,6 @@ class LuaEngine(QObject, ScriptHost):
         return self._kbdmon.is_pressed(code)
 
     def lock_on(self, name: str) -> bool:
-        self._ensure_kbdmon()
         return led_lock_on(name)
 
     def cursor_pos(self):
@@ -400,11 +418,7 @@ class LuaEngine(QObject, ScriptHost):
         if not self.state.connected:
             return
         if op == "set" and value is not None:
-            lo, hi, step = self.state.dpi_range
-            step = max(1, int(step))
-            target = max(lo, min(hi, int(value)))
-            target = lo + round((target - lo) / step) * step
-            target = max(lo, min(hi, target))
+            target = snap_dpi(value, self.state.dpi_ranges)
             self._cached_dpi = target
             self.state.preview_dpi(target)
             return

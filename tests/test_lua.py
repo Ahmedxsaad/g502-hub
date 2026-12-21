@@ -314,8 +314,8 @@ def test_is_modifier_pressed_rejects_non_modifiers(host, runner):
 
 
 @pytestmark_lua
-def test_sleep_globals_and_attribute_escape_blocked(host, runner):
-    """Regression test: Sleep.__globals__ and all Python attribute access must fail."""
+def test_sleep_globals_and_dict_list_item_access_blocked(host, runner):
+    """Regression test: Sleep.__globals__ and dict/list item & attribute access must fail."""
     with pytest.raises(ScriptError):
         LuaScript("local g = Sleep.__globals__", host)
 
@@ -331,6 +331,28 @@ def test_sleep_globals_and_attribute_escape_blocked(host, runner):
     s.fire("E")
     assert wait_for(lambda: len(host.logs) == 1)
     assert host.logs[0] == "false false false false nil nil false"
+
+    # Even if a host function returned a Python dict or list, attribute_handlers blocks item/attr access.
+    from lupa.lua53 import LuaRuntime
+    lua = LuaRuntime(
+        unpack_returned_tuples=True, register_eval=False, register_builtins=False,
+        attribute_handlers=luaenv._ATTR_HANDLERS,
+    )
+    lua.globals()["get_dict"] = lambda: {"secret": 42}
+    lua.globals()["get_list"] = lambda: [10, 20, 30]
+    for expr in (
+        'get_dict()["secret"]',
+        'get_dict().secret',
+        'get_dict().__class__',
+        'get_list()[0]',
+        'get_list()[1]',
+        'get_list().append',
+    ):
+        ok, _err = lua.eval(f"pcall(function() return {expr} end)")
+        assert ok is False
+    for stmt in ('get_dict()["secret"] = 1', 'get_list()[0] = 1'):
+        ok, _err = lua.eval(f"pcall(function() {stmt} end)")
+        assert ok is False
 
 
 @pytestmark_lua
@@ -382,6 +404,75 @@ def test_sandbox_and_abort_safety(host, runner):
 
 
 @pytestmark_lua
+def test_coroutine_infinite_loop_stops_and_releases_keys(host, runner, monkeypatch):
+    # Normal coroutine yield/resume works
+    s = runner('''function OnEvent()
+        local gen = coroutine.wrap(function(x)
+          coroutine.yield(x + 1)
+          return x + 2
+        end)
+        OutputLogMessage("%d", gen(10) + gen())
+      end''')
+    s.fire("E")
+    assert wait_for(lambda: host.logs == ["23"])
+
+    # Busy loop inside coroutine.wrap stops cleanly on stop() and releases held keys
+    co_wrap = runner('''function OnEvent()
+        PressKey("w")
+        coroutine.wrap(function() while true do end end)()
+      end''')
+    co_wrap.fire("E")
+    assert wait_for(lambda: len(host.sink.ops()) == 1)
+    t0 = time.monotonic()
+    co_wrap.stop(wait=3.0)
+    assert time.monotonic() - t0 < 2.0
+    assert not co_wrap.thread.is_alive()
+    assert host.sink.down_set() == set()
+
+    # Busy loop inside nested coroutine.create + coroutine.resume inside pcall also stops
+    co_resume = runner('''function OnEvent()
+        pcall(function()
+          local co = coroutine.create(function()
+            coroutine.wrap(function() while true do end end)()
+          end)
+          coroutine.resume(co)
+        end)
+      end''')
+    co_resume.fire("E")
+    time.sleep(0.1)
+    co_resume.stop(wait=3.0)
+    assert not co_resume.thread.is_alive()
+
+    # Top-level coroutine infinite loop also respects LOAD_TIMEOUT
+    monkeypatch.setattr(luaenv, "LOAD_TIMEOUT", 0.35)
+    with pytest.raises(ScriptError, match="did not finish loading"):
+        LuaScript("coroutine.wrap(function() while true do end end)()", host, name="co-timeout")
+
+
+@pytestmark_lua
+def test_stop_joins_worker_even_if_abort_macros_raises():
+    class RaisingHost(FakeHost):
+        def __init__(self):
+            super().__init__()
+            self.fail_abort = False
+
+        def abort_macros(self):
+            super().abort_macros()
+            if self.fail_abort:
+                raise RuntimeError("abort_macros boom")
+
+    h = RaisingHost()
+    s = LuaScript('function OnEvent() PressKey("a") Sleep(5000) end', h)
+    s.fire("E")
+    assert wait_for(lambda: len(h.sink.ops()) == 1)
+    h.fail_abort = True
+    with pytest.raises(RuntimeError, match="abort_macros boom"):
+        s.stop(wait=2.0)
+    assert not s.thread.is_alive()
+    assert h.sink.down_set() == set()
+
+
+@pytestmark_lua
 def test_top_level_infinite_loop_times_out(host, monkeypatch):
     monkeypatch.setattr(luaenv, "LOAD_TIMEOUT", 0.35)
     before = {t for t in threading.enumerate() if t.name.startswith("lua-")}
@@ -415,6 +506,7 @@ def _make_qt_harness(monkeypatch, tmp_path):
             self.active_slot = 1
             self.dpi_index = 1
             self.dpi_range = (100, 25600, 50)
+            self.dpi_ranges = [(100, 25600, 50)]
             self.profiles = [
                 SimpleNamespace(name="Desktop", dpi=[800, 1600, 3200, 0, 0],
                                 dpi_levels=lambda: [(0, 800), (1, 1600), (2, 3200)]),
@@ -556,23 +648,34 @@ def test_lua_engine_lifecycle_spy_and_lazy_kbdmon(monkeypatch, tmp_path):
         assert macros.listeners == []
         assert wait_for(lambda: not fake_kbd.started)
 
-        # IsKeyLockOn on slot 2 also starts the keyboard reader lazily on first call
+        # IsKeyLockOn reads /sys/class/leds and must NOT start the keyboard reader
         engine.set_script(
             2,
             enabled=True,
-            source='function OnEvent(e) if e == "PROFILE_ACTIVATED" then IsKeyLockOn("capslock") end end',
+            source='function OnEvent(e) if e == "PROFILE_ACTIVATED" then OutputLogMessage("lock=%s", tostring(IsKeyLockOn("capslock"))) end end',
         )
-        assert wait_for(lambda: fake_kbd.started and fake_kbd.start_calls == 2)
+        assert wait_for(lambda: (app.processEvents(), any("lock=" in l for l in engine.log_tail()))[1])
+        assert not fake_kbd.started and fake_kbd.start_calls == 1
     finally:
         engine.shutdown()
 
 
 @pytestmark_lua
-def test_async_load_never_blocks_gui_thread_on_infinite_loop(monkeypatch, tmp_path):
+def test_async_load_never_blocks_gui_thread_and_remembers_failure(monkeypatch, tmp_path):
+    from g502hub.gui import lua_engine as lua_engine_mod
     from g502hub.gui.lua_engine import LuaEngine
 
     monkeypatch.setattr(luaenv, "LOAD_TIMEOUT", 0.35)
     app, state, macros = _make_qt_harness(monkeypatch, tmp_path)
+
+    starts = []
+    real_cls = lua_engine_mod.LuaScript
+
+    def tracked_script(*args, **kwargs):
+        starts.append(time.monotonic())
+        return real_cls(*args, **kwargs)
+
+    monkeypatch.setattr(lua_engine_mod, "LuaScript", tracked_script)
     engine = LuaEngine(state, macros, sink=RecordingSink(), enable_kbdmon=False)
     try:
         t0 = time.monotonic()
@@ -580,11 +683,98 @@ def test_async_load_never_blocks_gui_thread_on_infinite_loop(monkeypatch, tmp_pa
         elapsed = time.monotonic() - t0
         # sync() must return immediately on the Qt thread rather than waiting LOAD_TIMEOUT
         assert elapsed < 0.15
+        assert len(starts) == 1
         assert wait_for(
             lambda: (app.processEvents(), engine.error is not None and "did not finish loading" in engine.error)[1],
             timeout=2.0,
         )
         assert not engine.running
         assert macros.listeners == []
+
+        # Subsequent state updates (e.g. DPI changes) or slot round-trips must NOT restart the failed script
+        for _ in range(5):
+            state.activeChanged.emit()
+            state.loaded.emit()
+            app.processEvents()
+        state.activate(2)
+        app.processEvents()
+        state.activate(1)
+        app.processEvents()
+        assert len(starts) == 1
+        assert engine.error is not None and "did not finish loading" in engine.error
+
+        # Changing the script clears the failure and loads the new code
+        engine.set_script(1, source='function OnEvent(e) OutputLogMessage("recovered:%s", e) end')
+        assert len(starts) == 2
+        assert wait_for(lambda: (app.processEvents(), any("recovered:PROFILE_ACTIVATED" in l for l in engine.log_tail()))[1])
+        assert engine.error is None and engine.running
     finally:
         engine.shutdown()
+
+
+@pytestmark_lua
+def test_piecewise_dpi_snapping_and_gui_thread_macro_player(monkeypatch, tmp_path):
+    from PySide6.QtCore import QThread
+    from g502hub import macros as macros_mod
+    from g502hub.effects import macroplayer
+    from g502hub.gui import macro_engine as macro_engine_mod
+    from g502hub.gui.lua_engine import LuaEngine
+
+    app, state, _ = _make_qt_harness(monkeypatch, tmp_path)
+    # Piecewise G502 X LIGHTSPEED extended DPI segments (#29)
+    state.dpi_ranges = [
+        (100, 200, 1), (200, 500, 2), (500, 2500, 5),
+        (2500, 10000, 10), (10000, 25600, 25), (25600, 44000, 50),
+    ]
+
+    created_threads = []
+    played = []
+
+    class FakePlayer:
+        def __init__(self):
+            created_threads.append(QThread.currentThread())
+
+        def press(self, key, events, mode):
+            played.append((key[0], events, mode, QThread.currentThread()))
+
+        def running(self):
+            return set()
+
+        def stop(self, key, wait=0):
+            pass
+
+        def stop_all(self):
+            pass
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(macroplayer, "MacroPlayer", FakePlayer)
+    monkeypatch.setattr(macro_engine_mod.settings, "load", lambda: {})
+    monkeypatch.setattr(macros_mod, "expand", lambda m, _t: [("wheel", 1)])
+    state.connected = False  # don't start real ButtonSpy over bridge
+    real_macros = macro_engine_mod.MacroEngine(state, SimpleNamespace(typing=None))
+    real_macros.macros = [SimpleNamespace(id="m1", name="Burst")]
+    state.connected = True
+    state.bridge = SimpleNamespace(call=lambda job, done=None: None)
+
+    engine = LuaEngine(state, real_macros, sink=RecordingSink(), enable_kbdmon=False)
+    try:
+        src = '''function OnEvent(e)
+          if e == "PROFILE_ACTIVATED" then
+            SetDPI(203)
+            SetDPI(503)
+            SetDPI(25610)
+            SetDPI(50000)
+            PlayMacro("Burst")
+          end
+        end'''
+        engine.set_script(1, enabled=True, source=src)
+        assert created_threads == [app.thread()]
+        assert wait_for(lambda: (app.processEvents(), len(state.previewed_dpi) == 4 and len(played) == 1)[1])
+        assert state.previewed_dpi == [204, 505, 25600, 44000]
+        assert created_threads == [app.thread()]  # never constructed on Lua worker thread
+        assert played[0][3] != app.thread()
+    finally:
+        engine.shutdown()
+        real_macros.shutdown()

@@ -44,9 +44,17 @@ class _Aborted(Exception):
     pass
 
 
-def _deny_attribute_access(_obj, _attr_name, _is_setting):
-    """Refuse all attribute/item access on Python objects from Lua (e.g. Sleep.__globals__)."""
-    raise AttributeError("attribute access is disabled in the Lua sandbox")
+def _deny_attr_get(_obj, _attr_name):
+    """Refuse all attribute and item reads on Python objects from Lua."""
+    raise AttributeError("attribute and item access is disabled in the Lua sandbox")
+
+
+def _deny_attr_set(_obj, _attr_name, _value):
+    """Refuse all attribute and item writes on Python objects from Lua."""
+    raise AttributeError("attribute and item access is disabled in the Lua sandbox")
+
+
+_ATTR_HANDLERS = (_deny_attr_get, _deny_attr_set)
 
 
 def lua_available() -> bool:
@@ -80,6 +88,8 @@ class ScriptHost:
 _PRELUDE = r"""
 local _pcall, _xpcall, _error, _pack, _unpack = pcall, xpcall, error, table.pack, table.unpack
 local _fmt, _tostring, _load = string.format, tostring, load
+local _sethook, _hookfn, _, _hookcount = debug.sethook, debug.gethook()
+local _cocreate, _coresume = coroutine.create, coroutine.resume
 local aborted, logfn = __aborted, __log
 local _py_mt = getmetatable(__aborted)
 if _py_mt then _py_mt.__metatable = false end
@@ -92,6 +102,26 @@ xpcall = function(f, h, ...)
   local r = _pack(_xpcall(f, h, ...))
   if aborted() then _error("script aborted", 0) end
   return _unpack(r, 1, r.n)
+end
+coroutine.create = function(f)
+  local co = _cocreate(f)
+  _sethook(co, _hookfn, "", _hookcount)
+  return co
+end
+coroutine.resume = function(co, ...)
+  local r = _pack(_coresume(co, ...))
+  if aborted() then _error("script aborted", 0) end
+  return _unpack(r, 1, r.n)
+end
+coroutine.wrap = function(f)
+  local co = _cocreate(f)
+  _sethook(co, _hookfn, "", _hookcount)
+  return function(...)
+    local r = _pack(_coresume(co, ...))
+    if aborted() then _error("script aborted", 0) end
+    if not r[1] then _error(r[2], 0) end
+    return _unpack(r, 2, r.n)
+  end
 end
 OutputLogMessage = function(fmt, ...)
   local ok, s = _pcall(_fmt, fmt, ...)
@@ -122,7 +152,7 @@ def check_syntax(source: str):
         return "lupa (Lua 5.3 runtime) is not installed"
     lua = LuaRuntime(
         unpack_returned_tuples=True, register_eval=False, register_builtins=False,
-        attribute_filter=_deny_attribute_access,
+        attribute_handlers=_ATTR_HANDLERS,
     )
     fn, err = _compile(lua, source)
     return None if fn else err
@@ -178,13 +208,15 @@ class LuaScript:
     def stop(self, wait: float = 2.0):
         self.stopped = True
         self.abort.set()
-        self.host.abort_macros()
         try:
-            self._q.put_nowait(None)
-        except queue.Full:
-            pass
-        if wait > 0 and threading.current_thread() is not self.thread:
-            self.thread.join(wait)
+            self.host.abort_macros()
+        finally:
+            try:
+                self._q.put_nowait(None)
+            except queue.Full:
+                pass
+            if wait > 0 and threading.current_thread() is not self.thread:
+                self.thread.join(wait)
 
     # ---- worker ----------------------------------------------------------------
 
@@ -224,7 +256,7 @@ class LuaScript:
                 self._LuaError = LuaError
                 self.lua = LuaRuntime(
                     unpack_returned_tuples=True, register_eval=False, register_builtins=False,
-                    max_memory=MAX_MEMORY, attribute_filter=_deny_attribute_access,
+                    max_memory=MAX_MEMORY, attribute_handlers=_ATTR_HANDLERS,
                 )
                 self._install()
                 fn, err = _compile(self.lua, self.source)

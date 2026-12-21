@@ -206,8 +206,14 @@ class MacroEngine(QObject):
         """Live 16-bit physical button mask from Mouse Button Spy (0 if not running)."""
         return self.spy.mask if self.spy is not None else 0
 
+    def _ensure_player(self):
+        from ..effects.macroplayer import MacroPlayer
+        if self.player is None:
+            self.player = MacroPlayer()
+
     def add_spy_listener(self, callback):
         """Register `callback(old_mask, new_mask)` and ensure Mouse Button Spy runs."""
+        self._ensure_player()
         if callback not in self._spy_listeners:
             self._spy_listeners.append(callback)
         self.sync()
@@ -232,18 +238,16 @@ class MacroEngine(QObject):
     def play_macro_sync(self, name_or_id, abort_event):
         """Run a saved macro once (called from a Lua worker thread) and wait until it finishes."""
         import threading
-        from ..effects.macroplayer import MacroPlayer
         macro = self.find_macro(name_or_id)
-        if macro is None:
+        player = self.player
+        if macro is None or player is None:
             return False
         events = macros.expand(macro, self.keylabels.typing)
-        if self.player is None:
-            self.player = MacroPlayer()
         key = ("lua", threading.get_ident())
-        self.player.press(key, events, "once")
-        while key in self.player.running():
+        player.press(key, events, "once")
+        while key in player.running():
             if abort_event.wait(0.02):
-                self.player.stop(key)
+                player.stop(key)
                 break
         return True
 
@@ -266,11 +270,9 @@ class MacroEngine(QObject):
             self._start()
 
     def _start(self):
-        from ..effects.macroplayer import MacroPlayer
         from ..effects.spy import ButtonSpy
         self._starting = True
-        if self.player is None:
-            self.player = MacroPlayer()
+        self._ensure_player()
 
         def job(dev):
             dev.spy_start()
