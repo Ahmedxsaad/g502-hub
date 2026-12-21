@@ -107,6 +107,7 @@ class MouseState(QObject):
         self.positions = HERO_POSITIONS  # where each button slot is (device.Model.positions)
         self.photo = "hero"  # which picture of the mouse (gui/photo.py PHOTOS)
         self.wireless = False
+        self.connection = "cable"  # "receiver", "powerplay" or "wireless" (device.G502.connection)
         self.battery = None  # (percent, charging) on a mouse with a battery
         self.firmware = []
         self.info = None
@@ -167,6 +168,7 @@ class MouseState(QObject):
             return {
                 "name": dev.name(), "model": dev.model, "device_id": dev.device_id,
                 "positions": dev.info.positions, "photo": dev.info.photo, "wireless": dev.wireless,
+                "connection": dev.connection,
                 "battery": dev.battery(),
                 "firmware": dev.firmware(), "info": dev.onboard_info(),
                 "zones": dev.led_zones(), "dpi_range": dpi_range_summary(dpi_ranges),
@@ -204,7 +206,7 @@ class MouseState(QObject):
             return
         for key in ("name", "model", "device_id", "firmware", "info", "zones", "dpi_range", "dpi_ranges",
                     "intervals", "directory", "profiles", "factory", "dpi_index", "pages", "positions",
-                    "photo", "wireless", "battery"):
+                    "photo", "wireless", "connection", "battery"):
             setattr(self, key, data[key])
         self.active_slot = self.slot_of(data["active"])
         self.empty = {n for n, p in enumerate(self.profiles, 1) if not onboard.crc_ok(p.raw)}

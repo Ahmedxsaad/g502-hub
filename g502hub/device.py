@@ -88,6 +88,7 @@ ALL_MODELS = (HERO, PROTEUS_SPECTRUM, PROTEUS_CORE, LIGHTSPEED, X_LIGHTSPEED, X_
 # it behind its receiver. Cables come first: find_mouse() tries them in this order.
 MODELS = {pid: m for m in ALL_MODELS for pid in m.cable} | {pid: m for m in ALL_MODELS for pid in m.nodes}
 # Receivers, for kernels that give the mouse no node of its own: the mice paired to each, by name
+POWERPLAY = 0xC53A  # the receiver built into the POWERPLAY mousepad
 RECEIVERS = {}
 for _m in ALL_MODELS:
     for _r in _m.receivers:
@@ -384,6 +385,17 @@ class G502:
     @property
     def wireless(self):
         return self.index != CORDED
+
+    @property
+    def connection(self):
+        """How it's connected, for the window to say: "cable", "receiver" (its LIGHTSPEED one),
+        "powerplay" (the receiver in the mousepad) or "wireless" (the kernel's node for a mouse behind
+        a receiver, which doesn't say which)."""
+        if not self.wireless:
+            return "cable"
+        if self.product_id == POWERPLAY:
+            return "powerplay"
+        return "receiver" if self.product_id in RECEIVERS else "wireless"
 
     def close(self):
         self.hidpp.close()

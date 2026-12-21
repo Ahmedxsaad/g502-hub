@@ -57,7 +57,7 @@ class AssignmentsPage(Page):
 
     @property
     def title(self):
-        return self.tr("ASSIGNMENTS")
+        return self.tr("BUTTONS")
 
     def __init__(self, state, view, keylabels, engine):
         super().__init__(state, view, keylabels)

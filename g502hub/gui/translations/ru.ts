@@ -153,7 +153,7 @@
     </message>
     <message>
         <location filename="../pages/assignments.py" line="60"/>
-        <source>ASSIGNMENTS</source>
+        <source>BUTTONS</source>
         <translation>КНОПКИ</translation>
     </message>
     <message>
@@ -424,6 +424,64 @@ Continue?</source>
     </message>
 </context>
 <context>
+    <name>Chrome</name>
+    <message>
+        <location filename="../chrome.py" line="201"/>
+        <source>Cable</source>
+        <translation>Кабель</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="202"/>
+        <source>LIGHTSPEED receiver</source>
+        <translation>Приёмник LIGHTSPEED</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="203"/>
+        <source>POWERPLAY</source>
+        <translation>POWERPLAY</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="204"/>
+        <source>Wireless</source>
+        <translation>Беспроводная</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="309"/>
+        <source>Current DPI on the mouse: level {level} of {total}</source>
+        <translation>Текущее значение DPI: уровень {level} из {total}</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="360"/>
+        <source>Battery: {percent} %, charging</source>
+        <translation>Батарея: {percent}%, заряжается</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="361"/>
+        <source>Battery: {percent} %</source>
+        <translation>Батарея: {percent}%</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="370"/>
+        <source>{percent}%</source>
+        <translation>{percent}%</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="561"/>
+        <source>Battery</source>
+        <translation>Батарея</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="564"/>
+        <source>{percent} %, charging</source>
+        <translation>{percent}%, заряжается</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="565"/>
+        <source>{percent} %</source>
+        <translation>{percent} %</translation>
+    </message>
+</context>
+<context>
     <name>ColorPicker</name>
     <message>
         <location filename="../widgets.py" line="447"/>
@@ -449,7 +507,7 @@ Continue?</source>
 <context>
     <name>DpiTrack</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="35"/>
+        <location filename="../pages/sensitivity.py" line="37"/>
         <source>Drag a level to change it. Click the track to add a level there.</source>
         <translation>Перетащите уровень, чтобы изменить его. Щёлкните по шкале, чтобы добавить уровень в этом месте.</translation>
     </message>
@@ -1095,22 +1153,22 @@ Continue?</source>
 <context>
     <name>LevelRow</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="151"/>
+        <location filename="../pages/sensitivity.py" line="188"/>
         <source>Default</source>
         <translation>Основной</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="155"/>
+        <location filename="../pages/sensitivity.py" line="192"/>
         <source>Sniper</source>
         <translation>Снайпер</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="161"/>
+        <location filename="../pages/sensitivity.py" line="198"/>
         <source>Remove this level</source>
         <translation>Удалить этот уровень</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="168"/>
+        <location filename="../pages/sensitivity.py" line="213"/>
         <source>Level {n}</source>
         <translation>Уровень {n}</translation>
     </message>
@@ -1149,8 +1207,8 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/lighting.py" line="37"/>
-        <source>LIGHTSYNC</source>
-        <translation>LIGHTSYNC</translation>
+        <source>LIGHTING</source>
+        <translation>ПОДСВЕТКА</translation>
     </message>
     <message>
         <location filename="../pages/lighting.py" line="43"/>
@@ -1729,92 +1787,177 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="203"/>
-        <source>ONBOARD MEMORY</source>
-        <translation>ВСТРОЕННАЯ ПАМЯТЬ</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="210"/>
+        <location filename="../app.py" line="219"/>
         <source>Active onboard profile</source>
         <translation>Активный встроенный профиль</translation>
     </message>
     <message>
-        <location filename="../app.py" line="226"/>
-        <source>Current DPI on the mouse</source>
-        <translation>Текущее значение DPI</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="235"/>
-        <source>Show the tour</source>
-        <translation>Показать обзор</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="280"/>
+        <location filename="../app.py" line="356"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="320"/>
-        <source>NO MOUSE CONNECTED</source>
-        <translation>МЫШЬ НЕ ПОДКЛЮЧЕНА</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="350"/>
-        <source>{percent} % · charging</source>
-        <translation>{percent} % · заряжается</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="351"/>
-        <source>{percent} %</source>
-        <translation>{percent} %</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="355"/>
-        <source>Battery</source>
-        <translation>Батарея</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="380"/>
+        <location filename="../app.py" line="452"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>ПРОФИЛЬ {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="381"/>
+        <location filename="../app.py" line="453"/>
         <source>PROFILE {n}</source>
         <translation>ПРОФИЛЬ {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="386"/>
-        <source>ONBOARD MEMORY  ·  SLOT {slot}</source>
-        <translation>ВСТРОЕННАЯ ПАМЯТЬ  ·  СЛОТ {slot}</translation>
+        <location filename="../app.py" line="213"/>
+        <source>The mouse, and how it&apos;s connected</source>
+        <translation>Мышь и способ подключения</translation>
     </message>
     <message>
-        <location filename="../app.py" line="390"/>
-        <source>{dpi} DPI   ·   LEVEL {level}/{total}</source>
-        <translation>{dpi} DPI   ·   УРОВЕНЬ {level}/{total}</translation>
+        <location filename="../app.py" line="236"/>
+        <source>Help</source>
+        <translation>Справка</translation>
     </message>
     <message>
-        <location filename="../app.py" line="397"/>
+        <location filename="../app.py" line="252"/>
+        <source>On the mouse</source>
+        <translation>В памяти мыши</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="255"/>
+        <source>Profile {n}</source>
+        <translation>Профиль {n}</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="256"/>
+        <source>In the G9 cycle</source>
+        <translation>В переборе по G9</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="256"/>
+        <source>Not in the G9 cycle</source>
+        <translation>Не в переборе по G9</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="257"/>
+        <source>{cycle} · {hz} Hz</source>
+        <translation>{cycle} · {hz} Гц</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="261"/>
+        <source>Manage profiles</source>
+        <translation>Управление профилями</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="279"/>
+        <source>Firmware</source>
+        <translation>Прошивка</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="280"/>
+        <source>Onboard memory</source>
+        <translation>Встроенная память</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="280"/>
+        <source>Format {format} · {count} profiles</source>
+        <translation>Формат {format} · профилей: {count}</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="286"/>
+        <source>Back up the mouse now</source>
+        <translation>Создать копию мыши</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="287"/>
+        <source>Restore a backup…</source>
+        <translation>Восстановить из копии…</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="288"/>
+        <source>Open the backups folder</source>
+        <translation>Открыть папку с копиями</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="290"/>
+        <source>Copy details for a bug report</source>
+        <translation>Копировать данные для отчёта об ошибке</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="291"/>
+        <source>Copied. Paste it into your bug report.</source>
+        <translation>Скопировано. Вставьте это в отчёт об ошибке.</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="296"/>
+        <source>Backing up…</source>
+        <translation>Резервное копирование…</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="297"/>
+        <source>Backup failed: {error}</source>
+        <translation>Не удалось создать копию: {error}</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="298"/>
+        <source>Saved a backup of the mouse</source>
+        <translation>Копия мыши сохранена</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="302"/>
+        <source>Take the tour</source>
+        <translation>Пройти обзор</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="305"/>
+        <source>Report a bug</source>
+        <translation>Сообщить об ошибке</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="307"/>
+        <source>Website and guides</source>
+        <translation>Сайт и руководства</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="309"/>
+        <source>About G502 Hub</source>
+        <translation>О G502 Hub</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="314"/>
+        <source>{connection} · onboard memory</source>
+        <translation>{connection} · встроенная память</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="398"/>
+        <source>No mouse</source>
+        <translation>Нет мыши</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="398"/>
+        <source>Looking for your mouse…</source>
+        <translation>Поиск мыши…</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="462"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>Запущен ratbagd (Piper): он может перезаписать ваш слой G-Shift. Закройте Piper / остановите ratbagd.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="474"/>
         <source>Profile {slot}</source>
         <translation>Профиль {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="410"/>
+        <location filename="../app.py" line="475"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  слот {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="439"/>
+        <location filename="../app.py" line="504"/>
         <source>Welcome to G502 Hub</source>
         <translation>Добро пожаловать в G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="440"/>
+        <location filename="../app.py" line="505"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1823,7 +1966,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Все изменения сохраняются в самой мыши, поэтому она работает на любом компьютере, даже без этого приложения. Этот краткий обзор покажет, где что находится.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="444"/>
+        <location filename="../app.py" line="509"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1832,32 +1975,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Все изменения сохраняются в самой мыши, поэтому она работает на любом компьютере, даже без этого приложения. Этот краткий обзор покажет, где что находится.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="447"/>
+        <location filename="../app.py" line="512"/>
         <source>Profiles</source>
         <translation>Профили</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="513"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Профилей в мыши: {n}. Здесь показан текущий: выберите другой или нажмите G9 на мыши. Все страницы изменяют профиль, показанный здесь.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="518"/>
         <source>Lighting</source>
         <translation>Подсветка</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="519"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>Цвета и эффекты для индикаторов DPI и логотипа, которые хранятся в мыши. Живые эффекты реагируют на экран, музыку или игру, пока работает приложение.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="458"/>
+        <location filename="../app.py" line="523"/>
         <source>Buttons</source>
         <translation>Кнопки</translation>
     </message>
     <message>
-        <location filename="../app.py" line="459"/>
+        <location filename="../app.py" line="524"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -1866,92 +2009,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 Вкладка G-Shift даёт каждой кнопке второе действие, которое работает, пока зажата кнопка G-Shift.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="463"/>
+        <location filename="../app.py" line="528"/>
         <source>Sensitivity</source>
         <translation>Чувствительность</translation>
     </message>
     <message>
-        <location filename="../app.py" line="464"/>
+        <location filename="../app.py" line="529"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>До 5 уровней DPI: G8 и G7 переключают их вверх и вниз, а снайперский уровень действует, пока зажата G6. Текущий уровень виден на верхней панели.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="467"/>
+        <location filename="../app.py" line="532"/>
         <source>Onboard profiles</source>
         <translation>Встроенные профили</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="533"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>Задайте имя каждому профилю, исключите его из перебора по G9, скопируйте в другой слот, сохраните в файл или сбросьте. Резервные копии памяти мыши — слева.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="471"/>
+        <location filename="../app.py" line="536"/>
         <source>Macros</source>
         <translation>Макросы</translation>
     </message>
     <message>
-        <location filename="../app.py" line="472"/>
+        <location filename="../app.py" line="537"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Запишите клавиши, клики, прокрутку и паузы, а затем назначьте макрос на кнопку. Макросы в памяти мыши работают везде; макросы через G502 Hub умеют ещё и печатать текст и повторяться, пока кнопка зажата.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="476"/>
+        <location filename="../app.py" line="541"/>
         <source>Games &amp; apps</source>
         <translation>Игры и приложения</translation>
     </message>
     <message>
-        <location filename="../app.py" line="477"/>
+        <location filename="../app.py" line="542"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Правила меняют подсветку или переключают профиль, пока на переднем плане игра, приложение или видео, а потом возвращают всё как было.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="479"/>
+        <location filename="../app.py" line="544"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Правила переключают профиль, пока на переднем плане игра, приложение или видео, а потом возвращают прежний.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="482"/>
+        <location filename="../app.py" line="547"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../app.py" line="483"/>
+        <location filename="../app.py" line="548"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>Автозапуск G502 Hub вместе с компьютером, работа в трее, выбор языка и обновления. Кнопка ? вверху снова покажет этот обзор.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="510"/>
+        <location filename="../app.py" line="575"/>
         <source>Open G502 Hub</source>
         <translation>Открыть G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="512"/>
+        <location filename="../app.py" line="577"/>
         <source>Live lighting</source>
         <translation>Живая подсветка</translation>
     </message>
     <message>
-        <location filename="../app.py" line="516"/>
+        <location filename="../app.py" line="581"/>
         <source>Quit</source>
         <translation>Выход</translation>
     </message>
     <message>
-        <location filename="../app.py" line="539"/>
+        <location filename="../app.py" line="611"/>
         <source>Live lighting: {effect}</source>
         <translation>Живая подсветка: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="540"/>
+        <location filename="../app.py" line="612"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · включено: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="555"/>
+        <location filename="../app.py" line="627"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>Вышел G502 Hub {version}. Обновите его в настройках.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="579"/>
+        <location filename="../app.py" line="651"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub продолжает работать в трее. Выйти можно через меню в трее.</translation>
     </message>
@@ -1959,78 +2102,78 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="175"/>
+        <location filename="../state.py" line="187"/>
         <source>Looking for the mouse…</source>
         <translation>Поиск мыши…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="183"/>
+        <location filename="../state.py" line="195"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>Мышь подключена, но у этого пользователя пока нет к ней доступа.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="188"/>
+        <location filename="../state.py" line="200"/>
         <source>Could not read the mouse: {error}</source>
         <translation>Не удалось прочитать данные мыши: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="192"/>
+        <location filename="../state.py" line="204"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>Поддерживаемая G502 не найдена (она подключена?)</translation>
     </message>
     <message>
-        <location filename="../state.py" line="193"/>
-        <location filename="../state.py" line="259"/>
+        <location filename="../state.py" line="205"/>
+        <location filename="../state.py" line="273"/>
         <source>Mouse disconnected</source>
         <translation>Мышь отключена</translation>
     </message>
     <message>
-        <location filename="../state.py" line="206"/>
+        <location filename="../state.py" line="220"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>Заводские профили скопированы в память мыши, теперь их можно изменять</translation>
     </message>
     <message>
-        <location filename="../state.py" line="207"/>
+        <location filename="../state.py" line="221"/>
         <source>Ready</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../state.py" line="210"/>
+        <location filename="../state.py" line="224"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>{model} в режиме сна или вне зоны действия. Пошевелите мышь, чтобы разбудить её.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="285"/>
+        <location filename="../state.py" line="299"/>
         <source>Unsaved changes…</source>
         <translation>Несохранённые изменения…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="313"/>
+        <location filename="../state.py" line="327"/>
         <source>Saving failed: {error}</source>
         <translation>Ошибка сохранения: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="316"/>
+        <location filename="../state.py" line="330"/>
         <source>Saved to mouse</source>
         <translation>Сохранено в мыши</translation>
     </message>
     <message>
-        <location filename="../state.py" line="318"/>
+        <location filename="../state.py" line="332"/>
         <source>Saving to mouse…</source>
         <translation>Сохранение в мышь…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="337"/>
+        <location filename="../state.py" line="351"/>
         <source>Could not switch profile: {error}</source>
         <translation>Не удалось переключить профиль: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="349"/>
+        <location filename="../state.py" line="363"/>
         <source>At least one profile has to stay included</source>
         <translation>Хотя бы один профиль должен оставаться в переборе</translation>
     </message>
     <message>
-        <location filename="../state.py" line="445"/>
+        <location filename="../state.py" line="459"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>Не удалось освободить память для макросов: {error}</translation>
     </message>
@@ -2092,22 +2235,22 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="49"/>
+        <location filename="../app.py" line="58"/>
         <source>Connect your G502</source>
         <translation>Подключите G502</translation>
     </message>
     <message>
-        <location filename="../app.py" line="53"/>
+        <location filename="../app.py" line="62"/>
         <source>Looking for the mouse…</source>
         <translation>Поиск мыши…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="58"/>
+        <location filename="../app.py" line="67"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>Подключите кабель или приёмник. Беспроводную мышь, возможно, нужно пошевелить, чтобы она проснулась.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="64"/>
+        <location filename="../app.py" line="73"/>
         <source>Allow access (asks for your password)</source>
         <translation>Разрешить доступ (запросит пароль)</translation>
     </message>
@@ -2278,42 +2421,42 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>SensitivityPage</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="191"/>
+        <location filename="../pages/sensitivity.py" line="236"/>
         <source>SENSITIVITY</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="195"/>
+        <location filename="../pages/sensitivity.py" line="240"/>
         <source>Sensitivity</source>
         <translation>Чувствительность</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="198"/>
+        <location filename="../pages/sensitivity.py" line="243"/>
         <source>Up to 5 DPI levels. G7/G8 step through them by default; the sniper level applies while DPI shift is held.</source>
         <translation>До 5 уровней DPI. По умолчанию их переключают G7/G8; снайперский уровень действует, пока зажата кнопка снайперского режима DPI.</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="206"/>
+        <location filename="../pages/sensitivity.py" line="251"/>
         <source>DPI levels</source>
         <translation>Уровни DPI</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="216"/>
+        <location filename="../pages/sensitivity.py" line="261"/>
         <source>+  Add level</source>
         <translation>+  Добавить уровень</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="222"/>
+        <location filename="../pages/sensitivity.py" line="267"/>
         <source>Report rate</source>
         <translation>Частота опроса</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="226"/>
+        <location filename="../pages/sensitivity.py" line="271"/>
         <source>1000 Hz is the most responsive. Lower rates use slightly less CPU.</source>
         <translation>1000 Hz — самый быстрый отклик. Более низкая частота чуть меньше нагружает процессор.</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="286"/>
+        <location filename="../pages/sensitivity.py" line="336"/>
         <source>No button is set to DPI shift in this profile, so the sniper level isn&apos;t used. Assign DPI shift to G6 under Assignments.</source>
         <translation>В этом профиле ни одна кнопка не назначена на снайперский режим DPI, поэтому снайперский уровень не используется. Назначьте снайперский режим DPI на G6 в разделе «Кнопки».</translation>
     </message>

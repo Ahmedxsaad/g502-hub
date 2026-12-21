@@ -152,11 +152,6 @@
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="60"/>
-        <source>ASSIGNMENTS</source>
-        <translation>按键分配</translation>
-    </message>
-    <message>
         <location filename="../pages/assignments.py" line="68"/>
         <source>Assignments</source>
         <translation>按键功能分配</translation>
@@ -377,6 +372,11 @@ Continue?</source>
         <translation>板载内存运行</translation>
     </message>
     <message>
+        <location filename="../pages/assignments.py" line="60"/>
+        <source>BUTTONS</source>
+        <translation>按键</translation>
+    </message>
+    <message>
         <location filename="../pages/assignments.py" line="271"/>
         <location filename="../pages/assignments.py" line="286"/>
         <source>run by the app</source>
@@ -424,6 +424,64 @@ Continue?</source>
     </message>
 </context>
 <context>
+    <name>Chrome</name>
+    <message>
+        <location filename="../chrome.py" line="201"/>
+        <source>Cable</source>
+        <translation>有线</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="202"/>
+        <source>LIGHTSPEED receiver</source>
+        <translation>LIGHTSPEED 接收器</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="203"/>
+        <source>POWERPLAY</source>
+        <translation>POWERPLAY</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="204"/>
+        <source>Wireless</source>
+        <translation>无线</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="309"/>
+        <source>Current DPI on the mouse: level {level} of {total}</source>
+        <translation>鼠标当前 DPI：第 {level} 档，共 {total} 档</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="360"/>
+        <source>Battery: {percent} %, charging</source>
+        <translation>电量：{percent}%，正在充电</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="361"/>
+        <source>Battery: {percent} %</source>
+        <translation>电量：{percent}%</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="370"/>
+        <source>{percent}%</source>
+        <translation>{percent}%</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="561"/>
+        <source>Battery</source>
+        <translation>电量</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="564"/>
+        <source>{percent} %, charging</source>
+        <translation>{percent}%，正在充电</translation>
+    </message>
+    <message>
+        <location filename="../chrome.py" line="565"/>
+        <source>{percent} %</source>
+        <translation>{percent} %</translation>
+    </message>
+</context>
+<context>
     <name>ColorPicker</name>
     <message>
         <location filename="../widgets.py" line="447"/>
@@ -449,7 +507,7 @@ Continue?</source>
 <context>
     <name>DpiTrack</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="35"/>
+        <location filename="../pages/sensitivity.py" line="37"/>
         <source>Drag a level to change it. Click the track to add a level there.</source>
         <translation>拖动滑块可微调 DPI。点击刻度轨道可在此处新增档位。</translation>
     </message>
@@ -1095,22 +1153,22 @@ Continue?</source>
 <context>
     <name>LevelRow</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="151"/>
+        <location filename="../pages/sensitivity.py" line="188"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="155"/>
+        <location filename="../pages/sensitivity.py" line="192"/>
         <source>Sniper</source>
         <translation>DPI 切换</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="161"/>
+        <location filename="../pages/sensitivity.py" line="198"/>
         <source>Remove this level</source>
         <translation>删除此档位</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="168"/>
+        <location filename="../pages/sensitivity.py" line="213"/>
         <source>Level {n}</source>
         <translation>档位 {n}</translation>
     </message>
@@ -1149,8 +1207,8 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/lighting.py" line="37"/>
-        <source>LIGHTSYNC</source>
-        <translation>LIGHTSYNC</translation>
+        <source>LIGHTING</source>
+        <translation>灯效</translation>
     </message>
     <message>
         <location filename="../pages/lighting.py" line="43"/>
@@ -1729,92 +1787,177 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="203"/>
-        <source>ONBOARD MEMORY</source>
-        <translation>板载内存</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="210"/>
+        <location filename="../app.py" line="219"/>
         <source>Active onboard profile</source>
         <translation>当前激活的板载配置文件</translation>
     </message>
     <message>
-        <location filename="../app.py" line="226"/>
-        <source>Current DPI on the mouse</source>
-        <translation>鼠标当前 DPI</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="235"/>
-        <source>Show the tour</source>
-        <translation>查看功能导览</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="280"/>
+        <location filename="../app.py" line="356"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="320"/>
-        <source>NO MOUSE CONNECTED</source>
-        <translation>未连接鼠标</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="350"/>
-        <source>{percent} % · charging</source>
-        <translation>{percent} % · 充电中</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="351"/>
-        <source>{percent} %</source>
-        <translation>{percent} %</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="355"/>
-        <source>Battery</source>
-        <translation>电量</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="380"/>
+        <location filename="../app.py" line="452"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>配置 {n}：{name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="381"/>
+        <location filename="../app.py" line="453"/>
         <source>PROFILE {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="386"/>
-        <source>ONBOARD MEMORY  ·  SLOT {slot}</source>
-        <translation>板载内存  ·  槽位 {slot}</translation>
+        <location filename="../app.py" line="213"/>
+        <source>The mouse, and how it&apos;s connected</source>
+        <translation>鼠标及其连接方式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="390"/>
-        <source>{dpi} DPI   ·   LEVEL {level}/{total}</source>
-        <translation>{dpi} DPI   ·   第 {level}/{total} 档</translation>
+        <location filename="../app.py" line="236"/>
+        <source>Help</source>
+        <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../app.py" line="397"/>
+        <location filename="../app.py" line="252"/>
+        <source>On the mouse</source>
+        <translation>鼠标板载灯效</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="255"/>
+        <source>Profile {n}</source>
+        <translation>配置 {n}</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="256"/>
+        <source>In the G9 cycle</source>
+        <translation>在 G9 循环中</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="256"/>
+        <source>Not in the G9 cycle</source>
+        <translation>不在 G9 循环中</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="257"/>
+        <source>{cycle} · {hz} Hz</source>
+        <translation>{cycle} · {hz} Hz</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="261"/>
+        <source>Manage profiles</source>
+        <translation>管理配置</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="279"/>
+        <source>Firmware</source>
+        <translation>固件版本</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="280"/>
+        <source>Onboard memory</source>
+        <translation>板载配置管理</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="280"/>
+        <source>Format {format} · {count} profiles</source>
+        <translation>格式 {format} · {count} 个配置</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="286"/>
+        <source>Back up the mouse now</source>
+        <translation>立即备份鼠标</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="287"/>
+        <source>Restore a backup…</source>
+        <translation>从备份文件恢复…</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="288"/>
+        <source>Open the backups folder</source>
+        <translation>打开备份文件夹</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="290"/>
+        <source>Copy details for a bug report</source>
+        <translation>复制详细信息（用于反馈 Bug）</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="291"/>
+        <source>Copied. Paste it into your bug report.</source>
+        <translation>已复制到剪贴板，可在提交 Issue 时直接粘贴。</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="296"/>
+        <source>Backing up…</source>
+        <translation>正在备份板载内存…</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="297"/>
+        <source>Backup failed: {error}</source>
+        <translation>备份失败：{error}</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="298"/>
+        <source>Saved a backup of the mouse</source>
+        <translation>已保存鼠标备份</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="302"/>
+        <source>Take the tour</source>
+        <translation>开始功能导览</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="305"/>
+        <source>Report a bug</source>
+        <translation>反馈 Bug</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="307"/>
+        <source>Website and guides</source>
+        <translation>网站与指南</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="309"/>
+        <source>About G502 Hub</source>
+        <translation>关于 G502 Hub</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="314"/>
+        <source>{connection} · onboard memory</source>
+        <translation>{connection} · 板载内存</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="398"/>
+        <source>No mouse</source>
+        <translation>未连接鼠标</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="398"/>
+        <source>Looking for your mouse…</source>
+        <translation>正在查找鼠标…</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="462"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>检测到 ratbagd (Piper) 正在后台运行，可能会覆盖 G-Shift 按键层。建议关闭 Piper 或停止 ratbagd 服务。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="474"/>
         <source>Profile {slot}</source>
         <translation>配置文件 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="410"/>
+        <location filename="../app.py" line="475"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  槽位 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="439"/>
+        <location filename="../app.py" line="504"/>
         <source>Welcome to G502 Hub</source>
         <translation>欢迎使用 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="440"/>
+        <location filename="../app.py" line="505"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1823,7 +1966,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="444"/>
+        <location filename="../app.py" line="509"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -1832,32 +1975,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="447"/>
+        <location filename="../app.py" line="512"/>
         <source>Profiles</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="513"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>你的鼠标可保存 {n} 个配置。这里显示的是当前使用的配置：可在此选择其他配置，或按鼠标上的 G9 键切换。每个页面编辑的都是这里显示的配置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="518"/>
         <source>Lighting</source>
         <translation>灯光控制</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="519"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 指示灯和 Logo 的颜色与效果，保存在鼠标上。应用运行时，实时灯效可以跟随你的屏幕、音乐或游戏变化。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="458"/>
+        <location filename="../app.py" line="523"/>
         <source>Buttons</source>
         <translation>按键功能分配</translation>
     </message>
     <message>
-        <location filename="../app.py" line="459"/>
+        <location filename="../app.py" line="524"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -1866,92 +2009,92 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 的按键时生效。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="463"/>
+        <location filename="../app.py" line="528"/>
         <source>Sensitivity</source>
         <translation>灵敏度设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="464"/>
+        <location filename="../app.py" line="529"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>最多 5 个 DPI 档位：G8 和 G7 用于升降档位，按住 G6 时使用狙击档位。顶部栏会显示当前使用的档位。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="467"/>
+        <location filename="../app.py" line="532"/>
         <source>Onboard profiles</source>
         <translation>板载配置管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="533"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are on the left.</source>
         <translation>为每个配置命名、将其排除在 G9 循环之外、复制到其他槽位、保存为文件或恢复出厂设置。鼠标内存的备份功能在左侧。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="471"/>
+        <location filename="../app.py" line="536"/>
         <source>Macros</source>
         <translation>宏指令管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="472"/>
+        <location filename="../app.py" line="537"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>录制按键、点击、滚动和等待，然后把宏分配给某个按键。保存在鼠标上的宏在任何电脑上都能使用；由 G502 Hub 运行的宏还可以输入文本，并在按住按键时重复执行。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="476"/>
+        <location filename="../app.py" line="541"/>
         <source>Games &amp; apps</source>
         <translation>游戏与应用情景模式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="477"/>
+        <location filename="../app.py" line="542"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会更改灯光或切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="479"/>
+        <location filename="../app.py" line="544"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="482"/>
+        <location filename="../app.py" line="547"/>
         <source>Settings</source>
         <translation>常规设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="483"/>
+        <location filename="../app.py" line="548"/>
         <source>Start G502 Hub with your computer, keep it in the tray, change the language and get updates. The ? button at the top shows this tour again.</source>
         <translation>设置开机启动 G502 Hub、最小化到托盘、更改语言和获取更新。点击顶部的 ? 按钮可再次查看此导览。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="510"/>
+        <location filename="../app.py" line="575"/>
         <source>Open G502 Hub</source>
         <translation>打开主界面</translation>
     </message>
     <message>
-        <location filename="../app.py" line="512"/>
+        <location filename="../app.py" line="577"/>
         <source>Live lighting</source>
         <translation>实时联动灯效</translation>
     </message>
     <message>
-        <location filename="../app.py" line="516"/>
+        <location filename="../app.py" line="581"/>
         <source>Quit</source>
         <translation>退出 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="539"/>
+        <location filename="../app.py" line="611"/>
         <source>Live lighting: {effect}</source>
         <translation>实时联动灯效：{effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="540"/>
+        <location filename="../app.py" line="612"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 运行中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="555"/>
+        <location filename="../app.py" line="627"/>
         <source>G502 Hub {version} is out. Update it from Settings.</source>
         <translation>G502 Hub {version} 已发布，可在设置中更新。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="579"/>
+        <location filename="../app.py" line="651"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub 将在系统托盘保持后台运行。可通过托盘右键菜单彻底退出。</translation>
     </message>
@@ -1959,78 +2102,78 @@ G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="175"/>
+        <location filename="../state.py" line="187"/>
         <source>Looking for the mouse…</source>
         <translation>正在查找鼠标…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="183"/>
+        <location filename="../state.py" line="195"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>鼠标已连接，但当前用户还没有访问它的权限。</translation>
     </message>
     <message>
-        <location filename="../state.py" line="188"/>
+        <location filename="../state.py" line="200"/>
         <source>Could not read the mouse: {error}</source>
         <translation>无法读取鼠标：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="192"/>
+        <location filename="../state.py" line="204"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>未找到支持的 G502（鼠标是否已连接？）</translation>
     </message>
     <message>
-        <location filename="../state.py" line="193"/>
-        <location filename="../state.py" line="259"/>
+        <location filename="../state.py" line="205"/>
+        <location filename="../state.py" line="273"/>
         <source>Mouse disconnected</source>
         <translation>鼠标已断开</translation>
     </message>
     <message>
-        <location filename="../state.py" line="206"/>
+        <location filename="../state.py" line="220"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>已将出厂配置复制到鼠标内存中，现在可以编辑了</translation>
     </message>
     <message>
-        <location filename="../state.py" line="207"/>
+        <location filename="../state.py" line="221"/>
         <source>Ready</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../state.py" line="210"/>
+        <location filename="../state.py" line="224"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>{model} 处于休眠状态或超出范围。移动鼠标即可唤醒。</translation>
     </message>
     <message>
-        <location filename="../state.py" line="285"/>
+        <location filename="../state.py" line="299"/>
         <source>Unsaved changes…</source>
         <translation>有未保存的更改…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="313"/>
+        <location filename="../state.py" line="327"/>
         <source>Saving failed: {error}</source>
         <translation>保存失败：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="316"/>
+        <location filename="../state.py" line="330"/>
         <source>Saved to mouse</source>
         <translation>已保存到鼠标</translation>
     </message>
     <message>
-        <location filename="../state.py" line="318"/>
+        <location filename="../state.py" line="332"/>
         <source>Saving to mouse…</source>
         <translation>正在保存到鼠标…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="337"/>
+        <location filename="../state.py" line="351"/>
         <source>Could not switch profile: {error}</source>
         <translation>无法切换配置：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="349"/>
+        <location filename="../state.py" line="363"/>
         <source>At least one profile has to stay included</source>
         <translation>至少要保留一个配置参与循环</translation>
     </message>
     <message>
-        <location filename="../state.py" line="445"/>
+        <location filename="../state.py" line="459"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>无法释放宏内存：{error}</translation>
     </message>
@@ -2092,22 +2235,22 @@ G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="49"/>
+        <location filename="../app.py" line="58"/>
         <source>Connect your G502</source>
         <translation>请连接你的 G502 鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="53"/>
+        <location filename="../app.py" line="62"/>
         <source>Looking for the mouse…</source>
         <translation>正在寻找鼠标设备…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="58"/>
+        <location filename="../app.py" line="67"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>请插入鼠标的数据线或接收器。无线鼠标可能需要移动一下才能唤醒。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="64"/>
+        <location filename="../app.py" line="73"/>
         <source>Allow access (asks for your password)</source>
         <translation>授权访问权限（需要管理员密码）</translation>
     </message>
@@ -2278,42 +2421,42 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>SensitivityPage</name>
     <message>
-        <location filename="../pages/sensitivity.py" line="191"/>
+        <location filename="../pages/sensitivity.py" line="236"/>
         <source>SENSITIVITY</source>
         <translation>灵敏度 (DPI)</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="195"/>
+        <location filename="../pages/sensitivity.py" line="240"/>
         <source>Sensitivity</source>
         <translation>灵敏度设置</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="198"/>
+        <location filename="../pages/sensitivity.py" line="243"/>
         <source>Up to 5 DPI levels. G7/G8 step through them by default; the sniper level applies while DPI shift is held.</source>
         <translation>最多支持 5 个 DPI 档位。默认通过 G7/G8 键逐档增减；按住 DPI 切换键（大拇指狙击键）时将临时启用该切换档位。</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="206"/>
+        <location filename="../pages/sensitivity.py" line="251"/>
         <source>DPI levels</source>
         <translation>DPI 档位列表</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="216"/>
+        <location filename="../pages/sensitivity.py" line="261"/>
         <source>+  Add level</source>
         <translation>+  添加 DPI 档位</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="222"/>
+        <location filename="../pages/sensitivity.py" line="267"/>
         <source>Report rate</source>
         <translation>回报速率 (Hz)</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="226"/>
+        <location filename="../pages/sensitivity.py" line="271"/>
         <source>1000 Hz is the most responsive. Lower rates use slightly less CPU.</source>
         <translation>1000 Hz 具有最佳的超低延迟与跟手响应。较低的回报率能略微降低 CPU 占用。</translation>
     </message>
     <message>
-        <location filename="../pages/sensitivity.py" line="286"/>
+        <location filename="../pages/sensitivity.py" line="336"/>
         <source>No button is set to DPI shift in this profile, so the sniper level isn&apos;t used. Assign DPI shift to G6 under Assignments.</source>
         <translation>当前配置未分配 DPI 切换键，因此该切换档位不会被触发。可在“按键分配”页面将 G6（狙击键）分配为 DPI 切换。</translation>
     </message>

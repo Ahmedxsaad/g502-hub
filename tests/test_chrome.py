@@ -1,0 +1,93 @@
+"""The window's frame: rail, top bar pills and menus (gui/chrome.py, gui/app.py)."""
+
+from types import SimpleNamespace
+
+import pytest
+
+pytest.importorskip("PySide6")
+from PySide6.QtCore import Qt  # noqa: E402
+from PySide6.QtGui import QMouseEvent  # noqa: E402
+from PySide6.QtCore import QEvent, QPointF  # noqa: E402
+from PySide6.QtWidgets import QApplication  # noqa: E402
+
+from g502hub import device  # noqa: E402
+from g502hub.gui import app as app_mod, chrome, theme  # noqa: E402
+from g502hub.gui.pages.lighting import LightingPage  # noqa: E402
+from g502hub.gui.pages.sensitivity import SensitivityPage  # noqa: E402
+from g502hub.onboard import LedEffect  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def app():
+    return QApplication.instance() or QApplication([])
+
+
+def test_battery_is_green_then_amber_then_red_and_green_while_charging():
+    assert chrome.battery_color(80, False) == theme.OK
+    assert chrome.battery_color(40, False) == theme.AMBER
+    assert chrome.battery_color(15, False) == theme.DANGER
+    assert chrome.battery_color(5, True) == theme.OK
+
+
+def test_the_battery_pill_says_the_level_and_marks_it_low(app):
+    pill = chrome.BatteryPill()
+    pill.show_battery(72, False)
+    assert not pill.low and "72" in pill.toolTip()
+    pill.show_battery(12, False)
+    assert pill.low
+    pill.show_battery(12, True)
+    assert not pill.low and pill.sizeHint().width() > chrome.BatteryPill().sizeHint().width() - 1
+
+
+def test_the_dpi_pill_shows_the_level(app):
+    r = chrome.Readout()
+    r.show_dpi(1600, 3, 4)
+    assert (r.dpi, r.level, r.total) == (1600, 3, 4) and "3" in r.toolTip() and "4" in r.toolTip()
+    assert r.sizeHint().width() > chrome.Readout().sizeHint().width()  # room for its dots
+
+
+def mouse(product_id, index):
+    dev = device.G502.__new__(device.G502)
+    dev.product_id, dev.index = product_id, index
+    return dev
+
+
+def test_the_window_says_how_the_mouse_is_connected():
+    assert mouse(0xC08B, device.CORDED).connection == "cable"
+    assert mouse(0xC547, 1).connection == "receiver"
+    assert mouse(device.POWERPLAY, 1).connection == "powerplay"
+    assert mouse(0x409F, 1).connection == "wireless"  # the kernel's node doesn't say which receiver
+
+
+def test_the_rail_starts_with_sensitivity_and_lighting_is_third():
+    """Lighting is hidden on mice without lights: third, it doesn't move the first two."""
+    assert app_mod.RAIL[0] is SensitivityPage and app_mod.RAIL.index(LightingPage) == 2
+    assert app_mod.RAIL[-2:] == app_mod.RAIL_BOTTOM
+
+
+def test_rail_names_fit_before_being_cut(app):
+    b = chrome.RailButton("GAMES & APPS", "games")
+    font, text = b.label_font()
+    assert text == "GAMES & APPS" and chrome.text_width(font, text) <= b.width()
+    long = chrome.RailButton("EINSTELLUNGEN UND ANDERES", "settings")
+    assert long.label_font()[1].endswith("…")  # only past the smallest size
+
+
+def test_a_profile_wears_its_logo_color(app):
+    lit = SimpleNamespace(state=SimpleNamespace(zones=[1, 2]))
+    unlit = SimpleNamespace(state=SimpleNamespace(zones=[]))
+    profile = SimpleNamespace(leds=[LedEffect(0x01, (0, 0, 255)), LedEffect(0x01, (255, 0, 64))])
+    assert app_mod.MainWindow._profile_color(lit, profile) == "#ff0040"
+    cycle = SimpleNamespace(leds=[LedEffect(0x03), LedEffect(0x03)])
+    assert app_mod.MainWindow._profile_color(lit, cycle) == theme.ACCENT
+    assert app_mod.MainWindow._profile_color(unlit, profile) == theme.ACCENT
+
+
+def test_a_menu_row_runs_its_action_and_closes_the_menu(app):
+    menu, ran = chrome.Menu(), []
+    row = menu.row("Back up the mouse now", lambda: ran.append(1), icon="shield")
+    dead = menu.row("Nothing to do")
+    press = QMouseEvent(QEvent.Type.MouseButtonRelease, QPointF(5, 5), QPointF(5, 5), Qt.MouseButton.LeftButton,
+                        Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier)
+    row.mouseReleaseEvent(press)
+    assert ran == [1] and not dead.isEnabled()

@@ -3,16 +3,18 @@
 import os
 import sys
 
-from PySide6.QtCore import QSize, Qt, QTimer
-from PySide6.QtGui import QAction, QFont, QIcon, QKeySequence, QShortcut
+from PySide6.QtCore import QPoint, Qt, QTimer, QUrl
+from PySide6.QtGui import QAction, QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
-from PySide6.QtWidgets import (QApplication, QButtonGroup, QComboBox, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, QLabel,
                                QMainWindow, QMenu, QPushButton, QStackedWidget, QSystemTrayIcon,
-                               QToolButton, QVBoxLayout, QWidget)
+                               QVBoxLayout, QWidget)
 
-from .. import settings
+from .. import about, settings
 from ..keylabels import KeyLabels
 from . import system, theme
+from .chrome import (BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
+                     RailMarker, Readout, connection_text)
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
 from .macro_engine import MacroEngine
@@ -31,6 +33,13 @@ from .tour import Step, Tour
 from .updates import Updates
 
 STATUS_CLEAR_MS = {"ok": 5000, "info": 12000}  # errors and work in progress stay until replaced
+
+# The rail, top to bottom. What's saved in the profile comes first, Lighting third, so a mouse
+# without lights loses it without moving the others; then what the app does while it runs; then
+# the app itself, pinned to the bottom.
+RAIL = (SensitivityPage, AssignmentsPage, LightingPage, ProfilesPage, MacrosPage, GamesPage, SettingsPage, AboutPage)
+RAIL_DIVIDER_AFTER = ProfilesPage
+RAIL_BOTTOM = (SettingsPage, AboutPage)
 
 
 class Placeholder(QWidget):
@@ -101,37 +110,40 @@ class MainWindow(QMainWindow):
         col.addLayout(body, 1)
 
         args = (self.state, self.view, self.keylabels)
-        self.pages = [LightingPage(*args, self.live), AssignmentsPage(*args, self.macros), SensitivityPage(*args),
-                      ProfilesPage(*args), MacrosPage(*args, self.macros), GamesPage(*args, self.rules),
-                      SettingsPage(*args, self.updates), AboutPage(*args)]
-        bottom = {SettingsPage, AboutPage}  # pinned to the bottom of the rail, like G HUB's gear
+        extra = {AssignmentsPage: (self.macros,), LightingPage: (self.live,), MacrosPage: (self.macros,),
+                 GamesPage: (self.rules,), SettingsPage: (self.updates,)}
+        self.pages = [page(*args, *extra.get(page, ())) for page in RAIL]
+        bottom = set(RAIL_BOTTOM)  # pinned to the bottom of the rail, like G HUB's gear
+        divider_after = RAIL_DIVIDER_AFTER
 
-        rail = QWidget()
+        rail = self.rail = QWidget()
         rail.setObjectName("Rail")
-        rail.setFixedWidth(92)
+        rail.setFixedWidth(96)
         rail_col = QVBoxLayout(rail)
-        rail_col.setContentsMargins(0, 16, 0, 16)
+        rail_col.setContentsMargins(4, 17, 4, 14)
         rail_col.setSpacing(4)
+        rail_col.addWidget(Mark(), 0, Qt.AlignmentFlag.AlignHCenter)
+        rail_col.addSpacing(18)
         self.rail_group = QButtonGroup(self)
         bottom_buttons = []
         for i, page in enumerate(self.pages):
-            b = QToolButton()
-            b.setObjectName("RailButton")
-            b.setText(page.title.replace("&", "&&"))  # a lone & would mark a shortcut key
-            b.setIcon(theme.icon(page.icon))
-            b.setIconSize(QSize(24, 24))
-            b.setCheckable(True)
-            b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextUnderIcon)
-            b.setFixedWidth(92)
-            b.setCursor(Qt.CursorShape.PointingHandCursor)
+            b = RailButton(page.title.replace("&", "&&"), page.icon)  # a lone & would mark a shortcut key
             self.rail_group.addButton(b, i)
             if type(page) in bottom:
                 bottom_buttons.append(b)
             else:
-                rail_col.addWidget(b)
+                rail_col.addWidget(b, 0, Qt.AlignmentFlag.AlignHCenter)
+            if type(page) is divider_after:
+                line = QFrame()
+                line.setFixedSize(32, 1)
+                line.setStyleSheet(f"background: {theme.BORDER};")
+                rail_col.addSpacing(4)
+                rail_col.addWidget(line, 0, Qt.AlignmentFlag.AlignHCenter)
+                rail_col.addSpacing(4)
         rail_col.addStretch()
         for b in bottom_buttons:
-            rail_col.addWidget(b)
+            rail_col.addWidget(b, 0, Qt.AlignmentFlag.AlignHCenter)
+        self.rail_marker = RailMarker(rail)
         body.addWidget(rail)
 
         # G HUB layout: section rail, then the settings panel, then the device
@@ -173,8 +185,8 @@ class MainWindow(QMainWindow):
         self.tray = self._make_tray()
         self.rules.start()
         self.placeholder.fix.clicked.connect(self._fix_permissions)
-        macros_page = next(i for i, p in enumerate(self.pages) if isinstance(p, MacrosPage))
-        self.pages[1].open_macros = lambda: self.rail_group.button(macros_page).click()
+        assignments = next(p for p in self.pages if isinstance(p, AssignmentsPage))
+        assignments.open_macros = lambda: self.open_page(MacrosPage)
         settings_page = next(p for p in self.pages if isinstance(p, SettingsPage))
         settings_page.restart_app = self.restart
         settings_page.show_tour = self.start_tour
@@ -190,53 +202,116 @@ class MainWindow(QMainWindow):
         self._warn_ratbagd()
 
     def _top_bar(self):
+        """The mouse on the left, the profile in the middle (as in G HUB), what it's doing on the right."""
         bar = QWidget()
         bar.setObjectName("TopBar")
-        bar.setFixedHeight(64)
+        bar.setFixedHeight(72)
         row = QHBoxLayout(bar)
-        row.setContentsMargins(24, 0, 24, 0)
-        titles = QVBoxLayout()
-        titles.setSpacing(0)
-        self.model_label = QLabel("G502 HERO")
-        self.model_label.setFont(theme.font(15, QFont.Weight.Bold))
-        titles.addWidget(self.model_label)
-        self.subtitle = QLabel(self.tr("ONBOARD MEMORY"))
-        self.subtitle.setObjectName("Heading")
-        titles.addWidget(self.subtitle)
-        row.addLayout(titles, 1)
-        self.profile_box = QComboBox()
-        self.profile_box.setObjectName("ProfileBox")
-        self.profile_box.setMinimumWidth(280)
+        row.setContentsMargins(22, 0, 20, 0)
+        left = QHBoxLayout()
+        self.device_chip = DeviceChip()
+        self.device_chip.setToolTip(self.tr("The mouse, and how it's connected"))
+        self.device_chip.clicked.connect(self._device_menu)
+        left.addWidget(self.device_chip)
+        left.addStretch()
+        row.addLayout(left, 1)
+        self.profile_box = ProfilePill()
         self.profile_box.setToolTip(self.tr("Active onboard profile"))
-        self.profile_box.activated.connect(lambda i: self.state.activate(i + 1))
+        self.profile_box.clicked.connect(self._profile_menu)
         row.addWidget(self.profile_box)
         right = QHBoxLayout()
-        right.setSpacing(14)
+        right.setSpacing(10)
         right.addStretch()
         self.status_label = QLabel()
         self.status_label.setObjectName("Status")
         right.addWidget(self.status_label)
-        self.battery = QLabel()
-        self.battery.setObjectName("Battery")
-        self.battery.setFixedHeight(28)
-        self.battery.hide()
-        right.addWidget(self.battery, 0, Qt.AlignmentFlag.AlignVCenter)
-        self.live_dpi = QLabel()
-        self.live_dpi.setObjectName("LiveDpi")
-        self.live_dpi.setToolTip(self.tr("Current DPI on the mouse"))
-        self.live_dpi.setFixedHeight(28)
+        right.addSpacing(6)
+        self.live_dpi = Readout()
         self.live_dpi.hide()
-        right.addWidget(self.live_dpi, 0, Qt.AlignmentFlag.AlignVCenter)
-        self.help_btn = QToolButton()
-        self.help_btn.setObjectName("HelpButton")
-        self.help_btn.setText("?")
-        self.help_btn.setFixedSize(28, 28)
-        self.help_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.help_btn.setToolTip(self.tr("Show the tour"))
-        self.help_btn.clicked.connect(self.start_tour)
-        right.addWidget(self.help_btn, 0, Qt.AlignmentFlag.AlignVCenter)
+        right.addWidget(self.live_dpi)
+        self.battery = BatteryPill()
+        self.battery.hide()
+        right.addWidget(self.battery)
+        self.help_btn = HelpButton()
+        self.help_btn.setToolTip(self.tr("Help"))
+        self.help_btn.clicked.connect(self._help_menu)
+        right.addWidget(self.help_btn)
         row.addLayout(right, 1)
         return bar
+
+    def _popup(self, menu, widget, align_right=False):
+        """Open a menu just under a top-bar control."""
+        menu.adjustSize()
+        x = widget.width() - menu.sizeHint().width() if align_right else 0
+        menu.popup(widget.mapToGlobal(QPoint(x, widget.height() + 6)))
+        self._menu = menu  # kept until the next one
+
+    def _profile_menu(self):
+        s = self.state
+        menu = Menu(self)
+        menu.caption(self.tr("On the mouse"))
+        entries = s.directory.entries if s.directory else []
+        for n, (profile, entry) in enumerate(zip(s.profiles, entries), 1):
+            name = profile.label or self.tr("Profile {n}").format(n=n)
+            cycle = self.tr("In the G9 cycle") if entry.enabled else self.tr("Not in the G9 cycle")
+            sub = self.tr("{cycle} · {hz} Hz").format(cycle=cycle, hz=profile.report_rate_hz)
+            menu.row(f"{n} · {name}", lambda n=n: s.activate(n), sub=sub, color=self._profile_color(profile),
+                     checked=n == s.active_slot)
+        menu.addSeparator()
+        menu.row(self.tr("Manage profiles"), lambda: self.open_page(ProfilesPage), icon="profiles")
+        self._popup(menu, self.profile_box)
+
+    def _profile_color(self, profile):
+        """The color a profile shows on the mouse's logo: the one its dot wears in menus and pills."""
+        if not self.state.zones or not profile.leds:
+            return theme.ACCENT
+        led = profile.leds[-1]
+        if led.effect in (0x01, 0x0A) and any(led.color):
+            return "#" + bytes(led.color).hex()
+        return theme.ACCENT
+
+    def _device_menu(self):
+        s = self.state
+        if not s.connected:
+            return
+        menu = Menu(self)
+        fw = ", ".join(f for _, f in s.firmware)
+        facts = [(self.tr("Firmware"), fw),
+                 (self.tr("Onboard memory"), self.tr("Format {format} · {count} profiles").format(
+                     format=s.info.profile_format, count=len(s.profiles)))]
+        menu.widget(DeviceCard(s.model, (s.connection, self._connection_line()), s.battery, facts))
+        menu.addSeparator()
+        profiles = next(p for p in self.pages if isinstance(p, ProfilesPage))
+        about_page = next(p for p in self.pages if isinstance(p, AboutPage))
+        menu.row(self.tr("Back up the mouse now"), self._backup_now, icon="shield")
+        menu.row(self.tr("Restore a backup…"), lambda: (self.open_page(ProfilesPage), profiles._restore()), icon="history")
+        menu.row(self.tr("Open the backups folder"), profiles._open_folder, icon="folder")
+        menu.addSeparator()
+        menu.row(self.tr("Copy details for a bug report"),
+                 lambda: (about_page._copy(), self._status("ok", self.tr("Copied. Paste it into your bug report."))),
+                 icon="copy")
+        self._popup(menu, self.device_chip)
+
+    def _backup_now(self):
+        self._status("busy", self.tr("Backing up…"))
+        self.state.backup_now(lambda path, e: self._status("error", self.tr("Backup failed: {error}").format(error=e))
+                              if e else self._status("ok", self.tr("Saved a backup of the mouse")))
+
+    def _help_menu(self):
+        menu = Menu(self)
+        tour = menu.row(self.tr("Take the tour"), self.start_tour, icon="play")
+        tour.setEnabled(self.state.connected)
+        if about.repo_url():
+            menu.row(self.tr("Report a bug"), lambda: QDesktopServices.openUrl(QUrl(about.repo_url() + "/issues")),
+                     icon="bug")
+        menu.row(self.tr("Website and guides"), lambda: QDesktopServices.openUrl(QUrl(about.SITE)), icon="globe")
+        menu.addSeparator()
+        menu.row(self.tr("About G502 Hub"), lambda: self.open_page(AboutPage), icon="about")
+        self._popup(menu, self.help_btn, align_right=True)
+
+    def _connection_line(self):
+        s = self.state
+        return self.tr("{connection} · onboard memory").format(connection=connection_text(s.connection))
 
     @property
     def page(self):
@@ -244,6 +319,7 @@ class MainWindow(QMainWindow):
 
     def show_page(self, i):
         self.side.setCurrentIndex(i)
+        self.rail_marker.follow(self.rail_group.button(i))
         self._sync_center()
         if self.state.connected or not self.page.needs_mouse:
             self.page.activate()
@@ -315,17 +391,19 @@ class MainWindow(QMainWindow):
         self._fill_profile_box()
 
     def _connected(self, connected):
-        self.model_label.setText(self.state.model if connected else "G502 Hub")
-        if not connected:
-            self.subtitle.setText(self.tr("NO MOUSE CONNECTED"))
+        s = self.state
+        if connected:
+            self.device_chip.show_mouse(s.model, self._connection_line(), s.connection, "ok")
+        else:
+            self.device_chip.show_mouse(self.tr("No mouse"), self.tr("Looking for your mouse…"), "cable", "none")
             self.live_dpi.hide()
             if self._tour is not None:
                 self._tour.cancel()
+        self.device_chip.setEnabled(connected)
         self._show_battery()
         for i, page in enumerate(self.pages):
             self.rail_group.button(i).setEnabled(connected or not page.needs_mouse)
         self.profile_box.setVisible(connected)
-        self.help_btn.setEnabled(connected)
         self.status_label.setVisible(connected)  # with no mouse, the middle of the window says why
         self._sync_center()
 
@@ -334,6 +412,7 @@ class MainWindow(QMainWindow):
         lighting = next(i for i, p in enumerate(self.pages) if isinstance(p, LightingPage))
         self.rail_group.button(lighting).setVisible(has_lights)
         self._name_rail()
+        QTimer.singleShot(0, lambda: self.rail_marker.follow(self.rail_group.checkedButton(), animate=False))
         if self.tray is not None:
             self.tray_live.setVisible(has_lights)
         if not has_lights:
@@ -346,13 +425,7 @@ class MainWindow(QMainWindow):
         battery = self.state.battery if self.state.connected else None
         self.battery.setVisible(battery is not None)
         if battery is not None:
-            percent, charging = battery
-            self.battery.setText(self.tr("{percent} % · charging").format(percent=percent) if charging
-                                 else self.tr("{percent} %").format(percent=percent))
-            self.battery.setProperty("low", "true" if percent <= 15 and not charging else "false")
-            self.battery.style().unpolish(self.battery)
-            self.battery.style().polish(self.battery)
-            self.battery.setToolTip(self.tr("Battery"))
+            self.battery.show_battery(*battery)
 
     def _status(self, kind, text):
         self.status_label.setText(text)
@@ -373,23 +446,15 @@ class MainWindow(QMainWindow):
 
     def _fill_profile_box(self):
         s = self.state
-        self.profile_box.blockSignals(True)
-        self.profile_box.clear()
-        for n, profile in enumerate(s.profiles, 1):
-            # An unnamed profile is just "PROFILE 2", not "PROFILE 2:  PROFILE 2"
-            self.profile_box.addItem(self.tr("PROFILE {n}:  {name}").format(n=n, name=profile.label.upper())
-                                     if profile.label else self.tr("PROFILE {n}").format(n=n))
-        if s.active_slot:
-            self.profile_box.setCurrentIndex(s.active_slot - 1)
-        self.profile_box.blockSignals(False)
-        if s.active_slot:
-            self.subtitle.setText(self.tr("ONBOARD MEMORY  ·  SLOT {slot}").format(slot=s.active_slot))
         profile = s.profile()
+        if s.active_slot and profile is not None:
+            # An unnamed profile is just "PROFILE 2", not "PROFILE 2:  PROFILE 2"
+            text = (self.tr("PROFILE {n}:  {name}").format(n=s.active_slot, name=profile.label.upper())
+                    if profile.label else self.tr("PROFILE {n}").format(n=s.active_slot))
+            self.profile_box.show_profile(text, self._profile_color(profile))
         levels = [slot for slot, _ in profile.dpi_levels()] if profile else []
         if profile and s.dpi_index in levels:
-            live_text = self.tr("{dpi} DPI   ·   LEVEL {level}/{total}").format(
-                dpi=profile.dpi[s.dpi_index], level=levels.index(s.dpi_index) + 1, total=len(levels))
-            self.live_dpi.setText(live_text)
+            self.live_dpi.show_dpi(profile.dpi[s.dpi_index], levels.index(s.dpi_index) + 1, len(levels))
         self.live_dpi.setVisible(bool(profile and s.dpi_index in levels))
 
     def _warn_ratbagd(self):

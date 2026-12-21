@@ -34,7 +34,7 @@ class LightingPage(Page):
 
     @property
     def title(self):
-        return self.tr("LIGHTSYNC")
+        return self.tr("LIGHTING")
 
     def __init__(self, state, view, keylabels, live):
         super().__init__(state, view, keylabels)
