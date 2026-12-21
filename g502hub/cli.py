@@ -6,7 +6,8 @@ import time
 
 from . import backup, keys, onboard
 from .buttons import HERO_BUTTONS
-from .device import MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502, snap_dpi, valid_dpi
+from .device import (MODE_HOST, MODE_ONBOARD, RGB_EFFECTS, ROM, DeviceNotFound, G502, profile_led_slot,
+                     snap_dpi, valid_dpi)
 from .hidpp import HidppError
 
 # Physical buttons in the G502 HERO's onboard slot / spy bit order (docs/protocol.md §3.7).
@@ -259,12 +260,21 @@ def make_led(args):
 
 def cmd_led(dev, args):
     led = make_led(args)
-    zones = range(len(dev.led_zones())) if args.zone == "all" else [int(args.zone)]
+    led_zones = dev.led_zones()
+    zones = range(len(led_zones)) if args.zone == "all" else [int(args.zone)]
+    rgb = any(getattr(z, "feature", None) == RGB_EFFECTS for z in led_zones)
+    save_led = onboard.LedEffect.for_8071(led) if rgb else led
 
     def change(p):
+        want = save_led
+        if getattr(p, "_layout8071", False) and not getattr(want, "_layout8071", False):
+            want = onboard.LedEffect.for_8071(want)
         for z in zones:
-            p.leds[z] = led
-            p.alt_leds[z] = led
+            # G502 X PLUS: zone 0 is the user LED in profile slot 1. Slot 0 is the
+            # DPI-color lighting and stays untouched.
+            slot = profile_led_slot(z, led_zones)
+            p.leds[slot] = want
+            p.alt_leds[slot] = want
     Session(dev).edit_profile(args.slot, change)
 
 

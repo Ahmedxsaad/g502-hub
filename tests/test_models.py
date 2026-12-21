@@ -394,11 +394,21 @@ def test_x_plus(monkeypatch):
         def __init__(self, path, index=0xFF):
             super().__init__(path, index)
             self.features = {0x0000: 0, 0x1004: 4, 0x8071: 9, 0x8100: 11}
+
+        def request(self, idx, fn, params=b"", **kw):
+            if idx == 9:  # 0x8071 getInfo / cluster info / effect info
+                reply = ("ff 00 01 00 33 00 04 05" if params == b"\xff\xff\x00" else
+                         "00 00 00 01 04 01 00 00" if params[1] == 0xFF else
+                         "00 00 00 00 00 00 00 00")
+                return bytes.fromhex(reply).ljust(16, b"\0")
+            return super().request(idx, fn, params, **kw)
+
     monkeypatch.setattr(device, "Hidpp", Plus)
     dev = device.G502("/dev/hidraw9", 0xC095)
     assert (dev.model, dev.device_id, dev.wireless) == ("G502 X PLUS", "046d:c095", False)
-    # Its lights are 0x8071, which the app doesn't speak: no Lighting page
-    assert dev.led_zones() == [] and dev.battery() == (62, True) and dev.info.photo == "x"
+    # Its lights are 0x8071 RGB Effects: one Primary zone, four effects (#19)
+    assert [(z.index, z.location, z.feature) for z in dev.led_zones()] == [(0, 1, device.RGB_EFFECTS)]
+    assert dev.battery() == (62, True) and dev.info.photo == "x"
 
 
 LS = json.loads((Path(__file__).parent / "fixtures/onboard-c08d-probe.json").read_text())

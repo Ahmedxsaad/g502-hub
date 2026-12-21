@@ -5,7 +5,7 @@ import time
 from PySide6.QtCore import QCoreApplication, QEventLoop, QObject, QThread, QTimer, Signal, Slot
 
 from .. import backup, onboard, settings
-from ..device import (HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502,
+from ..device import (HERO_POSITIONS, MODE_ONBOARD, RGB_EFFECTS, ROM, DeviceAsleep, DeviceNotFound, G502,
                       NoPermission, dpi_range_summary)
 from ..hidpp import ERR_NOT_ALLOWED, HidppError
 
@@ -403,10 +403,14 @@ class MouseState(QObject):
         self.bridge.call(job, lambda _, e: self.status.emit(
             "error" if e else "ok", f"Saving failed: {e}" if e else "Saved to mouse"))
 
+    def _layout_8071(self):
+        return bool(self.info and getattr(self.info, "profile_format", None) == 5)
+
     def reset_slot(self, slot):
         """Replace a slot with its factory profile."""
         factory = self.factory[(slot - 1) % len(self.factory)]
-        self.profiles[slot - 1] = onboard.Profile.decode(onboard.seal(factory.raw))
+        self.profiles[slot - 1] = onboard.Profile.decode(onboard.seal(factory.raw),
+                                                         layout_8071=self._layout_8071())
         self.empty.discard(slot)
         self.edit(lambda p: None, slot)
 
@@ -491,12 +495,14 @@ class MouseState(QObject):
 
     def replace_slot(self, slot, profile):
         """Put an imported profile into a slot."""
-        self.profiles[slot - 1] = onboard.Profile.decode(profile.encode())
+        self.profiles[slot - 1] = onboard.Profile.decode(profile.encode(),
+                                                         layout_8071=self._layout_8071())
         self.empty.discard(slot)
         self.edit(lambda p: None, slot)
 
     def copy_slot(self, source, target):
-        copy = onboard.Profile.decode(self.profiles[source - 1].encode())
+        copy = onboard.Profile.decode(self.profiles[source - 1].encode(),
+                                      layout_8071=self._layout_8071())
         self.profiles[target - 1] = copy
         self.empty.discard(target)
         self.edit(lambda p: None, target)
@@ -504,7 +510,16 @@ class MouseState(QObject):
     # ------------------------------------------------------------ live previews
 
     def preview_led(self, zone, effect):
-        """Show lighting on the mouse right away, throttled, without saving."""
+        """Show lighting on the mouse right away, throttled, without saving.
+
+        0x8071 writes need a software claim that puts the mouse in host mode. A preview
+        of *saved* lighting would have to hold that claim until the profile is reloaded,
+        which breaks profile switching. For those zones the edit is saved with a reload
+        instead (see LightingPage._apply), which applies the change without a claim.
+        """
+        z = self.zones[zone] if zone < len(self.zones) else None
+        if getattr(z, "feature", None) == RGB_EFFECTS:
+            return
         self._led_pending[zone] = effect
         if not self._led_timer.isActive():
             self._led_timer.start()
@@ -549,6 +564,11 @@ class MouseState(QObject):
         for zone, effect in animated.items():
             if zone not in self._led_pending:  # a color being picked right now wins
                 self.preview_led(zone, effect)
+
+    def release_lighting(self):
+        """Give 0x8071 LEDs back to the firmware, which restores the saved profile lighting."""
+        if self.connected:
+            self.bridge.call(lambda dev: dev.set_led_software_control(False))
 
     def preview_dpi(self, dpi):
         """Set the mouse to `dpi` right away, without saving, while a DPI level is dragged.

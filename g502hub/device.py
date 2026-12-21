@@ -72,8 +72,8 @@ X_WIRED = Model("G502 X", "046d:c099", positions=X_POSITIONS, photo="x", cable=(
 # which the app doesn't speak, so it has no Lighting page (#16).
 PROTEUS_CORE = Model("G502 Proteus Core", "046d:c07d", cable=(0xC07D,))
 # The G502 X PLUS: the X LIGHTSPEED with lights, on the same receivers. Profile format 5, laid
-# out like the others. Its lights use 0x8071 RGB Effects, which the app doesn't speak yet, so
-# it has no Lighting page (#19).
+# out like the others. Its lights use 0x8071 RGB Effects, enumerated like 0x8070 but with each
+# request carrying a zone/effect selector (#19).
 X_PLUS = Model("G502 X PLUS", "046d:c095", positions=X_POSITIONS, photo="x",
                cable=(0xC095,), nodes=(0x4099,), receivers=(0xC547, 0xC53A))
 # The G502 LIGHTSPEED, the wireless HERO: its shape, its buttons in its order, its two light
@@ -98,6 +98,12 @@ ROOT, FEATURE_SET, FW_VERSION, DEVICE_NAME = 0x0000, 0x0001, 0x0003, 0x0005
 ADJUSTABLE_DPI, EXTENDED_ADJUSTABLE_DPI = 0x2201, 0x2202
 REPORT_RATE, EXTENDED_ADJUSTABLE_REPORT_RATE = 0x8060, 0x8061
 COLOR_LED_EFFECTS, ONBOARD_PROFILES, BUTTON_SPY = 0x8070, 0x8100, 0x8110
+RGB_EFFECTS = 0x8071
+# HID++ function numbers are nibbles here; Solaar's 0x10 (set effect) and 0x50 (manageSwControl)
+# are the same calls written as a 16-bit request id. 0x8071 manageSwControl: subfn 1, mode 3 =
+# software, flags 0x04 = keep the firmware's NvConfig (idle/sleep settings) while we own the LEDs.
+# These are the exact bytes Solaar sends; release hands the LEDs back to the firmware.
+RGB_SW_ACTIVE, RGB_SW_RELEASE = b"\x01\x03\x04", b"\x01\x00\x00"
 BATTERY_VOLTAGE, UNIFIED_BATTERY = 0x1001, 0x1004
 
 # 0x8061 ExtendedAdjustableReportRate bit/index -> Hz (indices 0..3 correspond to 8, 4, 2, 1 ms)
@@ -265,10 +271,34 @@ class LedZone:
     index: int
     location: int
     effects: dict  # effect id -> effect index in this zone
+    feature: int = COLOR_LED_EFFECTS  # 0x8070 or 0x8071: each has its own set-function
 
     @property
     def name(self):
         return {1: "primary", 2: "logo"}.get(self.location, f"location-{self.location}")
+
+
+def _rgb8071_params(effect):
+    """0x8071 effect parameters (Solaar's LEDEffects layout), not 0x8070 profile bytes.
+
+    Cycle's period lives at bytes 5-6 and intensity at 7; Breathe uses colour at 0-2,
+    period at 3-4 and intensity at 6. Writing 0x8070's offsets makes the mouse read a
+    tiny period (a blur of colours). Ramp/form stay 0: 0x8071 rejects those markers.
+    """
+    p = bytearray(10)
+    period = (min(0xFFFF, max(0, int(effect.period_ms))).to_bytes(2, "big")
+              if effect.effect in (0x03, 0x0A) else b"")
+    brightness = min(100, max(0, effect.brightness))
+    if effect.effect == 0x01:  # Static
+        p[0:3] = bytes(effect.color)
+    elif effect.effect == 0x0A:  # Breathe
+        p[0:3] = bytes(effect.color)
+        p[3:5] = period
+        p[6] = brightness
+    elif effect.effect == 0x03:  # Cycle
+        p[5:7] = period
+        p[7] = brightness
+    return bytes(p)
 
 
 def find_mouse():
@@ -351,6 +381,7 @@ class G502:
         self._zones = None
         self._dpi_ranges = {}
         self._dpi_caps = {}
+        self._rgb_claimed = False  # 0x8071 needs SetSWControl before LED writes
         self._lock_fd = None
         self._lock_depth = 0
         if self.wireless:
@@ -453,6 +484,8 @@ class G502:
     def set_mode(self, mode):
         if mode not in (MODE_ONBOARD, MODE_HOST):
             raise ValueError("mode must be 1 (onboard) or 2 (host)")
+        if mode == MODE_ONBOARD and getattr(self, "_rgb_claimed", False):
+            self.set_led_software_control(False)  # hand the LEDs back before profile writes
         self._call(ONBOARD_PROFILES, 1, [mode])
 
     def get_current_profile(self):
@@ -461,6 +494,10 @@ class G502:
         return r[0] << 8 | r[1]
 
     def set_current_profile(self, sector):
+        # Host mode (set for an 0x8071 software claim) stops the firmware from switching
+        # profiles. Hand the LEDs back first, or every profile load silently fails.
+        if getattr(self, "_rgb_claimed", False):
+            self.set_led_software_control(False)
         self._call(ONBOARD_PROFILES, 3, sector.to_bytes(2, "big"))
 
     @contextmanager
@@ -503,6 +540,8 @@ class G502:
         leaves the mouse, leave host mode instead: that reloads it too.
         Afterwards go to DPI level `dpi_index`, or back to the one the user was on.
         """
+        if getattr(self, "_rgb_claimed", False):
+            self.set_led_software_control(False)  # 0x8100 host mode blocks profile changes
         current = self.get_current_profile()
         if dpi_index is None:
             dpi_index = self.get_current_dpi_index()
@@ -624,7 +663,8 @@ class G502:
                 self.set_current_profile(n)
 
     def read_profile(self, sector):
-        return onboard.Profile.decode(self.read_sector(sector))
+        layout_8071 = self.onboard_info().profile_format == 5
+        return onboard.Profile.decode(self.read_sector(sector), layout_8071=layout_8071)
 
     def write_profile(self, sector, profile):
         self.write_sector(sector, profile.encode())
@@ -733,19 +773,40 @@ class G502:
 
     # ------------------------------------------------------------ LEDs
 
+    def _led_feature(self):
+        """The RGB feature this mouse speaks: 0x8070, 0x8071, or None."""
+        for fid in (COLOR_LED_EFFECTS, RGB_EFFECTS):
+            if self.hidpp.feature_index(fid) is not None:
+                return fid
+        return None
+
     def led_zones(self):
-        """The lighting zones; none on a mouse without RGB (no 0x8070)."""
+        """The lighting zones; none on a mouse without RGB (no 0x8070/0x8071)."""
         if self._zones is None:
             self._zones = []
-            if self.hidpp.feature_index(COLOR_LED_EFFECTS) is None:
-                return self._zones
-            for z in range(self._call(COLOR_LED_EFFECTS, 0)[0]):
-                zi = self._call(COLOR_LED_EFFECTS, 1, [z])
-                effects = {}
-                for e in range(zi[3]):
-                    ei = self._call(COLOR_LED_EFFECTS, 2, [z, e])
-                    effects[int.from_bytes(ei[2:4], "big")] = e
-                self._zones.append(LedZone(z, int.from_bytes(zi[1:3], "big"), effects))
+            fid = self._led_feature()
+            if fid == COLOR_LED_EFFECTS:
+                for z in range(self._call(COLOR_LED_EFFECTS, 0)[0]):
+                    zi = self._call(COLOR_LED_EFFECTS, 1, [z])
+                    effects = {}
+                    for e in range(zi[3]):
+                        ei = self._call(COLOR_LED_EFFECTS, 2, [z, e])
+                        effects[int.from_bytes(ei[2:4], "big")] = e
+                    self._zones.append(LedZone(z, int.from_bytes(zi[1:3], "big"), effects))
+            elif fid == RGB_EFFECTS:
+                # 0x8071 getInfo (fn 0) takes [clusterIdx, effectIdx, typeOfInfo]; FF FF 00 asks
+                # for the device summary. Cluster and effect info use the same function with
+                # [zone, FF, 00] and [zone, effectIdx, 00] (the layout Solaar's RGBEffectsInfo uses).
+                info = self._call(RGB_EFFECTS, 0, b"\xff\xff\x00")
+                count = info[2]  # !BBBHH: byte 2 is the zone count
+                for z in range(count):
+                    zi = self._call(RGB_EFFECTS, 0, bytes([z, 0xFF, 0x00]))
+                    location = int.from_bytes(zi[2:4], "big")  # !HB at offset 1: location, effect count
+                    effects = {}
+                    for e in range(zi[4]):
+                        ei = self._call(RGB_EFFECTS, 0, bytes([z, e, 0]))
+                        effects[int.from_bytes(ei[2:4], "big")] = e  # !BBHHH: effect id at bytes 2-3
+                    self._zones.append(LedZone(z, location, effects, feature=RGB_EFFECTS))
         return self._zones
 
     def set_led(self, zone, effect, persistence=0):
@@ -753,13 +814,36 @@ class G502:
         z = self.led_zones()[zone]
         if effect.effect not in z.effects:
             raise ValueError(f"zone {zone} has no effect 0x{effect.effect:02X}")
+        if z.feature == RGB_EFFECTS:
+            # 0x8071 refuses writes while the firmware owns the LEDs (HID++ 0x05). Claim once,
+            # for the whole live session; repeated 30 fps writes must not re-claim each frame.
+            if not getattr(self, "_rgb_claimed", False):
+                self.set_led_software_control(True)
+            # 0x8071 setRgbClusterEffect (fn 1, Solaar's request id 0x10):
+            # [zone, effectIdx, p0..p9, 0x01], the exact 13-byte write Solaar sends (the trailing
+            # 0x01 is not the 0x8070 persistence byte). Its parameter offsets differ from the
+            # profile's 0x8070 layout — see _rgb8071_params. `persistence` has no 0x8071 equivalent.
+            params = _rgb8071_params(effect)
+            self._call(RGB_EFFECTS, 1, bytes([z.index, z.effects[effect.effect]]) + params + b"\x01")
+            return
         params = effect.encode()[1:]
         if effect.effect == 0x01:
             params = params[:3] + b"\x02" + params[4:]  # no ramp, as G HUB does for live colors
         self._call(COLOR_LED_EFFECTS, 3, bytes([zone, z.effects[effect.effect]]) + params + bytes([persistence]))
 
     def set_led_software_control(self, on):
-        self._call(COLOR_LED_EFFECTS, 8, [1, 1] if on else [0, 0])
+        fid = self._led_feature()
+        if fid == RGB_EFFECTS:
+            if on == getattr(self, "_rgb_claimed", False):
+                return
+            # Only claim the RGB pipeline. Solaar also sets 0x8100 to host mode, but that
+            # disables every profile on this mouse; the 0x8071 claim alone is enough and
+            # leaves DPI, buttons and profile switching untouched (verified on c095).
+            self._call(RGB_EFFECTS, 5, RGB_SW_ACTIVE if on else RGB_SW_RELEASE)
+            self._rgb_claimed = bool(on)
+            return
+        if fid == COLOR_LED_EFFECTS:
+            self._call(COLOR_LED_EFFECTS, 8, [1, 1] if on else [0, 0])
 
     # ------------------------------------------------------------ battery
 
@@ -795,3 +879,15 @@ class G502:
         for ev in self.hidpp.read_events(timeout):
             if ev.feature_index == idx and ev.event_id == 0:
                 yield int.from_bytes(ev.params[0:2], "big")
+
+def profile_led_slot(zone, zones):
+    """Which onboard profile slot stores the effect shown in lighting zone `zone`.
+
+    The G502 X PLUS speaks 0x8071 and exposes one zone, but that zone is the
+    user-configurable LED stored in profile slot 1. Slot 0 is the DPI-color
+    indicator and stays under firmware control. All other mice (0x8070) store
+    zone z in slot z.
+    """
+    if len(zones) == 1 and getattr(zones[0], "feature", None) == RGB_EFFECTS:
+        return 1
+    return zone
