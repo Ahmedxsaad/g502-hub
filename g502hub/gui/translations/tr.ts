@@ -1687,263 +1687,263 @@ Devam edilsin mi?</translation>
         <translation>Alt kenar</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="139"/>
+        <location filename="../pages/lighting.py" line="140"/>
         <source>LIGHTING</source>
         <translation>AYDINLATMA</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="145"/>
+        <location filename="../pages/lighting.py" line="146"/>
         <source>Lighting</source>
         <translation>Aydınlatma</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="146"/>
+        <location filename="../pages/lighting.py" line="147"/>
         <source>On the mouse</source>
         <translation>Farede</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="146"/>
+        <location filename="../pages/lighting.py" line="147"/>
         <source>Live effects</source>
         <translation>Canlı efektler</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="165"/>
+        <location filename="../pages/lighting.py" line="166"/>
         <source>Saved on the mouse, so it works without this app and on any computer.</source>
         <translation>Farede kayıtlıdır; bu sayede bu uygulama olmadan ve her bilgisayarda çalışır.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="169"/>
+        <location filename="../pages/lighting.py" line="170"/>
         <source>DPI lights</source>
         <translation>DPI ışıkları</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="169"/>
+        <location filename="../pages/lighting.py" line="170"/>
         <source>Logo</source>
         <translation>Logo</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="180"/>
+        <location filename="../pages/lighting.py" line="181"/>
         <source>Effect</source>
         <translation>Efekt</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="182"/>
+        <location filename="../pages/lighting.py" line="183"/>
         <source>Fixed</source>
         <translation>Sabit</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="183"/>
+        <location filename="../pages/lighting.py" line="184"/>
         <source>Breathing</source>
         <translation>Nefes alma</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="184"/>
+        <location filename="../pages/lighting.py" line="185"/>
         <source>Color cycle</source>
         <translation>Renk döngüsü</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="185"/>
+        <location filename="../pages/lighting.py" line="186"/>
         <source>Off</source>
         <translation>Kapalı</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="196"/>
+        <location filename="../pages/lighting.py" line="197"/>
         <source>Color</source>
         <translation>Renk</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="169"/>
+        <location filename="../pages/lighting.py" line="170"/>
         <source>Both zones</source>
         <translation>İki bölge</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="203"/>
+        <location filename="../pages/lighting.py" line="204"/>
         <source>Speed</source>
         <translation>Hız</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="203"/>
+        <location filename="../pages/lighting.py" line="204"/>
         <source>{seconds} s</source>
         <translation>{seconds} sn</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="208"/>
-        <location filename="../pages/lighting.py" line="354"/>
-        <location filename="../pages/lighting.py" line="368"/>
-        <location filename="../pages/lighting.py" line="381"/>
+        <location filename="../pages/lighting.py" line="209"/>
+        <location filename="../pages/lighting.py" line="355"/>
+        <location filename="../pages/lighting.py" line="369"/>
+        <location filename="../pages/lighting.py" line="382"/>
         <source>Brightness</source>
         <translation>Parlaklık</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="277"/>
+        <location filename="../pages/lighting.py" line="278"/>
         <source>Made by G502 Hub while it runs. It keeps running in the tray when you close the window. Turn it off and the mouse goes back to its saved lighting.</source>
         <translation>G502 Hub çalıştığı sürece üretilir. Pencereyi kapattığınızda uygulama sistem tepsisinde çalışmaya devam eder. Kapatırsanız fare, kayıtlı aydınlatmasına geri döner.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="280"/>
+        <location filename="../pages/lighting.py" line="281"/>
         <source>Follows your screen</source>
         <translation>Ekranını izler</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="280"/>
+        <location filename="../pages/lighting.py" line="281"/>
         <source>Pulses to your sound</source>
         <translation>Sesinle birlikte atar</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="281"/>
+        <location filename="../pages/lighting.py" line="282"/>
         <source>A flowing rainbow</source>
         <translation>Akan bir gökkuşağı</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="281"/>
+        <location filename="../pages/lighting.py" line="282"/>
         <source>A color per DPI level</source>
         <translation>Her DPI seviyesine bir renk</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="283"/>
+        <location filename="../pages/lighting.py" line="284"/>
         <source>Screen sampler</source>
         <translation>Ekran renkleri</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="283"/>
+        <location filename="../pages/lighting.py" line="284"/>
         <source>Audio visualizer</source>
         <translation>Ses görselleştirici</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="284"/>
+        <location filename="../pages/lighting.py" line="285"/>
         <source>Color wave</source>
         <translation>Renk dalgası</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="284"/>
+        <location filename="../pages/lighting.py" line="285"/>
         <source>DPI colors</source>
         <translation>DPI renkleri</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="342"/>
+        <location filename="../pages/lighting.py" line="343"/>
         <source>Follows what&apos;s on your screen: the film or video you&apos;re watching, or the game you&apos;re playing.</source>
         <translation>Ekranınızdakini izler: izlediğiniz film veya video ya da oynadığınız oyun.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="347"/>
-        <location filename="../pages/lighting.py" line="474"/>
+        <location filename="../pages/lighting.py" line="348"/>
+        <location filename="../pages/lighting.py" line="475"/>
         <source>DPI lights follow</source>
         <translation>DPI ışıkları için alan</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="347"/>
+        <location filename="../pages/lighting.py" line="348"/>
         <source>Logo follows</source>
         <translation>Logo için alan</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="352"/>
-        <location filename="../pages/lighting.py" line="366"/>
+        <location filename="../pages/lighting.py" line="353"/>
+        <location filename="../pages/lighting.py" line="367"/>
         <source>Style</source>
         <translation>Stil</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="352"/>
+        <location filename="../pages/lighting.py" line="353"/>
         <source>Vivid</source>
         <translation>Parlak</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="352"/>
+        <location filename="../pages/lighting.py" line="353"/>
         <source>Average</source>
         <translation>Ortalama</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="353"/>
-        <location filename="../pages/lighting.py" line="380"/>
+        <location filename="../pages/lighting.py" line="354"/>
+        <location filename="../pages/lighting.py" line="381"/>
         <source>Saturation</source>
         <translation>Doygunluk</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="355"/>
+        <location filename="../pages/lighting.py" line="356"/>
         <source>Smoothing</source>
         <translation>Yumuşatma</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="360"/>
+        <location filename="../pages/lighting.py" line="361"/>
         <source>Reacts to the sound your computer is playing.</source>
         <translation>Bilgisayarınızın çaldığı sese tepki verir.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="362"/>
+        <location filename="../pages/lighting.py" line="363"/>
         <source>Pulse</source>
         <translation>Nabız</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="363"/>
+        <location filename="../pages/lighting.py" line="364"/>
         <source>Spectrum</source>
         <translation>Spektrum</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="364"/>
+        <location filename="../pages/lighting.py" line="365"/>
         <source>Rainbow beats</source>
         <translation>Gökkuşağı ritmi</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="367"/>
+        <location filename="../pages/lighting.py" line="368"/>
         <source>Sensitivity</source>
         <translation>Hassasiyet</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="369"/>
+        <location filename="../pages/lighting.py" line="370"/>
         <source>Pulse color</source>
         <translation>Nabız rengi</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="378"/>
+        <location filename="../pages/lighting.py" line="379"/>
         <source>A rainbow that flows from the DPI lights to the logo.</source>
         <translation>DPI ışıklarından logoya akan bir gökkuşağı.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="379"/>
+        <location filename="../pages/lighting.py" line="380"/>
         <source>Cycle time</source>
         <translation>Döngü süresi</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="383"/>
+        <location filename="../pages/lighting.py" line="384"/>
         <source>Flow from the logo to the DPI lights</source>
         <translation>Logodan DPI ışıklarına doğru akış</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="395"/>
+        <location filename="../pages/lighting.py" line="396"/>
         <source>Both zones light up in the color of the DPI level you&apos;re on, so you can see it at a glance.</source>
         <translation>Her iki bölge de bulunduğunuz DPI seviyesinin renginde yanar; böylece seviyeyi bir bakışta görürsünüz.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="397"/>
+        <location filename="../pages/lighting.py" line="398"/>
         <source>Color for DPI level</source>
         <translation>DPI seviyesi rengi</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="439"/>
+        <location filename="../pages/lighting.py" line="440"/>
         <source>On now</source>
         <translation>Şu an açık</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="442"/>
+        <location filename="../pages/lighting.py" line="443"/>
         <source>Turn off</source>
         <translation>Kapat</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="442"/>
+        <location filename="../pages/lighting.py" line="443"/>
         <source>Turn on</source>
         <translation>Aç</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="451"/>
+        <location filename="../pages/lighting.py" line="452"/>
         <source>{name} (a live effect) is showing on the mouse right now. Changing anything here turns it off.</source>
         <translation>{name} (bir canlı efekt) şu anda farede gösteriliyor. Burada herhangi bir şeyi değiştirmek onu kapatır.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="454"/>
+        <location filename="../pages/lighting.py" line="455"/>
         <source>The rule “{name}” is showing its lighting right now. What you set here is saved, and shows once the rule ends.</source>
         <translation>“{name}” kuralı şu an kendi aydınlatmasını gösteriyor. Burada ayarladıkların kaydedilir ve kural bitince görünür.</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="474"/>
+        <location filename="../pages/lighting.py" line="475"/>
         <source>The lights follow</source>
         <translation>Işıklar şunu izler</translation>
     </message>
@@ -2079,8 +2079,8 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <location filename="../pages/macros.py" line="309"/>
-        <location filename="../pages/macros.py" line="643"/>
-        <location filename="../pages/macros.py" line="658"/>
+        <location filename="../pages/macros.py" line="644"/>
+        <location filename="../pages/macros.py" line="659"/>
         <source>Macro</source>
         <translation>Makro</translation>
     </message>
@@ -2165,7 +2165,12 @@ Devam edilsin mi?</translation>
         <translation>kısa basış</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="396"/>
+        <location filename="../pages/macros.py" line="555"/>
+        <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
+        <translation>Süre sınırı olmadan basılı tutmak için Düğmeler sayfasındaki “Aç/kapat” seçeneğini kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="556"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>Ne kadar basılı tutulacağını ayarlamak için bir tuş veya tıklama adımı seçin.</translation>
     </message>
@@ -2290,47 +2295,47 @@ Devam edilsin mi?</translation>
         <translation>Adımlar · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="591"/>
+        <location filename="../pages/macros.py" line="592"/>
         <source>Macro “{name}” deleted</source>
         <translation>“{name}” makrosu silindi</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="633"/>
+        <location filename="../pages/macros.py" line="634"/>
         <source>Plays once when you press the button.</source>
         <translation>Düğmeye bastığınızda bir kez oynatılır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="634"/>
+        <location filename="../pages/macros.py" line="635"/>
         <source>Repeats until you let go of the button.</source>
         <translation>Düğmeyi bırakana kadar tekrarlar.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="635"/>
+        <location filename="../pages/macros.py" line="636"/>
         <source>Plays when you let go of the button.</source>
         <translation>Düğmeyi bıraktığınızda oynatılır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="639"/>
+        <location filename="../pages/macros.py" line="640"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>Uygulamadan çalışır, bu yüzden boyut sınırı yoktur. G502 Hub çalışmıyorken düğmesi hiçbir şey yapmaz.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="648"/>
+        <location filename="../pages/macros.py" line="649"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>Fare belleğinin {size} / {capacity} baytını kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="653"/>
+        <location filename="../pages/macros.py" line="654"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>Farede kaydedilemiyor: {error}. Bunun yerine “G502 Hub çalıştırır” seçeneğini seçin.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="662"/>
+        <location filename="../pages/macros.py" line="663"/>
         <source>Add at least one step.</source>
         <translation>En az bir adım ekleyin.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="668"/>
+        <location filename="../pages/macros.py" line="669"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>Farede kaydedilemiyor: {error}</translation>
     </message>
@@ -3042,7 +3047,7 @@ Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
         <translation>Örneklenecek ekranı seç</translation>
     </message>
     <message>
-        <location filename="../pages/lighting.py" line="130"/>
+        <location filename="../pages/lighting.py" line="131"/>
         <source>Your screen</source>
         <translation>Ekranınız</translation>
     </message>

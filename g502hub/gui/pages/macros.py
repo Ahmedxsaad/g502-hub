@@ -393,7 +393,7 @@ class MacrosPage(Page):
         self.hold.valueChanged.connect(self._hold_changed)
         row.addWidget(self.hold)
         col.addLayout(row)
-        self.hold_hint = muted(self.tr("Select a key or click step to set how long it's held down."), "Faint")
+        self.hold_hint = muted("", "Faint")  # see _show_hold
         col.addWidget(self.hold_hint)
 
         col.addWidget(heading(self.tr("Add a step")))
@@ -552,7 +552,8 @@ class MacrosPage(Page):
         self.hold.blockSignals(False)
         self.hold.setEnabled(holds)
         self.hold_label.setEnabled(holds)
-        self.hold_hint.setVisible(not holds)
+        self.hold_hint.setText(self.tr("To hold it with no time limit, use Toggle on the Buttons page instead.") if holds
+                               else self.tr("Select a key or click step to set how long it's held down."))
 
     def _hold_changed(self, ms):
         step = self._selected_step()
