@@ -5,7 +5,7 @@ every encoder writes its fields on top of them, so bytes we don't understand
 survive a read-modify-write untouched.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from . import keys
 
@@ -271,6 +271,9 @@ def _intensity(brightness):
 
 # ---------------------------------------------------------------- profiles
 
+ANIMATION = 252
+
+
 @dataclass
 class Profile:
     report_interval_ms: int
@@ -285,6 +288,7 @@ class Profile:
     leds: list
     alt_leds: list
     raw: bytes = field(repr=False)
+    animation: int = 0xFF  # custom_animation_index: on the X PLUS, one that's set plays over the LEDs
 
     @classmethod
     def decode(cls, data):
@@ -304,6 +308,7 @@ class Profile:
             leds=[led(208), led(219)],
             alt_leds=[led(230), led(241)],
             raw=data,
+            animation=data[ANIMATION],
         )
 
     def encode(self):
@@ -322,7 +327,21 @@ class Profile:
         out[160:208] = _encode_name(self.name)
         for off, led in zip((208, 219, 230, 241), self.leds + self.alt_leds):
             out[off:off + LED_BLOCK] = led.encode()
+        out[ANIMATION] = self.animation
         return seal(out)
+
+    def set_led(self, block, effect, rgb=False):
+        """Store an effect in LED block 0 or 1 (and its alternate). Picking what's stored already
+        keeps the stored bytes, the ones we don't decode included. rgb: a mouse with 0x8071 lights
+        (the X PLUS), where full brightness is stored as 100, as its factory profiles do (not 0),
+        and a stored animation has to go for the effect to show."""
+        if rgb and effect.effect in (0x03, 0x0A):
+            effect = replace(effect, intensity=effect.brightness)
+        if self.leds[block] == effect and not (rgb and self.animation):
+            return
+        self.leds[block] = self.alt_leds[block] = effect
+        if rgb:
+            self.animation = 0
 
     @property
     def label(self):

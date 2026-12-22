@@ -83,8 +83,11 @@ class FixtureMouse(device.G502):
         self.blank = b"\xff" * size
         effects = {0x00: 0, 0x01: 1, 0x03: 2, 0x0A: 3}
         # RGB (0x8070), from the owner's report when the fixture has its features
-        lights = "0x8070" in dump["features"] if "features" in dump else bool(PHOTOS[MODEL.photo].leds)
+        rgb = "0x8071" in dump.get("features", ())  # the X PLUS: one light
+        lights = rgb or "0x8070" in dump["features"] if "features" in dump else bool(PHOTOS[MODEL.photo].leds)
         self.zones = [device.LedZone(0, 1, effects), device.LedZone(1, 2, effects)] if lights else []
+        if rgb:
+            self.zones = [device.LedZone(0, 1, effects, feature=device.RGB_EFFECTS)]
         # A battery level, made up, where the app would show one (0x1004, or 0x1001 through the kernel)
         features = set(dump.get("features", ()))
         self.has_battery = bool(features & {"0x1004", "0x1001"} if features else MODEL.receivers)

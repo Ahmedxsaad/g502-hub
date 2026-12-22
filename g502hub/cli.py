@@ -6,7 +6,8 @@ import time
 
 from . import backup, keys, onboard
 from .buttons import HERO_BUTTONS
-from .device import MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502, snap_dpi, valid_dpi
+from .device import (MODE_HOST, MODE_ONBOARD, ROM, DeviceNotFound, G502, is_rgb, led_block, saved_leds,
+                     snap_dpi, valid_dpi)
 from .hidpp import HidppError
 
 # Physical buttons in the G502 HERO's onboard slot / spy bit order (docs/protocol.md §3.7).
@@ -172,7 +173,8 @@ def cmd_show(dev, args):
         print(f"  {button_label(dev, i):<22}{p.buttons[i].describe():<26}{p.gshift[i].describe()}")
     if dev.led_zones():
         print()
-        for z, (led, alt) in enumerate(zip(p.leds, p.alt_leds)):
+        for z, led in saved_leds(p, dev.led_zones()).items():
+            alt = p.alt_leds[led_block(z, dev.led_zones())]
             extra = "" if alt.encode() == led.encode() else f"   (alt block: {alt.describe()})"
             print(f"  lighting {zone_label(dev, z)}: {led.describe()}{extra}")
     if args.raw:
@@ -259,12 +261,12 @@ def make_led(args):
 
 def cmd_led(dev, args):
     led = make_led(args)
-    zones = range(len(dev.led_zones())) if args.zone == "all" else [int(args.zone)]
+    lights = dev.led_zones()
+    zones = range(len(lights)) if args.zone == "all" else [int(args.zone)]
 
     def change(p):
         for z in zones:
-            p.leds[z] = led
-            p.alt_leds[z] = led
+            p.set_led(led_block(z, lights), led, rgb=is_rgb(lights))
     Session(dev).edit_profile(args.slot, change)
 
 

@@ -5,6 +5,7 @@ from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from ... import lightfx
+from ...device import is_rgb, led_block, saved_leds
 from ...onboard import LedEffect
 from .. import labels, theme
 from ..live import EFFECTS as LIVE_EFFECTS
@@ -110,7 +111,8 @@ class ScreenMap(QWidget):
         p.drawRoundedRect(r, 10, 10)
         options = self.page.live.options["screen"]
         inner = r.adjusted(5, 5, -5, -5)
-        for key in ("dpi_area", "logo_area"):
+        lights = self.page.state.zones
+        for key in ("dpi_area", "logo_area")[:1 if len(lights) == 1 else 2]:
             x, y, aw, ah = lightfx.AREAS[options[key]]
             area = QRectF(inner.x() + x * inner.width(), inner.y() + y * inner.height(),
                           aw * inner.width(), ah * inner.height())
@@ -219,12 +221,12 @@ class LightingPage(Page):
             self.refresh()
 
     def _targets(self):
-        return [0, 1] if self.both else [self.zone]
+        return list(range(len(self.state.zones))) if self.both else [self.zone]
 
     def on_view_click(self, key):
         self.mode.set_index(0)
         self.stack.setCurrentIndex(0)
-        self.zone = 0 if key == "zone0" else 1
+        self.zone = 1 if key == "zone1" and len(self.state.zones) > 1 else 0
         if not self.both:
             self.zone_bar.set_value(self.zone)
         self.refresh()
@@ -254,14 +256,13 @@ class LightingPage(Page):
         for z in zones:
             self.state.preview_led(z, effect)
         if final:
+            lights = self.state.zones
+
             def change(p):
                 for z in zones:
-                    # Keep the stored bytes when the effect didn't actually change
-                    if p.leds[z] != effect:
-                        p.leds[z] = effect
-                        p.alt_leds[z] = effect
-            # The preview already shows it; no profile reload needed
-            self.state.edit(change, reload=False)
+                    p.set_led(led_block(z, lights), effect, rgb=is_rgb(lights))
+            # The preview already shows it; no profile reload needed, except on the X PLUS (no preview)
+            self.state.edit(change, reload=is_rgb(lights))
 
     def _show_controls(self, effect):
         has_color = effect in (0x01, 0x0A)
@@ -320,7 +321,8 @@ class LightingPage(Page):
         bcol = QVBoxLayout(box)
         bcol.setContentsMargins(0, 0, 0, 0)
         bcol.setSpacing(8)
-        bcol.addWidget(heading(title))
+        box.title = heading(title)
+        bcol.addWidget(box.title)
         if len(choices) <= 3:
             lst = SegmentBar(choices, height=40)
             lst.set_value(self.live.options[effect][key])
@@ -345,7 +347,7 @@ class LightingPage(Page):
         both.setSpacing(8)
         for key, title in (("dpi_area", self.tr("DPI lights follow")), ("logo_area", self.tr("Logo follows"))):
             half = QVBoxLayout()
-            self._choices(half, "screen", key, title, areas)
+            setattr(self, key, self._choices(half, "screen", key, title, areas).parentWidget())
             both.addLayout(half, 1)
         col.addLayout(both)
         self._choices(col, "screen", "vivid", self.tr("Style"), [(True, self.tr("Vivid")), (False, self.tr("Average"))])
@@ -467,7 +469,13 @@ class LightingPage(Page):
 
     def reset(self):
         profile = self.state.profile()
-        if profile is not None:
+        one = len(self.state.zones) == 1  # the X PLUS: nothing to choose between
+        self.zone_bar.setVisible(not one)
+        self.logo_area.setVisible(not one)
+        self.dpi_area.title.setText((self.tr("The lights follow") if one else self.tr("DPI lights follow")).upper())
+        if one:
+            self.both, self.zone = False, 0
+        elif profile is not None:
             self.both = profile.leds[0] == profile.leds[1]
             self.zone_bar.set_value("both" if self.both else self.zone)
         if self.live.running:
@@ -480,9 +488,9 @@ class LightingPage(Page):
         profile = self.state.profile()
         if profile is None:
             return
-        self.view.set_leds({0: profile.leds[0], 1: profile.leds[1]})
-        self.view.set_selected(["zone0", "zone1"] if self.both else [f"zone{self.zone}"])
-        led = profile.leds[self.zone]
+        self.view.set_leds(saved_leds(profile, self.state.zones))
+        self.view.set_selected([f"zone{z}" for z in self._targets()])
+        led = profile.leds[led_block(self.zone, self.state.zones)]
         known = led.effect in labels.EFFECT_LABELS
         self.effects.set_value(led.effect if known else None)
         if led.effect in (0x01, 0x0A):

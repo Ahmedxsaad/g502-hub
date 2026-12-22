@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, 
                                QVBoxLayout, QWidget)
 
 from .. import about, settings
+from ..device import saved_leds
 from ..keylabels import KeyLabels
 from . import system, theme
 from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
@@ -584,7 +585,7 @@ class MainWindow(QMainWindow):
         self.backdrop.set_scene("mouse" if on_mouse else "page", color, 1.0 if s.zones else 0.75)
         self.view.set_ambient(color if s.zones else None)
         if profile is not None and s.zones and not isinstance(self.page, LightingPage):
-            self.view.set_leds({0: profile.leds[0], 1: profile.leds[1]})  # lit as it is, on every page
+            self.view.set_leds(saved_leds(profile, s.zones))  # lit as it is, on every page
 
     def _rail_buttons(self):
         """The rail's buttons that are shown, top to bottom (Lighting is hidden on a mouse without lights)."""

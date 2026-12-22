@@ -750,6 +750,23 @@ Sources: libratbag `CMD_RGB_EFFECTS_*` ([`hidpp20.c` L1099-1107](https://github.
 | 8 | manageRgbPowerMode | |
 | 9 | shutdown | |
 
+The `fn` values above are the function bits of a HID++ request id; this app's `_call()` takes
+the function nibble (`request id >> 4`), so getInfo is fn 0, setRgbClusterEffect is fn 1 and
+manageSwControl is fn 5. On the G502 X PLUS (`c095`, feature index 9) getInfo reports one Primary
+zone (`00 00 00 01 04 01 00`: location 0x0001, four effects) with effect indexes 0 off, 1 Static,
+2 Breathing (0x0A) and 3 Cycle (0x03). Its setRgbClusterEffect write is Solaar's exact 13 bytes —
+`zone, effectIdx, p0..p9, 0x01` — and sends ramp/form bytes as 0: the 0x8070 "no ramp" marker
+(`0x02`) is answered with HID++ 0x05 (not allowed) here. Claiming the pipeline sends only
+`manageSwControl(01 03 04)`; releasing sends `01 00 00`. Solaar additionally sets 0x8100 to
+host mode (`01 02`), but on the X PLUS that disables *all* profiles (DPI, buttons, switching).
+The 0x8071 claim alone is enough: writes are accepted and `getMode` stays `01`, while
+`getCurrentProfile` / `getCurrentDpiIndex` keep working — verified on real hardware. Only
+set host mode for actual profile writes/reloads, and release the claim first there.
+
+Effect parameters also use Solaar's `LEDEffects` offsets, not the profile's 0x8070 bytes:
+Cycle's period is at bytes 5-6 and brightness at 7; Breathe's colour at 0-2, period at 3-4,
+brightness at 6. The trailing `0x01` is part of the 13-byte write, not a persistence flag.
+
 Event fn1 is onUserActivity.
 
 ### 4.4 0x1300 LED SW control (present on c08b, purpose there unknown **[?]**)

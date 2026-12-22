@@ -5,8 +5,8 @@ import time
 from PySide6.QtCore import QCoreApplication, QEventLoop, QObject, QThread, QTimer, Signal, Slot
 
 from .. import backup, onboard, settings
-from ..device import (HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502,
-                      NoPermission, dpi_range_summary)
+from ..device import (HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502, NoPermission,
+                      dpi_range_summary, is_rgb, led_block, saved_leds)
 from ..hidpp import ERR_NOT_ALLOWED, HidppError
 
 SAVE_DELAY_MS = 700
@@ -491,7 +491,11 @@ class MouseState(QObject):
 
     def replace_slot(self, slot, profile):
         """Put an imported profile into a slot."""
-        self.profiles[slot - 1] = onboard.Profile.decode(profile.encode())
+        profile = onboard.Profile.decode(profile.encode())
+        if is_rgb(self.zones):  # one shared from another G502 stores its lighting a little differently
+            block = led_block(0, self.zones)
+            profile.set_led(block, profile.leds[block], rgb=True)
+        self.profiles[slot - 1] = profile
         self.empty.discard(slot)
         self.edit(lambda p: None, slot)
 
@@ -504,7 +508,10 @@ class MouseState(QObject):
     # ------------------------------------------------------------ live previews
 
     def preview_led(self, zone, effect):
-        """Show lighting on the mouse right away, throttled, without saving."""
+        """Show lighting on the mouse right away, throttled, without saving. Not on 0x8071 lights:
+        showing anything there takes them from the firmware, so an edit shows once it's saved."""
+        if is_rgb(self.zones):
+            return
         self._led_pending[zone] = effect
         if not self._led_timer.isActive():
             self._led_timer.start()
@@ -541,14 +548,24 @@ class MouseState(QObject):
         profile = self.profile()
         if not (self.connected and profile is not None and self.zones) or self.live_leds:
             return
-        animated = {z: e for z, e in enumerate(profile.leds[:len(self.zones)]) if e is not None
+        animated = {z: e for z, e in saved_leds(profile, self.zones).items() if e is not None
                     and e.effect in (0x03, 0x0A)}
+        if is_rgb(self.zones):  # it can't be restarted by itself: it did when the profile loaded
+            if older_than is None:
+                self.led_epoch.update({z: time.monotonic() for z in animated})
+                self.ledsSynced.emit()
+            return
         if older_than is not None:
             now = time.monotonic()
             animated = {z: e for z, e in animated.items() if now - self.led_epoch.get(z, 0) >= older_than}
         for zone, effect in animated.items():
             if zone not in self._led_pending:  # a color being picked right now wins
                 self.preview_led(zone, effect)
+
+    def release_lighting(self):
+        """Give 0x8071 lights back to the firmware, which shows the profile's lighting again."""
+        if self.connected:
+            self.bridge.call(lambda dev: dev.set_led_software_control(False), lambda _, error: error or self._lights_reset())
 
     def preview_dpi(self, dpi):
         """Set the mouse to `dpi` right away, without saving, while a DPI level is dragged.

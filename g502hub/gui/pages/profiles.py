@@ -219,10 +219,10 @@ class SlotCard(QFrame):
         if QMessageBox.question(self, self.tr("Copy profile"), msg) == QMessageBox.StandardButton.Yes:
             self.page.state.copy_slot(self.slot, target)
 
-    def show_profile(self, profile, enabled, active, has_lights=True, empty=False):
+    def show_profile(self, profile, enabled, active, has_lights=True, empty=False, lights=2):
         self.active = active
-        self.color = (led_color(profile.leds[-1]) or led_color(profile.leds[0]) or theme.ACCENT) if has_lights \
-            else theme.ACCENT
+        first = led_color(profile.leds[0]) if lights > 1 else None  # with one light, block 0 isn't yours
+        self.color = (led_color(profile.leds[-1]) or first or theme.ACCENT) if has_lights else theme.ACCENT
         self.setProperty("active", "true" if active else "false")
         self.style().unpolish(self)
         self.style().polish(self)
@@ -242,9 +242,12 @@ class SlotCard(QFrame):
         self.bars.setVisible(not empty)
         self.bars.show_levels(levels, profile.default_dpi_index, self.color)
         self.lights.setVisible(has_lights and not empty)
-        for led, swatch in zip(profile.leds, self.swatches):
-            swatch.set_effect(led)
-        names = [labels.effect_label(led.effect) or self.tr("custom") for led in profile.leds[:2]]
+        leds = profile.leds[-1:] if lights == 1 else profile.leds[:2]  # one light: block 1 is its own
+        for i, swatch in enumerate(self.swatches):
+            swatch.setVisible(i < len(leds))
+            if i < len(leds):
+                swatch.set_effect(leds[i])
+        names = [labels.effect_label(led.effect) or self.tr("custom") for led in leds]
         self.light_name.setText(names[0] if names[0] == names[-1] else " · ".join(names))
         self.cycle.setChecked(enabled)
         self.cycle_label.setObjectName("" if enabled else "Muted")
@@ -364,7 +367,7 @@ class ProfilesPage(Page):
                 action.setVisible(other <= count)
         for card, entry, profile in zip(self.cards, s.directory.entries, s.profiles):
             card.show_profile(profile, entry.enabled, card.slot == s.active_slot, bool(s.zones),
-                              card.slot in s.empty)
+                              card.slot in s.empty, lights=len(s.zones))
         self.slots.reflow()
         self._show_last_backup()
 

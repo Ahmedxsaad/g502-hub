@@ -14,6 +14,7 @@ from PySide6.QtCore import QCoreApplication, QObject, Qt, QTimer, QUrl, Signal, 
 from PySide6.QtGui import QColor, QImage
 
 from .. import lightfx, settings
+from ..device import is_rgb, saved_leds
 from ..onboard import LedEffect
 from .state import POLL_MS
 
@@ -207,9 +208,13 @@ class LiveLighting(QObject):
 
     def _restore_saved_lighting(self):
         profile = self.state.profile()
-        if profile is not None and self.state.connected:
-            for zone, effect in enumerate(profile.leds):
-                self.state.preview_led(zone, effect)
+        if profile is None or not self.state.connected:
+            return
+        if is_rgb(self.state.zones):
+            self.state.release_lighting()  # the firmware shows the saved lighting itself
+            return
+        for zone, effect in saved_leds(profile, self.state.zones).items():
+            self.state.preview_led(zone, effect)
 
     def _source_failed(self, text):
         """A capture source gave up: drop whatever was using it."""
@@ -398,7 +403,7 @@ class LiveLighting(QObject):
             response = 0.08  # fade into a new game's colors
         for zone, rgb in targets.items():
             self._current[zone] = lightfx.smooth(self._current.get(zone), rgb, response)
-        rgb8 = {z: lightfx.to_rgb8(c) for z, c in self._current.items()}
+        rgb8 = {z: lightfx.to_rgb8(c) for z, c in self._current.items() if z < len(self.state.zones)}
         if rgb8 != self._emitted:  # the window only hears about colors that changed
             self._emitted = rgb8
             self.colors.emit({z: QColor(*c) for z, c in rgb8.items()})
