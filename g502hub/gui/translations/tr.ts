@@ -2102,8 +2102,8 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <location filename="../pages/macros.py" line="309"/>
-        <location filename="../pages/macros.py" line="643"/>
-        <location filename="../pages/macros.py" line="658"/>
+        <location filename="../pages/macros.py" line="644"/>
+        <location filename="../pages/macros.py" line="659"/>
         <source>Macro</source>
         <translation>Makro</translation>
     </message>
@@ -2188,7 +2188,12 @@ Devam edilsin mi?</translation>
         <translation>kısa basış</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="396"/>
+        <location filename="../pages/macros.py" line="555"/>
+        <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
+        <translation>Süre sınırı olmadan basılı tutmak için Düğmeler sayfasındaki “Aç/kapat” seçeneğini kullanın.</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="556"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>Ne kadar basılı tutulacağını ayarlamak için bir tuş veya tıklama adımı seçin.</translation>
     </message>
@@ -2313,47 +2318,47 @@ Devam edilsin mi?</translation>
         <translation>Adımlar · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="591"/>
+        <location filename="../pages/macros.py" line="592"/>
         <source>Macro “{name}” deleted</source>
         <translation>“{name}” makrosu silindi</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="633"/>
+        <location filename="../pages/macros.py" line="634"/>
         <source>Plays once when you press the button.</source>
         <translation>Düğmeye bastığınızda bir kez oynatılır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="634"/>
+        <location filename="../pages/macros.py" line="635"/>
         <source>Repeats until you let go of the button.</source>
         <translation>Düğmeyi bırakana kadar tekrarlar.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="635"/>
+        <location filename="../pages/macros.py" line="636"/>
         <source>Plays when you let go of the button.</source>
         <translation>Düğmeyi bıraktığınızda oynatılır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="639"/>
+        <location filename="../pages/macros.py" line="640"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>Uygulamadan çalışır, bu yüzden boyut sınırı yoktur. G502 Hub çalışmıyorken düğmesi hiçbir şey yapmaz.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="648"/>
+        <location filename="../pages/macros.py" line="649"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>Fare belleğinin {size} / {capacity} baytını kullanır.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="653"/>
+        <location filename="../pages/macros.py" line="654"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>Farede kaydedilemiyor: {error}. Bunun yerine “G502 Hub çalıştırır” seçeneğini seçin.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="662"/>
+        <location filename="../pages/macros.py" line="663"/>
         <source>Add at least one step.</source>
         <translation>En az bir adım ekleyin.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="668"/>
+        <location filename="../pages/macros.py" line="669"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>Farede kaydedilemiyor: {error}</translation>
     </message>

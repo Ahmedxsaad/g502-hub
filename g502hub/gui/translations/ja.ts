@@ -2102,8 +2102,8 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/macros.py" line="309"/>
-        <location filename="../pages/macros.py" line="643"/>
-        <location filename="../pages/macros.py" line="658"/>
+        <location filename="../pages/macros.py" line="644"/>
+        <location filename="../pages/macros.py" line="659"/>
         <source>Macro</source>
         <translation>マクロ</translation>
     </message>
@@ -2188,7 +2188,12 @@ Continue?</source>
         <translation>短押し</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="396"/>
+        <location filename="../pages/macros.py" line="555"/>
+        <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
+        <translation>時間制限なしで押したままにするには、「ボタン」ページの「トグル」を使ってください。</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="556"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>キーまたはクリックのステップを選択すると、押す時間を設定できます。</translation>
     </message>
@@ -2313,47 +2318,47 @@ Continue?</source>
         <translation>ステップ · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="591"/>
+        <location filename="../pages/macros.py" line="592"/>
         <source>Macro “{name}” deleted</source>
         <translation>マクロ「{name}」を削除しました</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="633"/>
+        <location filename="../pages/macros.py" line="634"/>
         <source>Plays once when you press the button.</source>
         <translation>ボタンを押すと1回再生します。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="634"/>
+        <location filename="../pages/macros.py" line="635"/>
         <source>Repeats until you let go of the button.</source>
         <translation>ボタンを離すまで繰り返します。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="635"/>
+        <location filename="../pages/macros.py" line="636"/>
         <source>Plays when you let go of the button.</source>
         <translation>ボタンを離したときに再生します。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="639"/>
+        <location filename="../pages/macros.py" line="640"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>アプリから実行するため、サイズの制限はありません。G502 Hubが起動していない間は、割り当てたボタンは機能しません。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="648"/>
+        <location filename="../pages/macros.py" line="649"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>マウスのメモリ{capacity}バイトのうち{size}バイトを使用しています。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="653"/>
+        <location filename="../pages/macros.py" line="654"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>マウスに保存できません: {error}。代わりに「G502 Hubで実行」を選んでください。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="662"/>
+        <location filename="../pages/macros.py" line="663"/>
         <source>Add at least one step.</source>
         <translation>ステップを1つ以上追加してください。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="668"/>
+        <location filename="../pages/macros.py" line="669"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>マウスに保存できません: {error}</translation>
     </message>

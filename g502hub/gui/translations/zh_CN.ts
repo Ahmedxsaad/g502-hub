@@ -2102,8 +2102,8 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/macros.py" line="309"/>
-        <location filename="../pages/macros.py" line="643"/>
-        <location filename="../pages/macros.py" line="658"/>
+        <location filename="../pages/macros.py" line="644"/>
+        <location filename="../pages/macros.py" line="659"/>
         <source>Macro</source>
         <translation>宏</translation>
     </message>
@@ -2188,7 +2188,12 @@ Continue?</source>
         <translation>轻按</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="396"/>
+        <location filename="../pages/macros.py" line="555"/>
+        <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
+        <translation>如需不限时按住，请改用“按键功能分配”页面中的“切换模式”。</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="556"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>选中按键或点击步骤，即可设置按住的时长。</translation>
     </message>
@@ -2313,47 +2318,47 @@ Continue?</source>
         <translation>步骤 · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="591"/>
+        <location filename="../pages/macros.py" line="592"/>
         <source>Macro “{name}” deleted</source>
         <translation>已删除宏“{name}”</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="633"/>
+        <location filename="../pages/macros.py" line="634"/>
         <source>Plays once when you press the button.</source>
         <translation>按下按钮时执行一次。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="634"/>
+        <location filename="../pages/macros.py" line="635"/>
         <source>Repeats until you let go of the button.</source>
         <translation>循环执行，直到松开按钮。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="635"/>
+        <location filename="../pages/macros.py" line="636"/>
         <source>Plays when you let go of the button.</source>
         <translation>松开按钮时执行。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="639"/>
+        <location filename="../pages/macros.py" line="640"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>由应用在电脑后台模拟运行，无动作步数和存储大小限制。但应用未运行时按键不会响应。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="648"/>
+        <location filename="../pages/macros.py" line="649"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>当前动作已占用 {size} / {capacity} 字节板载内存。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="653"/>
+        <location filename="../pages/macros.py" line="654"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>无法保存到鼠标板载芯片：{error}。建议切换为“由 G502 Hub 在电脑端运行”。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="662"/>
+        <location filename="../pages/macros.py" line="663"/>
         <source>Add at least one step.</source>
         <translation>宏指令中必须至少包含一个动作步骤。</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="668"/>
+        <location filename="../pages/macros.py" line="669"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>无法写入板载内存：{error}</translation>
     </message>

@@ -112,3 +112,14 @@ def test_a_macro_card_leaves_where_it_runs_to_its_tag(app):
     from g502hub.macros import Macro, Step
     m = Macro("m", [Step("delay", {"ms": 30})], target="mouse")
     assert labels.macro_summary(m, where=False) == "1 step · plays once"
+
+
+def test_a_key_or_click_step_says_where_to_hold_with_no_time_limit(app):
+    """#33: the hold time has a limit, a toggle on the Buttons page doesn't."""
+    macro = Macro("m", [Step("key", {"combo": "w"}), Step("delay", {"ms": 100}), Step("click", {"button": "left"})])
+    page, _ = page_with(macro)
+    page.edit(macro)
+    for row, says in ((0, "Toggle"), (1, "Select a key or click"), (2, "Toggle")):
+        page.steps.setCurrentRow(row)
+        assert says in page.hold_hint.text()
+        assert not page.hold_hint.isHidden()

@@ -2102,8 +2102,8 @@ Fortfahren?</translation>
     </message>
     <message>
         <location filename="../pages/macros.py" line="309"/>
-        <location filename="../pages/macros.py" line="643"/>
-        <location filename="../pages/macros.py" line="658"/>
+        <location filename="../pages/macros.py" line="644"/>
+        <location filename="../pages/macros.py" line="659"/>
         <source>Macro</source>
         <translation>Makro</translation>
     </message>
@@ -2188,7 +2188,12 @@ Fortfahren?</translation>
         <translation>kurzes Antippen</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="396"/>
+        <location filename="../pages/macros.py" line="555"/>
+        <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
+        <translation>Um ohne Zeitlimit zu halten, nutze stattdessen „Umschalten“ auf der Seite „Tasten“.</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="556"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>Wähle einen Tasten- oder Klick-Schritt, um festzulegen, wie lange er gedrückt bleibt.</translation>
     </message>
@@ -2313,47 +2318,47 @@ Fortfahren?</translation>
         <translation>Schritte · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="591"/>
+        <location filename="../pages/macros.py" line="592"/>
         <source>Macro “{name}” deleted</source>
         <translation>Makro „{name}“ gelöscht</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="633"/>
+        <location filename="../pages/macros.py" line="634"/>
         <source>Plays once when you press the button.</source>
         <translation>Läuft einmal, wenn du die Taste drückst.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="634"/>
+        <location filename="../pages/macros.py" line="635"/>
         <source>Repeats until you let go of the button.</source>
         <translation>Wiederholt sich, bis du die Taste loslässt.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="635"/>
+        <location filename="../pages/macros.py" line="636"/>
         <source>Plays when you let go of the button.</source>
         <translation>Läuft, wenn du die Taste loslässt.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="639"/>
+        <location filename="../pages/macros.py" line="640"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>Läuft über die App, daher gibt es keine Größenbeschränkung. Die zugehörige Taste macht nichts, solange G502 Hub nicht läuft.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="648"/>
+        <location filename="../pages/macros.py" line="649"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>Belegt {size} von {capacity} Bytes des Mausspeichers.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="653"/>
+        <location filename="../pages/macros.py" line="654"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>Kann nicht auf der Maus gespeichert werden: {error}. Wähle stattdessen „Von G502 Hub ausgeführt“.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="662"/>
+        <location filename="../pages/macros.py" line="663"/>
         <source>Add at least one step.</source>
         <translation>Füge mindestens einen Schritt hinzu.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="668"/>
+        <location filename="../pages/macros.py" line="669"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>Kann nicht auf der Maus gespeichert werden: {error}</translation>
     </message>
