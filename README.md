@@ -225,26 +225,63 @@ QT_QPA_PLATFORM=offscreen tools/screenshots.py   # README / website screenshots
 tools/deploy-site.sh                       # publish the website (Cloudflare)
 ```
 
+### Where to start
+
+| You want to | Open first |
+|---|---|
+| change a page of the app | its file in `g502hub/gui/pages/` |
+| change the window, the top bar or the tray | `g502hub/gui/app.py`, then `chrome.py` next to it |
+| change what is sent to the mouse | `g502hub/device.py`, with `docs/protocol.md` beside it |
+| change what is saved in the mouse | `g502hub/onboard.py` |
+| add a mouse | `docs/adding-a-mouse.md` |
+| work on it with an AI assistant | `CLAUDE.md`: the rules, how it all works and a code map |
+
+### Code map
+
 ```
-g502hub/hidpp.py       HID++ 2.0 transport over hidraw
-g502hub/device.py      G502 features: 0x8100 onboard, 0x2201 DPI, 0x8060 rate, 0x8070 LEDs, 0x8110 spy
-g502hub/onboard.py     profile/directory/binding/LED codecs (formats 2 and 3)
-g502hub/macro.py       onboard macro codec (format 1)
-g502hub/backup.py      dump/restore
-g502hub/sharing.py     profile files (.g502profile)
-g502hub/rules.py       Games & apps rules
-g502hub/context.py     what's happening: active window (KWin), media (MPRIS), Steam games
-g502hub/lightfx.py     color maths for the live effects
-g502hub/effects/       screen (portal + PipeWire), audio (parec), CS2/Dota 2 GSI, LIGHTSYNC receiver
-g502hub/lightsync_bridge.py  installs the bridge into Proton prefixes
-g502hub/gui/           the app (PySide6)
-g502hub/gui/translations/  GUI translation files (.ts source and .qm binary)
-bridge/logitechled/    the LogitechLed.dll stand-in (freestanding C)
-docs/protocol.md       wire protocol reference with sources
-docs/hardware-notes.md behaviour verified on the real mouse
-docs/get-your-mouse-supported.md  what a mouse owner does to get it added
-docs/adding-a-mouse.md how a new model gets supported
-CLAUDE.md              rules and a code map for working on the repository
+g502hub/                  everything that works without a window
+  hidpp.py                HID++ 2.0 transport over hidraw
+  device.py               the mouse models and their features: DPI, report rate, LEDs, battery, button spy
+  onboard.py              reads and writes the profiles saved in the mouse
+  backup.py               dump/restore of the mouse's memory
+  sharing.py              profile files (.g502profile)
+  cli.py                  the g502hub command
+  macros.py               your macros: their steps, and turning them into key presses or the mouse's format
+  macro.py                the format the mouse itself stores a macro in
+  buttons.py              the G502's buttons, in the same order for every model
+  keys.py, keylabels.py   key names, and how your keyboard layout prints them
+  rules.py                Games & apps rules
+  context.py              what's happening: active window (KWin), media (MPRIS), Steam games
+  lightfx.py              color maths for the live effects
+  lightsync_bridge.py     installs the bridge into Proton prefixes
+  settings.py, udev.py, about.py   saved settings, the permission rule, project links
+
+g502hub/effects/          what runs beside the mouse
+  screen.py, audio.py     colors from the screen (portal + PipeWire) and from sound (parec)
+  gsi.py, lightsync.py    colors from CS2 and Dota 2, and from games under Proton
+  spy.py, macroplayer.py  hears button presses, plays macros
+
+g502hub/gui/              the app (PySide6)
+  app.py, chrome.py       the main window and tray; its rail and top bar
+  state.py                talks to the mouse on its own thread, holds its settings and saves your changes
+  live.py                 runs the live lighting effects
+  macro_engine.py, rules_engine.py   run the macros and the Games & apps rules
+  mouse_view.py, photo.py, shapes.py   the mouse picture and its clickable buttons
+  theme.py, widgets.py    colors, icons and stylesheet; shared widgets
+  labels.py, i18n.py      translated names; languages
+  system.py, updates.py, tour.py   autostart and permissions, updates, the first-run tour
+  translations/           translation files (.ts source and .qm binary)
+
+g502hub/gui/pages/        one file per page
+  assignments.py          the Buttons page
+  lighting.py, sensitivity.py, profiles.py, macros.py, games.py, settings.py, about.py
+
+bridge/logitechled/       the LogitechLed.dll stand-in (freestanding C)
+tests/                    pytest, with a simulated mouse
+docs/protocol.md          wire protocol reference with sources
+docs/hardware-notes.md    behaviour verified on the real mouse
+docs/get-your-mouse-supported.md   what a mouse owner does to get it added
+docs/adding-a-mouse.md    how a new model gets supported
 ```
 
 ## Credits
