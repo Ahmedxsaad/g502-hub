@@ -486,6 +486,7 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
         <li>Mouse buttons, scrolling, DPI and profile controls, and <b>media keys</b>.</li>
         <li><b>Macros</b> recorded or built step by step, with how long each key is held: saved on the mouse, or run by the app to type text, repeat while held, or do one thing on press and another on release.</li>
         <li><b>Toggle</b> a key or mouse button: press once to hold it down, again to let go. The app does this one, so it needs to be running.</li>
+        <li><b>Lua scripts</b> like G HUB's, one per profile, with examples to start from. The app runs these too.</li>
         <li>Everything else is stored in the mouse, so it works on any computer.</li>
       </ul>
     </div>
@@ -595,11 +596,11 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-line" aria-labelledby="tab-line">
         <div class="term"><pre id="cmd-line"><span class="p">$ </span>curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh</pre><button class="copy" type="button" data-copy="cmd-line">Copy</button></div>
-        <p class="muted">Installs what it needs with your package manager (it asks for your password), adds the permission rule that lets your user talk to the mouse, and puts G502 Hub in your applications menu. After that, Settings tells you when there's a new version and updates it with one click. Remove it with the same line plus <code>-s -- --uninstall</code>.</p>
+        <p class="muted">Installs what it needs with your package manager (it asks for your password), adds the permission rule that lets your user talk to the mouse, and puts G502 Hub in your applications menu. After that, the About page tells you when there's a new version and updates it with one click. Remove it with the same line plus <code>-s -- --uninstall</code>.</p>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-deb" aria-labelledby="tab-deb" hidden>
         <div class="term"><pre id="cmd-deb"><span class="p">$ </span>sudo apt install ./g502-hub_*_all.deb</pre><button class="copy" type="button" data-copy="cmd-deb">Copy</button></div>
-        <p class="muted">For Ubuntu 26.04 and later. Download the <code>.deb</code> from the <a href="https://github.com/Ahmedxsaad/g502-hub/releases/latest">latest release</a>, then install it with apt from the folder you saved it in: apt fetches everything it needs, the permission rule included. Settings tells you when there's a new version; install the new <code>.deb</code> the same way.</p>
+        <p class="muted">For Ubuntu 26.04 and later. Download the <code>.deb</code> from the <a href="https://github.com/Ahmedxsaad/g502-hub/releases/latest">latest release</a>, then install it with apt from the folder you saved it in: apt fetches everything it needs, the permission rule included. The About page tells you when there's a new version; install the new <code>.deb</code> the same way.</p>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-aur" aria-labelledby="tab-aur" hidden>
         <div class="term"><pre id="cmd-aur"><span class="p">$ </span>git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/aur
@@ -611,7 +612,7 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
 <span class="p">$ </span>sudo install -m644 udev/70-g502-hub.rules /etc/udev/rules.d/
 <span class="p">$ </span>sudo udevadm control --reload && sudo udevadm trigger
 <span class="p">$ </span>python3 -m g502hub.gui</pre><button class="copy" type="button" data-copy="cmd-src">Copy</button></div>
-        <p class="muted">Needs Python 3.11+, PySide6 and numpy; the live effects also use GStreamer with PipeWire, PyGObject, dbus-fast and parec, and macros run by the app use python-evdev.</p>
+        <p class="muted">Needs Python 3.11+, PySide6 and numpy; the live effects also use GStreamer with PipeWire, PyGObject, dbus-fast and parec, macros run by the app use python-evdev, and Lua scripts use lupa with Lua 5.3.</p>
       </div>
     </div>
     <div class="reqs">
@@ -627,11 +628,12 @@ footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-wid
     <div class="eyebrow">FAQ</div>
     <h2 style="margin-bottom:20px">Questions</h2>
     <details><summary>Does it need Windows, Wine or G HUB?</summary><p>No. G502 Hub is a native Linux app that talks to the mouse directly. Wine only comes in if you want Proton games to drive the lights.</p></details>
-    <details><summary>Does anything leave my computer?</summary><p>No. Screen and sound are analysed on your machine and never sent anywhere. The app only goes online to download the product photo of the mouse once, and to ask GitHub once a day whether there's a new version, which you can turn off in Settings.</p></details>
+    <details><summary>Does anything leave my computer?</summary><p>No. Screen and sound are analysed on your machine and never sent anywhere. The app only goes online to download the product photo of the mouse once, and to ask GitHub once a day whether there's a new version, which you can turn off on the About page.</p></details>
     <details><summary>Will my settings work without the app?</summary><p>Yes. DPI, buttons, report rate and the saved lighting live in the mouse's own memory, on Linux, Windows or a console. Live effects and rules need the app running, which it does quietly in the tray.</p></details>
     <details><summary>What about other G502 models?</summary><p>The wired G502 HERO, the G502 Proteus Spectrum, the first G502 (Proteus Core), the wireless G502 LIGHTSPEED, the G502 X LIGHTSPEED (cable, receiver or POWERPLAY), the wired G502 X and the G502 X PLUS. If you have another one and want to help, <a href="https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md">here's how</a>: two read-only commands and an "Another mouse" issue.</p></details>
     <details><summary>Is it in my language?</summary><p>G502 Hub is in English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe, Русский, العربية, 日本語, 한국어 and 简体中文. It follows your system language, and you can pick another in Settings. Corrections from native speakers are welcome on GitHub.</p></details>
     <details><summary>Macros?</summary><p>Yes, two kinds. Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, scrolling and waits. Run by G502 Hub, it can also type text in your keyboard layout, repeat while you hold the button, toggle on and off, or play different steps on press, while held and on release. Record one by typing, or build it step by step.</p></details>
+    <details><summary>Can I use my G HUB Lua scripts?</summary><p>Most of them, yes. Open the Scripts page, pick a profile and paste the script, or import a <code>.lua</code> file or a Logitech XML profile. The common G HUB functions are there, such as <code>OnEvent</code>, <code>PressKey</code> and <code>PlayMacro</code>; a few rarer ones, such as <code>PressMacro</code>, aren't yet. They run in the app, without access to your files or the network, so keep G502 Hub running. They need lupa with Lua 5.3: <a href="https://github.com/Ahmedxsaad/g502-hub#what-it-does">how to get it</a>.</p></details>
   </div>
 </section>
 

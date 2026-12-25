@@ -174,8 +174,10 @@ g502hub/sharing.py       .g502profile files; settings.py: ~/.config/g502-hub/set
 g502hub/rules.py         Games & apps rules; context.py: what's in front (KWin, MPRIS, Steam)
 g502hub/keys.py          HID usages ↔ names ↔ evdev; keylabels.py: layout-aware key labels
 g502hub/lightfx.py       live effect color maths; lightsync_bridge.py: the DLL into Proton prefixes
-g502hub/effects/         screen.py, audio.py, gsi.py, lightsync.py, macroplayer.py, spy.py
-g502hub/gui/app.py       MainWindow, top bar, rail, tray, single instance
+g502hub/scripts.py       the Lua scripts, one per slot, and importing them; lua_keys.py: G HUB's key names
+g502hub/effects/         screen.py, audio.py, gsi.py, lightsync.py, macroplayer.py, spy.py; for Lua scripts: luaenv.py
+                         (the sandbox and the API), sink.py (what they press), kbdmon.py (modifiers held)
+g502hub/gui/app.py       MainWindow, top bar, rail, tray, single instance; chrome.py: the painted parts
 g502hub/gui/state.py     MouseState and the device thread (Bridge)
 g502hub/gui/tour.py      the guided tour overlay
 g502hub/gui/mouse_view.py, photo.py, shapes.py   the mouse picture: a Photo per model (download/crop,

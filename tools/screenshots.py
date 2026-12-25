@@ -5,7 +5,8 @@
     QT_QPA_PLATFORM=offscreen tools/screenshots.py --models
 
 Needs no mouse and opens no /dev: a G502 HERO is simulated from its memory dump in
-tests/fixtures, with made-up macros, rules, activity and screen (no screen sharing). Settings
+tests/fixtures, with made-up macros, rules, scripts, activity and screen (no screen sharing;
+the scripts don't run, so lupa isn't needed). Settings
 go to a throwaway folder. Every page is saved as the full window in docs/screenshots/ (for the
 README). For the website, pages that show the mouse are saved as just the rail and settings
 panel (website/screenshots/NAME-panel.webp), shown there next to Logitech's photo loaded live
@@ -22,6 +23,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -35,8 +37,8 @@ from PySide6.QtCore import QRectF, QSize, Qt, QTimer  # noqa: E402
 from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter, QPainterPath, QPen, QRadialGradient  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from g502hub import backup, context, device, onboard, settings  # noqa: E402
-from g502hub.effects import screen  # noqa: E402
+from g502hub import backup, context, device, onboard, scripts, settings  # noqa: E402
+from g502hub.effects import luaenv, screen  # noqa: E402
 from g502hub.macros import Macro, Step  # noqa: E402
 from g502hub.rules import Rule  # noqa: E402
 
@@ -252,7 +254,33 @@ settings.update(tour_done=True, macros=[m.to_dict() for m in (
     Rule("Counter-Strike 2", "game", "730", lighting="game").to_dict(),
 ], live={"effect": "screen", "on": False, "options": {"screen": {"dpi_area": "left"}}}, colors=["#ff2d95", "#7c4dff", "#00e5ff"])
 
-from g502hub.gui import theme, updates  # noqa: E402
+from g502hub.gui import lua_engine, macro_engine, theme, updates  # noqa: E402
+from g502hub.gui.pages.scripts import EXAMPLES  # noqa: E402
+
+
+class DemoScript:
+    """A script that looks like it's running, but isn't."""
+
+    loading = stopped = False
+
+    def __init__(self, source, host, name="", *, wait=True, on_loaded=None):
+        self.abort = threading.Event()
+        on_loaded(None)
+
+    def fire(self, *a):
+        pass
+
+    def idle(self):
+        return True
+
+    def stop(self, wait=0):
+        self.stopped = True
+
+
+macro_engine.MacroEngine._start = lambda self: None  # nobody presses a button, nothing gets played
+lua_engine.LuaScript, lua_engine.lua_available, luaenv.check_syntax = DemoScript, lambda: True, lambda source: None
+settings.update(lua_scripts=scripts.dump({1: scripts.ProfileScript(True, EXAMPLES[1][1]),
+                                          2: scripts.ProfileScript(True, EXAMPLES[2][1])}))
 
 updates.Updates.check_if_due = lambda self: None  # no network
 from g502hub.gui.app import RAIL, MainWindow  # noqa: E402
@@ -284,6 +312,7 @@ def shots():
     yield "assignments", lambda: show("assignments")
     yield "profiles", lambda: show("profiles")
     yield "macros", lambda: (m := show("macros")).edit(m.engine.macros[0])
+    yield "scripts", lambda: show("scripts")
     yield "about", lambda: show("about")
 
 
@@ -348,7 +377,7 @@ def run(it=None, wait=0):
         full = image.scaledToWidth(1920, Qt.TransformationMode.SmoothTransformation)
         full.save(str(FULL / f"{name}.webp"), "WEBP", 88)
         print(f"saved {FULL / name}.webp")
-        if ONE or name in ("macros", "about"):
+        if ONE or name in ("macros", "scripts", "about"):
             pass  # the README only (About shows Logitech's photo, which the site never hosts)
         elif w.center.currentWidget() is w.view:
             # The rail and settings panel alone: the website puts Logitech's photo next to it, live

@@ -148,6 +148,7 @@ playing contains something (browsers, mpv, VLC, Spotify, anime apps…).
 | ![Games & apps rules](docs/screenshots/games.webp) | ![Lighting saved on the mouse](docs/screenshots/lighting.webp) |
 | ![Sensitivity](docs/screenshots/sensitivity.webp) | ![Buttons](docs/screenshots/assignments.webp) |
 | ![Onboard profiles](docs/screenshots/profiles.webp) | ![Macros](docs/screenshots/macros.webp) |
+| ![Lua scripts](docs/screenshots/scripts.webp) | ![Live lighting](docs/screenshots/lighting-live.webp) |
 
 The mouse in the app is Logitech's product photo, which the app downloads from
 logitechg.com the first time it starts ([NOTICE.md](NOTICE.md)).
