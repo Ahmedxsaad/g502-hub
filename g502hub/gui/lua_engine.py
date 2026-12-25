@@ -13,7 +13,7 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Qt, Signal, Slot
+from PySide6.QtCore import QCoreApplication, QObject, Qt, Signal, Slot
 
 from .. import lua_keys, scripts, settings
 from ..device import snap_dpi
@@ -269,7 +269,7 @@ class LuaEngine(QObject, ScriptHost):
         if err is None:
             self._failed.pop(slot, None)
             profile = self.state.profile(slot)
-            pname = profile.name if (profile and profile.name) else self.tr("Slot {slot}").format(slot=slot)
+            pname = (profile and profile.name) or QCoreApplication.translate("ScriptsPage", "Profile {n}").format(n=slot)
             self.log(self.tr("Script loaded for {name} (slot {slot}).").format(name=pname, slot=slot))
         else:
             self._script = None

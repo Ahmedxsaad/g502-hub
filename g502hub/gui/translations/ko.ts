@@ -2014,11 +2014,6 @@ Continue?</source>
         <translation>lupa (Lua 5.3 런타임)가 설치되어 있지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <source>Slot {slot}</source>
-        <translation>슬롯 {slot}</translation>
-    </message>
-    <message>
         <location filename="../lua_engine.py" line="273"/>
         <source>Script loaded for {name} (slot {slot}).</source>
         <translation>{name} (슬롯 {slot})용 스크립트를 불러왔습니다.</translation>
@@ -3284,6 +3279,7 @@ Runtime &amp; sandbox
         <translation>이 스크립트를 저장하고 다시 시작</translation>
     </message>
     <message>
+        <location filename="../lua_engine.py" line="272"/>
         <location filename="../pages/scripts.py" line="571"/>
         <source>Profile {n}</source>
         <translation>프로필 {n}</translation>

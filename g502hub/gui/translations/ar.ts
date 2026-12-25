@@ -2014,11 +2014,6 @@ Continue?</source>
         <translation>lupa (بيئة تشغيل Lua 5.3) غير مثبتة.</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <source>Slot {slot}</source>
-        <translation>الخانة {slot}</translation>
-    </message>
-    <message>
         <location filename="../lua_engine.py" line="273"/>
         <source>Script loaded for {name} (slot {slot}).</source>
         <translation>تم تحميل البرنامج النصي لـ {name} (الخانة {slot}).</translation>
@@ -3284,6 +3279,7 @@ Runtime &amp; sandbox
         <translation>حفظ هذا النص وتشغيله من جديد</translation>
     </message>
     <message>
+        <location filename="../lua_engine.py" line="272"/>
         <location filename="../pages/scripts.py" line="571"/>
         <source>Profile {n}</source>
         <translation>ملف التعريف {n}</translation>

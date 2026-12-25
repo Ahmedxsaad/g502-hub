@@ -2014,11 +2014,6 @@ Continue?</source>
         <translation>lupa (среда выполнения Lua 5.3) не установлена.</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <source>Slot {slot}</source>
-        <translation>Слот {slot}</translation>
-    </message>
-    <message>
         <location filename="../lua_engine.py" line="273"/>
         <source>Script loaded for {name} (slot {slot}).</source>
         <translation>Скрипт загружен для {name} (слот {slot}).</translation>
@@ -3284,6 +3279,7 @@ Runtime &amp; sandbox
         <translation>Сохранить скрипт и запустить его заново</translation>
     </message>
     <message>
+        <location filename="../lua_engine.py" line="272"/>
         <location filename="../pages/scripts.py" line="571"/>
         <source>Profile {n}</source>
         <translation>Профиль {n}</translation>

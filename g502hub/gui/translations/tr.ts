@@ -2014,11 +2014,6 @@ Devam edilsin mi?</translation>
         <translation>lupa (Lua 5.3 çalışma zamanı) yüklü değil.</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <source>Slot {slot}</source>
-        <translation>Yuva {slot}</translation>
-    </message>
-    <message>
         <location filename="../lua_engine.py" line="273"/>
         <source>Script loaded for {name} (slot {slot}).</source>
         <translation>{name} (yuva {slot}) için betik yüklendi.</translation>
@@ -3284,6 +3279,7 @@ Runtime &amp; sandbox
         <translation>Bu betiği kaydet ve yeniden başlat</translation>
     </message>
     <message>
+        <location filename="../lua_engine.py" line="272"/>
         <location filename="../pages/scripts.py" line="571"/>
         <source>Profile {n}</source>
         <translation>Profil {n}</translation>

@@ -2014,11 +2014,6 @@ Continue?</source>
         <translation>未安装 lupa（Lua 5.3 运行时）。</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <source>Slot {slot}</source>
-        <translation>槽位 {slot}</translation>
-    </message>
-    <message>
         <location filename="../lua_engine.py" line="273"/>
         <source>Script loaded for {name} (slot {slot}).</source>
         <translation>已为「{name}」（槽位 {slot}）加载脚本。</translation>
@@ -3284,6 +3279,7 @@ G502 Hub 扩展 API（超越原版 G HUB）
         <translation>保存此脚本并重新启动</translation>
     </message>
     <message>
+        <location filename="../lua_engine.py" line="272"/>
         <location filename="../pages/scripts.py" line="571"/>
         <source>Profile {n}</source>
         <translation>配置 {n}</translation>

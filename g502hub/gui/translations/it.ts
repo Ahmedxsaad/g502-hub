@@ -2014,11 +2014,6 @@ Continuare?</translation>
         <translation>lupa (runtime Lua 5.3) non è installato.</translation>
     </message>
     <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <source>Slot {slot}</source>
-        <translation>Slot {slot}</translation>
-    </message>
-    <message>
         <location filename="../lua_engine.py" line="273"/>
         <source>Script loaded for {name} (slot {slot}).</source>
         <translation>Script caricato per {name} (slot {slot}).</translation>
@@ -3284,6 +3279,7 @@ Runtime &amp; sandbox
         <translation>Salva questo script e riavvialo</translation>
     </message>
     <message>
+        <location filename="../lua_engine.py" line="272"/>
         <location filename="../pages/scripts.py" line="571"/>
         <source>Profile {n}</source>
         <translation>Profilo {n}</translation>
