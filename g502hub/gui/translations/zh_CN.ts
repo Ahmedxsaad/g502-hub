@@ -652,62 +652,62 @@ Continue?</source>
 <context>
     <name>Chrome</name>
     <message>
-        <location filename="../chrome.py" line="204"/>
+        <location filename="../chrome.py" line="212"/>
         <source>Cable</source>
         <translation>有线</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="205"/>
+        <location filename="../chrome.py" line="213"/>
         <source>LIGHTSPEED receiver</source>
         <translation>LIGHTSPEED 接收器</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="206"/>
+        <location filename="../chrome.py" line="214"/>
         <source>POWERPLAY</source>
         <translation>POWERPLAY</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="207"/>
+        <location filename="../chrome.py" line="215"/>
         <source>Wireless</source>
         <translation>无线</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="312"/>
+        <location filename="../chrome.py" line="320"/>
         <source>Current DPI on the mouse: level {level} of {total}</source>
         <translation>鼠标当前 DPI：第 {level} 档，共 {total} 档</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="363"/>
+        <location filename="../chrome.py" line="371"/>
         <source>Battery: {percent} %, charging</source>
         <translation>电量：{percent}%，正在充电</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="364"/>
+        <location filename="../chrome.py" line="372"/>
         <source>Battery: {percent} %</source>
         <translation>电量：{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="373"/>
+        <location filename="../chrome.py" line="381"/>
         <source>{percent}%</source>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="585"/>
+        <location filename="../chrome.py" line="593"/>
         <source>Battery</source>
         <translation>电量</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="588"/>
+        <location filename="../chrome.py" line="596"/>
         <source>{percent} %, charging</source>
         <translation>{percent}%，正在充电</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="589"/>
+        <location filename="../chrome.py" line="597"/>
         <source>{percent} %</source>
         <translation>{percent} %</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="707"/>
+        <location filename="../chrome.py" line="715"/>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
@@ -2002,6 +2002,29 @@ Continue?</source>
     </message>
 </context>
 <context>
+    <name>LuaEngine</name>
+    <message>
+        <location filename="../lua_engine.py" line="179"/>
+        <source>Panic: script stopped and all virtual keys released.</source>
+        <translation>紧急停止：脚本已停止，所有虚拟按键已释放。</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="242"/>
+        <source>lupa (Lua 5.3 runtime) is not installed.</source>
+        <translation>未安装 lupa（Lua 5.3 运行时）。</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="272"/>
+        <source>Slot {slot}</source>
+        <translation>槽位 {slot}</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="273"/>
+        <source>Script loaded for {name} (slot {slot}).</source>
+        <translation>已为「{name}」（槽位 {slot}）加载脚本。</translation>
+    </message>
+</context>
+<context>
     <name>MacroCard</name>
     <message>
         <location filename="../pages/macros.py" line="98"/>
@@ -2343,187 +2366,187 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="359"/>
+        <location filename="../app.py" line="364"/>
         <source>Active onboard profile</source>
         <translation>当前激活的板载配置文件</translation>
     </message>
     <message>
-        <location filename="../app.py" line="597"/>
+        <location filename="../app.py" line="602"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="728"/>
+        <location filename="../app.py" line="734"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>配置 {n}：{name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="729"/>
+        <location filename="../app.py" line="735"/>
         <source>PROFILE {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="353"/>
+        <location filename="../app.py" line="358"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>鼠标及其连接方式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="384"/>
+        <location filename="../app.py" line="389"/>
         <source>See what&apos;s new and how to update</source>
         <translation>查看新功能和更新方法</translation>
     </message>
     <message>
-        <location filename="../app.py" line="389"/>
+        <location filename="../app.py" line="394"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
     <message>
-        <location filename="../app.py" line="405"/>
+        <location filename="../app.py" line="410"/>
         <source>On the mouse</source>
         <translation>鼠标板载灯效</translation>
     </message>
     <message>
-        <location filename="../app.py" line="408"/>
+        <location filename="../app.py" line="413"/>
         <source>Profile {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="414"/>
         <source>In the G9 cycle</source>
         <translation>在 G9 循环中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="414"/>
         <source>Not in the G9 cycle</source>
         <translation>不在 G9 循环中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="410"/>
+        <location filename="../app.py" line="415"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="419"/>
         <source>Manage profiles</source>
         <translation>管理配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="432"/>
+        <location filename="../app.py" line="437"/>
         <source>Firmware</source>
         <translation>固件版本</translation>
     </message>
     <message>
-        <location filename="../app.py" line="433"/>
+        <location filename="../app.py" line="438"/>
         <source>Onboard memory</source>
         <translation>板载配置管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="433"/>
+        <location filename="../app.py" line="438"/>
         <source>Format {format} · {count} profiles</source>
         <translation>格式 {format} · {count} 个配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="437"/>
+        <location filename="../app.py" line="442"/>
         <source>Back up the mouse now</source>
         <translation>立即备份鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="438"/>
+        <location filename="../app.py" line="443"/>
         <source>Restore a backup…</source>
         <translation>从备份文件恢复…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="440"/>
+        <location filename="../app.py" line="445"/>
         <source>Open the backups folder</source>
         <translation>打开备份文件夹</translation>
     </message>
     <message>
-        <location filename="../app.py" line="442"/>
+        <location filename="../app.py" line="447"/>
         <source>Copy details for a bug report</source>
         <translation>复制详细信息（用于反馈 Bug）</translation>
     </message>
     <message>
-        <location filename="../app.py" line="444"/>
+        <location filename="../app.py" line="449"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>已复制到剪贴板，可在提交 Issue 时直接粘贴。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="453"/>
         <source>Backing up…</source>
         <translation>正在备份板载内存…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="449"/>
+        <location filename="../app.py" line="454"/>
         <source>Backup failed: {error}</source>
         <translation>备份失败：{error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="450"/>
+        <location filename="../app.py" line="455"/>
         <source>Saved a backup of the mouse</source>
         <translation>已保存鼠标备份</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="459"/>
         <source>Take the tour</source>
         <translation>开始功能导览</translation>
     </message>
     <message>
-        <location filename="../app.py" line="457"/>
+        <location filename="../app.py" line="462"/>
         <source>Report a bug</source>
         <translation>反馈 Bug</translation>
     </message>
     <message>
-        <location filename="../app.py" line="459"/>
+        <location filename="../app.py" line="464"/>
         <source>Website and guides</source>
         <translation>网站与指南</translation>
     </message>
     <message>
-        <location filename="../app.py" line="461"/>
+        <location filename="../app.py" line="466"/>
         <source>About G502 Hub</source>
         <translation>关于 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="466"/>
+        <location filename="../app.py" line="471"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · 板载内存</translation>
     </message>
     <message>
-        <location filename="../app.py" line="665"/>
+        <location filename="../app.py" line="671"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · 休眠中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="675"/>
+        <location filename="../app.py" line="681"/>
         <source>No mouse</source>
         <translation>未连接鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="675"/>
+        <location filename="../app.py" line="681"/>
         <source>Looking for your mouse…</source>
         <translation>正在查找鼠标…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="738"/>
+        <location filename="../app.py" line="744"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>检测到 ratbagd (Piper) 正在后台运行，可能会覆盖 G-Shift 按键层。建议关闭 Piper 或停止 ratbagd 服务。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="750"/>
+        <location filename="../app.py" line="756"/>
         <source>Profile {slot}</source>
         <translation>配置文件 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="751"/>
+        <location filename="../app.py" line="757"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  槽位 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="783"/>
+        <location filename="../app.py" line="789"/>
         <source>Welcome to G502 Hub</source>
         <translation>欢迎使用 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="784"/>
+        <location filename="../app.py" line="790"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2532,7 +2555,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="788"/>
+        <location filename="../app.py" line="794"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2541,32 +2564,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 你所做的更改会保存在鼠标本身，因此在任何电脑上都能生效，即使没有运行本应用。这个简短的导览会带你了解各项功能的位置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="791"/>
+        <location filename="../app.py" line="797"/>
         <source>Profiles</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="792"/>
+        <location filename="../app.py" line="798"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>你的鼠标可保存 {n} 个配置。这里显示的是当前使用的配置：可在此选择其他配置，或按鼠标上的 G9 键切换。每个页面编辑的都是这里显示的配置。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="797"/>
+        <location filename="../app.py" line="803"/>
         <source>Lighting</source>
         <translation>灯光控制</translation>
     </message>
     <message>
-        <location filename="../app.py" line="798"/>
+        <location filename="../app.py" line="804"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 指示灯和 Logo 的颜色与效果，保存在鼠标上。应用运行时，实时灯效可以跟随你的屏幕、音乐或游戏变化。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="802"/>
+        <location filename="../app.py" line="808"/>
         <source>Buttons</source>
         <translation>按键功能分配</translation>
     </message>
     <message>
-        <location filename="../app.py" line="803"/>
+        <location filename="../app.py" line="809"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2575,97 +2598,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 的按键时生效。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="807"/>
+        <location filename="../app.py" line="813"/>
         <source>Sensitivity</source>
         <translation>灵敏度设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="808"/>
+        <location filename="../app.py" line="814"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>最多 5 个 DPI 档位：G8 和 G7 用于升降档位，按住 G6 时使用狙击档位。顶部栏会显示当前使用的档位。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="811"/>
+        <location filename="../app.py" line="817"/>
         <source>Onboard profiles</source>
         <translation>板载配置管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="812"/>
+        <location filename="../app.py" line="818"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>为每个配置命名、将其排除在 G9 循环之外、复制到其他槽位、保存为文件或恢复出厂设置。鼠标内存的备份功能在卡片下方。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="827"/>
+        <location filename="../app.py" line="833"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>设置开机启动 G502 Hub、最小化到托盘和更改语言。更新在“关于”中，点击顶部的 ? 按钮可再次查看此导览。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="905"/>
+        <location filename="../app.py" line="912"/>
         <source>{version} is out</source>
         <translation>{version} 已发布</translation>
     </message>
     <message>
-        <location filename="../app.py" line="918"/>
+        <location filename="../app.py" line="925"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>G502 Hub {version} 已发布，可在“关于”中更新。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="815"/>
+        <location filename="../app.py" line="821"/>
         <source>Macros</source>
         <translation>宏指令管理</translation>
     </message>
     <message>
-        <location filename="../app.py" line="816"/>
+        <location filename="../app.py" line="822"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>录制按键、点击、滚动和等待，然后把宏分配给某个按键。保存在鼠标上的宏在任何电脑上都能使用；由 G502 Hub 运行的宏还可以输入文本，并在按住按键时重复执行。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="820"/>
+        <location filename="../app.py" line="826"/>
         <source>Games &amp; apps</source>
         <translation>游戏与应用情景模式</translation>
     </message>
     <message>
-        <location filename="../app.py" line="821"/>
+        <location filename="../app.py" line="827"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会更改灯光或切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="823"/>
+        <location filename="../app.py" line="829"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>当游戏、应用或视频处于前台时，规则会切换配置；离开后会自动恢复。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="826"/>
+        <location filename="../app.py" line="832"/>
         <source>Settings</source>
         <translation>常规设置</translation>
     </message>
     <message>
-        <location filename="../app.py" line="854"/>
+        <location filename="../app.py" line="860"/>
         <source>Open G502 Hub</source>
         <translation>打开主界面</translation>
     </message>
     <message>
-        <location filename="../app.py" line="856"/>
+        <location filename="../app.py" line="862"/>
         <source>Live lighting</source>
         <translation>实时联动灯效</translation>
     </message>
     <message>
-        <location filename="../app.py" line="860"/>
+        <location filename="../app.py" line="866"/>
         <source>Quit</source>
         <translation>退出 G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="890"/>
+        <location filename="../app.py" line="896"/>
         <source>Live lighting: {effect}</source>
         <translation>实时联动灯效：{effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="891"/>
+        <location filename="../app.py" line="897"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 运行中</translation>
     </message>
     <message>
-        <location filename="../app.py" line="950"/>
+        <location filename="../app.py" line="962"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub 将在系统托盘保持后台运行。可通过托盘右键菜单彻底退出。</translation>
     </message>
@@ -2819,54 +2842,54 @@ G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="125"/>
+        <location filename="../app.py" line="129"/>
         <source>Looking for the mouse…</source>
         <translation>正在寻找鼠标设备…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="119"/>
-        <location filename="../app.py" line="211"/>
+        <location filename="../app.py" line="123"/>
+        <location filename="../app.py" line="215"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>请插入鼠标的数据线或接收器。无线鼠标可能需要移动一下才能唤醒。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="114"/>
-        <location filename="../app.py" line="210"/>
+        <location filename="../app.py" line="118"/>
+        <location filename="../app.py" line="214"/>
         <source>Connect your mouse</source>
         <translation>请连接你的鼠标</translation>
     </message>
     <message>
-        <location filename="../app.py" line="167"/>
+        <location filename="../app.py" line="171"/>
         <source>Plugged in but not showing up?</source>
         <translation>已插入但没有显示？</translation>
     </message>
     <message>
-        <location filename="../app.py" line="171"/>
+        <location filename="../app.py" line="175"/>
         <source>Linux needs a device rule before G502 Hub can open the mouse.</source>
         <translation>G502 Hub 打开鼠标之前，Linux 需要一条设备规则。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="176"/>
+        <location filename="../app.py" line="180"/>
         <source>Allow access</source>
         <translation>允许访问</translation>
     </message>
     <message>
-        <location filename="../app.py" line="178"/>
+        <location filename="../app.py" line="182"/>
         <source>Installs the device rule. It asks for your password.</source>
         <translation>安装设备规则，需要输入密码。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="202"/>
+        <location filename="../app.py" line="206"/>
         <source>Your {model} is asleep</source>
         <translation>你的 {model} 已休眠</translation>
     </message>
     <message>
-        <location filename="../app.py" line="203"/>
+        <location filename="../app.py" line="207"/>
         <source>Move it or click a button to wake it up. Everything you set is saved on the mouse.</source>
         <translation>移动鼠标或按任意键即可唤醒。你的所有设置都保存在鼠标上。</translation>
     </message>
     <message>
-        <location filename="../app.py" line="206"/>
+        <location filename="../app.py" line="210"/>
         <source>{percent} % when it went to sleep, {minutes} min ago</source>
         <translation>休眠时电量 {percent}%，{minutes} 分钟前</translation>
     </message>
@@ -3053,6 +3076,331 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
 </context>
 <context>
+    <name>ScriptsPage</name>
+    <message>
+        <location filename="../pages/scripts.py" line="24"/>
+        <source>Log every event</source>
+        <translation>记录所有按键事件</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="34"/>
+        <source>Sniper DPI while G6 is held</source>
+        <translation>按住 G6 时切换狙击 DPI</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="47"/>
+        <source>Back = Copy, Shift + Back = Paste</source>
+        <translation>后退键 = 复制，Shift + 后退键 = 粘贴</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="62"/>
+        <source>G7 / G8 step DPI stages</source>
+        <translation>G7 / G8 切换 DPI 档位</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="76"/>
+        <source>Observe buttons, modifiers &amp; timing</source>
+        <translation>监测按键、修饰键与按住时长</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="113"/>
+        <source>OnEvent(event, arg, family)   called for every event below
+  PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
+  MOUSE_BUTTON_PRESSED / MOUSE_BUTTON_RELEASED   arg = 1..11, family = &quot;mouse&quot;
+  G502 button numbers (OnEvent):
+    1 G1 Left · 2 G2 Right · 3 G3 Middle · 4 G4 Back · 5 G5 Forward
+    6 G6 Sniper · 7 G7 · 8 G8 · 9 G9 · 10 Tilt right · 11 Tilt left
+  Button 1 (Left click) only arrives after EnablePrimaryMouseButtonEvents(true).
+  Buttons keep their onboard action unless set to Disabled under Buttons.
+
+Logging &amp; time
+  OutputLogMessage(fmt, ...)    string.format-style, shown in the log below
+  OutputDebugMessage(fmt, ...)  alias of OutputLogMessage
+  ClearLog()
+  Sleep(ms)                     blocks this script only (cancelled on stop)
+  GetRunningTime()              ms since this script loaded
+  GetDate([fmt])                strftime-style timestamp
+
+Mouse
+  PressMouseButton(n) · ReleaseMouseButton(n) · PressAndReleaseMouseButton(n)
+    G HUB button numbers: 1 left · 2 middle · 3 right · 4 back · 5 forward
+  IsMouseButtonPressed(n)
+    1 left · 2 middle · 3 right · 4 back · 5 forward · 6..11 G6..G11
+  MoveMouseWheel(clicks)        negative scrolls down
+  MoveMouseRelative(dx, dy)
+  MoveMouseTo(x, y)             0..65535 across the display layout
+  GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
+  EnablePrimaryMouseButtonEvents(true|false)
+
+Keyboard
+  PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
+  IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
+  Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
+             enter escape tab space backspace delete insert home end pageup
+             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+
+Macros &amp; M-keys
+  PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  AbortMacro()
+  GetMKeyState() · SetMKeyState(1..3)
+
+G502 Hub extras (not in G HUB)
+  SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
+  SetProfile(slot_or_name)      slot 1..5 or profile name
+
+Runtime &amp; sandbox
+  Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
+  Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
+  limit; runaway loops stop cleanly on profile switch, Apply or Stop.</source>
+        <translation>OnEvent(event, arg, family)   事件入口函数，所有事件按顺序投递
+  PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0（配置槽位激活 / 切出）
+  MOUSE_BUTTON_PRESSED / MOUSE_BUTTON_RELEASED   arg = 1..11, family = &quot;mouse&quot;
+  G502 按键编号（OnEvent 的 arg）：
+    1 G1 左键 · 2 G2 右键 · 3 G3 中键 · 4 G4 后退 · 5 G5 前进
+    6 G6 狙击键 · 7 G7 · 8 G8 · 9 G9 · 10 滚轮右倾 · 11 滚轮左倾
+  按键 1（左键）默认不触发事件，需先调用 EnablePrimaryMouseButtonEvents(true)。
+  按键会保留原有板载功能；若仅用于 Lua，请在「按键」中将其设为禁用。
+
+日志与时间
+  OutputLogMessage(fmt, ...)    按 string.format 格式化并输出到下方日志框
+  OutputDebugMessage(fmt, ...)  OutputLogMessage 的别名
+  ClearLog()                    清空日志
+  Sleep(ms)                     仅阻塞当前脚本线程（停止脚本时立即中断）
+  GetRunningTime()              返回脚本加载至今的毫秒数
+  GetDate([fmt])                按 strftime 格式返回本地时间
+
+鼠标控制
+  PressMouseButton(n) · ReleaseMouseButton(n) · PressAndReleaseMouseButton(n)
+    G HUB 按键编号：1 左键 · 2 中键 · 3 右键 · 4 后退 · 5 前进
+  IsMouseButtonPressed(n)
+    1 左键 · 2 中键 · 3 右键 · 4 后退 · 5 前进 · 6..11 对应 G6..G11
+  MoveMouseWheel(clicks)        负值向下滚动
+  MoveMouseRelative(dx, dy)     相对移动光标
+  MoveMouseTo(x, y)             绝对移动（0..65535 覆盖整个桌面布局）
+  GetMousePosition()            -&gt; x, y（0..65535；支持 Hyprland IPC）
+  EnablePrimaryMouseButtonEvents(true|false)
+
+键盘控制
+  PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
+  IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
+  键名示例：a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
+           enter escape tab space backspace delete insert home end pageup
+           pagedown up down left right capslock numpad0-9 …（也支持 KEY_*）
+
+宏与 M 键
+  PlayMacro(&quot;name&quot;)             按名称或 ID 运行「宏编辑」中的宏并等待结束
+  AbortMacro()                  中止 Lua 启动的宏
+  GetMKeyState() · SetMKeyState(1..3)
+
+G502 Hub 扩展 API（超越原版 G HUB）
+  SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
+  SetProfile(slot_or_name)      按槽位号 1..5 或配置名称切换板载槽位
+
+运行方式与沙盒安全
+  Lua 脚本固定在电脑端的 G502 Hub 中运行（不写入鼠标板载内存）。
+  Lua 5.3 沙盒环境：禁用 io、require、package、debug 与 os.execute；内存上限 64 MB；
+  切换配置、点击应用或停止时，死循环会被指令钩子安全终止并自动释放已按下的键。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="390"/>
+        <source>SCRIPTS</source>
+        <translation>Lua 脚本</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="433"/>
+        <source>Lua scripts</source>
+        <translation>Lua 脚本</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="437"/>
+        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
+        <translation>G HUB 风格的脚本，每个配置一个。G502 Hub 打开或在托盘中时会运行当前配置的脚本；不会在鼠标上保存任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="446"/>
+        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
+        <translation>提示：脚本监听按键时，鼠标按键仍会保留原有的板载功能。若希望某个按键仅触发 Lua 脚本而不触发原功能，请在「按键」中将其设为「禁用」。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="462"/>
+        <source>Run with this profile</source>
+        <translation>随此配置运行</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="473"/>
+        <source>Insert example…</source>
+        <translation>插入示例脚本…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="476"/>
+        <source>Import from .lua / .xml…</source>
+        <translation>导入脚本（.lua / .xml）…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="479"/>
+        <source>API reference…</source>
+        <translation>API 参考文档…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="494"/>
+        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
+        <translation>-- 在此定义 OnEvent(event, arg, family)，或插入一个示例。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="501"/>
+        <source>Script log</source>
+        <translation>脚本输出日志</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="502"/>
+        <source>Clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="531"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="533"/>
+        <source>Stop the running script and release any virtual keys it held</source>
+        <translation>停止当前运行的脚本，并释放其按住的所有虚拟键盘/鼠标按键</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="536"/>
+        <source>Discard</source>
+        <translation>放弃</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="540"/>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="542"/>
+        <source>Save this script and start it again</source>
+        <translation>保存此脚本并重新启动</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="571"/>
+        <source>Profile {n}</source>
+        <translation>配置 {n}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="577"/>
+        <source>Unapplied changes</source>
+        <translation>有未应用的更改</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="577"/>
+        <source>No script</source>
+        <translation>没有脚本</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="578"/>
+        <source>{count} lines</source>
+        <translation>{count} 行</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="580"/>
+        <source>active</source>
+        <translation>当前激活</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="582"/>
+        <location filename="../pages/scripts.py" line="712"/>
+        <source>Running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="582"/>
+        <source>On</source>
+        <translation>已开启</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="667"/>
+        <source>Ln {line}, Col {col}</source>
+        <translation>第 {line} 行，第 {col} 列</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="670"/>
+        <source>Import Lua script</source>
+        <translation>导入 Lua 脚本</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="671"/>
+        <source>Lua &amp; Logitech XML (*.lua *.xml);;All files (*)</source>
+        <translation>Lua 与罗技 XML 文件 (*.lua *.xml);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="677"/>
+        <source>Couldn&apos;t import script: {error}</source>
+        <translation>无法导入脚本：{error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="680"/>
+        <source>Replace current script?</source>
+        <translation>替换当前脚本？</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="681"/>
+        <source>Replace the script in this slot with the imported one?</source>
+        <translation>是否用导入的脚本替换当前槽位中的脚本？</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="685"/>
+        <source>Imported Lua script from {name}</source>
+        <translation>已从 {name} 导入 Lua 脚本</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="698"/>
+        <source>lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.</source>
+        <translation>未安装 lupa（Lua 5.3 运行时）。请安装 python-lupa 或执行 pip install lupa。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="702"/>
+        <source>Not applied yet</source>
+        <translation>尚未应用</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="704"/>
+        <source>Loading script…</source>
+        <translation>正在加载脚本…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="708"/>
+        <source>No script yet. Insert an example, or define OnEvent(event, arg).</source>
+        <translation>还没有脚本。插入一个示例，或定义 OnEvent(event, arg)。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="710"/>
+        <source>Turned off</source>
+        <translation>已关闭</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="714"/>
+        <source>Stopped. Apply starts it again.</source>
+        <translation>已停止。点击“应用”重新启动。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="716"/>
+        <source>Runs when this profile is active</source>
+        <translation>此配置启用时运行</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="728"/>
+        <source>Note: IsModifierPressed() needs read access to /dev/input/event* (input group).</source>
+        <translation>提示：使用 IsModifierPressed() 监听全局修饰键需要 /dev/input/event* 读取权限（将当前用户加入 input 用户组后重新登录）。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="743"/>
+        <source>Lua API reference</source>
+        <translation>Lua API 参考文档</translation>
+    </message>
+</context>
+<context>
     <name>SensitivityPage</name>
     <message>
         <location filename="../pages/sensitivity.py" line="321"/>
@@ -3153,11 +3501,6 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>关闭主窗口时保持在系统托盘运行</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="131"/>
-        <source>Game rules, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
-        <translation>情景规则、电脑端宏指令、屏幕/音乐实时联动灯效及 DPI 悬浮弹窗仅在 G502 Hub 后台运行时生效；鼠标板载的按键映射和灵敏度设置随时可用。</translation>
-    </message>
-    <message>
         <location filename="../pages/settings.py" line="143"/>
         <source>Updates</source>
         <translation>软件更新</translation>
@@ -3247,6 +3590,11 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <location filename="../pages/settings.py" line="214"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>G502 Hub {version} 已发布（当前版本 {current}）。</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="131"/>
+        <source>Game rules, Lua scripts, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
+        <translation>游戏联动规则、Lua 脚本、软件运行宏、实时动态灯效及 DPI 弹窗提示仅在 G502 Hub 运行期间生效；保存在鼠标板载内存中的设置则不受影响。</translation>
     </message>
     <message>
         <location filename="../pages/settings.py" line="216"/>

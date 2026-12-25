@@ -57,6 +57,7 @@ class MacroEngine(QObject):
         self.error = None
         self._mask = 0
         self._starting = False
+        self._spy_listeners = []
         self._buttons_changed.connect(self._tick, Qt.ConnectionType.QueuedConnection)
         state.connectedChanged.connect(lambda _: self.sync(restart=True))
 
@@ -198,22 +199,80 @@ class MacroEngine(QObject):
         for slot, layer, button in self.app_uses(macro.id):
             self.assign(slot, layer, button, macro.id)
 
+    # ------------------------------------------------------------ shared spy & Lua helpers
+
+    @property
+    def spy_mask(self):
+        """Live 16-bit physical button mask from Mouse Button Spy (0 if not running)."""
+        return self.spy.mask if self.spy is not None else 0
+
+    def _ensure_player(self):
+        from ..effects.macroplayer import MacroPlayer
+        if self.player is None:
+            self.player = MacroPlayer()
+
+    def add_spy_listener(self, callback):
+        """Register `callback(old_mask, new_mask)` and ensure Mouse Button Spy runs."""
+        self._ensure_player()
+        if callback not in self._spy_listeners:
+            self._spy_listeners.append(callback)
+        self.sync()
+
+    def remove_spy_listener(self, callback):
+        """Unregister a spy listener and stop Mouse Button Spy if nothing else needs it."""
+        if callback in self._spy_listeners:
+            self._spy_listeners.remove(callback)
+        self.sync()
+
+    def find_macro(self, name_or_id):
+        """Find a macro by id or exact name (case-sensitive, then case-insensitive)."""
+        for m in self.macros:
+            if m.id == name_or_id or m.name == name_or_id:
+                return m
+        low = str(name_or_id).lower()
+        for m in self.macros:
+            if m.name.lower() == low:
+                return m
+        return None
+
+    def play_macro_sync(self, name_or_id, abort_event):
+        """Run a saved macro once (called from a Lua worker thread) and wait until it finishes."""
+        import threading
+        macro = self.find_macro(name_or_id)
+        player = self.player
+        if macro is None or player is None:
+            return False
+        events = macros.expand(macro, self.keylabels.typing)
+        key = ("lua", threading.get_ident())
+        player.press(key, events, "once")
+        while key in player.running():
+            if abort_event.wait(0.02):
+                player.stop(key)
+                break
+        return True
+
+    def abort_lua_macros(self):
+        """Stop macros started by Lua scripts."""
+        if self.player is None:
+            return
+        for key in list(self.player.running()):
+            if isinstance(key, tuple) and key and key[0] == "lua":
+                self.player.stop(key, wait=0.2)
+
     # ------------------------------------------------------------ playing app macros
 
     def sync(self, restart=False):
-        """Run the button spy and the player only while some button uses an app macro."""
-        want = bool(self.app_buttons or self.toggles) and self.state.connected
+        """Run the button spy and the player while any button or Lua script needs them."""
+        want = bool(self.app_buttons or self.toggles or self._spy_listeners) and self.state.connected
         if restart or not want:
             self._stop()
         if want and self.spy is None and not self._starting:
             self._start()
 
     def _start(self):
-        from ..effects.macroplayer import MacroPlayer
         from ..effects.spy import ButtonSpy
         self._starting = True
-        if self.player is None:
-            self.player = MacroPlayer()
+        self._ensure_player()
 
         def job(dev):
             dev.spy_start()
@@ -260,6 +319,11 @@ class MacroEngine(QObject):
             return
         slot = self.state.active_slot
         for old, new in self.spy.changes():
+            for listener in list(self._spy_listeners):
+                try:
+                    listener(old, new)
+                except Exception:  # noqa: BLE001
+                    pass
             layer = 1 if self._gshift_held(new | old) else 0
             for button in range(16):
                 bit = 1 << button

@@ -27,6 +27,7 @@ pkgbase = g502-hub
 	depends = gst-plugin-pipewire
 	depends = libpulse
 	optdepends = steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games
+	optdepends = python-lupa: Lua scripts
 	source = g502-hub::git+https://github.com/Ahmedxsaad/g502-hub.git#tag=v0.10.0
 	sha256sums = SKIP
 

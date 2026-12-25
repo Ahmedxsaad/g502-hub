@@ -141,6 +141,9 @@ minutes) checks that every AUR commit matches the tag byte for byte.
      portal, audio via `parec`, CS2/Dota GSI on :41502, the LIGHTSYNC UDP bridge on :41503).
    - `MacroEngine`: app macros disable the button on the mouse. The Button Spy (0x8110,
      its own hidraw fd and thread) then tells `MacroPlayer` (evdev uinput) to play.
+   - `LuaEngine` (#27): the active profile's G HUB-style script, sandboxed Lua 5.3 (optional lupa,
+     `effects/luaenv.py`) on its own thread, fed by the Button Spy. The page saves and runs a script
+     only on Apply. `KeyboardMonitor` reads modifiers only, and only once a script asks.
    - `RulesEngine`: a 300 ms tick over `ContextWatcher` (KWin script and MPRIS over D-Bus,
      a Steam /proc scan) switches profile and/or lighting.
 6. **Window** (`gui/app.py`, painted parts in `gui/chrome.py`):
@@ -177,8 +180,8 @@ g502hub/gui/state.py     MouseState and the device thread (Bridge)
 g502hub/gui/tour.py      the guided tour overlay
 g502hub/gui/mouse_view.py, photo.py, shapes.py   the mouse picture: a Photo per model (download/crop,
                          button spots, light areas), the LED glow
-g502hub/gui/live.py, macro_engine.py, rules_engine.py   the engines above
-g502hub/gui/pages/       lighting, assignments, sensitivity, profiles, macros, games, settings, about
+g502hub/gui/live.py, macro_engine.py, rules_engine.py, lua_engine.py   the engines above
+g502hub/gui/pages/       lighting, assignments, sensitivity, profiles, macros, scripts, games, settings, about
 g502hub/gui/theme.py     colors, stylesheet, painted icons; widgets.py: shared widgets
 g502hub/gui/labels.py    translated names (buttons in HERO-slot order); i18n.py: languages
 g502hub/gui/system.py    autostart, OSD, udev rule + PermissionFix; updates.py: update check

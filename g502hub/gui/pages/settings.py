@@ -128,7 +128,7 @@ class SettingsPage(Page):
         self.close_to_tray.setChecked(settings.load().get("close_to_tray", True))
         self.close_to_tray.toggled.connect(lambda on: settings.update(close_to_tray=on))
         tray = setting(self.tr("Keep running in the tray when I close the window"), None, self.close_to_tray)
-        tray.setToolTip(self.tr("Game rules, macros run by the app, live lighting and the DPI popup only "
+        tray.setToolTip(self.tr("Game rules, Lua scripts, macros run by the app, live lighting and the DPI popup only "
                                 "work while G502 Hub runs. Settings saved on the mouse work either way."))
         col.addWidget(tray)
         col.addWidget(line())

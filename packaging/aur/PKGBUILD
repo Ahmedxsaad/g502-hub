@@ -11,7 +11,8 @@ depends=('python' 'pyside6' 'qt6-svg' 'python-numpy' 'python-gobject' 'python-db
 makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel'
              'clang' 'llvm' 'lld')
 checkdepends=('python-pytest')
-optdepends=('steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games')
+optdepends=('steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games'
+            'python-lupa: Lua scripts')
 source=("$pkgname::git+$url.git#tag=v$pkgver")
 sha256sums=('SKIP')
 

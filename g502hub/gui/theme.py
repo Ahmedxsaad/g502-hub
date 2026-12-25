@@ -111,6 +111,14 @@ QLineEdit#ProfileName:focus {{ border: 1px solid {ACCENT}; background: {SURFACE}
 QLabel#MouseTag, QLabel#AppTag {{ border-radius: 9px; padding: 2px 8px; font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }}
 QLabel#MouseTag {{ background: rgba(20, 180, 255, 40); color: {ACCENT}; }}
 QLabel#AppTag {{ background: rgba(155, 92, 255, 40); color: #c4a3ff; }}
+QPlainTextEdit#CodeEditor, QPlainTextEdit#LogView {{
+    background: {BG}; color: {TEXT}; border: 1px solid {LINE}; border-radius: 12px;
+    font-family: "JetBrains Mono", "Fira Code", "Noto Sans Mono", "DejaVu Sans Mono", monospace; font-size: 13px;
+    selection-background-color: #1f4f6e;
+}}
+QPlainTextEdit#CodeEditor:focus {{ border: 1px solid {ACCENT}; }}
+QPlainTextEdit#LogView {{ color: {MUTED}; font-size: 12px; padding: 6px 8px; }}
+QDialog {{ background: {BG}; }}
 #EditorCard {{ background: {SURFACE}; border: 1px solid {LINE}; border-radius: 18px; }}
 QLineEdit#MacroName {{ background: {BG}; font-size: 16px; font-weight: 600; min-height: 30px; }}
 QListWidget#Steps {{ background: transparent; }}
@@ -226,6 +234,10 @@ QScrollArea {{ background: transparent; border: none; }}
 QScrollArea > #qt_scrollarea_viewport, QScrollArea > #qt_scrollarea_viewport > QWidget {{
     background: transparent;
 }}
+QScrollBar:horizontal {{ background: transparent; height: 8px; margin: 0; border: none; }}
+QScrollBar::handle:horizontal {{ background: {BORDER}; border-radius: 3px; min-width: 30px; margin: 1px; }}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{ width: 0; }}
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{ background: transparent; }}
 QScrollBar:vertical {{ background: transparent; width: 6px; }}
 QScrollBar::handle:vertical {{ background: {HOVER}; border-radius: 3px; min-height: 24px; }}
 QScrollBar::handle:vertical:hover {{ background: {BORDER}; }}
@@ -517,7 +529,7 @@ def _icon_path(name):
 # The design's icons: Lucide (assets/lucide, ISC licence), by the names the app uses for them
 LUCIDE = {
     "sensitivity": "crosshair", "assignments": "mouse-pointer-click", "lighting": "sun", "profiles": "layers",
-    "macros": "list-video", "games": "gamepad-2", "settings": "settings", "about": "info",
+    "macros": "list-video", "scripts": "code-xml", "games": "gamepad-2", "settings": "settings", "about": "info",
     "cable": "usb", "receiver": "radio-receiver", "powerplay": "zap", "unplugged": "unplug", "chevron": "chevron-down",
     "shield": "shield-check", "history": "history", "folder": "folder-open", "copy": "copy", "play": "play",
     "bug": "bug", "globe": "globe", "star": "star", "trash": "trash-2", "search": "search", "undo": "undo-2",

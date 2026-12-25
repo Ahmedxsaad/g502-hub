@@ -75,6 +75,11 @@ class ButtonSpy:
         if self.state == "running":
             self.state = "idle"
 
+    @property
+    def mask(self):
+        """Latest 16-bit physical button bitmask reported by the mouse."""
+        return self._mask
+
     def changes(self):
         """(old_mask, new_mask) for every change since the last call."""
         with self._lock:

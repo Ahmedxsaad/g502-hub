@@ -652,62 +652,62 @@ Continue?</source>
 <context>
     <name>Chrome</name>
     <message>
-        <location filename="../chrome.py" line="204"/>
+        <location filename="../chrome.py" line="212"/>
         <source>Cable</source>
         <translation>케이블</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="205"/>
+        <location filename="../chrome.py" line="213"/>
         <source>LIGHTSPEED receiver</source>
         <translation>LIGHTSPEED 수신기</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="206"/>
+        <location filename="../chrome.py" line="214"/>
         <source>POWERPLAY</source>
         <translation>POWERPLAY</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="207"/>
+        <location filename="../chrome.py" line="215"/>
         <source>Wireless</source>
         <translation>무선</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="312"/>
+        <location filename="../chrome.py" line="320"/>
         <source>Current DPI on the mouse: level {level} of {total}</source>
         <translation>마우스의 현재 DPI: {total}단계 중 {level}단계</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="363"/>
+        <location filename="../chrome.py" line="371"/>
         <source>Battery: {percent} %, charging</source>
         <translation>배터리: {percent}%, 충전 중</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="364"/>
+        <location filename="../chrome.py" line="372"/>
         <source>Battery: {percent} %</source>
         <translation>배터리: {percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="373"/>
+        <location filename="../chrome.py" line="381"/>
         <source>{percent}%</source>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="585"/>
+        <location filename="../chrome.py" line="593"/>
         <source>Battery</source>
         <translation>배터리</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="588"/>
+        <location filename="../chrome.py" line="596"/>
         <source>{percent} %, charging</source>
         <translation>{percent}%, 충전 중</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="589"/>
+        <location filename="../chrome.py" line="597"/>
         <source>{percent} %</source>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="707"/>
+        <location filename="../chrome.py" line="715"/>
         <source>Undo</source>
         <translation>실행 취소</translation>
     </message>
@@ -2002,6 +2002,29 @@ Continue?</source>
     </message>
 </context>
 <context>
+    <name>LuaEngine</name>
+    <message>
+        <location filename="../lua_engine.py" line="179"/>
+        <source>Panic: script stopped and all virtual keys released.</source>
+        <translation>긴급 정지: 스크립트를 중지하고 모든 가상 키를 해제했습니다.</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="242"/>
+        <source>lupa (Lua 5.3 runtime) is not installed.</source>
+        <translation>lupa (Lua 5.3 런타임)가 설치되어 있지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="272"/>
+        <source>Slot {slot}</source>
+        <translation>슬롯 {slot}</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="273"/>
+        <source>Script loaded for {name} (slot {slot}).</source>
+        <translation>{name} (슬롯 {slot})용 스크립트를 불러왔습니다.</translation>
+    </message>
+</context>
+<context>
     <name>MacroCard</name>
     <message>
         <location filename="../pages/macros.py" line="98"/>
@@ -2343,187 +2366,187 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="359"/>
+        <location filename="../app.py" line="364"/>
         <source>Active onboard profile</source>
         <translation>사용 중인 온보드 프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="597"/>
+        <location filename="../app.py" line="602"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="728"/>
+        <location filename="../app.py" line="734"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>프로필 {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="729"/>
+        <location filename="../app.py" line="735"/>
         <source>PROFILE {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="353"/>
+        <location filename="../app.py" line="358"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>마우스와 연결 방식</translation>
     </message>
     <message>
-        <location filename="../app.py" line="384"/>
+        <location filename="../app.py" line="389"/>
         <source>See what&apos;s new and how to update</source>
         <translation>새로운 점과 업데이트 방법 보기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="389"/>
+        <location filename="../app.py" line="394"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../app.py" line="405"/>
+        <location filename="../app.py" line="410"/>
         <source>On the mouse</source>
         <translation>마우스 본체</translation>
     </message>
     <message>
-        <location filename="../app.py" line="408"/>
+        <location filename="../app.py" line="413"/>
         <source>Profile {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="414"/>
         <source>In the G9 cycle</source>
         <translation>G9 순환에 포함</translation>
     </message>
     <message>
-        <location filename="../app.py" line="409"/>
+        <location filename="../app.py" line="414"/>
         <source>Not in the G9 cycle</source>
         <translation>G9 순환에서 제외</translation>
     </message>
     <message>
-        <location filename="../app.py" line="410"/>
+        <location filename="../app.py" line="415"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="419"/>
         <source>Manage profiles</source>
         <translation>프로필 관리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="432"/>
+        <location filename="../app.py" line="437"/>
         <source>Firmware</source>
         <translation>펌웨어</translation>
     </message>
     <message>
-        <location filename="../app.py" line="433"/>
+        <location filename="../app.py" line="438"/>
         <source>Onboard memory</source>
         <translation>온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="433"/>
+        <location filename="../app.py" line="438"/>
         <source>Format {format} · {count} profiles</source>
         <translation>형식 {format} · 프로필 {count}개</translation>
     </message>
     <message>
-        <location filename="../app.py" line="437"/>
+        <location filename="../app.py" line="442"/>
         <source>Back up the mouse now</source>
         <translation>지금 마우스 백업</translation>
     </message>
     <message>
-        <location filename="../app.py" line="438"/>
+        <location filename="../app.py" line="443"/>
         <source>Restore a backup…</source>
         <translation>백업 복원…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="440"/>
+        <location filename="../app.py" line="445"/>
         <source>Open the backups folder</source>
         <translation>백업 폴더 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="442"/>
+        <location filename="../app.py" line="447"/>
         <source>Copy details for a bug report</source>
         <translation>버그 신고용으로 정보 복사</translation>
     </message>
     <message>
-        <location filename="../app.py" line="444"/>
+        <location filename="../app.py" line="449"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>복사했어요. 버그 신고에 붙여넣어 주세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="448"/>
+        <location filename="../app.py" line="453"/>
         <source>Backing up…</source>
         <translation>백업하는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="449"/>
+        <location filename="../app.py" line="454"/>
         <source>Backup failed: {error}</source>
         <translation>백업 실패: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="450"/>
+        <location filename="../app.py" line="455"/>
         <source>Saved a backup of the mouse</source>
         <translation>마우스 백업을 저장했어요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="459"/>
         <source>Take the tour</source>
         <translation>둘러보기 시작</translation>
     </message>
     <message>
-        <location filename="../app.py" line="457"/>
+        <location filename="../app.py" line="462"/>
         <source>Report a bug</source>
         <translation>버그 신고</translation>
     </message>
     <message>
-        <location filename="../app.py" line="459"/>
+        <location filename="../app.py" line="464"/>
         <source>Website and guides</source>
         <translation>웹사이트와 안내서</translation>
     </message>
     <message>
-        <location filename="../app.py" line="461"/>
+        <location filename="../app.py" line="466"/>
         <source>About G502 Hub</source>
         <translation>G502 Hub 정보</translation>
     </message>
     <message>
-        <location filename="../app.py" line="466"/>
+        <location filename="../app.py" line="471"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · 온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="665"/>
+        <location filename="../app.py" line="671"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · 절전 중</translation>
     </message>
     <message>
-        <location filename="../app.py" line="675"/>
+        <location filename="../app.py" line="681"/>
         <source>No mouse</source>
         <translation>마우스 없음</translation>
     </message>
     <message>
-        <location filename="../app.py" line="675"/>
+        <location filename="../app.py" line="681"/>
         <source>Looking for your mouse…</source>
         <translation>마우스를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="738"/>
+        <location filename="../app.py" line="744"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd(Piper)가 실행 중이라 G-Shift 레이어를 덮어쓸 수 있어요. Piper를 닫거나 ratbagd를 중지하세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="750"/>
+        <location filename="../app.py" line="756"/>
         <source>Profile {slot}</source>
         <translation>프로필 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="751"/>
+        <location filename="../app.py" line="757"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="783"/>
+        <location filename="../app.py" line="789"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hub에 오신 것을 환영해요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="784"/>
+        <location filename="../app.py" line="790"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2532,7 +2555,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="788"/>
+        <location filename="../app.py" line="794"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2541,32 +2564,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="791"/>
+        <location filename="../app.py" line="797"/>
         <source>Profiles</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="792"/>
+        <location filename="../app.py" line="798"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>마우스에는 프로필이 {n}개 있어요. 여기 표시된 프로필이 현재 사용 중이에요. 여기서 다른 프로필을 선택하거나 마우스의 G9 버튼을 누르세요. 모든 페이지에서 여기 표시된 프로필을 편집해요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="797"/>
+        <location filename="../app.py" line="803"/>
         <source>Lighting</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../app.py" line="798"/>
+        <location filename="../app.py" line="804"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 조명과 로고의 색상과 효과를 설정하고 마우스에 저장해요. 라이브 효과는 앱이 실행되는 동안 화면, 음악 또는 게임에 맞춰 바뀌어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="802"/>
+        <location filename="../app.py" line="808"/>
         <source>Buttons</source>
         <translation>버튼</translation>
     </message>
     <message>
-        <location filename="../app.py" line="803"/>
+        <location filename="../app.py" line="809"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2575,97 +2598,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어요. G-Shift로 설정한 버튼을 누르고 있는 동안 이 동작이 사용돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="807"/>
+        <location filename="../app.py" line="813"/>
         <source>Sensitivity</source>
         <translation>감도</translation>
     </message>
     <message>
-        <location filename="../app.py" line="808"/>
+        <location filename="../app.py" line="814"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>DPI 레벨은 최대 5개예요. G8과 G7 버튼으로 레벨을 올리고 내리며, G6 버튼을 누르고 있는 동안에는 스나이퍼 레벨이 적용돼요. 사용 중인 레벨은 상단 바에 표시돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="811"/>
+        <location filename="../app.py" line="817"/>
         <source>Onboard profiles</source>
         <translation>온보드 프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="812"/>
+        <location filename="../app.py" line="818"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>각 프로필의 이름을 정하고, G9 순환에서 제외하고, 다른 슬롯에 복사하고, 파일로 저장하거나 초기화할 수 있어요. 마우스 메모리 백업은 카드 아래에 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="827"/>
+        <location filename="../app.py" line="833"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>G502 Hub 자동 시작, 트레이 상주, 언어 변경을 설정해요. 업데이트는 정보에 있고, 상단의 ? 버튼을 누르면 이 둘러보기를 다시 볼 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="905"/>
+        <location filename="../app.py" line="912"/>
         <source>{version} is out</source>
         <translation>{version} 출시</translation>
     </message>
     <message>
-        <location filename="../app.py" line="918"/>
+        <location filename="../app.py" line="925"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>G502 Hub {version} 버전이 나왔어요. 정보에서 업데이트하세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="815"/>
+        <location filename="../app.py" line="821"/>
         <source>Macros</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../app.py" line="816"/>
+        <location filename="../app.py" line="822"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>키, 클릭, 스크롤, 대기를 녹화한 다음 매크로를 버튼에 할당하세요. 마우스에 저장한 매크로는 어디서든 작동하고, G502 Hub에서 실행하는 매크로는 텍스트 입력과 버튼을 누르고 있는 동안 반복도 할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="820"/>
+        <location filename="../app.py" line="826"/>
         <source>Games &amp; apps</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../app.py" line="821"/>
+        <location filename="../app.py" line="827"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 조명을 바꾸거나 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="823"/>
+        <location filename="../app.py" line="829"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="826"/>
+        <location filename="../app.py" line="832"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../app.py" line="854"/>
+        <location filename="../app.py" line="860"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hub 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="856"/>
+        <location filename="../app.py" line="862"/>
         <source>Live lighting</source>
         <translation>라이브 효과</translation>
     </message>
     <message>
-        <location filename="../app.py" line="860"/>
+        <location filename="../app.py" line="866"/>
         <source>Quit</source>
         <translation>종료</translation>
     </message>
     <message>
-        <location filename="../app.py" line="890"/>
+        <location filename="../app.py" line="896"/>
         <source>Live lighting: {effect}</source>
         <translation>라이브 효과: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="891"/>
+        <location filename="../app.py" line="897"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 켜짐</translation>
     </message>
     <message>
-        <location filename="../app.py" line="950"/>
+        <location filename="../app.py" line="962"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub는 트레이에서 계속 실행돼요. 종료하려면 트레이 메뉴를 사용하세요.</translation>
     </message>
@@ -2819,54 +2842,54 @@ G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어�
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="125"/>
+        <location filename="../app.py" line="129"/>
         <source>Looking for the mouse…</source>
         <translation>마우스를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="119"/>
-        <location filename="../app.py" line="211"/>
+        <location filename="../app.py" line="123"/>
+        <location filename="../app.py" line="215"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>케이블이나 리시버를 연결하세요. 무선 마우스는 살짝 움직여야 깨어날 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="114"/>
-        <location filename="../app.py" line="210"/>
+        <location filename="../app.py" line="118"/>
+        <location filename="../app.py" line="214"/>
         <source>Connect your mouse</source>
         <translation>마우스를 연결하세요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="167"/>
+        <location filename="../app.py" line="171"/>
         <source>Plugged in but not showing up?</source>
         <translation>연결했는데 보이지 않나요?</translation>
     </message>
     <message>
-        <location filename="../app.py" line="171"/>
+        <location filename="../app.py" line="175"/>
         <source>Linux needs a device rule before G502 Hub can open the mouse.</source>
         <translation>G502 Hub가 마우스를 열려면 Linux에 장치 규칙이 필요해요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="176"/>
+        <location filename="../app.py" line="180"/>
         <source>Allow access</source>
         <translation>접근 허용</translation>
     </message>
     <message>
-        <location filename="../app.py" line="178"/>
+        <location filename="../app.py" line="182"/>
         <source>Installs the device rule. It asks for your password.</source>
         <translation>장치 규칙을 설치해요. 비밀번호를 물어봐요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="202"/>
+        <location filename="../app.py" line="206"/>
         <source>Your {model} is asleep</source>
         <translation>{model}이(가) 절전 중이에요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="203"/>
+        <location filename="../app.py" line="207"/>
         <source>Move it or click a button to wake it up. Everything you set is saved on the mouse.</source>
         <translation>움직이거나 버튼을 누르면 깨어나요. 설정한 내용은 모두 마우스에 저장돼 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="206"/>
+        <location filename="../app.py" line="210"/>
         <source>{percent} % when it went to sleep, {minutes} min ago</source>
         <translation>절전 시 {percent}%, {minutes}분 전</translation>
     </message>
@@ -3053,6 +3076,331 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
     </message>
 </context>
 <context>
+    <name>ScriptsPage</name>
+    <message>
+        <location filename="../pages/scripts.py" line="24"/>
+        <source>Log every event</source>
+        <translation>모든 이벤트 로그 기록</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="34"/>
+        <source>Sniper DPI while G6 is held</source>
+        <translation>G6를 누르는 동안 스나이퍼 DPI</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="47"/>
+        <source>Back = Copy, Shift + Back = Paste</source>
+        <translation>뒤로 = 복사, Shift + 뒤로 = 붙여넣기</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="62"/>
+        <source>G7 / G8 step DPI stages</source>
+        <translation>G7 / G8로 DPI 단계 전환</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="76"/>
+        <source>Observe buttons, modifiers &amp; timing</source>
+        <translation>버튼, 보조 키 및 타이밍 관찰</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="113"/>
+        <source>OnEvent(event, arg, family)   called for every event below
+  PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
+  MOUSE_BUTTON_PRESSED / MOUSE_BUTTON_RELEASED   arg = 1..11, family = &quot;mouse&quot;
+  G502 button numbers (OnEvent):
+    1 G1 Left · 2 G2 Right · 3 G3 Middle · 4 G4 Back · 5 G5 Forward
+    6 G6 Sniper · 7 G7 · 8 G8 · 9 G9 · 10 Tilt right · 11 Tilt left
+  Button 1 (Left click) only arrives after EnablePrimaryMouseButtonEvents(true).
+  Buttons keep their onboard action unless set to Disabled under Buttons.
+
+Logging &amp; time
+  OutputLogMessage(fmt, ...)    string.format-style, shown in the log below
+  OutputDebugMessage(fmt, ...)  alias of OutputLogMessage
+  ClearLog()
+  Sleep(ms)                     blocks this script only (cancelled on stop)
+  GetRunningTime()              ms since this script loaded
+  GetDate([fmt])                strftime-style timestamp
+
+Mouse
+  PressMouseButton(n) · ReleaseMouseButton(n) · PressAndReleaseMouseButton(n)
+    G HUB button numbers: 1 left · 2 middle · 3 right · 4 back · 5 forward
+  IsMouseButtonPressed(n)
+    1 left · 2 middle · 3 right · 4 back · 5 forward · 6..11 G6..G11
+  MoveMouseWheel(clicks)        negative scrolls down
+  MoveMouseRelative(dx, dy)
+  MoveMouseTo(x, y)             0..65535 across the display layout
+  GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
+  EnablePrimaryMouseButtonEvents(true|false)
+
+Keyboard
+  PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
+  IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
+  Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
+             enter escape tab space backspace delete insert home end pageup
+             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+
+Macros &amp; M-keys
+  PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  AbortMacro()
+  GetMKeyState() · SetMKeyState(1..3)
+
+G502 Hub extras (not in G HUB)
+  SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
+  SetProfile(slot_or_name)      slot 1..5 or profile name
+
+Runtime &amp; sandbox
+  Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
+  Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
+  limit; runaway loops stop cleanly on profile switch, Apply or Stop.</source>
+        <translation>OnEvent(event, arg, family)   called for every event below
+  PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
+  MOUSE_BUTTON_PRESSED / MOUSE_BUTTON_RELEASED   arg = 1..11, family = &quot;mouse&quot;
+  G502 button numbers (OnEvent):
+    1 G1 Left · 2 G2 Right · 3 G3 Middle · 4 G4 Back · 5 G5 Forward
+    6 G6 Sniper · 7 G7 · 8 G8 · 9 G9 · 10 Tilt right · 11 Tilt left
+  Button 1 (Left click) only arrives after EnablePrimaryMouseButtonEvents(true).
+  Buttons keep their onboard action unless set to Disabled under Buttons.
+
+Logging &amp; time
+  OutputLogMessage(fmt, ...)    string.format-style, shown in the log below
+  OutputDebugMessage(fmt, ...)  alias of OutputLogMessage
+  ClearLog()
+  Sleep(ms)                     blocks this script only (cancelled on stop)
+  GetRunningTime()              ms since this script loaded
+  GetDate([fmt])                strftime-style timestamp
+
+Mouse
+  PressMouseButton(n) · ReleaseMouseButton(n) · PressAndReleaseMouseButton(n)
+    G HUB button numbers: 1 left · 2 middle · 3 right · 4 back · 5 forward
+  IsMouseButtonPressed(n)
+    1 left · 2 middle · 3 right · 4 back · 5 forward · 6..11 G6..G11
+  MoveMouseWheel(clicks)        negative scrolls down
+  MoveMouseRelative(dx, dy)
+  MoveMouseTo(x, y)             0..65535 across the display layout
+  GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
+  EnablePrimaryMouseButtonEvents(true|false)
+
+Keyboard
+  PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
+  IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
+  Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
+             enter escape tab space backspace delete insert home end pageup
+             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+
+Macros &amp; M-keys
+  PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  AbortMacro()
+  GetMKeyState() · SetMKeyState(1..3)
+
+G502 Hub extras (not in G HUB)
+  SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
+  SetProfile(slot_or_name)      slot 1..5 or profile name
+
+Runtime &amp; sandbox
+  Lua scripts always run in G502 Hub on your PC (not in mouse onboard memory).
+  Sandboxed Lua 5.3: no io, require, package, debug or os.execute; 64 MB memory
+  limit; runaway loops stop cleanly on profile switch, Apply or Stop.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="390"/>
+        <source>SCRIPTS</source>
+        <translation>스크립트</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="433"/>
+        <source>Lua scripts</source>
+        <translation>Lua 스크립트</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="437"/>
+        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
+        <translation>G HUB 방식 스크립트를 프로필마다 하나씩 둘 수 있어요. G502 Hub가 열려 있거나 트레이에 있는 동안 활성 프로필의 스크립트를 실행하며, 마우스에는 아무것도 저장하지 않아요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="446"/>
+        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
+        <translation>팁: 스크립트가 버튼을 감시하는 동안에도 버튼은 기본 온보드 동작을 유지합니다. 버튼이 Lua만 트리거하게 하려면 버튼에서 사용 안 함으로 설정하세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="462"/>
+        <source>Run with this profile</source>
+        <translation>이 프로필에서 실행</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="473"/>
+        <source>Insert example…</source>
+        <translation>예제 삽입…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="476"/>
+        <source>Import from .lua / .xml…</source>
+        <translation>.lua / .xml에서 가져오기…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="479"/>
+        <source>API reference…</source>
+        <translation>API 참조…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="494"/>
+        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
+        <translation>-- 여기에 OnEvent(event, arg, family)를 정의하거나 예제를 넣으세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="501"/>
+        <source>Script log</source>
+        <translation>스크립트 로그</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="502"/>
+        <source>Clear</source>
+        <translation>지우기</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="531"/>
+        <source>Stop</source>
+        <translation>정지</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="533"/>
+        <source>Stop the running script and release any virtual keys it held</source>
+        <translation>실행 중인 스크립트를 중지하고 누르고 있던 가상 키를 해제합니다</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="536"/>
+        <source>Discard</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="540"/>
+        <source>Apply</source>
+        <translation>적용</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="542"/>
+        <source>Save this script and start it again</source>
+        <translation>이 스크립트를 저장하고 다시 시작</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="571"/>
+        <source>Profile {n}</source>
+        <translation>프로필 {n}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="577"/>
+        <source>Unapplied changes</source>
+        <translation>적용되지 않은 변경 사항</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="577"/>
+        <source>No script</source>
+        <translation>스크립트 없음</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="578"/>
+        <source>{count} lines</source>
+        <translation>{count}줄</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="580"/>
+        <source>active</source>
+        <translation>활성</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="582"/>
+        <location filename="../pages/scripts.py" line="712"/>
+        <source>Running</source>
+        <translation>실행 중</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="582"/>
+        <source>On</source>
+        <translation>켜짐</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="667"/>
+        <source>Ln {line}, Col {col}</source>
+        <translation>줄 {line}, 열 {col}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="670"/>
+        <source>Import Lua script</source>
+        <translation>Lua 스크립트 가져오기</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="671"/>
+        <source>Lua &amp; Logitech XML (*.lua *.xml);;All files (*)</source>
+        <translation>Lua &amp; Logitech XML (*.lua *.xml);;모든 파일 (*)</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="677"/>
+        <source>Couldn&apos;t import script: {error}</source>
+        <translation>스크립트를 가져올 수 없습니다: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="680"/>
+        <source>Replace current script?</source>
+        <translation>현재 스크립트를 교체할까요?</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="681"/>
+        <source>Replace the script in this slot with the imported one?</source>
+        <translation>이 슬롯의 스크립트를 가져온 스크립트로 교체할까요?</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="685"/>
+        <source>Imported Lua script from {name}</source>
+        <translation>{name}에서 Lua 스크립트를 가져왔습니다</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="698"/>
+        <source>lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.</source>
+        <translation>lupa (Lua 5.3 런타임)가 설치되어 있지 않습니다. python-lupa 또는 pip install lupa를 설치하세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="702"/>
+        <source>Not applied yet</source>
+        <translation>아직 적용되지 않음</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="704"/>
+        <source>Loading script…</source>
+        <translation>스크립트를 불러오는 중…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="708"/>
+        <source>No script yet. Insert an example, or define OnEvent(event, arg).</source>
+        <translation>아직 스크립트가 없어요. 예제를 넣거나 OnEvent(event, arg)를 정의하세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="710"/>
+        <source>Turned off</source>
+        <translation>꺼짐</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="714"/>
+        <source>Stopped. Apply starts it again.</source>
+        <translation>멈췄어요. 적용을 누르면 다시 시작해요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="716"/>
+        <source>Runs when this profile is active</source>
+        <translation>이 프로필이 활성일 때 실행돼요</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="728"/>
+        <source>Note: IsModifierPressed() needs read access to /dev/input/event* (input group).</source>
+        <translation>참고: IsModifierPressed()에는 /dev/input/event* 읽기 권한(input 그룹)이 필요합니다.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="743"/>
+        <source>Lua API reference</source>
+        <translation>Lua API 참조</translation>
+    </message>
+</context>
+<context>
     <name>SensitivityPage</name>
     <message>
         <location filename="../pages/sensitivity.py" line="321"/>
@@ -3153,11 +3501,6 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>창을 닫아도 트레이에서 계속 실행</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="131"/>
-        <source>Game rules, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
-        <translation>게임 규칙, 앱에서 실행하는 매크로, 라이브 효과, DPI 팝업은 G502 Hub가 실행 중일 때만 작동해요. 마우스에 저장된 설정은 항상 작동해요.</translation>
-    </message>
-    <message>
         <location filename="../pages/settings.py" line="143"/>
         <source>Updates</source>
         <translation>업데이트</translation>
@@ -3247,6 +3590,11 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <location filename="../pages/settings.py" line="214"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>G502 Hub {version} 버전이 나왔어요(현재 버전: {current}).</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="131"/>
+        <source>Game rules, Lua scripts, macros run by the app, live lighting and the DPI popup only work while G502 Hub runs. Settings saved on the mouse work either way.</source>
+        <translation>게임 규칙, Lua 스크립트, 앱에서 실행되는 매크로, 실시간 조명 및 DPI 팝업은 G502 Hub가 실행 중일 때만 작동합니다. 마우스에 저장된 설정은 항상 작동합니다.</translation>
     </message>
     <message>
         <location filename="../pages/settings.py" line="216"/>

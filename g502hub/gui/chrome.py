@@ -121,7 +121,14 @@ class RailButton(QAbstractButton):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFixedSize(88, 62)
         self._hover = False
+        self.compact = False
         self.badge = False  # a dot on the icon: something new on that page (an update, on About)
+
+    def set_compact(self, compact):
+        """A little shorter, where the window is too low for every page's button."""
+        if compact != self.compact:
+            self.compact = compact
+            self.setFixedSize(88, 54 if compact else 62)
 
     def enterEvent(self, e):
         self._hover = True
@@ -133,6 +140,7 @@ class RailButton(QAbstractButton):
 
     def paintEvent(self, _):
         p = _painter(self)
+        up = 4 if self.compact else 0
         on, enabled = self.isChecked() and self.isEnabled(), self.isEnabled()
         if on:
             p.setPen(Qt.PenStyle.NoPen)
@@ -141,13 +149,13 @@ class RailButton(QAbstractButton):
             p.setBrush(c)
             p.drawRoundedRect(QRectF(self.rect()), 12, 12)
         color = theme.ACCENT if on else "#4a5161" if not enabled else theme.TEXT if self._hover else theme.MUTED
-        paint_icon(p, self.icon_name, QRectF((self.width() - 22) / 2, 11, 22, 22), color)
+        paint_icon(p, self.icon_name, QRectF((self.width() - 22) / 2, 11 - up, 22, 22), color)
         if self.badge:
-            dot(p, QPointF(self.width() / 2 + 11, 12), 8, theme.ACCENT)
+            dot(p, QPointF(self.width() / 2 + 11, 12 - up), 8, theme.ACCENT)
         f, text = self.label_font()
         p.setFont(f)
         p.setPen(QColor(theme.TEXT if on else "#5a6272" if not enabled else theme.TEXT if self._hover else theme.MUTED))
-        p.drawText(QRectF(0, 38, self.width(), 16), Qt.AlignmentFlag.AlignCenter, text)
+        p.drawText(QRectF(0, 38 - 1.25 * up, self.width(), 16), Qt.AlignmentFlag.AlignCenter, text)
 
     def label_font(self):
         """Tighter, then smaller, before a long name (or translation) is cut short."""

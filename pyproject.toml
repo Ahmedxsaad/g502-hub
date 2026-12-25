@@ -15,6 +15,7 @@ Issues = "https://github.com/Ahmedxsaad/g502-hub/issues"
 
 [project.optional-dependencies]
 gui = ["PySide6>=6.5", "numpy"]
+lua = ["lupa>=2.0", "evdev>=1.6"]
 
 [project.scripts]
 g502hub = "g502hub.cli:main"

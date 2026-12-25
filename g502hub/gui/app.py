@@ -19,6 +19,7 @@ from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, 
                      RailMarker, Readout, Toast, UpdatePill, connection_text)
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
+from .lua_engine import LuaEngine
 from .macro_engine import MacroEngine
 from .mouse_view import MouseView
 from .pages.about import AboutPage
@@ -27,6 +28,7 @@ from .pages.games import GamesPage
 from .pages.lighting import LightingPage
 from .pages.macros import MacrosPage
 from .pages.profiles import ProfilesPage
+from .pages.scripts import ScriptsPage
 from .pages.sensitivity import SensitivityPage
 from .pages.settings import SettingsPage
 from .rules_engine import RulesEngine
@@ -41,9 +43,11 @@ LED_RESYNC_S = 15 * 60  # the picture's color cycle and the mouse's drift apart 
 # The rail, top to bottom. What's saved in the profile comes first, Lighting third, so a mouse
 # without lights loses it without moving the others; then what the app does while it runs; then
 # the app itself, pinned to the bottom.
-RAIL = (SensitivityPage, AssignmentsPage, LightingPage, ProfilesPage, MacrosPage, GamesPage, SettingsPage, AboutPage)
+RAIL = (SensitivityPage, AssignmentsPage, LightingPage, ProfilesPage, MacrosPage, ScriptsPage, GamesPage, SettingsPage,
+        AboutPage)
 RAIL_DIVIDER_AFTER = ProfilesPage
 RAIL_BOTTOM = (SettingsPage, AboutPage)
+RAIL_COMPACT_BELOW = 720  # a window this low gets shorter rail buttons
 PANEL_WIDTH = 440  # the settings column
 
 
@@ -226,6 +230,7 @@ class MainWindow(QMainWindow):
         self.rules = RulesEngine(self.state, self.live)
         self.keylabels = KeyLabels()
         self.macros = MacroEngine(self.state, self.keylabels)
+        self.lua = LuaEngine(self.state, self.macros)
         self.view = MouseView()
         self.updates = Updates(self)
         self._shown_slot = None
@@ -247,7 +252,7 @@ class MainWindow(QMainWindow):
         col.addLayout(body, 1)
 
         self._page_extra = {AssignmentsPage: (self.macros,), LightingPage: (self.live,), MacrosPage: (self.macros,),
-                            GamesPage: (self.rules,), SettingsPage: (self.updates,), AboutPage: (self.updates,)}
+                            GamesPage: (self.rules,), ScriptsPage: (self.lua,), SettingsPage: (self.updates,), AboutPage: (self.updates,)}
         # Pages are built the first time they open: most of the window's memory, and the app often
         # runs for days in the tray without opening them
         self.pages = [None] * len(RAIL)
@@ -612,6 +617,7 @@ class MainWindow(QMainWindow):
             self._resumed = True
             self.live.resume()
             self.macros.sync()
+            self.lua.sync()
         if self._first_run and self._tour is None and not settings.load().get("tour_done"):
             if self.isVisible():
                 QTimer.singleShot(400, self.start_tour)  # once the window has its size and the page its data
@@ -630,7 +636,7 @@ class MainWindow(QMainWindow):
             self.page.refresh()
 
     def _profile_edited(self, slot):
-        if self.page is not None and (slot == self.state.active_slot or isinstance(self.page, ProfilesPage)):
+        if self.page is not None and (slot == self.state.active_slot or isinstance(self.page, (ProfilesPage, ScriptsPage))):
             self.page.refresh()
         self._fill_profile_box()
         self._sync_light()
@@ -892,6 +898,7 @@ class MainWindow(QMainWindow):
 
     def quit(self):
         self.rules.stop()
+        self.lua.shutdown()
         self.macros.shutdown()
         self.live.shutdown()  # the saved lighting comes back; a live effect resumes next start
         self.state.shutdown()
@@ -927,6 +934,11 @@ class MainWindow(QMainWindow):
 
     def resizeEvent(self, e):
         super().resizeEvent(e)
+        low = self.height() < RAIL_COMPACT_BELOW
+        if low != self.rail_group.button(0).compact:
+            for b in self.rail_group.buttons():
+                b.set_compact(low)
+            QTimer.singleShot(0, lambda: self.rail_marker.follow(self.rail_group.checkedButton(), animate=False))
         if self.toast.isVisible():
             self.toast.place()
 
