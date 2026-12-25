@@ -1,6 +1,6 @@
 # G502 Hub
 
-[![1,100+ downloads](https://img.shields.io/badge/downloads-1%2C100%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)
+[![1,300+ downloads](https://img.shields.io/badge/downloads-1%2C300%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)
 
 **An unofficial G HUB alternative for Logitech G502 mice, on Linux:** the G502 HERO,
 G502 Proteus Spectrum, G502 Proteus Core, G502 LIGHTSPEED, G502 X LIGHTSPEED, G502 X and
@@ -253,6 +253,7 @@ g502hub/                  everything that works without a window
   cli.py                  the g502hub command
   macros.py               your macros: their steps, and turning them into key presses or the mouse's format
   macro.py                the format the mouse itself stores a macro in
+  scripts.py, lua_keys.py   your Lua scripts, one per profile; the key names they use
   buttons.py              the G502's buttons, in the same order for every model
   keys.py, keylabels.py   key names, and how your keyboard layout prints them
   rules.py                Games & apps rules
@@ -265,12 +266,14 @@ g502hub/effects/          what runs beside the mouse
   screen.py, audio.py     colors from the screen (portal + PipeWire) and from sound (parec)
   gsi.py, lightsync.py    colors from CS2 and Dota 2, and from games under Proton
   spy.py, macroplayer.py  hears button presses, plays macros
+  luaenv.py               runs a Lua script in a sandbox, with G HUB's functions
+  sink.py, kbdmon.py      a script's key presses and clicks; which modifier keys are held
 
 g502hub/gui/              the app (PySide6)
   app.py, chrome.py       the main window and tray; its rail and top bar
   state.py                talks to the mouse on its own thread, holds its settings and saves your changes
   live.py                 runs the live lighting effects
-  macro_engine.py, rules_engine.py   run the macros and the Games & apps rules
+  macro_engine.py, rules_engine.py, lua_engine.py   run the macros, the Games & apps rules and the Lua scripts
   mouse_view.py, photo.py, shapes.py   the mouse picture and its clickable buttons
   theme.py, widgets.py    colors, icons and stylesheet; shared widgets
   labels.py, i18n.py      translated names; languages
@@ -279,7 +282,7 @@ g502hub/gui/              the app (PySide6)
 
 g502hub/gui/pages/        one file per page
   assignments.py          the Buttons page
-  lighting.py, sensitivity.py, profiles.py, macros.py, games.py, settings.py, about.py
+  lighting.py, sensitivity.py, profiles.py, macros.py, scripts.py, games.py, settings.py, about.py
 
 bridge/logitechled/       the LogitechLed.dll stand-in (freestanding C)
 tests/                    pytest, with a simulated mouse
