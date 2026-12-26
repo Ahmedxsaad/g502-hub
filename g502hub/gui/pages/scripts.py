@@ -137,21 +137,29 @@ Mouse
   MoveMouseWheel(clicks)        negative scrolls down
   MoveMouseRelative(dx, dy)
   MoveMouseTo(x, y)             0..65535 across the display layout
+  MoveMouseToVirtual(x, y)      same as MoveMouseTo
   GetMousePosition()            -> x, y  (0..65535; Hyprland IPC supported)
   EnablePrimaryMouseButtonEvents(true|false)
 
 Keyboard
   PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  PressHidKey(k, ...) · ReleaseHidKey(k, ...) · PressAndReleaseHidKey(k, ...)
+    USB HID key numbers: 0x04 is a, 0xE1 is lshift
   IsModifierPressed("shift"|"ctrl"|"alt"|"gui"|"lshift"…)
   IsKeyLockOn("capslock"|"numlock"|"scrolllock")
   Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
              enter escape tab space backspace delete insert home end pageup
-             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+             pagedown up down left right capslock num0-9 … (or KEY_*)
+  Key numbers are scancodes, as in G HUB: PressKey(30) presses a
 
 Macros & M-keys
   PlayMacro("name")             runs a saved macro from Macros and waits
+  PressMacro("name")            starts a macro like holding down its button
+  ReleaseMacro("name")          lets go of it
   AbortMacro()
   GetMKeyState() · SetMKeyState(1..3)
+  Callable, but without effect: SetMouseDPITable, SetBacklightColor,
+    SetMouseSpeed, OutputLCDMessage and the like
 
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
@@ -182,7 +190,8 @@ class LuaHighlighter(QSyntaxHighlighter):
         "IsMouseButtonPressed", "MoveMouseWheel", "MoveMouseRelative",
         "MoveMouseTo", "GetMousePosition", "EnablePrimaryMouseButtonEvents",
         "PressKey", "ReleaseKey", "PressAndReleaseKey", "IsModifierPressed",
-        "IsKeyLockOn", "PlayMacro", "AbortMacro", "GetMKeyState", "SetMKeyState",
+        "PressHidKey", "ReleaseHidKey", "PressAndReleaseHidKey", "MoveMouseToVirtual",
+        "IsKeyLockOn", "PlayMacro", "PressMacro", "ReleaseMacro", "AbortMacro", "GetMKeyState", "SetMKeyState",
         "SetDPI", "NextDPI", "PrevDPI", "GetDPI", "SetProfile",
     )
 

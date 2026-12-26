@@ -3098,6 +3098,92 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>监测按键、修饰键与按住时长</translation>
     </message>
     <message>
+        <location filename="../pages/scripts.py" line="399"/>
+        <source>SCRIPTS</source>
+        <translation>Lua 脚本</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="442"/>
+        <source>Lua scripts</source>
+        <translation>Lua 脚本</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="446"/>
+        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
+        <translation>G HUB 风格的脚本，每个配置一个。G502 Hub 打开或在托盘中时会运行当前配置的脚本；不会在鼠标上保存任何内容。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="455"/>
+        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
+        <translation>提示：脚本监听按键时，鼠标按键仍会保留原有的板载功能。若希望某个按键仅触发 Lua 脚本而不触发原功能，请在「按键」中将其设为「禁用」。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="471"/>
+        <source>Run with this profile</source>
+        <translation>随此配置运行</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="482"/>
+        <source>Insert example…</source>
+        <translation>插入示例脚本…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="485"/>
+        <source>Import from .lua / .xml…</source>
+        <translation>导入脚本（.lua / .xml）…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="488"/>
+        <source>API reference…</source>
+        <translation>API 参考文档…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="503"/>
+        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
+        <translation>-- 在此定义 OnEvent(event, arg, family)，或插入一个示例。</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="510"/>
+        <source>Script log</source>
+        <translation>脚本输出日志</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="511"/>
+        <source>Clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="540"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="542"/>
+        <source>Stop the running script and release any virtual keys it held</source>
+        <translation>停止当前运行的脚本，并释放其按住的所有虚拟键盘/鼠标按键</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="545"/>
+        <source>Discard</source>
+        <translation>放弃</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="549"/>
+        <source>Apply</source>
+        <translation>应用</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="551"/>
+        <source>Save this script and start it again</source>
+        <translation>保存此脚本并重新启动</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="272"/>
+        <location filename="../pages/scripts.py" line="580"/>
+        <source>Profile {n}</source>
+        <translation>配置 {n}</translation>
+    </message>
+    <message>
         <location filename="../pages/scripts.py" line="113"/>
         <source>OnEvent(event, arg, family)   called for every event below
   PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
@@ -3124,21 +3210,29 @@ Mouse
   MoveMouseWheel(clicks)        negative scrolls down
   MoveMouseRelative(dx, dy)
   MoveMouseTo(x, y)             0..65535 across the display layout
+  MoveMouseToVirtual(x, y)      same as MoveMouseTo
   GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
   EnablePrimaryMouseButtonEvents(true|false)
 
 Keyboard
   PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  PressHidKey(k, ...) · ReleaseHidKey(k, ...) · PressAndReleaseHidKey(k, ...)
+    USB HID key numbers: 0x04 is a, 0xE1 is lshift
   IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
   IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
   Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
              enter escape tab space backspace delete insert home end pageup
-             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+             pagedown up down left right capslock num0-9 … (or KEY_*)
+  Key numbers are scancodes, as in G HUB: PressKey(30) presses a
 
 Macros &amp; M-keys
   PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  PressMacro(&quot;name&quot;)            starts a macro like holding down its button
+  ReleaseMacro(&quot;name&quot;)          lets go of it
   AbortMacro()
   GetMKeyState() · SetMKeyState(1..3)
+  Callable, but without effect: SetMouseDPITable, SetBacklightColor,
+    SetMouseSpeed, OutputLCDMessage and the like
 
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
@@ -3173,21 +3267,29 @@ Runtime &amp; sandbox
   MoveMouseWheel(clicks)        负值向下滚动
   MoveMouseRelative(dx, dy)     相对移动光标
   MoveMouseTo(x, y)             绝对移动（0..65535 覆盖整个桌面布局）
+  MoveMouseToVirtual(x, y)      与 MoveMouseTo 相同
   GetMousePosition()            -&gt; x, y（0..65535；支持 Hyprland IPC）
   EnablePrimaryMouseButtonEvents(true|false)
 
 键盘控制
   PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  PressHidKey(k, ...) · ReleaseHidKey(k, ...) · PressAndReleaseHidKey(k, ...)
+    USB HID 键码：0x04 为 a，0xE1 为 lshift
   IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
   IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
   键名示例：a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
            enter escape tab space backspace delete insert home end pageup
-           pagedown up down left right capslock numpad0-9 …（也支持 KEY_*）
+           pagedown up down left right capslock num0-9 …（也支持 KEY_*）
+  数字按扫描码处理（与 G HUB 相同）：PressKey(30) 按下 a
 
 宏与 M 键
   PlayMacro(&quot;name&quot;)             按名称或 ID 运行「宏编辑」中的宏并等待结束
+  PressMacro(&quot;name&quot;)            启动宏，如同按住绑定该宏的按键
+  ReleaseMacro(&quot;name&quot;)          松开该宏
   AbortMacro()                  中止 Lua 启动的宏
   GetMKeyState() · SetMKeyState(1..3)
+  可调用但不起作用：SetMouseDPITable、SetBacklightColor、
+    SetMouseSpeed、OutputLCDMessage 等
 
 G502 Hub 扩展 API（超越原版 G HUB）
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
@@ -3199,199 +3301,113 @@ G502 Hub 扩展 API（超越原版 G HUB）
   切换配置、点击应用或停止时，死循环会被指令钩子安全终止并自动释放已按下的键。</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="390"/>
-        <source>SCRIPTS</source>
-        <translation>Lua 脚本</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="433"/>
-        <source>Lua scripts</source>
-        <translation>Lua 脚本</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="437"/>
-        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
-        <translation>G HUB 风格的脚本，每个配置一个。G502 Hub 打开或在托盘中时会运行当前配置的脚本；不会在鼠标上保存任何内容。</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="446"/>
-        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
-        <translation>提示：脚本监听按键时，鼠标按键仍会保留原有的板载功能。若希望某个按键仅触发 Lua 脚本而不触发原功能，请在「按键」中将其设为「禁用」。</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="462"/>
-        <source>Run with this profile</source>
-        <translation>随此配置运行</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="473"/>
-        <source>Insert example…</source>
-        <translation>插入示例脚本…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="476"/>
-        <source>Import from .lua / .xml…</source>
-        <translation>导入脚本（.lua / .xml）…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="479"/>
-        <source>API reference…</source>
-        <translation>API 参考文档…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="494"/>
-        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
-        <translation>-- 在此定义 OnEvent(event, arg, family)，或插入一个示例。</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="501"/>
-        <source>Script log</source>
-        <translation>脚本输出日志</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="502"/>
-        <source>Clear</source>
-        <translation>清空</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="531"/>
-        <source>Stop</source>
-        <translation>停止</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="533"/>
-        <source>Stop the running script and release any virtual keys it held</source>
-        <translation>停止当前运行的脚本，并释放其按住的所有虚拟键盘/鼠标按键</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="536"/>
-        <source>Discard</source>
-        <translation>放弃</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="540"/>
-        <source>Apply</source>
-        <translation>应用</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="542"/>
-        <source>Save this script and start it again</source>
-        <translation>保存此脚本并重新启动</translation>
-    </message>
-    <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <location filename="../pages/scripts.py" line="571"/>
-        <source>Profile {n}</source>
-        <translation>配置 {n}</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="577"/>
+        <location filename="../pages/scripts.py" line="586"/>
         <source>Unapplied changes</source>
         <translation>有未应用的更改</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="577"/>
+        <location filename="../pages/scripts.py" line="586"/>
         <source>No script</source>
         <translation>没有脚本</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="578"/>
+        <location filename="../pages/scripts.py" line="587"/>
         <source>{count} lines</source>
         <translation>{count} 行</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="580"/>
+        <location filename="../pages/scripts.py" line="589"/>
         <source>active</source>
         <translation>当前激活</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="582"/>
-        <location filename="../pages/scripts.py" line="712"/>
+        <location filename="../pages/scripts.py" line="591"/>
+        <location filename="../pages/scripts.py" line="721"/>
         <source>Running</source>
         <translation>运行中</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="582"/>
+        <location filename="../pages/scripts.py" line="591"/>
         <source>On</source>
         <translation>已开启</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="667"/>
+        <location filename="../pages/scripts.py" line="676"/>
         <source>Ln {line}, Col {col}</source>
         <translation>第 {line} 行，第 {col} 列</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="670"/>
+        <location filename="../pages/scripts.py" line="679"/>
         <source>Import Lua script</source>
         <translation>导入 Lua 脚本</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="671"/>
+        <location filename="../pages/scripts.py" line="680"/>
         <source>Lua &amp; Logitech XML (*.lua *.xml);;All files (*)</source>
         <translation>Lua 与罗技 XML 文件 (*.lua *.xml);;所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="677"/>
+        <location filename="../pages/scripts.py" line="686"/>
         <source>Couldn&apos;t import script: {error}</source>
         <translation>无法导入脚本：{error}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="680"/>
+        <location filename="../pages/scripts.py" line="689"/>
         <source>Replace current script?</source>
         <translation>替换当前脚本？</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="681"/>
+        <location filename="../pages/scripts.py" line="690"/>
         <source>Replace the script in this slot with the imported one?</source>
         <translation>是否用导入的脚本替换当前槽位中的脚本？</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="685"/>
+        <location filename="../pages/scripts.py" line="694"/>
         <source>Imported Lua script from {name}</source>
         <translation>已从 {name} 导入 Lua 脚本</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="698"/>
+        <location filename="../pages/scripts.py" line="707"/>
         <source>lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.</source>
         <translation>未安装 lupa（Lua 5.3 运行时）。请安装 python-lupa 或执行 pip install lupa。</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="702"/>
+        <location filename="../pages/scripts.py" line="711"/>
         <source>Not applied yet</source>
         <translation>尚未应用</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="704"/>
+        <location filename="../pages/scripts.py" line="713"/>
         <source>Loading script…</source>
         <translation>正在加载脚本…</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="708"/>
+        <location filename="../pages/scripts.py" line="717"/>
         <source>No script yet. Insert an example, or define OnEvent(event, arg).</source>
         <translation>还没有脚本。插入一个示例，或定义 OnEvent(event, arg)。</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="710"/>
+        <location filename="../pages/scripts.py" line="719"/>
         <source>Turned off</source>
         <translation>已关闭</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="714"/>
+        <location filename="../pages/scripts.py" line="723"/>
         <source>Stopped. Apply starts it again.</source>
         <translation>已停止。点击“应用”重新启动。</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="716"/>
+        <location filename="../pages/scripts.py" line="725"/>
         <source>Runs when this profile is active</source>
         <translation>此配置启用时运行</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="728"/>
+        <location filename="../pages/scripts.py" line="737"/>
         <source>Note: IsModifierPressed() needs read access to /dev/input/event* (input group).</source>
         <translation>提示：使用 IsModifierPressed() 监听全局修饰键需要 /dev/input/event* 读取权限（将当前用户加入 input 用户组后重新登录）。</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="743"/>
+        <location filename="../pages/scripts.py" line="752"/>
         <source>Lua API reference</source>
         <translation>Lua API 参考文档</translation>
     </message>

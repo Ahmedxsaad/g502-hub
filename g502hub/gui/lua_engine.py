@@ -396,6 +396,18 @@ class LuaEngine(QObject, ScriptHost):
         if not ok:
             self.log(f"PlayMacro: no macro named {name!r}")
 
+    def press_macro(self, name: str):
+        try:
+            ok = self.macros.press_macro(name)
+        except Exception as ex:  # noqa: BLE001
+            self.log(f"PressMacro({name!r}): {ex}")
+            return
+        if not ok:
+            self.log(f"PressMacro: no macro named {name!r}")
+
+    def release_macro(self, name: str):
+        self.macros.release_macro(name)
+
     def abort_macros(self):
         self.macros.abort_lua_macros()
 

@@ -3098,6 +3098,92 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
         <translation>Отслеживание кнопок, модификаторов и времени</translation>
     </message>
     <message>
+        <location filename="../pages/scripts.py" line="399"/>
+        <source>SCRIPTS</source>
+        <translation>СКРИПТЫ</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="442"/>
+        <source>Lua scripts</source>
+        <translation>Скрипты Lua</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="446"/>
+        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
+        <translation>Скрипты в стиле G HUB, по одному на профиль. G502 Hub выполняет скрипт активного профиля, пока открыт или находится в трее; в мыши ничего не сохраняется.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="455"/>
+        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
+        <translation>Совет: кнопки сохраняют своё обычное встроенное действие, пока скрипт отслеживает их. Чтобы кнопка запускала только Lua, отключите её в разделе «Кнопки».</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="471"/>
+        <source>Run with this profile</source>
+        <translation>Запускать с этим профилем</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="482"/>
+        <source>Insert example…</source>
+        <translation>Вставить пример…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="485"/>
+        <source>Import from .lua / .xml…</source>
+        <translation>Импорт из .lua / .xml…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="488"/>
+        <source>API reference…</source>
+        <translation>Справочник API…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="503"/>
+        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
+        <translation>-- Определите здесь OnEvent(event, arg, family) или вставьте пример.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="510"/>
+        <source>Script log</source>
+        <translation>Журнал скрипта</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="511"/>
+        <source>Clear</source>
+        <translation>Очистить</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="540"/>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="542"/>
+        <source>Stop the running script and release any virtual keys it held</source>
+        <translation>Остановить выполняемый скрипт и отпустить удерживаемые виртуальные клавиши</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="545"/>
+        <source>Discard</source>
+        <translation>Отменить</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="549"/>
+        <source>Apply</source>
+        <translation>Применить</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="551"/>
+        <source>Save this script and start it again</source>
+        <translation>Сохранить скрипт и запустить его заново</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="272"/>
+        <location filename="../pages/scripts.py" line="580"/>
+        <source>Profile {n}</source>
+        <translation>Профиль {n}</translation>
+    </message>
+    <message>
         <location filename="../pages/scripts.py" line="113"/>
         <source>OnEvent(event, arg, family)   called for every event below
   PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
@@ -3124,21 +3210,29 @@ Mouse
   MoveMouseWheel(clicks)        negative scrolls down
   MoveMouseRelative(dx, dy)
   MoveMouseTo(x, y)             0..65535 across the display layout
+  MoveMouseToVirtual(x, y)      same as MoveMouseTo
   GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
   EnablePrimaryMouseButtonEvents(true|false)
 
 Keyboard
   PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  PressHidKey(k, ...) · ReleaseHidKey(k, ...) · PressAndReleaseHidKey(k, ...)
+    USB HID key numbers: 0x04 is a, 0xE1 is lshift
   IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
   IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
   Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
              enter escape tab space backspace delete insert home end pageup
-             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+             pagedown up down left right capslock num0-9 … (or KEY_*)
+  Key numbers are scancodes, as in G HUB: PressKey(30) presses a
 
 Macros &amp; M-keys
   PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  PressMacro(&quot;name&quot;)            starts a macro like holding down its button
+  ReleaseMacro(&quot;name&quot;)          lets go of it
   AbortMacro()
   GetMKeyState() · SetMKeyState(1..3)
+  Callable, but without effect: SetMouseDPITable, SetBacklightColor,
+    SetMouseSpeed, OutputLCDMessage and the like
 
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
@@ -3173,21 +3267,29 @@ Mouse
   MoveMouseWheel(clicks)        negative scrolls down
   MoveMouseRelative(dx, dy)
   MoveMouseTo(x, y)             0..65535 across the display layout
+  MoveMouseToVirtual(x, y)      same as MoveMouseTo
   GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
   EnablePrimaryMouseButtonEvents(true|false)
 
 Keyboard
   PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  PressHidKey(k, ...) · ReleaseHidKey(k, ...) · PressAndReleaseHidKey(k, ...)
+    USB HID key numbers: 0x04 is a, 0xE1 is lshift
   IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
   IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
   Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
              enter escape tab space backspace delete insert home end pageup
-             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+             pagedown up down left right capslock num0-9 … (or KEY_*)
+  Key numbers are scancodes, as in G HUB: PressKey(30) presses a
 
 Macros &amp; M-keys
   PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  PressMacro(&quot;name&quot;)            starts a macro like holding down its button
+  ReleaseMacro(&quot;name&quot;)          lets go of it
   AbortMacro()
   GetMKeyState() · SetMKeyState(1..3)
+  Callable, but without effect: SetMouseDPITable, SetBacklightColor,
+    SetMouseSpeed, OutputLCDMessage and the like
 
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
@@ -3199,199 +3301,113 @@ Runtime &amp; sandbox
   limit; runaway loops stop cleanly on profile switch, Apply or Stop.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="390"/>
-        <source>SCRIPTS</source>
-        <translation>СКРИПТЫ</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="433"/>
-        <source>Lua scripts</source>
-        <translation>Скрипты Lua</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="437"/>
-        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
-        <translation>Скрипты в стиле G HUB, по одному на профиль. G502 Hub выполняет скрипт активного профиля, пока открыт или находится в трее; в мыши ничего не сохраняется.</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="446"/>
-        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
-        <translation>Совет: кнопки сохраняют своё обычное встроенное действие, пока скрипт отслеживает их. Чтобы кнопка запускала только Lua, отключите её в разделе «Кнопки».</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="462"/>
-        <source>Run with this profile</source>
-        <translation>Запускать с этим профилем</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="473"/>
-        <source>Insert example…</source>
-        <translation>Вставить пример…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="476"/>
-        <source>Import from .lua / .xml…</source>
-        <translation>Импорт из .lua / .xml…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="479"/>
-        <source>API reference…</source>
-        <translation>Справочник API…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="494"/>
-        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
-        <translation>-- Определите здесь OnEvent(event, arg, family) или вставьте пример.</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="501"/>
-        <source>Script log</source>
-        <translation>Журнал скрипта</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="502"/>
-        <source>Clear</source>
-        <translation>Очистить</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="531"/>
-        <source>Stop</source>
-        <translation>Стоп</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="533"/>
-        <source>Stop the running script and release any virtual keys it held</source>
-        <translation>Остановить выполняемый скрипт и отпустить удерживаемые виртуальные клавиши</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="536"/>
-        <source>Discard</source>
-        <translation>Отменить</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="540"/>
-        <source>Apply</source>
-        <translation>Применить</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="542"/>
-        <source>Save this script and start it again</source>
-        <translation>Сохранить скрипт и запустить его заново</translation>
-    </message>
-    <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <location filename="../pages/scripts.py" line="571"/>
-        <source>Profile {n}</source>
-        <translation>Профиль {n}</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="577"/>
+        <location filename="../pages/scripts.py" line="586"/>
         <source>Unapplied changes</source>
         <translation>Неприменённые изменения</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="577"/>
+        <location filename="../pages/scripts.py" line="586"/>
         <source>No script</source>
         <translation>Нет скрипта</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="578"/>
+        <location filename="../pages/scripts.py" line="587"/>
         <source>{count} lines</source>
         <translation>Строк: {count}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="580"/>
+        <location filename="../pages/scripts.py" line="589"/>
         <source>active</source>
         <translation>активен</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="582"/>
-        <location filename="../pages/scripts.py" line="712"/>
+        <location filename="../pages/scripts.py" line="591"/>
+        <location filename="../pages/scripts.py" line="721"/>
         <source>Running</source>
         <translation>Выполняется</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="582"/>
+        <location filename="../pages/scripts.py" line="591"/>
         <source>On</source>
         <translation>Вкл.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="667"/>
+        <location filename="../pages/scripts.py" line="676"/>
         <source>Ln {line}, Col {col}</source>
         <translation>Стр {line}, Стлб {col}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="670"/>
+        <location filename="../pages/scripts.py" line="679"/>
         <source>Import Lua script</source>
         <translation>Импорт скрипта Lua</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="671"/>
+        <location filename="../pages/scripts.py" line="680"/>
         <source>Lua &amp; Logitech XML (*.lua *.xml);;All files (*)</source>
         <translation>Lua и Logitech XML (*.lua *.xml);;Все файлы (*)</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="677"/>
+        <location filename="../pages/scripts.py" line="686"/>
         <source>Couldn&apos;t import script: {error}</source>
         <translation>Не удалось импортировать скрипт: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="680"/>
+        <location filename="../pages/scripts.py" line="689"/>
         <source>Replace current script?</source>
         <translation>Заменить текущий скрипт?</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="681"/>
+        <location filename="../pages/scripts.py" line="690"/>
         <source>Replace the script in this slot with the imported one?</source>
         <translation>Заменить скрипт в этом слоте импортированным?</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="685"/>
+        <location filename="../pages/scripts.py" line="694"/>
         <source>Imported Lua script from {name}</source>
         <translation>Импортирован скрипт Lua из {name}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="698"/>
+        <location filename="../pages/scripts.py" line="707"/>
         <source>lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.</source>
         <translation>lupa (среда Lua 5.3) не установлена. Установите python-lupa или выполните pip install lupa.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="702"/>
+        <location filename="../pages/scripts.py" line="711"/>
         <source>Not applied yet</source>
         <translation>Ещё не применено</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="704"/>
+        <location filename="../pages/scripts.py" line="713"/>
         <source>Loading script…</source>
         <translation>Загрузка скрипта…</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="708"/>
+        <location filename="../pages/scripts.py" line="717"/>
         <source>No script yet. Insert an example, or define OnEvent(event, arg).</source>
         <translation>Скрипта пока нет. Вставьте пример или определите OnEvent(event, arg).</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="710"/>
+        <location filename="../pages/scripts.py" line="719"/>
         <source>Turned off</source>
         <translation>Выключен</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="714"/>
+        <location filename="../pages/scripts.py" line="723"/>
         <source>Stopped. Apply starts it again.</source>
         <translation>Остановлен. «Применить» запустит его снова.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="716"/>
+        <location filename="../pages/scripts.py" line="725"/>
         <source>Runs when this profile is active</source>
         <translation>Работает, когда этот профиль активен</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="728"/>
+        <location filename="../pages/scripts.py" line="737"/>
         <source>Note: IsModifierPressed() needs read access to /dev/input/event* (input group).</source>
         <translation>Примечание: для IsModifierPressed() нужен доступ на чтение /dev/input/event* (группа input).</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="743"/>
+        <location filename="../pages/scripts.py" line="752"/>
         <source>Lua API reference</source>
         <translation>Справочник Lua API</translation>
     </message>

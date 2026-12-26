@@ -8,6 +8,8 @@ Adapted from pxmouse (MIT license, https://github.com/Gianlz/pxmouse) and
 extended for the 11-button Logitech G502 HERO.
 """
 
+from . import keys
+
 # Linux input-event-codes.h constants (ABI-stable kernel numbers).
 EVDEV_CODES = {
     "BTN_LEFT": 0x110, "BTN_RIGHT": 0x111, "BTN_MIDDLE": 0x112, "BTN_SIDE": 0x113,
@@ -103,12 +105,29 @@ _ALIASES = {
     "dot": "KEY_DOT", "slash": "KEY_SLASH",
     "numplus": "KEY_KPPLUS", "numminus": "KEY_KPMINUS", "nummultiply": "KEY_KPASTERISK",
     "numdivide": "KEY_KPSLASH", "numenter": "KEY_KPENTER", "numperiod": "KEY_KPDOT",
+    "numslash": "KEY_KPSLASH", "numstar": "KEY_KPASTERISK",
+    "non_us_slash": "KEY_102ND", "appkey": "KEY_COMPOSE",
     "volumeup": "KEY_VOLUMEUP", "volumedown": "KEY_VOLUMEDOWN", "mute": "KEY_MUTE",
     "playpause": "KEY_PLAYPAUSE", "nexttrack": "KEY_NEXTSONG", "prevtrack": "KEY_PREVIOUSSONG",
 }
 for _i in range(10):
-    _ALIASES[f"numpad{_i}"] = f"KEY_KP{_i}"
+    _ALIASES[f"num{_i}"] = _ALIASES[f"numpad{_i}"] = f"KEY_KP{_i}"
     _ALIASES[str(_i)] = f"KEY_{_i}"
+
+# G HUB's key numbers are PS/2 set-1 scancodes (its Lua API, Appendix A; docs/ghub-features.md §7.5).
+# Up to 0x58 they equal Linux's key codes; these don't.
+_SCANCODES = {
+    **{0x64 + _i: 183 + _i for _i in range(11)}, 0x76: 194,       # F13 to F23, F24
+    0x11C: 96, 0x11D: 97, 0x135: 98, 0x137: 99, 0x138: 100,       # num enter, rctrl, num slash, print, ralt
+    0x146: 119, 0x147: 102, 0x148: 103, 0x149: 104, 0x14B: 105,   # pause, home, up, page up, left
+    0x14D: 106, 0x14F: 107, 0x150: 108, 0x151: 109,               # right, end, down, page down
+    0x152: 110, 0x153: 111, 0x15B: 125, 0x15C: 126, 0x15D: 127,   # insert, delete, lgui, rgui, menu
+}
+_SCANCODES.update({_c: _c for _c in (*range(0x01, 0x54), 0x56, 0x57, 0x58)})
+
+# HID usages (keyboard page), for PressHidKey and friends
+_HID = {**keys.HID_TO_EVDEV, 0x32: 43}  # 0x32: the ISO key next to Enter, which Linux calls backslash
+_HID.update({0xE0 + _bit: keys.MODIFIER_EVDEV[1 << _bit] for _bit in range(8)})
 
 MODIFIER_CODES = {
     "ctrl": (EVDEV_CODES["KEY_LEFTCTRL"], EVDEV_CODES["KEY_RIGHTCTRL"]),
@@ -141,8 +160,30 @@ def _lookup_evdev_name(ev_name: str):
     return getattr(ecodes, ev_name, None)
 
 
-def key_code(name: str) -> int:
-    """Resolve a G HUB key name (e.g. 'a', 'lctrl', 'f5', 'pageup', 'KEY_F13') to an evdev code."""
+def _number(value):
+    """The whole number a script passed, or None for a name."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def hid_key_code(key) -> int:
+    """Resolve a HID usage (0x04 is A, 0xE1 is left shift) or a key name to an evdev code."""
+    n = _number(key)
+    if n is None:
+        return key_code(key)
+    if n in _HID:
+        return _HID[n]
+    raise LuaKeyError(f"unknown HID key: 0x{n:02x}")
+
+
+def key_code(name) -> int:
+    """Resolve a G HUB key name ('a', 'lctrl', 'num5', 'KEY_F13') or scancode (30 is A) to an evdev code."""
+    number = _number(name)
+    if number is not None:
+        if number in _SCANCODES:
+            return _SCANCODES[number]
+        raise LuaKeyError(f"unknown key: 0x{number:02x}")
     n = str(name).strip()
     low = n.lower()
     if low in _ALIASES:

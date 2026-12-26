@@ -3098,6 +3098,92 @@ Profil biçimi {format}, {sectors} × {size} B dahili bellek</translation>
         <translation>Düğmeleri, değiştiricileri ve zamanlamayı izle</translation>
     </message>
     <message>
+        <location filename="../pages/scripts.py" line="399"/>
+        <source>SCRIPTS</source>
+        <translation>BETİKLER</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="442"/>
+        <source>Lua scripts</source>
+        <translation>Lua betikleri</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="446"/>
+        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
+        <translation>G HUB tarzı betikler, her profil için bir tane. G502 Hub açıkken veya tepsideyken etkin profilin betiğini çalıştırır; fareye hiçbir şey kaydedilmez.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="455"/>
+        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
+        <translation>İpucu: Bir betik düğmeleri izlerken düğmeler normal yerleşik işlevlerini korur. Bir düğmenin yalnızca Lua tetiklemesi için Düğmeler altında Devre Dışı olarak ayarlayın.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="471"/>
+        <source>Run with this profile</source>
+        <translation>Bu profille çalıştır</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="482"/>
+        <source>Insert example…</source>
+        <translation>Örnek ekle…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="485"/>
+        <source>Import from .lua / .xml…</source>
+        <translation>.lua / .xml dosyasından içe aktar…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="488"/>
+        <source>API reference…</source>
+        <translation>API referansı…</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="503"/>
+        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
+        <translation>-- OnEvent(event, arg, family) işlevini burada tanımlayın veya bir örnek ekleyin.</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="510"/>
+        <source>Script log</source>
+        <translation>Betik günlüğü</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="511"/>
+        <source>Clear</source>
+        <translation>Temizle</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="540"/>
+        <source>Stop</source>
+        <translation>Durdur</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="542"/>
+        <source>Stop the running script and release any virtual keys it held</source>
+        <translation>Çalışan betiği durdur ve tutulan tüm sanal tuşları bırak</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="545"/>
+        <source>Discard</source>
+        <translation>Vazgeç</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="549"/>
+        <source>Apply</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <location filename="../pages/scripts.py" line="551"/>
+        <source>Save this script and start it again</source>
+        <translation>Bu betiği kaydet ve yeniden başlat</translation>
+    </message>
+    <message>
+        <location filename="../lua_engine.py" line="272"/>
+        <location filename="../pages/scripts.py" line="580"/>
+        <source>Profile {n}</source>
+        <translation>Profil {n}</translation>
+    </message>
+    <message>
         <location filename="../pages/scripts.py" line="113"/>
         <source>OnEvent(event, arg, family)   called for every event below
   PROFILE_ACTIVATED / PROFILE_DEACTIVATED   arg = 0
@@ -3124,21 +3210,29 @@ Mouse
   MoveMouseWheel(clicks)        negative scrolls down
   MoveMouseRelative(dx, dy)
   MoveMouseTo(x, y)             0..65535 across the display layout
+  MoveMouseToVirtual(x, y)      same as MoveMouseTo
   GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
   EnablePrimaryMouseButtonEvents(true|false)
 
 Keyboard
   PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  PressHidKey(k, ...) · ReleaseHidKey(k, ...) · PressAndReleaseHidKey(k, ...)
+    USB HID key numbers: 0x04 is a, 0xE1 is lshift
   IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
   IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
   Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
              enter escape tab space backspace delete insert home end pageup
-             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+             pagedown up down left right capslock num0-9 … (or KEY_*)
+  Key numbers are scancodes, as in G HUB: PressKey(30) presses a
 
 Macros &amp; M-keys
   PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  PressMacro(&quot;name&quot;)            starts a macro like holding down its button
+  ReleaseMacro(&quot;name&quot;)          lets go of it
   AbortMacro()
   GetMKeyState() · SetMKeyState(1..3)
+  Callable, but without effect: SetMouseDPITable, SetBacklightColor,
+    SetMouseSpeed, OutputLCDMessage and the like
 
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
@@ -3173,21 +3267,29 @@ Mouse
   MoveMouseWheel(clicks)        negative scrolls down
   MoveMouseRelative(dx, dy)
   MoveMouseTo(x, y)             0..65535 across the display layout
+  MoveMouseToVirtual(x, y)      same as MoveMouseTo
   GetMousePosition()            -&gt; x, y  (0..65535; Hyprland IPC supported)
   EnablePrimaryMouseButtonEvents(true|false)
 
 Keyboard
   PressKey(k, ...) · ReleaseKey(k, ...) · PressAndReleaseKey(k, ...)
+  PressHidKey(k, ...) · ReleaseHidKey(k, ...) · PressAndReleaseHidKey(k, ...)
+    USB HID key numbers: 0x04 is a, 0xE1 is lshift
   IsModifierPressed(&quot;shift&quot;|&quot;ctrl&quot;|&quot;alt&quot;|&quot;gui&quot;|&quot;lshift&quot;…)
   IsKeyLockOn(&quot;capslock&quot;|&quot;numlock&quot;|&quot;scrolllock&quot;)
   Key names: a-z 0-9 f1-f24 lctrl rctrl lshift rshift lalt ralt lgui rgui
              enter escape tab space backspace delete insert home end pageup
-             pagedown up down left right capslock numpad0-9 … (or KEY_*)
+             pagedown up down left right capslock num0-9 … (or KEY_*)
+  Key numbers are scancodes, as in G HUB: PressKey(30) presses a
 
 Macros &amp; M-keys
   PlayMacro(&quot;name&quot;)             runs a saved macro from Macros and waits
+  PressMacro(&quot;name&quot;)            starts a macro like holding down its button
+  ReleaseMacro(&quot;name&quot;)          lets go of it
   AbortMacro()
   GetMKeyState() · SetMKeyState(1..3)
+  Callable, but without effect: SetMouseDPITable, SetBacklightColor,
+    SetMouseSpeed, OutputLCDMessage and the like
 
 G502 Hub extras (not in G HUB)
   SetDPI(n) · NextDPI() · PrevDPI() · GetDPI()
@@ -3199,199 +3301,113 @@ Runtime &amp; sandbox
   limit; runaway loops stop cleanly on profile switch, Apply or Stop.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="390"/>
-        <source>SCRIPTS</source>
-        <translation>BETİKLER</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="433"/>
-        <source>Lua scripts</source>
-        <translation>Lua betikleri</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="437"/>
-        <source>G HUB-style scripts, one per profile. G502 Hub runs the active profile&apos;s script while it&apos;s open or in the tray; nothing is saved on the mouse.</source>
-        <translation>G HUB tarzı betikler, her profil için bir tane. G502 Hub açıkken veya tepsideyken etkin profilin betiğini çalıştırır; fareye hiçbir şey kaydedilmez.</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="446"/>
-        <source>Tip: buttons keep their normal onboard action while a script observes them. To make a button trigger Lua only, set it to Disabled under Buttons.</source>
-        <translation>İpucu: Bir betik düğmeleri izlerken düğmeler normal yerleşik işlevlerini korur. Bir düğmenin yalnızca Lua tetiklemesi için Düğmeler altında Devre Dışı olarak ayarlayın.</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="462"/>
-        <source>Run with this profile</source>
-        <translation>Bu profille çalıştır</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="473"/>
-        <source>Insert example…</source>
-        <translation>Örnek ekle…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="476"/>
-        <source>Import from .lua / .xml…</source>
-        <translation>.lua / .xml dosyasından içe aktar…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="479"/>
-        <source>API reference…</source>
-        <translation>API referansı…</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="494"/>
-        <source>-- Define OnEvent(event, arg, family) here, or insert an example.</source>
-        <translation>-- OnEvent(event, arg, family) işlevini burada tanımlayın veya bir örnek ekleyin.</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="501"/>
-        <source>Script log</source>
-        <translation>Betik günlüğü</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="502"/>
-        <source>Clear</source>
-        <translation>Temizle</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="531"/>
-        <source>Stop</source>
-        <translation>Durdur</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="533"/>
-        <source>Stop the running script and release any virtual keys it held</source>
-        <translation>Çalışan betiği durdur ve tutulan tüm sanal tuşları bırak</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="536"/>
-        <source>Discard</source>
-        <translation>Vazgeç</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="540"/>
-        <source>Apply</source>
-        <translation>Uygula</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="542"/>
-        <source>Save this script and start it again</source>
-        <translation>Bu betiği kaydet ve yeniden başlat</translation>
-    </message>
-    <message>
-        <location filename="../lua_engine.py" line="272"/>
-        <location filename="../pages/scripts.py" line="571"/>
-        <source>Profile {n}</source>
-        <translation>Profil {n}</translation>
-    </message>
-    <message>
-        <location filename="../pages/scripts.py" line="577"/>
+        <location filename="../pages/scripts.py" line="586"/>
         <source>Unapplied changes</source>
         <translation>Uygulanmamış değişiklikler</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="577"/>
+        <location filename="../pages/scripts.py" line="586"/>
         <source>No script</source>
         <translation>Betik yok</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="578"/>
+        <location filename="../pages/scripts.py" line="587"/>
         <source>{count} lines</source>
         <translation>{count} satır</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="580"/>
+        <location filename="../pages/scripts.py" line="589"/>
         <source>active</source>
         <translation>etkin</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="582"/>
-        <location filename="../pages/scripts.py" line="712"/>
+        <location filename="../pages/scripts.py" line="591"/>
+        <location filename="../pages/scripts.py" line="721"/>
         <source>Running</source>
         <translation>Çalışıyor</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="582"/>
+        <location filename="../pages/scripts.py" line="591"/>
         <source>On</source>
         <translation>Açık</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="667"/>
+        <location filename="../pages/scripts.py" line="676"/>
         <source>Ln {line}, Col {col}</source>
         <translation>Sat {line}, Süt {col}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="670"/>
+        <location filename="../pages/scripts.py" line="679"/>
         <source>Import Lua script</source>
         <translation>Lua betiği içe aktar</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="671"/>
+        <location filename="../pages/scripts.py" line="680"/>
         <source>Lua &amp; Logitech XML (*.lua *.xml);;All files (*)</source>
         <translation>Lua ve Logitech XML (*.lua *.xml);;Tüm dosyalar (*)</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="677"/>
+        <location filename="../pages/scripts.py" line="686"/>
         <source>Couldn&apos;t import script: {error}</source>
         <translation>Betik içe aktarılamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="680"/>
+        <location filename="../pages/scripts.py" line="689"/>
         <source>Replace current script?</source>
         <translation>Mevcut betik değiştirilsin mi?</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="681"/>
+        <location filename="../pages/scripts.py" line="690"/>
         <source>Replace the script in this slot with the imported one?</source>
         <translation>Bu yuvadaki betik içe aktarılanla değiştirilsin mi?</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="685"/>
+        <location filename="../pages/scripts.py" line="694"/>
         <source>Imported Lua script from {name}</source>
         <translation>{name} dosyasından Lua betiği içe aktarıldı</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="698"/>
+        <location filename="../pages/scripts.py" line="707"/>
         <source>lupa (Lua 5.3 runtime) is not installed. Install python-lupa or pip install lupa.</source>
         <translation>lupa (Lua 5.3 çalışma zamanı) yüklü değil. python-lupa veya pip install lupa kurun.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="702"/>
+        <location filename="../pages/scripts.py" line="711"/>
         <source>Not applied yet</source>
         <translation>Henüz uygulanmadı</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="704"/>
+        <location filename="../pages/scripts.py" line="713"/>
         <source>Loading script…</source>
         <translation>Betik yükleniyor…</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="708"/>
+        <location filename="../pages/scripts.py" line="717"/>
         <source>No script yet. Insert an example, or define OnEvent(event, arg).</source>
         <translation>Henüz betik yok. Bir örnek ekleyin veya OnEvent(event, arg) tanımlayın.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="710"/>
+        <location filename="../pages/scripts.py" line="719"/>
         <source>Turned off</source>
         <translation>Kapalı</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="714"/>
+        <location filename="../pages/scripts.py" line="723"/>
         <source>Stopped. Apply starts it again.</source>
         <translation>Durduruldu. Uygula yeniden başlatır.</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="716"/>
+        <location filename="../pages/scripts.py" line="725"/>
         <source>Runs when this profile is active</source>
         <translation>Bu profil etkinken çalışır</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="728"/>
+        <location filename="../pages/scripts.py" line="737"/>
         <source>Note: IsModifierPressed() needs read access to /dev/input/event* (input group).</source>
         <translation>Not: IsModifierPressed() için /dev/input/event* okuma izni gerekir (input grubu).</translation>
     </message>
     <message>
-        <location filename="../pages/scripts.py" line="743"/>
+        <location filename="../pages/scripts.py" line="752"/>
         <source>Lua API reference</source>
         <translation>Lua API referansı</translation>
     </message>

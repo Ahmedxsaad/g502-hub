@@ -42,6 +42,8 @@ class FakeHost(ScriptHost):
     def lock_on(self, n): return n == "capslock"
     def cursor_pos(self): return (1000, 2000)
     def play_macro(self, name, abort): self.macros.append(name)
+    def press_macro(self, name): self.macros.append(f"press {name}")
+    def release_macro(self, name): self.macros.append(f"release {name}")
     def abort_macros(self): self.aborted += 1
     def set_primary_events(self, on): self.primary = on
     def dpi_op(self, op, value=None): self.dpi.append((op, value))
@@ -155,6 +157,105 @@ def test_lua_keys_mapping_and_modifiers_only():
     for non_mod in ("a", "1", "space", "enter", "f1", "capslock"):
         with pytest.raises(lua_keys.LuaKeyError, match="unknown modifier"):
             lua_keys.modifier_codes(non_mod)
+
+
+# G HUB Lua API, Appendix A (docs/ghub-features.md §7.5): every row of the key table, name=scancode
+GHUB_KEYS = """
+escape=1 f1=3b f2=3c f3=3d f4=3e f5=3f f6=40 f7=41 f8=42 f9=43 f10=44 f11=57 f12=58
+f13=64 f14=65 f15=66 f16=67 f17=68 f18=69 f19=6a f20=6b f21=6c f22=6d f23=6e f24=76
+printscreen=137 scrolllock=46 pause=146 tilde=29 1=2 2=3 3=4 4=5 5=6 6=7 7=8 8=9 9=a 0=b
+minus=c equal=d backspace=e tab=f q=10 w=11 e=12 r=13 t=14 y=15 u=16 i=17 o=18 p=19 lbracket=1a rbracket=1b
+backslash=2b capslock=3a a=1e s=1f d=20 f=21 g=22 h=23 j=24 k=25 l=26 semicolon=27 quote=28 enter=1c
+lshift=2a non_us_slash=56 z=2c x=2d c=2e v=2f b=30 n=31 m=32 comma=33 period=34 slash=35 rshift=36
+lctrl=1d lgui=15b lalt=38 spacebar=39 ralt=138 rgui=15c appkey=15d rctrl=11d
+insert=152 home=147 pageup=149 delete=153 end=14f pagedown=151 up=148 left=14b down=150 right=14d
+numlock=45 numslash=135 numminus=4a num7=47 num8=48 num9=49 numplus=4e num4=4b num5=4c num6=4d
+num1=4f num2=50 num3=51 numenter=11c num0=52 numperiod=53 numstar=37
+"""
+
+
+def test_every_ghub_key_name_and_scancode():
+    table = dict(row.split("=") for row in GHUB_KEYS.split())
+    assert len(table) == 117  # the table's 116 names, and numstar
+    for name, code in table.items():
+        assert lua_keys.key_code(name) == lua_keys.key_code(int(code, 16)), name
+    assert lua_keys.key_code("5") == lua_keys.EVDEV_CODES["KEY_5"]  # a name in quotes, not a scancode
+    assert lua_keys.key_code(30.0) == lua_keys.EVDEV_CODES["KEY_A"]
+    for bad in (0, 0x54, 0x200, -1, 1.5, True, float("inf"), float("nan")):
+        with pytest.raises(lua_keys.LuaKeyError):
+            lua_keys.key_code(bad)
+
+
+def test_hid_key_codes():
+    for usage, name in ((0x04, "a"), (0x27, "0"), (0x28, "enter"), (0x62, "num0"), (0x73, "f24"), (0xE0, "lctrl"),
+                        (0xE1, "lshift"), (0xE2, "lalt"), (0xE3, "lgui"), (0xE4, "rctrl"), (0xE7, "rgui")):
+        assert lua_keys.hid_key_code(usage) == lua_keys.key_code(name), name
+    assert lua_keys.hid_key_code("lshift") == lua_keys.key_code("lshift")
+    with pytest.raises(lua_keys.LuaKeyError, match="unknown HID key"):
+        lua_keys.hid_key_code(0x01)
+
+
+def test_the_reference_covers_every_highlighted_function():
+    pytest.importorskip("PySide6")
+    from g502hub.gui.pages.scripts import LuaHighlighter, _api_reference_text
+    text = _api_reference_text()
+    assert [name for name in LuaHighlighter._API if name not in text] == []
+
+
+def test_a_script_holds_a_macro_like_its_button(monkeypatch):
+    """PressMacro and ReleaseMacro on a real MacroEngine and MacroPlayer, with a pretend input device."""
+    pytest.importorskip("PySide6")
+    from g502hub.effects.macroplayer import MacroPlayer
+    from g502hub.gui import macro_engine
+    from g502hub.macros import Macro, Step
+
+    class Device:
+        def __init__(self): self.keys = []
+        def write(self, type_, code, value): self.keys.append((code, value))
+        def syn(self): pass
+        def close(self): pass
+
+    def key(name):
+        return Step("key", {"combo": name})
+
+    a, b, c = (lua_keys.key_code(n) for n in "abc")
+    engine = SimpleNamespace(player=MacroPlayer(Device()), keylabels=SimpleNamespace(typing=None), macros=[
+        Macro("Repeat", [key("a")], mode="while-held"),
+        Macro("Parts", [key("a")], mode="sequence", hold_steps=[key("b")], release_steps=[key("c")])])
+    for name in ("find_macro", "press_macro", "release_macro", "abort_lua_macros"):
+        setattr(engine, name, getattr(macro_engine.MacroEngine, name).__get__(engine))
+    keys = engine.player._backend.keys
+    try:
+        assert engine.press_macro("nope") is False
+        engine.release_macro("nope")
+
+        assert engine.press_macro("repeat")
+        assert wait_for(lambda: keys.count((a, 1)) >= 3)
+        engine.release_macro("Repeat")
+        assert wait_for(lambda: not engine.player.running())
+        assert keys.count((a, 1)) == keys.count((a, 0))
+
+        keys.clear()
+        assert engine.press_macro("Parts")
+        assert wait_for(lambda: keys.count((b, 1)) >= 2)
+        assert (c, 1) not in keys
+        engine.release_macro("Parts")
+        assert wait_for(lambda: (c, 0) in keys and not engine.player.running())
+
+        keys.clear()  # stopping the script cuts it off: no release part, nothing left held
+        assert engine.press_macro("Parts")
+        assert wait_for(lambda: (b, 1) in keys)
+        engine.abort_lua_macros()
+        assert wait_for(lambda: not engine.player.running())
+        assert (c, 1) not in keys and all(keys.count((k, 1)) == keys.count((k, 0)) for k in (a, b))
+
+        engine.player.close()
+        monkeypatch.setattr(engine.player, "_device", lambda: setattr(engine.player, "state", "error"))
+        engine.player.error = "no device"
+        with pytest.raises(ValueError, match="no device"):
+            engine.press_macro("Repeat")
+    finally:
+        engine.player.stop_all()
 
 
 def test_evdev_codes_match_python_evdev():
@@ -299,6 +400,56 @@ def test_state_queries_and_mkey_and_extensions(host, runner):
     assert host.sink.ops() == [("rel", 3, -4), ("wheel", -1), ("abs", 100, 200)]
     assert host.macros == ["spam"]
     assert host.dpi == [("next", None), ("set", 1600)]
+
+
+@pytestmark_lua
+def test_hid_keys_scancodes_and_held_macros(host, runner):
+    a, b, shift = (lua_keys.key_code(n) for n in ("a", "b", "lshift"))
+    s = runner('''function OnEvent()
+        PressHidKey(0xE1, 0x04)
+        ReleaseHidKey(0xE1, 0x04)
+        PressAndReleaseHidKey(5)
+        PressAndReleaseKey(30)
+        MoveMouseToVirtual(300, 400)
+        PressMacro("Burst")
+        ReleaseMacro("Burst")
+        PressHidKey(0x04)
+        PressKey(999)
+      end''')
+    s.fire("E")
+    assert wait_for(lambda: len(host.logs) == 1)
+    assert "unknown key: 0x3e7" in host.logs[0]
+    assert host.sink.ops() == [
+        ("key", shift, True), ("key", a, True), ("key", a, False), ("key", shift, False),
+        ("key", b, True), ("key", b, False), ("key", a, True), ("key", a, False), ("abs", 300, 400), ("key", a, True)]
+    assert host.macros == ["press Burst", "release Burst"]
+    s.stop()
+    assert host.sink.ops()[-1] == ("key", a, False)  # PressHidKey's key isn't left held
+
+
+@pytestmark_lua
+def test_functions_without_effect_say_so_once(host, runner):
+    s = runner('''function OnEvent()
+        for i = 1, 3 do SetMouseDPITable({800, 1600}, i) end
+        SetBacklightColor(255, 0, 0, "kb")
+        OutputLCDMessage("hi", 1000)
+        OutputLogMessage("%d", GetMouseSpeed())
+      end''')
+    s.fire("E")
+    assert wait_for(lambda: len(host.logs) == 5)
+    assert host.logs == ["SetMouseDPITable does nothing here, use SetDPI", "SetBacklightColor does nothing here",
+                         "OutputLCDMessage does nothing here", "GetMouseSpeed does nothing here", "0"]
+    assert host.sink.ops() == [] and host.dpi == []
+
+
+@pytestmark_lua
+def test_every_documented_function_exists(host, runner):
+    pytest.importorskip("PySide6")
+    from g502hub.gui.pages.scripts import LuaHighlighter
+    names = [n for n in LuaHighlighter._API if n != "OnEvent"] + list(luaenv.NO_EFFECT)
+    runner("\n".join(f'if type({n}) ~= "userdata" and type({n}) ~= "function" then OutputLogMessage("{n}") end'
+                     for n in names))
+    assert host.logs == []
 
 
 @pytestmark_lua

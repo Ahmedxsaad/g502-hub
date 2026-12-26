@@ -248,7 +248,7 @@ class MacroPlayer:
             with self._lock:
                 run = self._runs.get(key)
             if run is not None:
-                run.cancel.set()
+                run.stop()
                 if wait > 0:
                     run.join(wait)
         except Exception as e:

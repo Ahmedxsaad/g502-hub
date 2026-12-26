@@ -12,8 +12,10 @@ API (G HUB / LGS compatible):
     OutputLogMessage, OutputDebugMessage, ClearLog, Sleep, GetRunningTime, GetDate,
     PressMouseButton, ReleaseMouseButton, PressAndReleaseMouseButton, IsMouseButtonPressed,
     PressKey, ReleaseKey, PressAndReleaseKey, IsModifierPressed, IsKeyLockOn,
-    MoveMouseWheel, MoveMouseRelative, MoveMouseTo, GetMousePosition,
-    EnablePrimaryMouseButtonEvents, PlayMacro, AbortMacro, GetMKeyState, SetMKeyState.
+    PressHidKey, ReleaseHidKey, PressAndReleaseHidKey,
+    MoveMouseWheel, MoveMouseRelative, MoveMouseTo, MoveMouseToVirtual, GetMousePosition,
+    EnablePrimaryMouseButtonEvents, PlayMacro, PressMacro, ReleaseMacro, AbortMacro,
+    GetMKeyState, SetMKeyState. The ones in NO_EFFECT can be called and do nothing.
 Extensions (G502 Hub / pxmouse):
     SetDPI, NextDPI, PrevDPI, GetDPI, SetProfile.
 
@@ -34,6 +36,9 @@ MAX_MEMORY = 64 * 1024 * 1024
 HOOK_EVERY = 2000     # VM instructions between abort checks
 KEY_TAP_S = 0.008
 LOAD_TIMEOUT = 10.0   # kill top-level chunks that never return
+# G HUB has these but they do nothing there either; the last three are from Logitech Gaming Software
+NO_EFFECT = ("SetMouseDPITable", "SetMouseDPITableIndex", "SetBacklightColor", "SetMouseSpeed", "GetMouseSpeed",
+             "IncrementMouseSpeed", "DecrementMouseSpeed", "OutputLCDMessage", "ClearLCD", "SetSteeringWheelProperty")
 
 
 class ScriptError(Exception):
@@ -78,6 +83,8 @@ class ScriptHost:
     def lock_on(self, name: str) -> bool: return False
     def cursor_pos(self): return (32767, 32767)
     def play_macro(self, name: str, abort: threading.Event): ...
+    def press_macro(self, name: str): ...
+    def release_macro(self, name: str): ...
     def abort_macros(self): ...
     def set_primary_events(self, enabled: bool): ...
     def dpi_op(self, op: str, value=None): ...
@@ -379,25 +386,31 @@ class LuaScript:
             sleep(KEY_TAP_S * 1000)
             release_btn(n)
 
-        def codes(names):
-            if not names:
-                raise ScriptError("at least one key name is required")
-            return [lua_keys.key_code(str(n)) for n in names]
+        def key_functions(code_of):
+            """Press, release and tap, for keys that `code_of` understands."""
+            def codes(names):
+                if not names:
+                    raise ScriptError("at least one key name is required")
+                return [code_of(n) for n in names]
 
-        def press_key(*names):
-            for c in codes(names):
-                host.sink.key(c, True)
-                self._held_keys.add(c)
+            def press(*names):
+                for c in codes(names):
+                    host.sink.key(c, True)
+                    self._held_keys.add(c)
 
-        def release_key(*names):
-            for c in reversed(codes(names)):
-                host.sink.key(c, False)
-                self._held_keys.discard(c)
+            def release(*names):
+                for c in reversed(codes(names)):
+                    host.sink.key(c, False)
+                    self._held_keys.discard(c)
 
-        def tap_key(*names):
-            press_key(*names)
-            sleep(KEY_TAP_S * 1000)
-            release_key(*names)
+            def tap(*names):
+                press(*names)
+                sleep(KEY_TAP_S * 1000)
+                release(*names)
+            return press, release, tap
+
+        press_key, release_key, tap_key = key_functions(lua_keys.key_code)
+        press_hid, release_hid, tap_hid = key_functions(lua_keys.hid_key_code)
 
         def is_modifier(name):
             return any(host.key_pressed(c) for c in lua_keys.modifier_codes(name))
@@ -408,6 +421,16 @@ class LuaScript:
 
         def play_macro(name):
             host.play_macro(str(name), self.abort)
+
+        def no_effect(name):
+            told = []
+
+            def call(*_args):
+                if not told:
+                    told.append(True)
+                    host.log(f"{name} does nothing here" + (", use SetDPI" if "DPI" in name else ""))
+                return 0
+            return call
 
         def set_mkey(n, _family=None):
             val = int(n)
@@ -428,14 +451,20 @@ class LuaScript:
             "PressKey": press_key,
             "ReleaseKey": release_key,
             "PressAndReleaseKey": tap_key,
+            "PressHidKey": press_hid,
+            "ReleaseHidKey": release_hid,
+            "PressAndReleaseHidKey": tap_hid,
             "IsModifierPressed": is_modifier,
             "IsKeyLockOn": lambda n: bool(host.lock_on(str(n).lower())),
             "MoveMouseWheel": lambda clicks: host.sink.wheel(int(clicks)),
             "MoveMouseRelative": lambda dx, dy: host.sink.rel(int(dx), int(dy)),
             "MoveMouseTo": lambda x, y: host.sink.abs_to(int(x), int(y)),
+            "MoveMouseToVirtual": lambda x, y: host.sink.abs_to(int(x), int(y)),
             "GetMousePosition": lambda: tuple(host.cursor_pos()),
             "EnablePrimaryMouseButtonEvents": lambda on=True: host.set_primary_events(bool(on)),
             "PlayMacro": play_macro,
+            "PressMacro": lambda name: host.press_macro(str(name)),
+            "ReleaseMacro": lambda name: host.release_macro(str(name)),
             "AbortMacro": lambda: host.abort_macros(),
             "GetMKeyState": lambda family=None: self._mkey,
             "SetMKeyState": set_mkey,
@@ -445,6 +474,7 @@ class LuaScript:
             "PrevDPI": lambda: host.dpi_op("prev"),
             "GetDPI": lambda: int(host.get_dpi() or 0),
             "SetProfile": lambda target: host.set_profile(target),
+            **{name: no_effect(name) for name in NO_EFFECT},
         }
         for k, v in api.items():
             g[k] = v

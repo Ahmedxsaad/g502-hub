@@ -251,6 +251,21 @@ class MacroEngine(QObject):
                 break
         return True
 
+    def press_macro(self, name_or_id):
+        """Start a saved macro the way holding its button does; release_macro is letting go."""
+        macro = self.find_macro(name_or_id)
+        if macro is None or self.player is None:
+            return False
+        self.player.press(("lua", macro.id), macros.play_events(macro, self.keylabels.typing), macro.mode)
+        if self.player.state == "error":
+            raise macros.MacroError(self.player.error)
+        return True
+
+    def release_macro(self, name_or_id):
+        macro = self.find_macro(name_or_id)
+        if macro is not None and self.player is not None:
+            self.player.release(("lua", macro.id))
+
     def abort_lua_macros(self):
         """Stop macros started by Lua scripts."""
         if self.player is None:
