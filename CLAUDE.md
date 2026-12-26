@@ -91,22 +91,29 @@ QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (a sim
 QT_QPA_PLATFORM=offscreen tools/screenshots.py --models  # one picture per model, simulated from tests/fixtures
 sh bridge/logitechled/build.sh                  # LogitechLed.dll (clang, llvm, lld)
 sh tools/deploy-site.sh                         # publish website/ + install.sh (Cloudflare)
+sh tools/source-archive.sh                      # dist/g502-hub-<version>.tar.gz for a release, and its checksum
 sh packaging/deb/build.sh                       # dist/g502-hub_<version>-1_all.deb (on Ubuntu 26.04+; CI does it)
 ```
 
 **Release X.Y.Z**
 1. Bump the four version spots, then run `makepkg --printsrcinfo > .SRCINFO` in `packaging/aur`.
 2. Run the tests.
-3. Commit "Release X.Y.Z" and tag `vX.Y.Z` ("G502 Hub X.Y.Z"). Push main and the tag.
-4. Check that the AUR package builds cleanly (in an archlinux container).
-5. `gh release create vX.Y.Z --verify-tag --title "G502 Hub X.Y.Z" --notes-file …`.
+3. Commit "Release X.Y.Z". Run `sh tools/source-archive.sh`: it makes `dist/g502-hub-X.Y.Z.tar.gz`
+   from that commit and puts its checksum in `packaging/aur`. Amend the commit with it (the file
+   leaves `packaging/aur` out, so it stays the same) and tag `vX.Y.Z` ("G502 Hub X.Y.Z").
+4. Check that the AUR package builds cleanly (in an archlinux container, with the file next to
+   the PKGBUILD so it isn't downloaded).
+5. Push main and the tag, and right after that
+   `gh release create vX.Y.Z dist/g502-hub-X.Y.Z.tar.gz --verify-tag --title "G502 Hub X.Y.Z" --notes-file …`:
+   the AUR package needs the attached file. The "AUR package" workflow checks it.
 6. `sh tools/deploy-site.sh`.
 7. Publishing the release starts the "Debian package" workflow, which builds the `.deb` on
    Ubuntu 26.04, installs and tests it, and attaches it to the release. Check it's there.
 
 The app's update check reads GitHub's `releases/latest`. The AUR package is maintained by
 someone else, who syncs `packaging/aur` from release tags. `tools/check-aur.sh` (CI every 15
-minutes) checks that every AUR commit matches the tag byte for byte.
+minutes) checks that every AUR commit matches the tag byte for byte. The package builds from the
+source file attached to the release, not a git clone, so that GitHub counts installs and updates.
 
 ## How it works
 
@@ -188,7 +195,7 @@ g502hub/gui/theme.py     colors, stylesheet, painted icons; widgets.py: shared w
 g502hub/gui/labels.py    translated names (buttons in HERO-slot order); i18n.py: languages
 g502hub/gui/system.py    autostart, OSD, udev rule + PermissionFix; updates.py: update check
 tools/                   hidpp_probe.py, new_mouse.py, screenshots.py, update-translations.sh,
-                         deploy-site.sh, install-desktop.sh, check-aur.sh
+                         deploy-site.sh, install-desktop.sh, check-aur.sh, source-archive.sh
 bridge/logitechled/      LogitechLed.dll stand-in (freestanding C) for Proton games
 docs/                    protocol.md (wire reference), hardware-notes.md, adding-a-mouse.md,
                          get-your-mouse-supported.md (for owners), ghub-features.md

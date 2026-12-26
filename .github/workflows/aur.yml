@@ -10,6 +10,8 @@ on:
       - tools/check-aur.sh
       - .github/workflows/aur.yml
       - packaging/aur/**
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -24,3 +26,22 @@ jobs:
           fetch-depth: 0
       - name: Compare the AUR package with packaging/aur
         run: sh tools/check-aur.sh
+
+  # The AUR package downloads this file, so a release without it, or with another one, breaks it
+  source-file:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+      - name: The release's source file is this code, with the checksum in packaging/aur
+        run: |
+          sh tools/source-archive.sh --check
+          file=g502-hub-${TAG#v}.tar.gz
+          # GitHub's own checksum of the file; downloading it would count as an install
+          theirs=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq ".assets[] | select(.name == \"$file\") | .digest")
+          [ "$theirs" = "sha256:$(sha256sum "dist/$file" | cut -d' ' -f1)" ] || { echo "$file on the release: ${theirs:-missing}"; exit 1; }
