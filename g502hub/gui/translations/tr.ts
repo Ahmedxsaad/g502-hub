@@ -361,224 +361,224 @@
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="62"/>
+        <location filename="../pages/assignments.py" line="63"/>
         <source>BUTTONS</source>
         <translation>DÜĞMELER</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="71"/>
+        <location filename="../pages/assignments.py" line="72"/>
         <source>Primary</source>
         <translation>Birincil</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="71"/>
+        <location filename="../pages/assignments.py" line="72"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="107"/>
+        <location filename="../pages/assignments.py" line="108"/>
         <source>Reset</source>
         <translation>Sıfırla</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="110"/>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="111"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>Restore default</source>
         <translation>Varsayılana dön</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="113"/>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="114"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>Disable</source>
         <translation>Devre dışı bırak</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="131"/>
+        <location filename="../pages/assignments.py" line="132"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>Aç/kapat: bir kez basınca basılı tutar, tekrar basınca bırakır</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="151"/>
+        <location filename="../pages/assignments.py" line="152"/>
         <source>Search every action</source>
         <translation>Tüm eylemlerde ara</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Commands</source>
         <translation>Komutlar</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Keys</source>
         <translation>Tuşlar</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Media</source>
         <translation>Medya</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="157"/>
+        <location filename="../pages/assignments.py" line="158"/>
         <source>Macros</source>
         <translation>Makrolar</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="163"/>
+        <location filename="../pages/assignments.py" line="164"/>
         <source>Nothing matches that.</source>
         <translation>Eşleşen bir şey yok.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="169"/>
+        <location filename="../pages/assignments.py" line="170"/>
         <source>Mouse</source>
         <translation>Fare</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="170"/>
+        <location filename="../pages/assignments.py" line="171"/>
         <source>Left click</source>
         <translation>Sol tık</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="171"/>
+        <location filename="../pages/assignments.py" line="172"/>
         <source>Right click</source>
         <translation>Sağ tık</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="172"/>
+        <location filename="../pages/assignments.py" line="173"/>
         <source>Middle click</source>
         <translation>Orta tık</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="173"/>
+        <location filename="../pages/assignments.py" line="174"/>
         <source>Back</source>
         <translation>Geri</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="174"/>
+        <location filename="../pages/assignments.py" line="175"/>
         <source>Forward</source>
         <translation>İleri</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="176"/>
+        <location filename="../pages/assignments.py" line="177"/>
         <source>Scroll</source>
         <translation>Kaydırma</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="177"/>
+        <location filename="../pages/assignments.py" line="178"/>
         <source>Scroll left</source>
         <translation>Sola kaydırma</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="178"/>
+        <location filename="../pages/assignments.py" line="179"/>
         <source>Scroll right</source>
         <translation>Sağa kaydırma</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="179"/>
+        <location filename="../pages/assignments.py" line="180"/>
         <source>Scroll up</source>
         <translation>Yukarı kaydırma</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="180"/>
+        <location filename="../pages/assignments.py" line="181"/>
         <source>Scroll down</source>
         <translation>Aşağı kaydırma</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="182"/>
+        <location filename="../pages/assignments.py" line="183"/>
         <source>Sensitivity</source>
         <translation>Hassasiyet</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="183"/>
+        <location filename="../pages/assignments.py" line="184"/>
         <source>DPI up</source>
         <translation>DPI artırma</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="184"/>
+        <location filename="../pages/assignments.py" line="185"/>
         <source>DPI down</source>
         <translation>DPI azaltma</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="185"/>
+        <location filename="../pages/assignments.py" line="186"/>
         <source>DPI cycle</source>
         <translation>DPI döngüsü</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="186"/>
+        <location filename="../pages/assignments.py" line="187"/>
         <source>DPI default</source>
         <translation>Varsayılan DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="187"/>
+        <location filename="../pages/assignments.py" line="188"/>
         <source>DPI shift (sniper)</source>
         <translation>Nişancı modu</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="189"/>
+        <location filename="../pages/assignments.py" line="190"/>
         <source>Profiles</source>
         <translation>Profiller</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="190"/>
+        <location filename="../pages/assignments.py" line="191"/>
         <source>Next profile</source>
         <translation>Sonraki profil</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="191"/>
+        <location filename="../pages/assignments.py" line="192"/>
         <source>Previous profile</source>
         <translation>Önceki profil</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="192"/>
+        <location filename="../pages/assignments.py" line="193"/>
         <source>Cycle profiles</source>
         <translation>Profil döngüsü</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="194"/>
+        <location filename="../pages/assignments.py" line="195"/>
         <source>Layers</source>
         <translation>Katmanlar</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="195"/>
+        <location filename="../pages/assignments.py" line="196"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift (basılı tut)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="238"/>
+        <location filename="../pages/assignments.py" line="239"/>
         <source>Keys most keyboards don&apos;t have</source>
         <translation>Çoğu klavyede olmayan tuşlar</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="246"/>
+        <location filename="../pages/assignments.py" line="247"/>
         <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
         <translation>Linux bunların bazılarına başka bir görev verir: F20 mikrofonu kapatır, F21-F23 dokunmatik yüzeyi denetler. Normal tuş olarak kullanmak için masaüstünüzün klavye seçeneklerinde “F13-F24’ü olağan fonksiyon tuşları olarak kullan” seçeneğini açın.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="223"/>
+        <location filename="../pages/assignments.py" line="224"/>
         <source>Common shortcuts</source>
         <translation>Sık kullanılan kısayollar</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="70"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Buttons</source>
         <translation>Düğmeler</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="70"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Pick a button on the mouse, then choose what it does.</source>
         <translation>Faredeki bir düğmeyi seç, sonra ne yapacağını seç.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="273"/>
+        <location filename="../pages/assignments.py" line="274"/>
         <source>Make a macro…</source>
         <translation>Makro oluştur…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="328"/>
+        <location filename="../pages/assignments.py" line="329"/>
         <source>Remove left click?</source>
         <translation>Sol tık kaldırılsın mı?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="329"/>
+        <location filename="../pages/assignments.py" line="330"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -587,64 +587,64 @@ Continue?</source>
 Devam edilsin mi?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="364"/>
+        <location filename="../pages/assignments.py" line="365"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action} (aç/kapat), uygulama çalıştırır</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="368"/>
+        <location filename="../pages/assignments.py" line="383"/>
         <source>saved on the mouse</source>
         <translation>farede kayıtlı</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="368"/>
+        <location filename="../pages/assignments.py" line="383"/>
         <source>run by the app</source>
         <translation>uygulama çalıştırır</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="374"/>
+        <location filename="../pages/assignments.py" line="375"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>Makro {button} düğmesine atanamadı: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="388"/>
+        <location filename="../pages/assignments.py" line="389"/>
         <source>Pick a macro for this button.</source>
         <translation>Bu düğme için bir makro seçin.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="389"/>
+        <location filename="../pages/assignments.py" line="390"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>Henüz hiç makronuz yok.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="411"/>
+        <location filename="../pages/assignments.py" line="412"/>
         <source>G-Shift layer: </source>
         <translation>G-Shift katmanı: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="433"/>
+        <location filename="../pages/assignments.py" line="434"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>G1 aç/kapat olarak ayarlanamaz; böylece her zaman tıklayabilirsiniz.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="435"/>
+        <location filename="../pages/assignments.py" line="436"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>Önce bu düğmeye bir tuş veya fare düğmesi atayın.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="438"/>
+        <location filename="../pages/assignments.py" line="439"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>Aç/kapat işini G502 Hub yapar; bu yüzden uygulama çalışmıyorken bu düğme hiçbir şey yapmaz.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="448"/>
+        <location filename="../pages/assignments.py" line="449"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>Birincil katmanda henüz G-Shift atanmış bir düğme yok. Bu katmanı kullanmak için bir düğmeye atayın (G6 iyi bir seçim).</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="451"/>
+        <location filename="../pages/assignments.py" line="452"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>G-Shift düğmesi basılı tutulurken düğmeler bunun yerine bu işlevleri yapar.</translation>
     </message>
