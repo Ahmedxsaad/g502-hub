@@ -474,7 +474,7 @@ Status key: **OK** = works in G HUB. **STUB** = the name exists but the doc says
 | `PressKey(k, ...)` / `ReleaseKey(k, ...)` / `PressAndReleaseKey(k, ...)` | Key names or scancodes, one or many | OK |
 | `IsModifierPressed(name)` | `lalt ralt alt lshift rshift shift lctrl rctrl ctrl` | OK |
 | `IsKeyLockOn(name)` | `scrolllock capslock numlock` | OK |
-| `PressHidKey` / `ReleaseHidKey` / `PressAndReleaseHidKey` | **Undocumented**, present in the global table. They presumably take HID usage IDs [L17], [L19]. | OK? (UNCONFIRMED semantics) |
+| `PressHidKey` / `ReleaseHidKey` / `PressAndReleaseHidKey` | **Undocumented**, present in the global table [L17]. They take HID usage IDs: Revenant sends 0xE0 to 0xE3 for lctrl, lshift, lalt and lgui [L19]. | OK |
 | `PressMouseButton(b)` / `ReleaseMouseButton(b)` / `PressAndReleaseMouseButton(b)` | b = 1–5 (L, M, R, X1, X2). 2024.1 fixed "certain mouse buttons were simulated incorrectly" [S37]. | OK |
 | `IsMouseButtonPressed(b)` | b = 1–5, logical OS state | OK |
 | `MoveMouseTo(x, y)` | Absolute, 0–65535 normalised on the primary monitor | OK |
@@ -651,7 +651,7 @@ These G HUB features exist but **not for this mouse**:
 9. **Whether onboard repeat/toggle macro opcodes** (present in the format) actually execute on this firmware.
 10. **Whether the onboard `angle_snapping` profile byte has any effect** on this sensor.
 11. **G HUB macro limits** (events per macro, number of macros) and whether macro recording ever captures mouse movement (believed not).
-12. **Lua details:** coroutine availability; what `PressHidKey` & co. do; whether DPI-bound, profile-bound or disabled buttons still raise `MOUSE_BUTTON_*`; G-Shift-layer arg numbering; how events queue during a long handler.
+12. **Lua details:** coroutine availability; whether DPI-bound, profile-bound or disabled buttons still raise `MOUSE_BUTTON_*`; G-Shift-layer arg numbering; how events queue during a long handler.
 13. **The current integration list** (Discord, OBS, Streamlabs, Overwolf, Litra…) and each one's complete action set. Overwolf may no longer be offered.
 14. **Profile-switching trigger semantics**: process running vs foreground focus.
 15. **Whether a modifier selector exists on the KEYS tab for mouse buttons.** For keyboards it is documented as KEYCONTROL.
