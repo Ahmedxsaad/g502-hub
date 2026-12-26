@@ -1,6 +1,6 @@
 # G502 Hub
 
-[![1,300+ downloads](https://img.shields.io/badge/downloads-1%2C300%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)
+[![1,400+ downloads](https://img.shields.io/badge/downloads-1%2C400%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)
 
 **An unofficial G HUB alternative for Logitech G502 mice, on Linux:** the G502 HERO,
 G502 Proteus Spectrum, G502 Proteus Core, G502 LIGHTSPEED, G502 X LIGHTSPEED, G502 X and
