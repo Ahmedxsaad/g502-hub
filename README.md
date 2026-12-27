@@ -1,6 +1,6 @@
 # G502 Hub
 
-[![1,400+ downloads](https://img.shields.io/badge/downloads-1%2C400%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)
+[![1,500+ downloads](https://img.shields.io/badge/downloads-1%2C500%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)
 
 **An unofficial G HUB alternative for Logitech G502 mice, on Linux:** the G502 HERO,
 G502 Proteus Spectrum, G502 Proteus Core, G502 LIGHTSPEED, G502 X LIGHTSPEED, G502 X and
@@ -11,6 +11,12 @@ DPI levels and sniper, lighting with live screen, audio and game effects,
 button remapping with G-Shift, onboard profiles, macros, and rules that change
 everything when you start a game or a YouTube video. No Windows, no Wine,
 no root.
+
+**Official downloads:** only this repository, its
+[releases](https://github.com/Ahmedxsaad/g502-hub/releases) and the install script on
+[g502hub.ahmedxsaad.me](https://g502hub.ahmedxsaad.me). Fake copies of this project exist, with
+their own download buttons: don't run what they offer. Packages made by other people are
+marked as such under [Install](#install).
 
 ![G502 Hub: live lighting following the screen, per-game rules and onboard profiles](docs/screenshots/hero.webp)
 
@@ -59,11 +65,14 @@ git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/aur
 makepkg -si
 ```
 
-It's also on the AUR as [`g502-hub`](https://aur.archlinux.org/packages/g502-hub)
-(`yay -S g502-hub`), built from that same PKGBUILD for each release.
+There is also a community package on the AUR,
+[`g502-hub`](https://aur.archlinux.org/packages/g502-hub) (`yay -S g502-hub`). It is maintained by
+[ilovesusu](https://github.com/ilovesusu), not by this project. It uses that same PKGBUILD, and an
+[automatic check](.github/workflows/aur.yml) compares the two several times a day. As with any AUR
+package, read the PKGBUILD before you install it.
 
 On openSUSE Tumbleweed and Fedora 45, [throttlemeister](https://github.com/throttlemeister)
-builds RPM packages from each release tag on the
+(also not part of this project) builds RPM packages from each release tag on the
 [openSUSE Build Service](https://build.opensuse.org/package/show/home:throttlemeister/g502-hub):
 download one there, or add the repository to get updates.
 
