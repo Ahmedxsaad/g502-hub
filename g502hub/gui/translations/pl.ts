@@ -712,7 +712,7 @@ Kontynuować?</translation>
         <translation>{percent}%</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="715"/>
+        <location filename="../chrome.py" line="716"/>
         <source>Undo</source>
         <translation>Cofnij</translation>
     </message>
@@ -720,22 +720,22 @@ Kontynuować?</translation>
 <context>
     <name>ColorPicker</name>
     <message>
-        <location filename="../widgets.py" line="452"/>
+        <location filename="../widgets.py" line="460"/>
         <source>Hex color, e.g. #14b4ff</source>
         <translation>Kolor szesnastkowy, np. #14b4ff</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="482"/>
+        <location filename="../widgets.py" line="490"/>
         <source>My colors</source>
         <translation>Moje kolory</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="499"/>
+        <location filename="../widgets.py" line="507"/>
         <source>right-click to remove</source>
         <translation>kliknij prawym przyciskiem, aby usunąć</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="518"/>
+        <location filename="../widgets.py" line="526"/>
         <source>Save the current color</source>
         <translation>Zapisz bieżący kolor</translation>
     </message>
@@ -743,77 +743,77 @@ Kontynuować?</translation>
 <context>
     <name>ComputerCard</name>
     <message>
-        <location filename="../pages/computer_profiles.py" line="88"/>
+        <location filename="../pages/computer_profiles.py" line="96"/>
         <source>ACTIVE</source>
         <translation>AKTYWNA</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="106"/>
+        <location filename="../pages/computer_profiles.py" line="114"/>
         <source>Activate</source>
         <translation>Aktywuj</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="109"/>
+        <location filename="../pages/computer_profiles.py" line="117"/>
         <source>Edit</source>
         <translation>Edytuj</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="110"/>
+        <location filename="../pages/computer_profiles.py" line="118"/>
         <source>Change its DPI, buttons and lighting</source>
         <translation>Zmień DPI, przyciski i podświetlenie</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="139"/>
+        <location filename="../pages/computer_profiles.py" line="147"/>
         <source>{hz} Hz · 1 DPI level</source>
         <translation>{hz} Hz · 1 poziom DPI</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="140"/>
+        <location filename="../pages/computer_profiles.py" line="148"/>
         <source>{hz} Hz · {count} DPI levels</source>
         <translation>{hz} Hz · poziomy DPI: {count}</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="141"/>
+        <location filename="../pages/computer_profiles.py" line="149"/>
         <source>Comes on with: {rules}</source>
         <translation>Włącza się z: {rules}</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="142"/>
+        <location filename="../pages/computer_profiles.py" line="150"/>
         <source>Comes on when you activate it</source>
         <translation>Włącza się, gdy go aktywujesz</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="149"/>
+        <location filename="../pages/computer_profiles.py" line="157"/>
         <source>Use it for a game or app…</source>
         <translation>Użyj do gry lub aplikacji…</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="150"/>
+        <location filename="../pages/computer_profiles.py" line="158"/>
         <source>Duplicate</source>
         <translation>Duplikuj</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="151"/>
+        <location filename="../pages/computer_profiles.py" line="159"/>
         <source>Export to a file…</source>
         <translation>Eksportuj do pliku…</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="152"/>
+        <location filename="../pages/computer_profiles.py" line="160"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="154"/>
+        <location filename="../pages/computer_profiles.py" line="162"/>
         <source>Copy it to the mouse</source>
         <translation>Kopiuj do myszy</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="164"/>
+        <location filename="../pages/computer_profiles.py" line="172"/>
         <source>Overwrite slot {slot} of the mouse with “{name}”? Your backup keeps the current one.</source>
         <translation>Nadpisać slot {slot} myszy profilem „{name}”? Kopia zapasowa zachowa obecny profil.</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="166"/>
+        <location filename="../pages/computer_profiles.py" line="174"/>
         <source>Copy profile</source>
         <translation>Kopiuj profil</translation>
     </message>
@@ -821,63 +821,63 @@ Kontynuować?</translation>
 <context>
     <name>ComputerProfiles</name>
     <message>
-        <location filename="../pages/computer_profiles.py" line="223"/>
+        <location filename="../pages/computer_profiles.py" line="231"/>
         <source>On this computer</source>
         <translation>Na tym komputerze</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="224"/>
+        <location filename="../pages/computer_profiles.py" line="232"/>
         <source>As many as you like, for your games and apps. They work while G502 Hub runs; when you quit, the mouse goes back to its own.</source>
         <translation>Ile chcesz, do gier i aplikacji. Działają, gdy G502 Hub jest uruchomiony; po zamknięciu mysz wraca do własnego profilu.</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="227"/>
+        <location filename="../pages/computer_profiles.py" line="235"/>
         <source>+  New profile</source>
         <translation>+  Nowy profil</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="232"/>
+        <location filename="../pages/computer_profiles.py" line="240"/>
         <source>None yet. Start from the profile you&apos;re using, then give it its own DPI, buttons and lighting.</source>
         <translation>Jeszcze żadnego. Zacznij od profilu, którego używasz, a potem nadaj mu własne DPI, przyciski i podświetlenie.</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="269"/>
+        <location filename="../pages/computer_profiles.py" line="277"/>
         <source>From the profile you&apos;re using</source>
         <translation>Z używanego profilu</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="269"/>
-        <location filename="../pages/computer_profiles.py" line="310"/>
+        <location filename="../pages/computer_profiles.py" line="277"/>
+        <location filename="../pages/computer_profiles.py" line="319"/>
         <source>New profile</source>
         <translation>Nowy profil</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="271"/>
+        <location filename="../pages/computer_profiles.py" line="280"/>
         <source>From the factory profile</source>
         <translation>Z profilu fabrycznego</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="272"/>
+        <location filename="../pages/computer_profiles.py" line="281"/>
         <source>From a file…</source>
         <translation>Z pliku…</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="305"/>
+        <location filename="../pages/computer_profiles.py" line="314"/>
         <source>Macros made by another program can&apos;t be copied ({count}). Make them again under Macros.</source>
         <translation>Makr utworzonych w innym programie nie można skopiować ({count}). Utwórz je ponownie w sekcji Makra.</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="318"/>
+        <location filename="../pages/computer_profiles.py" line="327"/>
         <source>Import profile</source>
         <translation>Importuj profil</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="332"/>
+        <location filename="../pages/computer_profiles.py" line="341"/>
         <source>Couldn&apos;t put a macro on the mouse: {error}</source>
         <translation>Nie udało się zapisać makra w myszy: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="347"/>
+        <location filename="../pages/computer_profiles.py" line="356"/>
         <source>Profile “{name}” deleted</source>
         <translation>Usunięto profil „{name}”</translation>
     </message>
@@ -1254,13 +1254,13 @@ Kontynuować?</translation>
 <context>
     <name>KeyCapture</name>
     <message>
-        <location filename="../widgets.py" line="596"/>
-        <location filename="../widgets.py" line="606"/>
+        <location filename="../widgets.py" line="604"/>
+        <location filename="../widgets.py" line="614"/>
         <source>Click, then press a key combination</source>
         <translation>Kliknij, a potem naciśnij kombinację klawiszy</translation>
     </message>
     <message>
-        <location filename="../widgets.py" line="606"/>
+        <location filename="../widgets.py" line="614"/>
         <source>Press keys now… (Esc to cancel)</source>
         <translation>Naciśnij klawisze… (Esc, aby anulować)</translation>
     </message>
@@ -2214,7 +2214,7 @@ Kontynuować?</translation>
         <translation>Jeszcze bez przycisku</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="123"/>
+        <location filename="../pages/macros.py" line="124"/>
         <source>Pick it for a button under Buttons.</source>
         <translation>Przypisz je do przycisku w sekcji Przyciski.</translation>
     </message>
@@ -2227,7 +2227,7 @@ Kontynuować?</translation>
 <context>
     <name>MacroEngine</name>
     <message>
-        <location filename="../macro_engine.py" line="538"/>
+        <location filename="../macro_engine.py" line="551"/>
         <source>G502 Hub can&apos;t press that key for a profile on this computer</source>
         <translation>G502 Hub nie może nacisnąć tego klawisza w profilu na tym komputerze</translation>
     </message>
@@ -2235,300 +2235,300 @@ Kontynuować?</translation>
 <context>
     <name>MacrosPage</name>
     <message>
-        <location filename="../pages/macros.py" line="215"/>
+        <location filename="../pages/macros.py" line="216"/>
         <source>MACROS</source>
         <translation>MAKRA</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="255"/>
+        <location filename="../pages/macros.py" line="256"/>
         <source>Macros</source>
         <translation>Makra</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="264"/>
+        <location filename="../pages/macros.py" line="265"/>
         <source>Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, scrolling and waits. Run by G502 Hub, it can also type text, repeat while you hold the button and play steps when you let go, but needs the app running.</source>
         <translation>Makro zapisane w myszy działa na każdym komputerze: klawisze, klawisze multimedialne, kliknięcia, przewijanie i pauzy. Uruchamiane przez G502 Hub może też wpisywać tekst, powtarzać się, gdy trzymasz przycisk, i odtwarzać kroki po jego puszczeniu, ale wymaga działającej aplikacji.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="259"/>
+        <location filename="../pages/macros.py" line="260"/>
         <source>+  New macro</source>
         <translation>+  Nowe makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="261"/>
-        <location filename="../pages/macros.py" line="507"/>
+        <location filename="../pages/macros.py" line="262"/>
+        <location filename="../pages/macros.py" line="508"/>
         <source>New macro</source>
         <translation>Nowe makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="286"/>
+        <location filename="../pages/macros.py" line="287"/>
         <source>Pick a macro to edit it, or make a new one.</source>
         <translation>Wybierz makro do edycji albo utwórz nowe.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="303"/>
+        <location filename="../pages/macros.py" line="304"/>
         <source>No macros yet.</source>
         <translation>Nie ma jeszcze makr.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="313"/>
-        <location filename="../pages/macros.py" line="648"/>
-        <location filename="../pages/macros.py" line="663"/>
+        <location filename="../pages/macros.py" line="314"/>
+        <location filename="../pages/macros.py" line="649"/>
+        <location filename="../pages/macros.py" line="664"/>
         <source>Macro</source>
         <translation>Makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="319"/>
+        <location filename="../pages/macros.py" line="320"/>
         <source>Name</source>
         <translation>Nazwa</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="331"/>
+        <location filename="../pages/macros.py" line="332"/>
         <source>Runs</source>
         <translation>Uruchamianie</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="332"/>
+        <location filename="../pages/macros.py" line="333"/>
         <source>Saved on the mouse</source>
         <translation>Zapisane w myszy</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="332"/>
+        <location filename="../pages/macros.py" line="333"/>
         <source>Run by G502 Hub</source>
         <translation>Uruchamiane przez G502 Hub</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="339"/>
+        <location filename="../pages/macros.py" line="340"/>
         <source>Plays</source>
         <translation>Odtwarzanie</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="341"/>
+        <location filename="../pages/macros.py" line="342"/>
         <source>Once per press</source>
         <translation>Raz na naciśnięcie</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="342"/>
+        <location filename="../pages/macros.py" line="343"/>
         <source>Repeats while held</source>
         <translation>Powtarzanie przy przytrzymaniu</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="343"/>
+        <location filename="../pages/macros.py" line="344"/>
         <source>Press to start, again to stop</source>
         <translation>Naciśnij, aby uruchomić, i ponownie, aby zatrzymać</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="344"/>
+        <location filename="../pages/macros.py" line="345"/>
         <source>On press, while held and on release</source>
         <translation>Przy naciśnięciu, przytrzymaniu i puszczeniu</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="356"/>
+        <location filename="../pages/macros.py" line="357"/>
         <source>Steps</source>
         <translation>Kroki</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="359"/>
+        <location filename="../pages/macros.py" line="360"/>
         <source>Drag to reorder</source>
         <translation>Przeciągnij, by zmienić kolejność</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="363"/>
+        <location filename="../pages/macros.py" line="364"/>
         <source>On press</source>
         <translation>Przy naciśnięciu</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="363"/>
+        <location filename="../pages/macros.py" line="364"/>
         <source>While held</source>
         <translation>Przy przytrzymaniu</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="363"/>
+        <location filename="../pages/macros.py" line="364"/>
         <source>On release</source>
         <translation>Przy puszczeniu</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="389"/>
+        <location filename="../pages/macros.py" line="390"/>
         <source>Hold for</source>
         <translation>Czas przytrzymania</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="396"/>
+        <location filename="../pages/macros.py" line="397"/>
         <source>a tap</source>
         <translation>krótkie naciśnięcie</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="559"/>
+        <location filename="../pages/macros.py" line="560"/>
         <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
         <translation>Aby przytrzymać bez limitu czasu, użyj opcji „Przełączanie” na stronie „Przyciski”.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="560"/>
+        <location filename="../pages/macros.py" line="561"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>Zaznacz krok z klawiszem lub kliknięciem, aby ustawić, jak długo jest przytrzymywany.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="403"/>
+        <location filename="../pages/macros.py" line="404"/>
         <source>Add a step</source>
         <translation>Dodaj krok</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="404"/>
+        <location filename="../pages/macros.py" line="405"/>
         <source>Key</source>
         <translation>Klawisz</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="404"/>
+        <location filename="../pages/macros.py" line="405"/>
         <source>Text</source>
         <translation>Tekst</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="404"/>
+        <location filename="../pages/macros.py" line="405"/>
         <source>Wait</source>
         <translation>Pauza</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="404"/>
+        <location filename="../pages/macros.py" line="405"/>
         <source>Mouse</source>
         <translation>Mysz</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="405"/>
+        <location filename="../pages/macros.py" line="406"/>
         <source>Media</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="423"/>
+        <location filename="../pages/macros.py" line="424"/>
         <source>Recording keeps the waits between your key presses.</source>
         <translation>Nagrywanie zachowuje pauzy między naciśnięciami klawiszy.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="429"/>
+        <location filename="../pages/macros.py" line="430"/>
         <source>Text to type, e.g. gg wp</source>
         <translation>Tekst do wpisania, np. gg wp</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="431"/>
+        <location filename="../pages/macros.py" line="432"/>
         <source>Add text</source>
         <translation>Dodaj tekst</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="444"/>
+        <location filename="../pages/macros.py" line="445"/>
         <source>Add wait</source>
         <translation>Dodaj pauzę</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="452"/>
+        <location filename="../pages/macros.py" line="453"/>
         <source>Left click</source>
         <translation>Lewy przycisk</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="453"/>
+        <location filename="../pages/macros.py" line="454"/>
         <source>Right click</source>
         <translation>Prawy przycisk</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="454"/>
+        <location filename="../pages/macros.py" line="455"/>
         <source>Middle click</source>
         <translation>Środkowy przycisk</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="455"/>
+        <location filename="../pages/macros.py" line="456"/>
         <source>Back</source>
         <translation>Wstecz</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="456"/>
+        <location filename="../pages/macros.py" line="457"/>
         <source>Forward</source>
         <translation>Dalej</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="462"/>
+        <location filename="../pages/macros.py" line="463"/>
         <source>Scroll up</source>
         <translation>Przewiń w górę</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="462"/>
+        <location filename="../pages/macros.py" line="463"/>
         <source>Scroll down</source>
         <translation>Przewiń w dół</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="477"/>
+        <location filename="../pages/macros.py" line="478"/>
         <source>Delete macro</source>
         <translation>Usuń makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="487"/>
+        <location filename="../pages/macros.py" line="488"/>
         <source>Save macro</source>
         <translation>Zapisz makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="483"/>
+        <location filename="../pages/macros.py" line="484"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="382"/>
+        <location filename="../pages/macros.py" line="383"/>
         <source>Move up</source>
         <translation>Przesuń w górę</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="382"/>
+        <location filename="../pages/macros.py" line="383"/>
         <source>Move down</source>
         <translation>Przesuń w dół</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="507"/>
+        <location filename="../pages/macros.py" line="508"/>
         <source>Edit macro</source>
         <translation>Edytuj makro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="538"/>
+        <location filename="../pages/macros.py" line="539"/>
         <source>Steps · {count}</source>
         <translation>Kroki · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="596"/>
+        <location filename="../pages/macros.py" line="597"/>
         <source>Macro “{name}” deleted</source>
         <translation>Usunięto makro „{name}”</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="638"/>
+        <location filename="../pages/macros.py" line="639"/>
         <source>Plays once when you press the button.</source>
         <translation>Odtwarzane raz po naciśnięciu przycisku.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="639"/>
+        <location filename="../pages/macros.py" line="640"/>
         <source>Repeats until you let go of the button.</source>
         <translation>Powtarza się, dopóki nie puścisz przycisku.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="640"/>
+        <location filename="../pages/macros.py" line="641"/>
         <source>Plays when you let go of the button.</source>
         <translation>Odtwarzane po puszczeniu przycisku.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="644"/>
+        <location filename="../pages/macros.py" line="645"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>Działa z poziomu aplikacji, więc nie ma limitu rozmiaru. Jego przycisk nic nie robi, gdy G502 Hub nie działa.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="653"/>
+        <location filename="../pages/macros.py" line="654"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>Zajmuje {size} z {capacity} bajtów pamięci myszy.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="658"/>
+        <location filename="../pages/macros.py" line="659"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>Nie można zapisać w myszy: {error}. Wybierz „Uruchamiane przez G502 Hub”.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="667"/>
+        <location filename="../pages/macros.py" line="668"/>
         <source>Add at least one step.</source>
         <translation>Dodaj co najmniej jeden krok.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="673"/>
+        <location filename="../pages/macros.py" line="674"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>Nie można zapisać w myszy: {error}</translation>
     </message>
@@ -2876,12 +2876,12 @@ Karta G-Shift daje każdemu przyciskowi drugą funkcję, używaną, gdy przytrzy
 <context>
     <name>MemoryBar</name>
     <message>
-        <location filename="../pages/macros.py" line="197"/>
+        <location filename="../pages/macros.py" line="198"/>
         <source>Mouse memory</source>
         <translation>Pamięć myszy</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="201"/>
+        <location filename="../pages/macros.py" line="202"/>
         <source>{size} of {capacity} bytes</source>
         <translation>{size} z {capacity} bajtów</translation>
     </message>
@@ -2889,117 +2889,118 @@ Karta G-Shift daje każdemu przyciskowi drugą funkcję, używaną, gdy przytrzy
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="225"/>
+        <location filename="../state.py" line="236"/>
         <source>Looking for the mouse…</source>
         <translation>Szukanie myszy…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="233"/>
+        <location filename="../state.py" line="244"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>Mysz jest podłączona, ale ten użytkownik nie ma jeszcze uprawnień do jej obsługi.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="238"/>
+        <location filename="../state.py" line="249"/>
         <source>Could not read the mouse: {error}</source>
         <translation>Nie udało się odczytać myszy: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="244"/>
+        <location filename="../state.py" line="255"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>Nie znaleziono obsługiwanej myszy G502 (czy jest podłączona?)</translation>
     </message>
     <message>
-        <location filename="../state.py" line="245"/>
-        <location filename="../state.py" line="360"/>
+        <location filename="../state.py" line="256"/>
+        <location filename="../state.py" line="385"/>
         <source>Mouse disconnected</source>
         <translation>Mysz odłączona</translation>
     </message>
     <message>
-        <location filename="../state.py" line="264"/>
+        <location filename="../state.py" line="275"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>Skopiowano profile fabryczne do pamięci myszy, aby można je było edytować</translation>
     </message>
     <message>
-        <location filename="../state.py" line="265"/>
+        <location filename="../state.py" line="276"/>
         <source>Ready</source>
         <translation>Gotowe</translation>
     </message>
     <message>
-        <location filename="../state.py" line="283"/>
+        <location filename="../state.py" line="294"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>Mysz {model} jest uśpiona lub poza zasięgiem. Porusz nią, aby ją wybudzić.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="340"/>
+        <location filename="../state.py" line="354"/>
         <source>Another program keeps taking the mouse back, so the profile was turned off. Close Piper, Solaar or anything else that sets up the mouse.</source>
         <translation>Inny program ciągle przejmuje mysz, więc profil został wyłączony. Zamknij Pipera, Solaara lub inny program, który konfiguruje mysz.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="418"/>
-        <location filename="../state.py" line="431"/>
+        <location filename="../state.py" line="443"/>
+        <location filename="../state.py" line="454"/>
         <source>Unsaved changes…</source>
         <translation>Niezapisane zmiany…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="444"/>
-        <location filename="../state.py" line="476"/>
-        <location filename="../state.py" line="731"/>
+        <location filename="../state.py" line="467"/>
+        <location filename="../state.py" line="499"/>
+        <location filename="../state.py" line="699"/>
+        <location filename="../state.py" line="772"/>
         <source>Saving failed: {error}</source>
         <translation>Zapisywanie nie powiodło się: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="446"/>
+        <location filename="../state.py" line="469"/>
         <source>Saved</source>
         <translation>Zapisano</translation>
     </message>
     <message>
-        <location filename="../state.py" line="479"/>
+        <location filename="../state.py" line="502"/>
         <source>Saved to mouse</source>
         <translation>Zapisano w myszy</translation>
     </message>
     <message>
-        <location filename="../state.py" line="483"/>
+        <location filename="../state.py" line="506"/>
         <source>Saving to mouse…</source>
         <translation>Zapisywanie w myszy…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="538"/>
-        <location filename="../state.py" line="624"/>
+        <location filename="../state.py" line="570"/>
+        <location filename="../state.py" line="658"/>
         <source>Could not switch profile: {error}</source>
         <translation>Nie udało się przełączyć profilu: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="557"/>
+        <location filename="../state.py" line="589"/>
         <source>this mouse can&apos;t do that</source>
         <translation>ta mysz tego nie obsługuje</translation>
     </message>
     <message>
-        <location filename="../state.py" line="560"/>
+        <location filename="../state.py" line="592"/>
         <source>Can&apos;t turn on “{name}”: {error}</source>
         <translation>Nie można włączyć „{name}”: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="718"/>
+        <location filename="../state.py" line="759"/>
         <source>Unnamed profile</source>
         <translation>Profil bez nazwy</translation>
     </message>
     <message>
-        <location filename="../state.py" line="718"/>
+        <location filename="../state.py" line="759"/>
         <source>Profile {n}</source>
         <translation>Profil {n}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="746"/>
+        <location filename="../state.py" line="787"/>
         <source>Couldn&apos;t delete it: {error}</source>
         <translation>Nie udało się usunąć: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="756"/>
+        <location filename="../state.py" line="797"/>
         <source>At least one profile has to stay included</source>
         <translation>Co najmniej jeden profil musi pozostać uwzględniony</translation>
     </message>
     <message>
-        <location filename="../state.py" line="852"/>
+        <location filename="../state.py" line="893"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>Nie udało się zwolnić pamięci makr: {error}</translation>
     </message>
@@ -3266,12 +3267,12 @@ Format profilu {format}, pamięć wbudowana {sectors} × {size} B</translation>
 <context>
     <name>RulesEngine</name>
     <message>
-        <location filename="../rules_engine.py" line="163"/>
+        <location filename="../rules_engine.py" line="167"/>
         <source>Rule “{name}” is on</source>
         <translation>Reguła „{name}” działa</translation>
     </message>
     <message>
-        <location filename="../rules_engine.py" line="165"/>
+        <location filename="../rules_engine.py" line="169"/>
         <source>Rule “{name}” ended</source>
         <translation>Reguła „{name}” zakończona</translation>
     </message>
@@ -4021,30 +4022,35 @@ Runtime &amp; sandbox
         <translation>Slot {other}</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="37"/>
+        <location filename="../pages/computer_profiles.py" line="38"/>
         <source>Export profile</source>
         <translation>Eksportuj profil</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="48"/>
+        <location filename="../pages/computer_profiles.py" line="50"/>
         <source>Couldn&apos;t save the file: {error}</source>
         <translation>Nie udało się zapisać pliku: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="50"/>
+        <location filename="../pages/computer_profiles.py" line="52"/>
         <source>Exported to {path}</source>
         <translation>Wyeksportowano do {path}</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="55"/>
+        <location filename="../pages/computer_profiles.py" line="57"/>
         <location filename="../pages/profiles.py" line="177"/>
         <source>Import profile</source>
         <translation>Importuj profil</translation>
     </message>
     <message>
-        <location filename="../pages/computer_profiles.py" line="63"/>
+        <location filename="../pages/computer_profiles.py" line="66"/>
         <source>Couldn&apos;t import {filename}: {error}</source>
         <translation>Nie udało się zaimportować {filename}: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="70"/>
+        <source>This profile has no left click: while it&apos;s on, you can only click with the keyboard or touchpad. Import it anyway?</source>
+        <translation>Ten profil nie ma lewego kliknięcia: gdy jest włączony, możesz klikać tylko klawiaturą lub touchpadem. Zaimportować mimo to?</translation>
     </message>
     <message>
         <location filename="../pages/profiles.py" line="174"/>
@@ -4095,17 +4101,17 @@ Runtime &amp; sandbox
 <context>
     <name>StepRow</name>
     <message>
-        <location filename="../pages/macros.py" line="145"/>
+        <location filename="../pages/macros.py" line="146"/>
         <source>Drag to reorder</source>
         <translation>Przeciągnij, by zmienić kolejność</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="162"/>
+        <location filename="../pages/macros.py" line="163"/>
         <source>tap</source>
         <translation>dotknięcie</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="169"/>
+        <location filename="../pages/macros.py" line="170"/>
         <source>Remove</source>
         <translation>Usuń</translation>
     </message>

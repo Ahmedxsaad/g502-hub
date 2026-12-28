@@ -18,6 +18,7 @@ import time
 from PySide6.QtCore import QObject, Qt, QTimer, Signal, Slot
 
 from .. import macros, onboard, settings
+from ..device import DeviceNotFound
 from ..onboard import SPECIAL_CODES, Special
 
 SPY_FEATURE = 0x8110
@@ -76,7 +77,6 @@ class MacroEngine(QObject):
         self._restarted = float("-inf")
         # Only for the Button Spy's thread, while a computer profile is on
         self._sniper = None  # the button holding the sniper DPI
-        self._shifting = False  # the G-Shift layer was asked for
         self._buttons_changed.connect(self._tick, Qt.ConnectionType.QueuedConnection)
         self._asked.connect(self._do, Qt.ConnectionType.QueuedConnection)
         state.connectedChanged.connect(lambda _: self.sync(restart=True))
@@ -356,12 +356,17 @@ class MacroEngine(QObject):
 
         def started(result, error):
             self._starting = False
+            if isinstance(error, (OSError, DeviceNotFound)):  # the mouse went away: this starts again with it
+                self._restarted = float("-inf")
+                self.state.lost(error)
+            if not self.state.connected:
+                return
             if error or not result[1]:
                 self._cant_watch(error or "Mouse Button Spy missing")
                 return
             self.error = None
             self.spy = ButtonSpy(*result, on_change=self._buttons_changed.emit, first=self._play)
-            self._sniper, self._shifting = None, False
+            self._sniper = None
             self.spy.start()
             self._mask = 0
             if self.spy.state == "error":
@@ -389,6 +394,7 @@ class MacroEngine(QObject):
             self.sync(restart=True)
         if self.player is not None:
             self.player.stop_matching(lambda k: len(k) == 3)  # the buttons' releases won't be seen
+        self.state.dpi_button("shift", False)
         QTimer.singleShot(RETRY_MS, self, retry)
 
     def _stop(self):
@@ -415,12 +421,14 @@ class MacroEngine(QObject):
 
     @Slot()
     def _tick(self):
-        if self.spy is None:
+        spy = self.spy
+        if spy is None:
             return
         slot = self.state.active_slot
-        if self.spy.state == "error":
+        if spy.state == "error":
             self._spy_failed()
-        for old, new in self.spy.changes():
+        down = set()
+        for old, new in spy.changes():
             for listener in list(self._spy_listeners):
                 try:
                     listener(old, new)
@@ -434,7 +442,9 @@ class MacroEngine(QObject):
                 key = (slot, layer, button)
                 if not new & bit:  # released: stop whatever this button started, on either layer
                     self.player.let_go(_started_by(button))
+                    down.discard(button)
                     continue
+                down.add(button)
                 # A toggled key is let go by the next press of its button, even after a
                 # profile or G-Shift change, so nothing stays stuck down.
                 if self.player.unlatch(_started_by(button)):
@@ -452,6 +462,11 @@ class MacroEngine(QObject):
                         self.state.status.emit("error", f"“{macro.name}”: {e}")
                         continue
                     self.player.press(key, events, macro.mode)
+        # A computer profile may have come on while the window was busy: then _play saw these buttons
+        # come up before they were pressed above
+        for button in down:
+            if not spy.mask >> button & 1:
+                self.player.let_go(_started_by(button))
 
     # ------------------------------------------------------------ playing a computer profile
 
@@ -477,6 +492,9 @@ class MacroEngine(QObject):
         """The Button Spy's thread: play what changed if a computer profile is on. True if it was."""
         playing = self.state.playing
         player = self.player
+        if self._sniper is not None and not new >> self._sniper & 1:  # even if the profile is off just now
+            self._sniper = None
+            self._asked.emit(("dpi", "shift", False))
         if playing is None or player is None:
             return False
         plan, mapping = playing
@@ -486,18 +504,13 @@ class MacroEngine(QObject):
                 continue
             if not new & bit:
                 player.let_go(_started_by(button))
-                if self._sniper == button:
-                    self._sniper = None
-                    self._asked.emit(("dpi", "shift", False))
             elif not player.unlatch(_started_by(button)):  # the second press of a toggled key ends it
                 if button < len(mapping) and not mapping[button]:  # otherwise the mouse sends it
                     self._press(player, plan, 1 if new & plan.gshift else 0, button)
-        # Left and right click are the app's only while G-Shift is held and they have an action there.
-        # Never in the middle of a click: the mouse has to end what it started.
-        shift = bool(new & plan.gshift) and bool(plan.handed_over)
-        if not new & plan.handed_over and shift != self._shifting:
-            self._shifting = shift
-            self._asked.emit(("shift", plan, shift))
+        # Left and right click are the app's only while G-Shift is held and they have an action there
+        if plan.wanted(new) != mapping and not new & plan.handed_over:
+            spy = self.spy
+            self._asked.emit(("hand over", plan, lambda: spy.mask))
         return True
 
     def _press(self, player, plan, layer, button):
@@ -530,8 +543,8 @@ class MacroEngine(QObject):
         kind, state = asked[0], self.state
         if kind == "dpi":
             state.dpi_button(*asked[1:])
-        elif kind == "shift":
-            state.set_shifted(*asked[1:])
+        elif kind == "hand over":
+            state.hand_over(*asked[1:])
         elif kind == "error":
             state.status.emit("error", asked[1])
         elif kind == "unknown":

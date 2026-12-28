@@ -238,6 +238,7 @@ class HostG502(MemoryG502):
         return self.BUTTONS
 
     def spy_start(self):
+        self._do("spy_start")
         self.spying = True
 
     def spy_stop(self):
@@ -495,6 +496,20 @@ class Rig:
             self.settle(lambda: self.engine.spy is None or self.engine.spy.mask == self.mask)
             time.sleep(0.005)
             self.settle()
+
+    def raw(self, mask):
+        """Buttons change on the mouse, whatever the app is busy with."""
+        old, self.mask = self.mask, mask
+        for b in range(self.dev.BUTTONS):
+            if (old ^ mask) >> b & 1 and self.dev.mode == MODE_HOST and self.dev.mapping[b]:
+                self.dev.sent.append((self.dev.mapping[b], bool(mask >> b & 1)))
+        os.write(self.pipes[-1][1], bytes([0x10, 0xFF, 9, 0]) + mask.to_bytes(2, "big") + b"\0")
+
+    def pump(self, seconds):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            self.app.processEvents()
+            time.sleep(0.001)
 
     def tap(self, button):
         self.button(button, True)
@@ -807,6 +822,158 @@ def test_unplugging_and_back(rig):
     assert rig.uinput.keys == [(KEY_A, 1), (KEY_A, 0)]
 
 
+def back_again(rig, mouse=None):
+    """The mouse is plugged in again: on its own profile, as after losing power."""
+    dev = mouse or rig.dev
+    dev.gone, dev.mode, dev.mapping = False, MODE_ONBOARD, list(range(1, 12))
+    rig.state.load()
+    rig.settle()
+
+
+def test_the_profile_comes_back_when_the_button_spy_misses_the_mouse_first(rig):
+    """Over the radio the poll is slower than the spy: that isn't "can't watch the buttons"."""
+    key = rig.add(buttons={G4: Key(0, A)})
+    rig.turn_on(key)
+    rig.dev.fail["spy_start"] = OSError(19, "No such device")
+    rig.engine.sync(restart=True)
+    rig.settle()
+    rig.dev.fail.clear()
+    assert not rig.state.connected and settings.load()["computer_profile"] == key
+    back_again(rig)
+    assert rig.state.computer_id == key and rig.engine.spy is not None
+
+
+@pytest.mark.parametrize("error", [TimeoutError("no reply"), HidppError(0x08, 9, 1, receiver=True)])
+def test_losing_the_mouse_in_any_request_starts_over(rig, error):
+    """Even one nobody waits for, a light: the mouse may be on its own profile now, or on its cable."""
+    s, dev = rig.state, rig.dev
+    key = rig.add(buttons={G4: Key(0, A)})
+    rig.turn_on(key)
+    dev.index = 1  # wireless: only then the receiver answers for the mouse
+    dev.fail["led"] = error
+    s.bridge.call(lambda dev: dev.set_led(0, LedEffect.fixed((1, 2, 3))))
+    rig.settle()
+    dev.fail.clear()
+    assert not s.connected and s.playing is None and rig.engine.spy is None
+    dev.index = 0xFF
+    back_again(rig)
+    assert s.computer_id == key and dev.mode == MODE_HOST
+    rig.tap(G4)
+    assert rig.uinput.keys == [(KEY_A, 1), (KEY_A, 0)]
+
+
+def test_a_click_that_beats_gshift_to_the_mouse_stays_whole(rig):
+    rig.turn_on(rig.add(buttons={G5: special("gshift")}, gshift={LEFT: Key(0, W)}))
+    rig.state.bridge.call(lambda dev: time.sleep(0.03))  # G-Shift's change has to wait
+    rig.raw(1 << G5)
+    rig.pump(0.01)
+    rig.raw(1 << G5 | 1)
+    rig.pump(0.06)
+    assert rig.dev.mapping[LEFT] == 1
+    rig.raw(1 << G5)
+    rig.pump(0.03)
+    assert rig.dev.sent == [(1, True), (1, False)] and rig.dev.mapping[LEFT] == 0  # G-Shift's turn now
+    rig.raw(0)
+    rig.pump(0.03)
+    assert rig.dev.mapping[LEFT] == 1 and not rig.uinput.keys
+
+
+def test_the_sniper_button_let_go_during_a_memory_job(rig):
+    rig.turn_on(rig.add(buttons={G5: special("dpi-shift")}))
+    rig.button(G5, True)
+    assert rig.dev.dpi == 800
+    rig.state.bridge.call(rig.state._on_memory(lambda dev: time.sleep(0.04)))
+    rig.pump(0.01)
+    rig.raw(0)
+    rig.settle(lambda: not rig.state.sniping)
+    rig.settle()
+    assert rig.dev.dpi == 1600
+
+
+def test_a_slots_macro_doesnt_outlive_its_button(rig):
+    """Pressed just before a switch and let go after it, all while the window is busy."""
+    macro = macros.Macro("Rep", [macros.Step("key", {"combo": "a"})], mode="while-held")
+    rig.engine.save(macro)
+    rig.engine.assign(rig.state.active_slot, 0, G4, macro.id)
+    rig.state.flush()
+    rig.settle()
+    key = rig.add()
+    rig.state.bridge.call(lambda dev: time.sleep(0.03))
+    rig.state.activate(key)
+    rig.raw(1 << G4)
+    end = time.monotonic() + 3
+    while rig.state.playing is None and time.monotonic() < end:
+        time.sleep(0.001)
+    rig.raw(0)
+    time.sleep(0.03)
+    rig.settle()
+    rig.pump(0.05)
+    assert not rig.engine.player.running() and not rig.uinput.held
+
+
+def test_buttons_work_before_the_lights_are_set(rig, monkeypatch):
+    one = rig.add("One", {G4: Key(0, A), G5: MouseButton(16)})
+    two = rig.add("Two", {G4: MouseButton(8), G5: Key(0, B)})
+    for zone in (0, 1):
+        rig.state.profile(two).set_led(zone, LedEffect.fixed((1, 2, 3)))
+    rig.turn_on(one)
+    monkeypatch.setattr(rig.dev, "set_led", lambda *a, **kw: time.sleep(0.05))
+    rig.state.activate(two)
+    end = time.monotonic() + 3
+    while rig.dev.mapping[G4] != 4 and time.monotonic() < end:
+        time.sleep(0.001)
+    time.sleep(0.002)
+    for button in (G4, G5):
+        rig.raw(1 << button)
+        time.sleep(0.005)
+        rig.raw(0)
+        time.sleep(0.005)
+    assert rig.state.computer_id == one  # still busy with the lights
+    assert rig.dev.sent == [(4, True), (4, False)] and rig.uinput.keys == [(KEY_B, 1), (KEY_B, 0)]
+
+
+def test_a_full_disk_doesnt_keep_the_mouse_on_a_profile(rig, monkeypatch):
+    key = rig.add()
+    rig.turn_on(key)
+
+    def full(**kw):
+        raise OSError(28, "No space left on device")
+    monkeypatch.setattr(settings, "update", full)
+    rig.state.activate(2)
+    rig.settle()
+    assert rig.state.active_key == 2 and rig.dev.mode == MODE_ONBOARD
+    assert any(kind == "error" and "No space" in text for kind, text in rig.messages)
+
+
+def test_an_edit_just_before_the_mouse_comes_back_is_saved(rig):
+    key = rig.add("Before")
+    rig.state.edit(lambda p: setattr(p, "name", "After"), slot=key)
+    back_again(rig)
+    rig.state.flush()
+    assert computer.Store().get(key).profile.name == "After"
+
+
+def test_a_model_with_more_buttons_than_its_profiles(rig):
+    key = rig.add()
+    rig.turn_on(key)
+    rig.dev.spy_mapping = lambda: [*rig.dev.mapping, 12, 13]
+    for _ in range(5):
+        rig.state._poll()
+        rig.settle()
+    assert rig.state.computer_id == key and not any(kind == "error" for kind, _ in rig.messages)
+
+
+def test_quitting_during_the_first_read(rig):
+    key = rig.add()
+    rig.turn_on(key)
+    rig.stop()
+    rig.state = state_module.MouseState()
+    rig.engine = macro_engine.MacroEngine(rig.state, SimpleNamespace(typing=lambda c: None))
+    rig.state.load()
+    rig.stop()  # the answer comes while it's quitting
+    assert rig.dev.mode == MODE_ONBOARD
+
+
 def test_names_from_files_are_never_html(app):
     from g502hub.gui.widgets import ElideLabel, plain
     from PySide6.QtCore import Qt
@@ -1011,6 +1178,21 @@ def test_a_rule_waits_for_the_mouse(rig, rules):
     assert rig.state.active_key == key
 
 
+def test_a_game_that_ends_while_the_mouse_is_away(rig, rules):
+    game, slot = rig.add("Game"), rig.state.active_slot
+    rules.rules = [Rule("Any", "game", "any", profile=game)]
+    rules.tick(GAME)
+    assert rig.state.active_key == game
+    rig.dev.gone = True
+    rig.state._poll()
+    rig.settle()
+    rules.tick(DESKTOP)
+    rules.tick(DESKTOP, 4)
+    back_again(rig)
+    rules.tick(DESKTOP)
+    assert rig.state.active_key == slot and rig.dev.mode == MODE_ONBOARD
+
+
 def test_rules_keep_their_profile_on_disk():
     rule = Rule("Any", "game", "any", profile="c1234567")
     assert Rule.from_dict(json.loads(json.dumps(rule.to_dict()))) == rule
@@ -1144,6 +1326,17 @@ def test_a_shared_profile_from_a_file(rig, page, tmp_path, monkeypatch):
     path.write_text("junk")
     page.computer._from_file()
     assert names(page) == ["Aim"] and "friend.g502profile" in told[1]
+
+
+@pytest.mark.parametrize("answer", ["Yes", "No"])
+def test_a_shared_profile_without_a_left_click_is_asked_about(rig, page, tmp_path, monkeypatch, answer):
+    path = tmp_path / "prank.g502profile"
+    path.write_text(sharing.export(a_profile("Prank", {LEFT: Key(0, A)}), "046d:c08b"))
+    monkeypatch.setattr(computer_profiles.QFileDialog, "getOpenFileName", lambda *a: (str(path), ""))
+    asked = []
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: asked.append(a[-1]) or getattr(QMessageBox.StandardButton, answer))
+    page.computer._from_file()
+    assert "left click" in asked[0] and names(page) == (["Prank"] if answer == "Yes" else [])
 
 
 def test_a_mouse_without_host_mode_has_no_section(rig, page):

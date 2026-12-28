@@ -29,7 +29,8 @@ class RulesEngine(QObject):
         self.seen_apps = []    # recently active window classes, newest first
         self.seen_media = []   # recently playing media titles, newest first
         self._before = None  # the profile to go back to when a rule that switched profiles ends
-        self._waiting = False  # a rule wants another profile, but the mouse isn't there
+        self._ours = None  # the profile that rule switched to
+        self._waiting = False  # there's a profile to switch to or go back to, but the mouse isn't there
         self._gone_since = None  # when the active rule stopped matching (it ends after GRACE_S)
         self._timer = QTimer(self, interval=TICK_MS)
         self._timer.timeout.connect(self._tick)
@@ -137,18 +138,21 @@ class RulesEngine(QObject):
             return rule.profile if self.state.computer_profile(rule.profile) is not None else None
         return rule.slot
 
-    def _show_profile(self, rule, before=None):
-        """Switch to the profile a rule wants, or back once none does. before: the rule until now."""
+    def _show_profile(self, rule):
+        """Switch to the profile a rule wants, or back once none does."""
         s, target = self.state, self.target(rule)
-        self._waiting = bool(target) and not s.connected
-        if target and s.connected:
+        self._waiting = not s.connected and (target or self._before) is not None
+        if not s.connected:
+            return
+        if target:
             if self._before is None:
                 self._before = s.heading_key
+            self._ours = target
             if s.heading_key != target:
                 s.activate(target, remember=False)
-        elif self._before is not None and not target:
+        elif self._before is not None:
             # Go back, unless the user moved to another profile meanwhile
-            if s.connected and before is not None and s.heading_key == self.target(before):
+            if s.heading_key == self._ours:
                 if isinstance(self._before, str) and s.computer_profile(self._before) is None:
                     s.leave_computer()  # it was deleted meanwhile
                 else:
@@ -158,7 +162,7 @@ class RulesEngine(QObject):
     def _switch(self, rule):
         before, self.active = self.active, rule
         s = self.state
-        self._show_profile(rule, before)
+        self._show_profile(rule)
         if rule:
             s.status.emit("ok", self.tr("Rule “{name}” is on").format(name=rule.name))
         elif before:

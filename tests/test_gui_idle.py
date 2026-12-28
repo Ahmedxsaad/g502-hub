@@ -70,7 +70,7 @@ def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
     monkeypatch.setattr(spy, "ButtonSpy", lambda *args, **kw: real_spy(*args, fd=r, **kw))
     state = State()
     state.bridge = SimpleNamespace(call=lambda job, done=None: done((None, 9), None) if done else None)
-    state.connected = False
+    state.connected = True
     engine = macro_engine.MacroEngine(state, SimpleNamespace(typing=None))
     engine.macros = [SimpleNamespace(id="test", mode=mode)]
     engine.app_buttons = {"1:0:0": "test"}
@@ -159,7 +159,7 @@ def test_toggles_latch_on_press_and_persist(app, monkeypatch):
     gshift = [False, False, True]
     monkeypatch.setattr(engine, "_gshift_held", lambda mask: gshift.pop(0) if gshift else False)
     engine.spy = SimpleNamespace(changes=lambda: [(0, 1 << 6), (1 << 6, 0), (0, 1 << 6), (1 << 6, 0), (0, 1 << 6)],
-                                 stop=lambda: None, state="running")
+                                 mask=1 << 6, stop=lambda: None, state="running")
     engine._tick()
     assert calls == [("press", (1, 0, 6), [("key", 0, W, True)], "latch"), ("unlatch", (1, 0, 6)),
                      ("press", (1, 0, 6), [("key", 0, W, True)], "latch")]

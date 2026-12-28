@@ -33,8 +33,10 @@ def native_mapping(count):
     return tuple(range(1, count + 1))
 
 
-def enter(dev, setup, before=None):
+def enter(dev, setup, before=None, mapped=lambda: None):
     """Take the mouse over and set it up. `before`: the setup it already has, to send only what changed.
+    mapped() is called as soon as the mouse has the button mapping: from then on the app has to play
+    the buttons it left out, without waiting for the DPI and the lights.
 
     If it doesn't take the button mapping, its own profile is put back and HostModeRefused raised: a
     mouse whose buttons do both their own thing and the app's is worse than none."""
@@ -44,12 +46,12 @@ def enter(dev, setup, before=None):
             if dev.get_mode() != MODE_HOST:
                 before = None
                 dev.set_mode(MODE_HOST)
+                dev.spy_start()
             if before is None or before.mapping != setup.mapping:
                 dev.set_button_mapping(setup.mapping)
                 if tuple(dev.spy_mapping()[:len(setup.mapping)]) != tuple(setup.mapping):
                     raise HostModeRefused("the mouse didn't take the new button settings")
-            if before is None:
-                dev.spy_start()
+            mapped()
             if setup.interval_ms is not None and (before is None or before.interval_ms != setup.interval_ms):
                 dev.set_report_interval(setup.interval_ms)
             if setup.dpi is not None and (before is None or before.dpi != setup.dpi):

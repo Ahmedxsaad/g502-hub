@@ -19,7 +19,7 @@ from .onboard import SPECIAL_CODES, Consumer, Disabled, Key, MouseButton, Specia
 ID = re.compile(r"c[0-9a-f]{7}")  # never all digits, so it can't pass for a slot number
 MAX_BYTES = 64 * 1024  # a profile's file is about 3 KB
 SECTOR_SIZES = (255, 256)
-CLICKS = (1, 2)  # left and right click: the mouse always keeps them, so clicking never needs the app
+CLICKS = (1, 2)  # left and right click: the mouse keeps the buttons set to them, so clicking never needs the app
 
 GSHIFT = SPECIAL_CODES["gshift"]
 SCROLL = {SPECIAL_CODES["scroll-up"]: ("wheel", 1), SPECIAL_CODES["scroll-down"]: ("wheel", -1),
@@ -207,6 +207,10 @@ class Plan:
     def handed_over(self):
         """The buttons whose mapping changes while G-Shift is held, as a mask."""
         return sum(1 << i for i, (a, b) in enumerate(zip(self.base, self.shifted)) if a != b)
+
+    def wanted(self, held):
+        """The mapping the mouse should have while these buttons (a mask) are down."""
+        return self.shifted if held & self.gshift else self.base
 
 
 def make_plan(key, profile, count, special=lambda layer, button: None):

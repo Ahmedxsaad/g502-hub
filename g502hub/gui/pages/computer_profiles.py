@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QFileDialog, QFrame, QGridLayout, QHBoxLayout, QL
                                QPushButton, QToolButton, QVBoxLayout, QWidget)
 
 from ... import sharing
+from ...onboard import MouseButton
 from .. import theme
 from ..chrome import Menu
 from ..widgets import ElideButton, muted, page_heading, plain
@@ -65,6 +66,11 @@ def import_profile(parent, state):
             QCoreApplication.translate("SlotCard", "Couldn't import {filename}: {error}").format(
                 filename=Path(path).name, error=e)))
         return None
+    if not any(isinstance(b, MouseButton) and b.mask & 1 for b in profile.buttons):
+        msg = QCoreApplication.translate("SlotCard", "This profile has no left click: while it's on, you can only click "
+                                                     "with the keyboard or touchpad. Import it anyway?")
+        if QMessageBox.question(parent, title, msg) != QMessageBox.StandardButton.Yes:
+            return None
     return profile, profile.label or Path(path).stem, notes
 
 

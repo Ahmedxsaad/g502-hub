@@ -22,10 +22,12 @@ TAKE_BACK_TIMES, TAKE_BACK_S = 3, 30.0
 
 class _Worker(QObject):
     finished = Signal(object, object, object)  # callback, result, error
+    dropped = Signal(object)  # the error that ended the connection
 
     def __init__(self):
         super().__init__()
         self.dev = None
+        self.before_drop = lambda: None  # called on this thread
 
     @Slot(object, object)
     def run(self, fn, callback):
@@ -36,35 +38,43 @@ class _Worker(QObject):
             result = fn(self.dev)
         except (OSError, DeviceNotFound) as e:
             # Unplugged, or never there: reopen on the next call
-            self._drop()
+            self._drop(e)
             error = e
         except HidppError as e:
             # Through a receiver, look for the mouse again next time: it may be on its cable now,
             # and the receiver says it doesn't know it (#21). An error from the mouse itself
             # means it's there: keep it open, or every refused request reconnects (#29).
             if self.dev is not None and self.dev.wireless and e.receiver:
-                self._drop()
+                self._drop(e)
             error = ConnectionError(str(e)) if e.unreachable else e
         except Exception as e:  # bad values
             error = e
         self.finished.emit(callback, result, error)
 
-    def _drop(self):
+    def _drop(self, error):
         if self.dev is not None:
+            self.before_drop()
             self.dev.close()
+            self.dropped.emit(error)
         self.dev = None
 
 
 class Bridge(QObject):
-    """Runs callables against the G502 on one worker thread, in order."""
+    """Runs callables against the G502 on one worker thread, in order.
+
+    When a request fails in a way that ends the connection, before_drop() is called on that thread,
+    and `dropped` emitted for the window's. The next call opens the mouse again."""
 
     _submit = Signal(object, object)
+    dropped = Signal(object)
 
-    def __init__(self):
+    def __init__(self, before_drop=lambda: None):
         super().__init__()
         self.pending = 0
         self._thread = QThread()
         self._worker = _Worker()
+        self._worker.before_drop = before_drop
+        self._worker.dropped.connect(self.dropped)
         self._worker.moveToThread(self._thread)
         self._submit.connect(self._worker.run)
         self._worker.finished.connect(self._finished)
@@ -110,7 +120,8 @@ class MouseState(QObject):
 
     def __init__(self):
         super().__init__()
-        self.bridge = Bridge()
+        self.bridge = Bridge(before_drop=lambda: setattr(self, "playing", None))
+        self.bridge.dropped.connect(self._dropped)
         self.connected = False
         self.no_permission = False
         self.name = ""
@@ -148,9 +159,9 @@ class MouseState(QObject):
         self._heading = None  # the key activate() was last asked for, until the mouse is on it
         self._host = None  # the hostmode.HostSetup the mouse has, once the jobs on their way are done
         self._plan = None  # what its buttons do (computer.Plan)
-        self._shifted = None  # its button mapping while G-Shift is held, when that's in effect
         self._taken_back = []  # when the mouse had to be put back in host mode
         self._resumed = False  # whether the computer profile of last time has been looked at
+        self._closing = False
         self.dpi_index = None
         self._dirty = {}  # slot -> needs a firmware reload to apply
         self._dpi_target = None  # DPI index to land on after the next reload
@@ -187,7 +198,7 @@ class MouseState(QObject):
         if self._loading:
             return
         self._loading = True
-        self._host = self._shifted = None  # the job below puts the mouse on its own profile
+        self._host = None  # the job below puts the mouse on its own profile
 
         def job(dev):
             self.playing = None
@@ -253,7 +264,7 @@ class MouseState(QObject):
         self._heading = None
         self.empty = {n for n, p in enumerate(self.profiles, 1) if not onboard.crc_ok(p.raw)}
         self.set_poll_ms(POLL_MS)
-        self._dirty.clear()
+        self._dirty = {k: v for k, v in self._dirty.items() if isinstance(k, str)}  # those are still to be saved
         self._backed_up |= data["copied"]  # the copy was backed up first
         self._dpi_live = True
         self.asleep = self.asleep_since = None
@@ -333,8 +344,11 @@ class MouseState(QObject):
         if error:
             self._polled(None, error)
             return
-        host = self._host
-        if host is None or self.bridge.pending or result == (MODE_HOST, self._shifted or host.mapping):
+        host, playing = self._host, self.playing
+        if host is None or self.bridge.pending:
+            return
+        # Only the buttons the profiles have: a model may have more
+        if playing is not None and (result[0], result[1][:len(playing[1])]) == (MODE_HOST, playing[1]):
             return
         if self._too_often():
             self.leave_computer(self.tr("Another program keeps taking the mouse back, so the profile was turned off. "
@@ -350,6 +364,17 @@ class MouseState(QObject):
             return False
         self._taken_back = []
         return True
+
+    def lost(self, error):
+        """The connection ended during a request: read the mouse again when it's back."""
+        if self.connected:
+            self._polled(None, error)
+
+    def _dropped(self, error):
+        """Whatever request it was. With a computer profile on, the mouse may be back on its own profile
+        by now, or be another node (it was put on its cable): start over, or its buttons stay dead."""
+        if self._host is not None:
+            self.lost(error)
 
     def _polled(self, result, error):
         if error:
@@ -487,7 +512,7 @@ class MouseState(QObject):
         host = self._host
         if host is None:
             return job
-        host, plan, self._shifted = replace(host, leds=self._host_leds()), self._plan, None
+        host, plan = replace(host, leds=self._host_leds()), self._plan
 
         def around(dev):
             self.playing = None  # its own profile's buttons work meanwhile
@@ -495,9 +520,18 @@ class MouseState(QObject):
             try:
                 return job(dev)
             finally:
-                hostmode.enter(dev, host)
-                self.playing = plan, host.mapping
+                self._enter(dev, host, plan)
         return around
+
+    def _enter(self, dev, setup, plan, before=None):
+        """On the device thread: put the mouse in host mode, or change how it's set there."""
+        def mapped():
+            self.playing = plan, setup.mapping
+        try:
+            hostmode.enter(dev, setup, before, mapped)
+        except BaseException:
+            self.playing = None
+            raise
 
     def fill_empty(self, slot):
         """Put the factory profile into an empty slot before it's used, so the mouse never runs garbage."""
@@ -520,7 +554,7 @@ class MouseState(QObject):
         self._heading = slot
         if remember:
             self._remember_computer(None)
-        host, self._host, self._shifted = self._host, None, None
+        host, self._host = self._host, None
 
         def job(dev):
             self.playing = None
@@ -548,7 +582,7 @@ class MouseState(QObject):
 
     def _activate_computer(self, key, remember):
         item = self.computer_profile(key)
-        if item is None or not self.connected:
+        if item is None or not self.connected or self._closing:
             return
         self.flush()
         heading, self._heading = self._heading, key
@@ -611,20 +645,14 @@ class MouseState(QObject):
     def _set_up_host(self, setup, plan, before=None, done=None):
         """Put the mouse in host mode as `setup` says. `before`: how it's set up now, if it's in it."""
         self._host, self._plan = setup, plan
-        if self._shifted is not None:  # it has another mapping than `before` says
-            self._shifted, before = None, before and replace(before, mapping=None)
 
         def job(dev):
-            try:
-                hostmode.enter(dev, setup, before)
-            except BaseException:
-                self.playing = None
-                raise
-            self.playing = plan, setup.mapping
+            has = self.playing  # the mapping may be the one for G-Shift
+            self._enter(dev, setup, plan, before and replace(before, mapping=has and has[1]))
 
         def finished(_, error):
             if isinstance(error, (OSError, DeviceNotFound)) and not self._too_often():
-                self._polled(None, error)  # unplugged or asleep: this profile comes back with the mouse
+                self.lost(error)  # unplugged or asleep: this profile comes back with the mouse
                 return
             if error:
                 self.leave_computer(self.tr("Could not switch profile: {error}").format(error=error))
@@ -635,8 +663,7 @@ class MouseState(QObject):
 
     def _start_over(self):
         """The mouse isn't as it should be: read it again, which puts it on its own profile first."""
-        self.computer_id = self._heading = None
-        self._host = self._shifted = None
+        self.computer_id = self._heading = self._host = None
         self._set_connected(False)
         self.load()
 
@@ -645,8 +672,7 @@ class MouseState(QObject):
         if self._host is None:
             return
         self._remember_computer(None)
-        self._host = self._shifted = None
-        self._heading = None
+        self._host = self._heading = None
 
         def job(dev):
             self.playing = None
@@ -665,24 +691,33 @@ class MouseState(QObject):
                 self.status.emit("error", why)
         self.bridge.call(job, done)
 
-    @staticmethod
-    def _remember_computer(key):
-        if settings.load().get("computer_profile") != key:
-            settings.update(computer_profile=key)
+    def _remember_computer(self, key):
+        try:
+            if settings.load().get("computer_profile") != key:
+                settings.update(computer_profile=key)
+        except OSError as e:  # a full disk: the switch itself still works
+            self.status.emit("error", self.tr("Saving failed: {error}").format(error=e))
 
-    def set_shifted(self, plan, on):
+    def hand_over(self, plan, held):
         """G-Shift went down on a computer profile that gives left or right click another action, or
-        came up: hand those clicks to the app meanwhile."""
-        shifted = plan.shifted if on else None
-        if self._host is None or plan is not self._plan or shifted == self._shifted:
-            return
-        self._shifted = shifted
-        mapping = shifted or plan.base
-
+        came up: change who has those clicks. held(): the buttons down right now, which may not be the
+        ones from when this was asked. Never during such a click, or the mouse wouldn't end what it
+        started; the Button Spy asks again when it's over."""
         def job(dev):
-            dev.set_button_mapping(mapping)
-            self.playing = plan, mapping
-        self.bridge.call(job)  # if it fails, the next poll notices
+            while True:
+                playing, mask = self.playing, held()
+                if playing is None or playing[0] is not plan or mask & plan.handed_over:
+                    return
+                wanted = plan.wanted(mask)
+                if playing[1] == wanted:
+                    return
+                dev.set_button_mapping(wanted)
+                if held() & plan.handed_over:  # it went down just now: whoever has it keeps it
+                    dev.set_button_mapping(playing[1])
+                    return
+                self.playing = plan, wanted  # and look again: what changed until now went by the old one
+        if self._host is not None:
+            self.bridge.call(job)  # if it fails, the next poll notices
 
     def dpi_button(self, op, down=True):
         """A DPI button of a computer profile: in host mode the mouse leaves them to the app."""
@@ -713,7 +748,7 @@ class MouseState(QObject):
         self.dpi_index = target
         dpi = self._host_dpi(profile, target)
         self._host = replace(self._host, dpi=dpi)
-        self.bridge.call(lambda dev: dev.set_dpi(dpi))
+        self.bridge.call(lambda dev: self.playing and dev.set_dpi(dpi))  # not if it's on its own profile
         self.activeChanged.emit()
 
     def name_of(self, key):
@@ -745,7 +780,7 @@ class MouseState(QObject):
             self.leave_computer()
         self._dirty.pop(key, None)
         if settings.load().get("computer_profile") == key:
-            settings.update(computer_profile=None)
+            self._remember_computer(None)
         try:
             item = self.computer.remove(key)
         except OSError as e:
@@ -1004,6 +1039,7 @@ class MouseState(QObject):
         self.bridge.call(self._on_memory(job), finished)
 
     def shutdown(self):
+        self._closing = True  # the first read may still end: no computer profile any more
         self._poll_timer.stop()
         self.flush()
         if self._host is not None:
