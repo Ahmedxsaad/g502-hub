@@ -11,8 +11,13 @@ from .. import keys
 
 EV_SYN, EV_KEY, EV_REL = 0x00, 0x01, 0x02
 REL_X, REL_Y, REL_HWHEEL, REL_WHEEL = 0x00, 0x01, 0x06, 0x08
-# Mouse button bits (onboard.MOUSE_BUTTON_NAMES order) -> BTN_LEFT, RIGHT, MIDDLE, SIDE, EXTRA
-BUTTON_EVDEV = {0x01: 0x110, 0x02: 0x111, 0x04: 0x112, 0x08: 0x113, 0x10: 0x114}
+# Mouse button bits (onboard.MOUSE_BUTTON_NAMES order) -> BTN_LEFT, RIGHT, MIDDLE, SIDE, EXTRA and
+# on, as Linux numbers a mouse's buttons 1 to 16
+BUTTON_EVDEV = {1 << n: 0x110 + n for n in range(16)}
+# Keys the mouse can press that keys.py has no name for, as Linux's hid-input maps them: the second
+# backslash, keypad = and , and the Japanese and Korean ones
+OTHER_KEYS = {0x32: 43, 0x67: 117, 0x85: 121, 0x87: 89, 0x88: 93, 0x89: 124, 0x8A: 92, 0x8B: 94,
+              0x90: 122, 0x91: 123, 0x92: 90, 0x93: 91, 0x94: 85}
 # Consumer usages (keys.CONSUMER) -> evdev key codes, as Linux's hid-input maps them
 CONSUMER_EVDEV = {
     0x00CD: 164, 0x00B5: 163, 0x00B6: 165, 0x00B7: 166,   # play-pause, next, previous, stop
@@ -23,14 +28,41 @@ CONSUMER_EVDEV = {
 }
 PACE_S = 0.004       # after each press or release, so apps see every one
 LOOP_FLOOR_S = 0.01  # a repeating macro takes at least this long per round
+SCROLL_FIRST_S = 0.3   # a button that scrolls: once at once, again after this long,
+SCROLL_AGAIN_S = 0.05  # then this often until it's let go
 # once, while-held, toggle and sequence are macro modes; latch holds its events down until the
-# next press. A sequence's events are (on press, while held, on release).
-MODES = ("once", "while-held", "toggle", "latch", "sequence")
+# next press. A sequence's events are (on press, while held, on release). hold and scroll are plain
+# buttons (computer profiles): hold keeps its events down until the button is let go.
+MODES = ("once", "while-held", "toggle", "latch", "sequence", "hold", "scroll")
+
+
+def key_code(usage):
+    """The evdev code of a HID keyboard usage, or None."""
+    return keys.HID_TO_EVDEV.get(usage) or OTHER_KEYS.get(usage)
+
+
+def can_play(event):
+    """Whether the virtual device has what this event presses."""
+    if event[0] == "key":
+        return not event[2] or key_code(event[2]) is not None
+    return event[0] != "consumer" or event[1] in CONSUMER_EVDEV
+
+
+def _press_codes(event):
+    """The evdev codes a key, button or media key event presses, in order (modifiers first)."""
+    if event[0] == "key":
+        codes = [code for bit, code in keys.MODIFIER_EVDEV.items() if event[1] & bit]
+        code = key_code(event[2]) if event[2] else None
+    elif event[0] == "button":
+        return [code for bit, code in BUTTON_EVDEV.items() if event[1] & bit]
+    else:
+        codes, code = [], CONSUMER_EVDEV.get(event[1])
+    return codes + ([code] if code is not None else [])
 
 
 def device_keys():
     """Every key code the virtual device can press."""
-    return sorted(set(keys.HID_TO_EVDEV.values()) | set(keys.MODIFIER_EVDEV.values()) |
+    return sorted(set(keys.HID_TO_EVDEV.values()) | set(OTHER_KEYS.values()) | set(keys.MODIFIER_EVDEV.values()) |
                   set(CONSUMER_EVDEV.values()) | set(BUTTON_EVDEV.values()))
 
 
@@ -69,7 +101,7 @@ class _Run(threading.Thread):
 
     def run(self):
         try:
-            self._sequence() if self.mode == "sequence" else self._repeat()
+            {"sequence": self._sequence, "scroll": self._scroll}.get(self.mode, self._repeat)()
         except Exception as e:  # a closed device, an odd event
             self.player.error = str(e)
         finally:
@@ -88,6 +120,14 @@ class _Run(threading.Thread):
             rest = LOOP_FLOOR_S - (time.monotonic() - started)
             if rest > 0:
                 self.cancel.wait(rest)
+
+    def _scroll(self):
+        """Once however short the press, then again and again until the button is let go."""
+        self._play_all(self.events, self.cancel)
+        wait = SCROLL_FIRST_S
+        while not self.wake.wait(wait):
+            self._play_all(self.events, self.cancel)
+            wait = SCROLL_AGAIN_S
 
     def _sequence(self):
         """The on-press events once, the while-held ones until the button is let go, then the
@@ -119,40 +159,22 @@ class _Run(threading.Thread):
         if down:
             self.held[code] = count + 1
             if count == 0:
-                self.player._write([(EV_KEY, code, 1)])
+                self.player._down([code])
         elif count:
             self.held[code] = count - 1
             if count == 1:
                 del self.held[code]
-                self.player._write([(EV_KEY, code, 0)])
+                self.player._up([code])
 
     def _play(self, ev, waiter=None):
         kind = ev[0]
         if kind == "delay":
             (waiter or self.cancel).wait(ev[1] / 1000)
             return
-        if kind == "key":
-            _, mods, usage, down = ev
-            mod_codes = [code for bit, code in keys.MODIFIER_EVDEV.items() if mods & bit]
-            code = keys.HID_TO_EVDEV.get(usage) if usage else None
-            if down:
-                for c in mod_codes:
-                    self._key(c, True)
-                if code is not None:
-                    self._key(code, True)
-            else:
-                if code is not None:
-                    self._key(code, False)
-                for c in reversed(mod_codes):
-                    self._key(c, False)
-        elif kind == "button":
-            for bit, code in BUTTON_EVDEV.items():
-                if ev[1] & bit:
-                    self._key(code, ev[2])
-        elif kind == "consumer":
-            code = CONSUMER_EVDEV.get(ev[1])
-            if code is not None:
-                self._key(code, ev[2])
+        if kind in ("key", "button", "consumer"):
+            codes, down = _press_codes(ev), ev[-1]
+            for code in codes if down else reversed(codes):
+                self._key(code, down)
         elif kind == "wheel":
             self.player._write([(EV_REL, REL_WHEEL, ev[1])])
         elif kind == "hwheel":
@@ -166,9 +188,39 @@ class _Run(threading.Thread):
         held, self.held = self.held, {}
         if held:
             try:
-                self.player._write([(EV_KEY, code, 0) for code in reversed(list(held))])
+                self.player._up(reversed(list(held)))
             except Exception as e:
                 self.player.error = str(e)
+
+
+class _Hold:
+    """Keys or mouse buttons held down for as long as their mouse button is. Pressed right in the
+    caller's thread, with none of its own: nothing is late, and the shortest tap still counts."""
+
+    mode = "hold"
+
+    def __init__(self, player, key, events):
+        self.player, self.key = player, key
+        self.codes = [code for ev in events for code in _press_codes(ev)]
+        self.on = True
+
+    def is_alive(self):
+        return self.on
+
+    def stop(self):
+        with self.player._lock:
+            if not self.on:
+                return
+            self.on = False
+            if self.player._runs.get(self.key) is self:
+                del self.player._runs[self.key]
+            try:
+                self.player._up(reversed(self.codes))
+            except Exception as e:
+                self.player.error = str(e)
+
+    def join(self, timeout=None):
+        pass
 
 
 class MacroPlayer:
@@ -179,8 +231,15 @@ class MacroPlayer:
         self.state = "ready" if backend is not None else "idle"
         self.error = None
         self._runs = {}
+        self._pressed = {}  # evdev code -> how many runs hold it: two buttons can hold the same key
         self._lock = threading.Lock()
         self._write_lock = threading.Lock()
+
+    def prepare(self):
+        """Create the virtual device now rather than on the first press, which would come too soon
+        for the desktop to have noticed it. False if it can't be: `error` says why."""
+        with self._lock:
+            return self._device() is not None
 
     def _device(self):
         if self._backend is None:
@@ -200,6 +259,32 @@ class MacroPlayer:
                 self._backend.write(type_, code, value)
             self._backend.syn()
 
+    def _down(self, codes):
+        with self._write_lock:
+            new = []
+            for code in codes:
+                self._pressed[code] = self._pressed.get(code, 0) + 1
+                if self._pressed[code] == 1:
+                    new.append(code)
+            self._send(new, 1)
+
+    def _up(self, codes):
+        with self._write_lock:
+            gone = []
+            for code in codes:
+                left = self._pressed.get(code, 0) - 1
+                if left > 0:
+                    self._pressed[code] = left
+                elif self._pressed.pop(code, None) is not None:
+                    gone.append(code)
+            self._send(gone, 0)
+
+    def _send(self, codes, value):
+        for code in codes:
+            self._backend.write(EV_KEY, code, value)
+        if codes:
+            self._backend.syn()
+
     def _finished(self, run):
         with self._lock:
             if self._runs.get(run.key) is run:
@@ -215,6 +300,10 @@ class MacroPlayer:
                         run.stop()  # a second press stops it
                     return          # once, sequence: ignore presses while it plays
                 if self._device() is None:
+                    return
+                if mode == "hold":
+                    run = self._runs[key] = _Hold(self, key, events)
+                    self._down(run.codes)
                     return
                 run = _Run(self, key, list(events), mode if mode in MODES else "once")
                 self._runs[key] = run
@@ -232,15 +321,27 @@ class MacroPlayer:
 
     def release(self, key):
         """The button `key` went up."""
+        self.let_go(lambda k: k == key)
+
+    def let_go(self, match):
+        """The buttons whose keys match went up."""
         try:
             with self._lock:
-                run = self._runs.get(key)
-            if run is not None and run.mode == "while-held":
-                run.stop()
-            elif run is not None and run.mode == "sequence":
-                run.let_go()
+                runs = [r for k, r in self._runs.items() if match(k)]
+            for run in runs:
+                if run.mode in ("while-held", "hold"):
+                    run.stop()
+                elif run.mode in ("sequence", "scroll"):
+                    run.let_go()
         except Exception as e:
             self.error = str(e)
+
+    def stop_matching(self, match):
+        """Cancel every run whose key matches, latched ones too, without waiting for them."""
+        with self._lock:
+            runs = [r for k, r in self._runs.items() if match(k)]
+        for run in runs:
+            run.stop()
 
     def stop(self, key, wait=0.5):
         """Cancel a single running macro by its key."""

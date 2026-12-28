@@ -36,7 +36,7 @@ class ButtonSpy:
     (device.G502.spy_start/spy_stop); this only listens.
     """
 
-    def __init__(self, path, feature_index, device_index=0xFF, fd=None, on_change=None):
+    def __init__(self, path, feature_index, device_index=0xFF, fd=None, on_change=None, first=None):
         self.path, self.feature_index, self.device_index = path, feature_index, device_index
         self.state = "idle"
         self.error = None
@@ -48,7 +48,11 @@ class ButtonSpy:
         self._thread = None
         # Called on the reader thread after changes have been queued. GUI users
         # should emit a queued signal here rather than touch widgets directly.
+        # Also called if reading fails: `state` is "error" then.
         self._on_change = on_change
+        # first(old mask, new mask), on the reader thread, sees each change before anyone else and
+        # returns True to keep it: a computer profile's buttons don't wait for the window
+        self._first = first
 
     def start(self):
         if self._thread is not None:
@@ -98,18 +102,25 @@ class ButtonSpy:
             except BlockingIOError:
                 continue
             except OSError as e:  # unplugged
-                self.state, self.error = "error", str(e)
+                self._failed(str(e))
                 return
             if not data:
-                self.state, self.error = "error", "the device went away"
+                self._failed("the device went away")
                 return
             masks, rest = parse(rest + data, self.feature_index, self.device_index)
             changed = False
             for mask in masks:
                 if mask != self._mask:
+                    old, self._mask = self._mask, mask
+                    if self._first is not None and self._first(old, mask):
+                        continue
                     with self._lock:
-                        self._changes.append((self._mask, mask))
-                    self._mask = mask
+                        self._changes.append((old, mask))
                     changed = True
             if changed and self._on_change is not None:
                 self._on_change()
+
+    def _failed(self, why):
+        self.state, self.error = "error", why
+        if self._on_change is not None:
+            self._on_change()

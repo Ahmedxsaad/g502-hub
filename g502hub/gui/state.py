@@ -1,12 +1,13 @@
 """Device access off the UI thread, and the editable state of the mouse."""
 
 import time
+from dataclasses import replace
 
 from PySide6.QtCore import QCoreApplication, QEventLoop, QObject, QThread, QTimer, Signal, Slot
 
-from .. import backup, onboard, settings
-from ..device import (HERO_POSITIONS, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502, NoPermission,
-                      dpi_range_summary, is_rgb, led_block, saved_leds)
+from .. import backup, computer, hostmode, onboard, settings
+from ..device import (HERO_POSITIONS, MODE_HOST, MODE_ONBOARD, ROM, DeviceAsleep, DeviceNotFound, G502,
+                      NoPermission, dpi_range_summary, is_rgb, led_block, saved_leds, snap_dpi)
 from ..hidpp import ERR_NOT_ALLOWED, HidppError
 
 SAVE_DELAY_MS = 700
@@ -14,6 +15,9 @@ POLL_MS = 250
 WIRELESS_POLL_MS = 1000  # each poll is two requests over the radio
 RECONNECT_MS = 2000
 BATTERY_MS = 60_000
+# Another program may put the mouse back on its own profiles. The app takes it back, but gives up
+# after this many times in this long rather than fight over it.
+TAKE_BACK_TIMES, TAKE_BACK_S = 3, 30.0
 
 
 class _Worker(QObject):
@@ -88,11 +92,16 @@ class Bridge(QObject):
 
 
 class MouseState(QObject):
-    """What the UI edits: the onboard profiles (5 on most G502s), plus live device state."""
+    """What the UI edits: the onboard profiles (5 on most G502s), the ones kept on the computer, plus
+    live device state.
+
+    A profile's key says which it is: a slot number, or a computer profile's id. `active_key` is the
+    one in use. While that's a computer profile, the mouse is in host mode and `active_slot` is None."""
 
     connectedChanged = Signal(bool)
     loaded = Signal()
-    profileEdited = Signal(int)  # slot
+    profileEdited = Signal(object)  # its key
+    computerChanged = Signal()  # a computer profile was added or deleted
     activeChanged = Signal()
     batteryChanged = Signal()
     status = Signal(str, str)  # kind (busy, ok, error, info), text
@@ -125,6 +134,23 @@ class MouseState(QObject):
         self.factory = []
         self.pages = {}  # sector -> bytes, for sectors that aren't profiles (onboard macros)
         self.active_slot = None
+        self.host_buttons = 0  # how many buttons host mode can hand to the app; 0: no computer profiles
+        self.computer = computer.Store()
+        self.computer_id = None  # the computer profile in use
+        self.sniping = False  # the DPI shift button of a computer profile is held
+        # Set by MacroEngine: gets it ready to play buttons, or says why it can't; and the app macro or
+        # toggle on a button (key, layer, button), as a computer.action()
+        self.ready_to_play = lambda: None
+        self.app_action = lambda key, layer, button: None
+        # (computer.Plan, button mapping) while the mouse leaves buttons to the app, else None. Set on the
+        # device thread as soon as the mouse has it, and read on the Button Spy's.
+        self.playing = None
+        self._heading = None  # the key activate() was last asked for, until the mouse is on it
+        self._host = None  # the hostmode.HostSetup the mouse has, once the jobs on their way are done
+        self._plan = None  # what its buttons do (computer.Plan)
+        self._shifted = None  # its button mapping while G-Shift is held, when that's in effect
+        self._taken_back = []  # when the mouse had to be put back in host mode
+        self._resumed = False  # whether the computer profile of last time has been looked at
         self.dpi_index = None
         self._dirty = {}  # slot -> needs a firmware reload to apply
         self._dpi_target = None  # DPI index to land on after the next reload
@@ -161,8 +187,11 @@ class MouseState(QObject):
         if self._loading:
             return
         self._loading = True
+        self._host = self._shifted = None  # the job below puts the mouse on its own profile
 
         def job(dev):
+            self.playing = None
+            hostmode.leave(dev)  # after a crash, or another program
             if dev.get_mode() != MODE_ONBOARD:
                 dev.set_mode(MODE_ONBOARD)
             # A mouse G HUB never set up runs its factory profiles, which can't be written (#12)
@@ -189,6 +218,7 @@ class MouseState(QObject):
                           if n not in {e.sector for e in directory.entries}},
                 "active": dev.get_current_profile(), "dpi_index": dev.get_current_dpi_index(),
                 "copied": copied,
+                "host_buttons": dev.spy_button_count() if dev.has_button_spy else 0,
             }
 
         if not self.connected:
@@ -216,9 +246,11 @@ class MouseState(QObject):
             return
         for key in ("name", "model", "device_id", "firmware", "info", "zones", "dpi_range", "dpi_ranges",
                     "intervals", "directory", "profiles", "factory", "dpi_index", "pages", "positions",
-                    "photo", "wireless", "connection", "battery"):
+                    "photo", "wireless", "connection", "battery", "host_buttons"):
             setattr(self, key, data[key])
         self.active_slot = self.slot_of(data["active"])
+        resume, self.computer_id = self.active_key_wanted(), None  # the mouse is on its own profile now
+        self._heading = None
         self.empty = {n for n, p in enumerate(self.profiles, 1) if not onboard.crc_ok(p.raw)}
         self.set_poll_ms(POLL_MS)
         self._dirty.clear()
@@ -231,6 +263,17 @@ class MouseState(QObject):
         self._lights_reset()
         self.status.emit("ok", self.tr("Copied the factory profiles to the mouse's memory, so they can be edited")
                          if data["copied"] else self.tr("Ready"))
+        if resume is not None and self.computer_profile(resume) is not None:
+            self.activate(resume, remember=False)
+
+    def active_key_wanted(self):
+        """The computer profile to go back to after a (re)connection, or None: the one that was on,
+        or on the app's first connection the one it was closed with."""
+        first, self._resumed = not self._resumed, True
+        key = self._heading or self.computer_id
+        if first and key is None:
+            key = settings.load().get("computer_profile")
+        return key if isinstance(key, str) else None
 
     def _fell_asleep(self, model):
         if self.asleep is None:
@@ -279,8 +322,34 @@ class MouseState(QObject):
             return
         if self.bridge.pending:
             return
+        if self._host is not None:
+            self.bridge.call(lambda dev: (dev.get_mode(), tuple(dev.spy_mapping())), self._polled_host)
+            return
         self.bridge.call(lambda dev: (dev.get_current_profile(), dev.get_current_dpi_index()),
                          self._polled)
+
+    def _polled_host(self, result, error):
+        """A computer profile is on: see that the mouse still is as the app set it."""
+        if error:
+            self._polled(None, error)
+            return
+        host = self._host
+        if host is None or self.bridge.pending or result == (MODE_HOST, self._shifted or host.mapping):
+            return
+        if self._too_often():
+            self.leave_computer(self.tr("Another program keeps taking the mouse back, so the profile was turned off. "
+                                        "Close Piper, Solaar or anything else that sets up the mouse."))
+            return
+        self._set_up_host(replace(host, leds=self._host_leds()), self._plan)
+
+    def _too_often(self):
+        """Whether the mouse had to be set up again too many times lately; counts this one."""
+        now = time.monotonic()
+        self._taken_back = [t for t in self._taken_back if now - t < TAKE_BACK_S] + [now]
+        if len(self._taken_back) <= TAKE_BACK_TIMES:
+            return False
+        self._taken_back = []
+        return True
 
     def _polled(self, result, error):
         if error:
@@ -300,9 +369,35 @@ class MouseState(QObject):
 
     # ------------------------------------------------------------ editing
 
+    @property
+    def active_key(self):
+        """The profile in use: its slot, or a computer profile's id."""
+        return self.computer_id or self.active_slot
+
+    @property
+    def heading_key(self):
+        """The profile in use, or the one the mouse is being switched to: what to compare a switch with."""
+        return self._heading or self.active_key
+
+    def computer_profile(self, key):
+        """A computer profile made for this mouse, or None."""
+        item = self.computer.get(key)
+        if item is None or item.device != self.device_id or \
+                (self.info is not None and len(item.profile.raw) != self.info.sector_size):
+            return None
+        return item
+
+    def computer_profiles(self):
+        """This mouse's computer profiles, by name."""
+        return self.computer.for_mouse(self.device_id, self.info.sector_size if self.info else None)
+
     def profile(self, slot=None):
-        slot = slot or self.active_slot
-        return self.profiles[slot - 1] if slot else None
+        """The profile with this key (a slot, or a computer profile's id); the active one without."""
+        key = slot or self.active_key
+        if isinstance(key, str):
+            item = self.computer_profile(key)
+            return item.profile if item else None
+        return self.profiles[key - 1] if key else None
 
     def edit(self, mutate, slot=None, reload=True, dpi_index=None):
         """Change a profile in memory and save it to the mouse shortly after.
@@ -310,7 +405,10 @@ class MouseState(QObject):
         `dpi_index`: the DPI level the active profile should be on once reloaded,
         for edits that move levels around.
         """
-        slot = slot or self.active_slot
+        slot = slot or self.active_key
+        if isinstance(slot, str):
+            self._edit_computer(slot, mutate, dpi_index)
+            return
         self.fill_empty(slot)  # an edit to an empty slot starts from its factory profile
         mutate(self.profiles[slot - 1])
         if dpi_index is not None and slot == self.active_slot:
@@ -320,8 +418,38 @@ class MouseState(QObject):
         self.status.emit("busy", self.tr("Unsaved changes…"))
         self._save_timer.start()
 
+    def _edit_computer(self, key, mutate, dpi_index):
+        if self.computer_profile(key) is None:
+            return  # deleted, or made for another mouse
+        mutate(self.profile(key))
+        if key == self.computer_id:
+            levels = [i for i, _ in self.profile().dpi_levels()]
+            index = self.dpi_index if dpi_index is None else dpi_index
+            self.dpi_index = index if index in levels else self.profile().default_dpi_index
+        self._dirty[key] = True
+        self.profileEdited.emit(key)
+        self.status.emit("busy", self.tr("Unsaved changes…"))
+        self._save_timer.start()
+
+    def _save_computer(self):
+        """Write the edited computer profiles to their files, and show the active one's on the mouse."""
+        keys = [k for k in self._dirty if isinstance(k, str)]
+        for key in keys:
+            del self._dirty[key]
+            if self.computer.get(key) is None:
+                continue
+            try:
+                self.computer.save(key)
+            except OSError as e:
+                self.status.emit("error", self.tr("Saving failed: {error}").format(error=e))
+            else:
+                self.status.emit("ok", self.tr("Saved"))
+        if self.heading_key == self.computer_id in keys and self._host is not None and self.connected:
+            self._set_up_host(*self._host_setup(self.computer_id), before=self._host)
+
     def flush(self):
         self._save_timer.stop()
+        self._save_computer()
         if not self._dirty or not self.connected:
             return
         jobs = []
@@ -353,14 +481,37 @@ class MouseState(QObject):
                 self._lights_reset()  # reloading the profile restarted its lights
 
         self.status.emit("busy", self.tr("Saving to mouse…"))
-        self.bridge.call(job, done)
+        self.bridge.call(self._on_memory(job), done)
+
+    def _on_memory(self, job):
+        """A job that reads or writes the mouse's memory, which belongs to its own profiles: if a
+        computer profile is on, the mouse leaves it for the job and comes back right after."""
+        host = self._host
+        if host is None:
+            return job
+        host, plan, self._shifted = replace(host, leds=self._host_leds()), self._plan, None
+
+        def around(dev):
+            self.playing = None  # its own profile's buttons work meanwhile
+            hostmode.leave(dev)
+            try:
+                return job(dev)
+            finally:
+                hostmode.enter(dev, host)
+                self.playing = plan, host.mapping
+        return around
 
     def fill_empty(self, slot):
         """Put the factory profile into an empty slot before it's used, so the mouse never runs garbage."""
         if slot in self.empty and self.factory:
             self.reset_slot(slot)
 
-    def activate(self, slot):
+    def activate(self, slot, remember=True):
+        """Switch to a profile: a slot, or a computer profile's id. remember: a choice of the user's
+        (rather than a rule's), so a computer profile comes back the next time the app starts."""
+        if isinstance(slot, str):
+            self._activate_computer(slot, remember)
+            return
         if not 1 <= slot <= len(self.directory.entries):
             return  # a rule made for a mouse with more slots
         self.fill_empty(slot)
@@ -368,16 +519,234 @@ class MouseState(QObject):
         if not self.directory.entries[slot - 1].enabled:
             self.set_slot_enabled(slot, True)  # the mouse won't switch to a disabled slot
         sector = self.sector_of(slot)
+        self._heading = slot
+        if remember:
+            self._remember_computer(None)
+        host, self._host, self._shifted = self._host, None, None
 
-        def done(_, error):
+        def job(dev):
+            self.playing = None
+            if host is not None:
+                hostmode.leave(dev)
+            dev.set_current_profile(sector)
+            return dev.get_current_dpi_index() if host is not None else None
+
+        def done(dpi_index, error):
+            if self._heading == slot:
+                self._heading = None
             if error:
                 self.status.emit("error", self.tr("Could not switch profile: {error}").format(error=error))
+                if host is not None:
+                    self._start_over()
                 return
-            self.active_slot, self.dpi_index = slot, self.profile(slot).default_dpi_index
+            self.computer_id, self.active_slot, self.sniping = None, slot, False
+            self.dpi_index = self.profile(slot).default_dpi_index if dpi_index is None else dpi_index
             self.activeChanged.emit()
-            self._lights_reset()
+            self._lights_reset(show=host is not None)
 
-        self.bridge.call(lambda dev: dev.set_current_profile(sector), done)
+        self.bridge.call(job, done)
+
+    # ------------------------------------------------------------ computer profiles
+
+    def _activate_computer(self, key, remember):
+        item = self.computer_profile(key)
+        if item is None or not self.connected:
+            return
+        self.flush()
+        heading, self._heading = self._heading, key
+        problem = self.ready_to_play() if self.host_buttons else self.tr("this mouse can't do that")
+        if problem:  # its buttons would do nothing at all
+            self._heading = heading
+            self.status.emit("error", self.tr("Can't turn on “{name}”: {error}").format(
+                name=self.name_of(key), error=problem))
+            return
+        if remember:
+            self._remember_computer(key)
+        self.sniping = False
+        profile, before = item.profile, self._host
+        levels = [i for i, _ in profile.dpi_levels()]
+        index = profile.default_dpi_index if profile.default_dpi_index in levels else (levels or [0])[0]
+
+        def done():
+            if self._heading == key:
+                self._heading = None
+            self.computer_id, self.active_slot, self.dpi_index = key, None, index
+            self.activeChanged.emit()
+            self.lightsReset.emit()
+            self._lights_started()
+        self._set_up_host(*self._host_setup(key, index), before=before, done=done)
+
+    def _host_setup(self, key, dpi_index=None):
+        """(HostSetup, Plan) of a computer profile."""
+        profile = self.profile(key)
+        rate = profile.report_interval_ms
+        plan = computer.make_plan(key, profile, self.button_count,
+                                  lambda layer, button: self.app_action(key, layer, button))
+        return hostmode.HostSetup(
+            mapping=plan.base, dpi=self._host_dpi(profile, self.dpi_index if dpi_index is None else dpi_index),
+            interval_ms=rate if rate in self.intervals else None, leds=self._host_leds(profile)), plan
+
+    def _host_dpi(self, profile, index):
+        dpi = profile.dpi[index]
+        return snap_dpi(dpi, self.dpi_ranges) if dpi not in (0, 0xFFFF) else None
+
+    def _host_leds(self, profile=None):
+        """The lights host mode should show: the profile's, or none of them while something live has them."""
+        profile = profile or self.profile(self.heading_key)
+        if self.live_leds or profile is None:
+            return ()
+        return tuple((z, e) for z, e in saved_leds(profile, self.zones).items() if e is not None)
+
+    @property
+    def button_count(self):
+        """How many of the mouse's buttons a computer profile decides about."""
+        return min(self.info.button_count, self.host_buttons)
+
+    def _set_up_host(self, setup, plan, before=None, done=None):
+        """Put the mouse in host mode as `setup` says. `before`: how it's set up now, if it's in it."""
+        self._host, self._plan = setup, plan
+        if self._shifted is not None:  # it has another mapping than `before` says
+            self._shifted, before = None, before and replace(before, mapping=None)
+
+        def job(dev):
+            try:
+                hostmode.enter(dev, setup, before)
+            except BaseException:
+                self.playing = None
+                raise
+            self.playing = plan, setup.mapping
+
+        def finished(_, error):
+            if isinstance(error, (OSError, DeviceNotFound)) and not self._too_often():
+                self._polled(None, error)  # unplugged or asleep: this profile comes back with the mouse
+                return
+            if error:
+                self.leave_computer(self.tr("Could not switch profile: {error}").format(error=error))
+                return
+            if done:
+                done()
+        self.bridge.call(job, finished)
+
+    def _start_over(self):
+        """The mouse isn't as it should be: read it again, which puts it on its own profile first."""
+        self.computer_id = self._heading = None
+        self._host = self._shifted = None
+        self._set_connected(False)
+        self.load()
+
+    def leave_computer(self, why=None):
+        """Turn the computer profile off, back to the profile the mouse was on. why: an error to show."""
+        if self._host is None:
+            return
+        self._remember_computer(None)
+        self._host = self._shifted = None
+        self._heading = None
+
+        def job(dev):
+            self.playing = None
+            hostmode.leave(dev)
+            return dev.get_current_profile(), dev.get_current_dpi_index()
+
+        def done(result, error):
+            if error:
+                self._start_over()
+                return
+            self.computer_id, self.sniping = None, False
+            self.active_slot, self.dpi_index = self.slot_of(result[0]), result[1]
+            self.activeChanged.emit()
+            self._lights_reset(show=True)
+            if why:
+                self.status.emit("error", why)
+        self.bridge.call(job, done)
+
+    @staticmethod
+    def _remember_computer(key):
+        if settings.load().get("computer_profile") != key:
+            settings.update(computer_profile=key)
+
+    def set_shifted(self, plan, on):
+        """G-Shift went down on a computer profile that gives left or right click another action, or
+        came up: hand those clicks to the app meanwhile."""
+        shifted = plan.shifted if on else None
+        if self._host is None or plan is not self._plan or shifted == self._shifted:
+            return
+        self._shifted = shifted
+        mapping = shifted or plan.base
+
+        def job(dev):
+            dev.set_button_mapping(mapping)
+            self.playing = plan, mapping
+        self.bridge.call(job)  # if it fails, the next poll notices
+
+    def dpi_button(self, op, down=True):
+        """A DPI button of a computer profile: in host mode the mouse leaves them to the app."""
+        profile = self.profile()
+        levels = [i for i, _ in profile.dpi_levels()] if profile else []
+        if self._host is None or not levels or self.heading_key != self.computer_id:
+            return
+        at = levels.index(self.dpi_index) if self.dpi_index in levels else 0
+        if op == "shift":
+            if down == self.sniping:
+                return
+            if down:
+                self._before_sniping = levels[at]
+                target = profile.shift_dpi_index if profile.shift_dpi_index in levels else levels[at]
+            else:
+                target = self._before_sniping if self._before_sniping in levels else levels[0]
+            self.sniping = down
+        elif not down or self.sniping:
+            return  # the sniper level holds until its button is let go
+        elif op == "default":
+            target = profile.default_dpi_index if profile.default_dpi_index in levels else levels[0]
+        elif op == "cycle":
+            target = levels[(at + 1) % len(levels)]
+        else:
+            target = levels[min(at + 1, len(levels) - 1) if op == "up" else max(at - 1, 0)]
+        if target == self.dpi_index:
+            return
+        self.dpi_index = target
+        dpi = self._host_dpi(profile, target)
+        self._host = replace(self._host, dpi=dpi)
+        self.bridge.call(lambda dev: dev.set_dpi(dpi))
+        self.activeChanged.emit()
+
+    def name_of(self, key):
+        """What to call a profile: its name, or "Profile 2" for a slot without one."""
+        profile = self.profile(key)
+        if profile is not None and profile.label:
+            return profile.label
+        return self.tr("Unnamed profile") if isinstance(key, str) else self.tr("Profile {n}").format(n=key)
+
+    def add_computer_profile(self, profile, name=None, key=None):
+        """Keep a copy of `profile` on the computer; returns its key, or None if it can't be saved."""
+        profile = onboard.Profile.decode(profile.encode())
+        if is_rgb(self.zones):  # one shared from another G502 stores its lighting a little differently
+            block = led_block(0, self.zones)
+            profile.set_led(block, profile.leds[block], rgb=True)
+        if name is not None:
+            profile.name = name
+        try:
+            item = self.computer.add(profile, self.device_id, key)
+        except OSError as e:
+            self.status.emit("error", self.tr("Saving failed: {error}").format(error=e))
+            return None
+        self.computerChanged.emit()
+        return item.id
+
+    def remove_computer_profile(self, key):
+        """Delete a computer profile. Returns it, for add_computer_profile to undo that."""
+        if key == self.heading_key:
+            self.leave_computer()
+        self._dirty.pop(key, None)
+        if settings.load().get("computer_profile") == key:
+            settings.update(computer_profile=None)
+        try:
+            item = self.computer.remove(key)
+        except OSError as e:
+            self.status.emit("error", self.tr("Couldn't delete it: {error}").format(error=e))
+            return None
+        self.computerChanged.emit()
+        return item
 
     def set_slot_enabled(self, slot, enabled):
         if enabled:
@@ -400,7 +769,7 @@ class MouseState(QObject):
             if current in sectors:
                 dev.set_current_profile(current)
 
-        self.bridge.call(job, lambda _, e: self.status.emit(
+        self.bridge.call(self._on_memory(job), lambda _, e: self.status.emit(
             "error" if e else "ok", f"Saving failed: {e}" if e else "Saved to mouse"))
 
     def reset_slot(self, slot):
@@ -463,7 +832,7 @@ class MouseState(QObject):
                 settings.update(macro_pages=owned)
             if done:
                 done(result, error)
-        self.bridge.call(job, finished)
+        self.bridge.call(self._on_memory(job), finished)
 
     def free_macro_pages(self, keep=()):
         """Erase sectors holding our macros that no binding plays any more (except ids in `keep`)."""
@@ -487,7 +856,7 @@ class MouseState(QObject):
                 left.pop(mid, None)
                 self.pages[sector] = b"\xff" * size
             settings.update(macro_pages=left)
-        self.bridge.call(job, finished)
+        self.bridge.call(self._on_memory(job), finished)
 
     def replace_slot(self, slot, profile):
         """Put an imported profile into a slot."""
@@ -510,7 +879,7 @@ class MouseState(QObject):
     def preview_led(self, zone, effect):
         """Show lighting on the mouse right away, throttled, without saving. Not on 0x8071 lights:
         showing anything there takes them from the firmware, so an edit shows once it's saved."""
-        if is_rgb(self.zones):
+        if is_rgb(self.zones) and self._host is None:
             return
         self._led_pending[zone] = effect
         if not self._led_timer.isActive():
@@ -535,10 +904,16 @@ class MouseState(QObject):
         if self.connected:
             self.bridge.call(job, done)
 
-    def _lights_reset(self):
+    def _lights_reset(self, show=False):
         """The mouse is showing its saved lighting again: a live effect or a rule takes it back right
-        away, otherwise the picture gets in step with it."""
+        away, otherwise the picture gets in step with it. show: it may still be showing a computer
+        profile's, so send the saved one."""
         self.lightsReset.emit()
+        profile = self.profile()
+        if show and profile is not None and not self.live_leds:
+            for zone, effect in saved_leds(profile, self.zones).items():
+                if effect is not None:
+                    self.preview_led(zone, effect)
         self.sync_leds()
 
     def sync_leds(self, older_than=None):
@@ -562,9 +937,19 @@ class MouseState(QObject):
             if zone not in self._led_pending:  # a color being picked right now wins
                 self.preview_led(zone, effect)
 
+    def _lights_started(self):
+        """The computer profile's lights were just set: note when, so the picture keeps in step."""
+        if not self.live_leds:
+            now = time.monotonic()
+            self.led_epoch.update({zone: now for zone, _ in self._host.leds} if self._host else {})
+            self.ledsSynced.emit()
+
     def release_lighting(self):
         """Give 0x8071 lights back to the firmware, which shows the profile's lighting again."""
-        if self.connected:
+        if self._host is not None:  # no profile of the mouse's is on: show the computer profile's
+            for zone, effect in self._host_leds():
+                self.preview_led(zone, effect)
+        elif self.connected:
             self.bridge.call(lambda dev: dev.set_led_software_control(False), lambda _, error: error or self._lights_reset())
 
     def preview_dpi(self, dpi):
@@ -597,7 +982,7 @@ class MouseState(QObject):
     # ------------------------------------------------------------ backups
 
     def backup_now(self, done):
-        self.bridge.call(lambda dev: str(backup.save(backup.dump(dev))), done)
+        self.bridge.call(self._on_memory(lambda dev: str(backup.save(backup.dump(dev)))), done)
 
     def restore(self, path, done):
         def job(dev):
@@ -610,10 +995,13 @@ class MouseState(QObject):
                 self.load()
 
         self.flush()
-        self.bridge.call(job, finished)
+        self.bridge.call(self._on_memory(job), finished)
 
     def shutdown(self):
         self._poll_timer.stop()
         self.flush()
+        if self._host is not None:
+            self._host = self.playing = None
+            self.bridge.call(hostmode.leave)  # its own profile and buttons, for when the app isn't there
         self.bridge.wait_idle()
         self.bridge.stop()

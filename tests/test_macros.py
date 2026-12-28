@@ -443,7 +443,14 @@ def test_device_key_coverage():
              0x0221: "KEY_SEARCH"}
     assert {u: getattr(ecodes, n) for u, n in names.items()} == macroplayer.CONSUMER_EVDEV
     assert [getattr(ecodes, n) for n in ("BTN_LEFT", "BTN_RIGHT", "BTN_MIDDLE", "BTN_SIDE", "BTN_EXTRA")] == \
-        list(macroplayer.BUTTON_EVDEV.values())
+        list(macroplayer.BUTTON_EVDEV.values())[:5]
+    # Linux numbers a mouse's 16 buttons on from BTN_LEFT; past them come joystick buttons, which would
+    # make the desktop take the device for one
+    assert max(macroplayer.BUTTON_EVDEV.values()) < ecodes.BTN_JOYSTICK
+    assert not set(macroplayer.OTHER_KEYS) & set(keys.HID_TO_EVDEV)
+    names = {0x67: "KEY_KPEQUAL", 0x85: "KEY_KPCOMMA", 0x87: "KEY_RO", 0x89: "KEY_YEN", 0x8A: "KEY_HENKAN",
+             0x8B: "KEY_MUHENKAN", 0x90: "KEY_HANGEUL", 0x91: "KEY_HANJA", 0x32: "KEY_BACKSLASH"}
+    assert all(macroplayer.OTHER_KEYS[u] == getattr(ecodes, n) for u, n in names.items())
 
 
 # ------------------------------------------------------------ button spy (a pipe stands in for hidraw)

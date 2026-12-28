@@ -386,6 +386,8 @@ class G502:
     _paired_name = None  # through a receiver several models pair with: what the mouse calls itself
 
     _rgb_claimed = False  # 0x8071: whether we hold the lights (it refuses writes otherwise)
+    _button_count = None  # 0x8110's, read once
+    guard = None  # while a computer profile is on: puts the mouse back if the app dies (hostmode.py)
 
     def __init__(self, path=None, product_id=0xC08B, index=CORDED):
         if path is None:
@@ -447,6 +449,9 @@ class G502:
         return "receiver" if self.product_id in RECEIVERS else "wireless"
 
     def close(self):
+        if self.guard is not None:
+            self.guard.give_up()
+            self.guard = None
         self.hidpp.close()
 
     def __enter__(self):
@@ -878,7 +883,13 @@ class G502:
     # ------------------------------------------------------------ button spy
 
     def spy_button_count(self):
-        return self._call(BUTTON_SPY, 0)[0]
+        if self._button_count is None:
+            self._button_count = self._call(BUTTON_SPY, 0)[0]
+        return self._button_count
+
+    @property
+    def has_button_spy(self):
+        return bool(self.hidpp.feature_index(BUTTON_SPY))
 
     def spy_start(self):
         self._call(BUTTON_SPY, 1)
@@ -887,7 +898,17 @@ class G502:
         self._call(BUTTON_SPY, 2)
 
     def spy_mapping(self):
+        """What the mouse sends for each button in host mode: a HID button (1-16), or 0 for nothing."""
         return list(self._call(BUTTON_SPY, 3)[:self.spy_button_count()])
+
+    def set_button_mapping(self, mapping):
+        """Change spy_mapping(); buttons left out send their own HID button. Kept in RAM, and only
+        used in host mode; the spy reports every button either way (verified on c08b)."""
+        mapping, count = list(mapping), self.spy_button_count()
+        if len(mapping) > count or not all(0 <= n <= 16 for n in mapping):
+            raise ValueError(f"bad button mapping {mapping}")
+        mapping += range(len(mapping) + 1, count + 1)
+        self._call(BUTTON_SPY, 4, bytes(mapping).ljust(16, b"\0"))
 
     def spy_events(self, timeout):
         """Yield (mask) for each button-state report within `timeout` seconds."""

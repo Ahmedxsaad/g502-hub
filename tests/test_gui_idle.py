@@ -41,15 +41,18 @@ def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
 
     class State(QObject):
         connectedChanged = Signal(bool)
-        active_slot = 1
+        activeChanged = Signal()
+        active_slot = heading_key = 1
+        playing = None
         profile = lambda self: None
 
     class Player:
         def press(self, *args):
             calls.append(("press", args, QThread.currentThread()))
 
-        def release(self, *args):
-            calls.append(("release", args, QThread.currentThread()))
+        def let_go(self, match):
+            matched = [key for key in ((1, 0, 0), (1, 1, 0), ("c0000001", 0, 0), (1, 0, 1), ("lua", "id")) if match(key)]
+            calls.append(("let_go", matched, QThread.currentThread()))
 
         def unlatch(self, match):
             return False
@@ -80,17 +83,17 @@ def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
         assert calls == [] and notifications == []
         frame = lambda mask: bytes([0x10, 0xFF, 9, 0]) + mask.to_bytes(2, "big") + b"\0"
         os.write(w, frame(1) + frame(1) + frame(0))
-        wait_for(app, lambda: len(calls) == 3)
+        wait_for(app, lambda: len(calls) == 2)
         assert [(name, args) for name, args, _ in calls] == [
             ("press", ((1, 0, 0), ["events"], mode)),
-            ("release", ((1, 0, 0),)),
-            ("release", ((1, 1, 0),)),
+            # Whatever the button started ends, on either layer and in a profile left meanwhile
+            ("let_go", [(1, 0, 0), (1, 1, 0), ("c0000001", 0, 0)]),
         ]
         assert all(thread == app.thread() for _, _, thread in calls)
         engine._stop()
         engine._buttons_changed.emit()  # late notification after disconnect
         app.processEvents()
-        assert len(calls) == 3
+        assert len(calls) == 2
     finally:
         engine.shutdown()
         os.close(r)
@@ -106,7 +109,9 @@ def test_toggles_latch_on_press_and_persist(app, monkeypatch):
 
     class State(QObject):
         connectedChanged = Signal(bool)
-        active_slot = 1
+        activeChanged = Signal()
+        active_slot = heading_key = 1
+        playing = None
         connected = False
         profile = lambda self: None
 
@@ -124,7 +129,7 @@ def test_toggles_latch_on_press_and_persist(app, monkeypatch):
             if mode == "latch":
                 self.latched.add(key)
 
-        def release(self, key):
+        def let_go(self, match):
             pass
 
         def stop_all(self):
@@ -154,7 +159,7 @@ def test_toggles_latch_on_press_and_persist(app, monkeypatch):
     gshift = [False, False, True]
     monkeypatch.setattr(engine, "_gshift_held", lambda mask: gshift.pop(0) if gshift else False)
     engine.spy = SimpleNamespace(changes=lambda: [(0, 1 << 6), (1 << 6, 0), (0, 1 << 6), (1 << 6, 0), (0, 1 << 6)],
-                                 stop=lambda: None)
+                                 stop=lambda: None, state="running")
     engine._tick()
     assert calls == [("press", (1, 0, 6), [("key", 0, W, True)], "latch"), ("unlatch", (1, 0, 6)),
                      ("press", (1, 0, 6), [("key", 0, W, True)], "latch")]

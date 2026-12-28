@@ -36,11 +36,12 @@ def load(text, device=DEVICE, sector_size=255):
     """(Profile, notes) from an exported file. Notes explain anything that was changed."""
     try:
         doc = json.loads(text)
-    except ValueError as e:
+    except (ValueError, RecursionError) as e:
         raise ShareError(f"not a profile file ({e})") from None
     if not isinstance(doc, dict) or doc.get("format") != FORMAT:
         raise ShareError("not a G502 Hub profile file")
-    if doc.get("version", 0) > VERSION:
+    version = doc.get("version", 0)
+    if not isinstance(version, int) or version > VERSION:
         raise ShareError("made by a newer version of G502 Hub; update to import it")
     if doc.get("device") != device:
         raise ShareError(f"made for another mouse ({doc.get('device')}), not this one ({device})")
