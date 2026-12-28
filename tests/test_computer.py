@@ -303,6 +303,15 @@ def test_after_another_program_everything_is_sent_again():
     assert dev.mode == MODE_HOST and tuple(dev.mapping) == SETUP.mapping
 
 
+def test_a_mapping_left_behind_is_never_trusted():
+    """The mouse ignores it on its own profiles, so it may be anything by the time host mode comes on."""
+    dev = HostG502()
+    dev.mapping = [0] * dev.BUTTONS
+    setup = hostmode.HostSetup(mapping=(1, 2, 3, 0, 5))
+    hostmode.enter(dev, setup, before=setup)
+    assert dev.mode == MODE_HOST and dev.mapping == [1, 2, 3, 0, 5, 6, 7, 8, 9, 10, 11]
+
+
 @pytest.mark.parametrize("failure", ["mapping", "dpi", "rate"])
 def test_a_mouse_that_refuses_is_put_back(failure):
     dev = HostG502()
