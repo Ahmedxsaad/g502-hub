@@ -592,59 +592,64 @@ Continue?</source>
         <translation>{action}(토글), 앱에서 실행</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="368"/>
+        <location filename="../pages/assignments.py" line="383"/>
         <source>saved on the mouse</source>
         <translation>마우스에 저장됨</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="368"/>
+        <location filename="../pages/assignments.py" line="383"/>
         <source>run by the app</source>
         <translation>앱에서 실행</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="374"/>
+        <location filename="../pages/assignments.py" line="375"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>{button}에 매크로를 할당하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="388"/>
+        <location filename="../pages/assignments.py" line="391"/>
         <source>Pick a macro for this button.</source>
         <translation>이 버튼에 할당할 매크로를 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="389"/>
+        <location filename="../pages/assignments.py" line="392"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>아직 매크로가 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="411"/>
+        <location filename="../pages/assignments.py" line="415"/>
         <source>G-Shift layer: </source>
         <translation>G-Shift 레이어: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="433"/>
+        <location filename="../pages/assignments.py" line="437"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>언제든 클릭할 수 있도록 G1은 토글할 수 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="435"/>
+        <location filename="../pages/assignments.py" line="439"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>먼저 이 버튼에 키나 마우스 버튼을 할당하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="438"/>
+        <location filename="../pages/assignments.py" line="444"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>토글은 G502 Hub가 처리하므로 앱이 실행 중이 아닐 때는 이 버튼이 작동하지 않아요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="448"/>
+        <location filename="../pages/assignments.py" line="446"/>
+        <source>This profile is on your computer: here the button goes back to the mouse&apos;s own profile.</source>
+        <translation>이 프로필은 컴퓨터에 있어요. 여기서 이 버튼은 마우스 자체 프로필로 돌아가요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="456"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>기본 레이어에 아직 G-Shift로 설정된 버튼이 없어요. 이 레이어를 사용하려면 버튼 하나(G6 추천)를 G-Shift로 설정하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="451"/>
+        <location filename="../pages/assignments.py" line="459"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>G-Shift 버튼을 누르고 있는 동안에는 버튼이 대신 이 동작을 해요.</translation>
     </message>
@@ -736,6 +741,148 @@ Continue?</source>
     </message>
 </context>
 <context>
+    <name>ComputerCard</name>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="88"/>
+        <source>ACTIVE</source>
+        <translation>적용 중</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="106"/>
+        <source>Activate</source>
+        <translation>활성화</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="109"/>
+        <source>Edit</source>
+        <translation>편집</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="110"/>
+        <source>Change its DPI, buttons and lighting</source>
+        <translation>DPI, 버튼, 조명 바꾸기</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="139"/>
+        <source>{hz} Hz · 1 DPI level</source>
+        <translation>{hz} Hz · DPI 레벨 1개</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="140"/>
+        <source>{hz} Hz · {count} DPI levels</source>
+        <translation>{hz} Hz · DPI 레벨 {count}개</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="141"/>
+        <source>Comes on with: {rules}</source>
+        <translation>다음 규칙으로 켜짐: {rules}</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="142"/>
+        <source>Comes on when you activate it</source>
+        <translation>직접 활성화하면 켜져요</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="149"/>
+        <source>Use it for a game or app…</source>
+        <translation>게임이나 앱에 사용…</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="150"/>
+        <source>Duplicate</source>
+        <translation>복제</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="151"/>
+        <source>Export to a file…</source>
+        <translation>파일로 내보내기…</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="152"/>
+        <source>Delete</source>
+        <translation>Delete</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="154"/>
+        <source>Copy it to the mouse</source>
+        <translation>마우스로 복사</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="164"/>
+        <source>Overwrite slot {slot} of the mouse with “{name}”? Your backup keeps the current one.</source>
+        <translation>마우스의 슬롯 {slot}에 “{name}”을(를) 덮어쓸까요? 현재 프로필은 백업에 남아 있어요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="166"/>
+        <source>Copy profile</source>
+        <translation>프로필 복사</translation>
+    </message>
+</context>
+<context>
+    <name>ComputerProfiles</name>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="223"/>
+        <source>On this computer</source>
+        <translation>이 컴퓨터</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="224"/>
+        <source>As many as you like, for your games and apps. They work while G502 Hub runs; when you quit, the mouse goes back to its own.</source>
+        <translation>게임과 앱용으로 원하는 만큼 만들 수 있어요. G502 Hub가 실행되는 동안 작동하고, 종료하면 마우스 자체 프로필로 돌아가요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="227"/>
+        <source>+  New profile</source>
+        <translation>+  새 프로필</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="232"/>
+        <source>None yet. Start from the profile you&apos;re using, then give it its own DPI, buttons and lighting.</source>
+        <translation>아직 없어요. 지금 쓰는 프로필로 시작해서 전용 DPI, 버튼, 조명을 설정해 보세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="269"/>
+        <source>From the profile you&apos;re using</source>
+        <translation>지금 쓰는 프로필에서</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="269"/>
+        <location filename="../pages/computer_profiles.py" line="310"/>
+        <source>New profile</source>
+        <translation>새 프로필</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="271"/>
+        <source>From the factory profile</source>
+        <translation>공장 기본 프로필에서</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="272"/>
+        <source>From a file…</source>
+        <translation>파일에서…</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="305"/>
+        <source>Macros made by another program can&apos;t be copied ({count}). Make them again under Macros.</source>
+        <translation>다른 프로그램에서 만든 매크로는 복사할 수 없어요({count}). 매크로에서 다시 만들어 주세요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="318"/>
+        <source>Import profile</source>
+        <translation>프로필 가져오기</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="332"/>
+        <source>Couldn&apos;t put a macro on the mouse: {error}</source>
+        <translation>매크로를 마우스에 저장하지 못했어요: {error}</translation>
+    </message>
+    <message>
+        <location filename="../pages/computer_profiles.py" line="347"/>
+        <source>Profile “{name}” deleted</source>
+        <translation>프로필 “{name}”을(를) 삭제했어요</translation>
+    </message>
+</context>
+<context>
     <name>DpiNow</name>
     <message>
         <location filename="../pages/sensitivity.py" line="63"/>
@@ -764,277 +911,282 @@ Continue?</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="220"/>
+        <location filename="../pages/games.py" line="221"/>
         <source>Games &amp; apps</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="247"/>
+        <location filename="../pages/games.py" line="248"/>
         <source>Right now</source>
         <translation>지금</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="270"/>
+        <location filename="../pages/games.py" line="271"/>
         <source>Rules</source>
         <translation>규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="290"/>
+        <location filename="../pages/games.py" line="291"/>
         <source>While {game} is running</source>
         <translation>{game} 실행 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="294"/>
+        <location filename="../pages/games.py" line="295"/>
         <source>While “{short}” plays</source>
         <translation>“{short}” 재생 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="297"/>
+        <location filename="../pages/games.py" line="298"/>
         <source>While {app} is in front</source>
         <translation>{app} 사용 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="300"/>
+        <location filename="../pages/games.py" line="301"/>
         <source>For something you did recently</source>
         <translation>최근에 사용한 항목으로</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="303"/>
+        <location filename="../pages/games.py" line="304"/>
         <source>Ready-made</source>
         <translation>프리셋</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="309"/>
+        <location filename="../pages/games.py" line="310"/>
         <source>Blank rule</source>
         <translation>빈 규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="309"/>
-        <location filename="../pages/games.py" line="449"/>
+        <location filename="../pages/games.py" line="310"/>
+        <location filename="../pages/games.py" line="453"/>
         <source>New rule</source>
         <translation>새 규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="321"/>
+        <location filename="../pages/games.py" line="322"/>
         <source>No rules yet. Try YouTube from the ready-made ones.</source>
         <translation>아직 규칙이 없어요. 프리셋에서 YouTube를 사용해 보세요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="326"/>
+        <location filename="../pages/games.py" line="327"/>
         <source>Not watching yet.</source>
         <translation>아직 감지 중이 아니에요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="334"/>
+        <location filename="../pages/games.py" line="335"/>
         <source>Looking…</source>
         <translation>확인 중…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="345"/>
-        <location filename="../pages/games.py" line="353"/>
+        <location filename="../pages/games.py" line="346"/>
+        <location filename="../pages/games.py" line="354"/>
         <source>Game: {name}</source>
         <translation>게임: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="350"/>
+        <location filename="../pages/games.py" line="351"/>
         <source>In front: {app}{sub}</source>
         <translation>활성 창: {app}{sub}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="504"/>
+        <location filename="../pages/games.py" line="509"/>
         <source>Takes two colors from the picture of what&apos;s playing: the album in Spotify, the video&apos;s thumbnail, or the game&apos;s cover in your Steam library. They change with each song.</source>
         <translation>재생 중인 항목의 그림에서 두 가지 색을 가져와요: Spotify 앨범, 동영상 썸네일, Steam 라이브러리의 게임 표지. 곡마다 바뀌어요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="339"/>
-        <location filename="../pages/games.py" line="355"/>
+        <location filename="../pages/games.py" line="340"/>
+        <location filename="../pages/games.py" line="356"/>
         <source>(untitled)</source>
         <translation>(제목 없음)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="355"/>
+        <location filename="../pages/games.py" line="356"/>
         <source>Playing: {title} · {player}</source>
         <translation>재생 중: {title} · {player}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="360"/>
+        <location filename="../pages/games.py" line="361"/>
         <source>Rule: {name}</source>
         <translation>규칙: {name}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="360"/>
+        <location filename="../pages/games.py" line="361"/>
         <source>No rule matches</source>
         <translation>일치하는 규칙 없음</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="379"/>
-        <location filename="../pages/games.py" line="520"/>
+        <location filename="../pages/games.py" line="380"/>
+        <location filename="../pages/games.py" line="525"/>
         <source>Rule</source>
         <translation>규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="383"/>
+        <location filename="../pages/games.py" line="384"/>
         <source>Name</source>
         <translation>이름</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="388"/>
+        <location filename="../pages/games.py" line="389"/>
         <source>When</source>
         <translation>조건</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="407"/>
+        <location filename="../pages/games.py" line="408"/>
         <source>Lighting</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="408"/>
-        <location filename="../pages/games.py" line="423"/>
+        <location filename="../pages/games.py" line="409"/>
+        <location filename="../pages/games.py" line="586"/>
         <source>Don&apos;t change</source>
         <translation>변경 안 함</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="414"/>
+        <location filename="../pages/games.py" line="415"/>
         <source>Breathing speed</source>
         <translation>호흡 속도</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="420"/>
-        <source>Profile slot</source>
-        <translation>프로필 슬롯</translation>
-    </message>
-    <message>
-        <location filename="../pages/games.py" line="421"/>
-        <source>Switch to an onboard profile (its DPI levels, buttons and report rate) while the rule matches.</source>
-        <translation>규칙이 일치하는 동안 온보드 프로필(DPI 레벨, 버튼, 보고율)로 전환해요.</translation>
-    </message>
-    <message>
-        <location filename="../pages/games.py" line="423"/>
-        <source>Slot {n}</source>
-        <translation>슬롯 {n}</translation>
-    </message>
-    <message>
-        <location filename="../pages/games.py" line="439"/>
+        <location filename="../pages/games.py" line="443"/>
         <source>Save rule</source>
         <translation>규칙 저장</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="435"/>
+        <location filename="../pages/games.py" line="439"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="224"/>
+        <location filename="../pages/games.py" line="225"/>
         <source>+  New rule</source>
         <translation>+  새 규칙</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="340"/>
+        <location filename="../pages/games.py" line="341"/>
         <source>Playing in {player}</source>
         <translation>{player}에서 재생 중</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="429"/>
+        <location filename="../pages/games.py" line="421"/>
+        <source>Profile</source>
+        <translation>프로필</translation>
+    </message>
+    <message>
+        <location filename="../pages/games.py" line="422"/>
+        <source>Switch to another profile (its DPI levels, buttons and report rate) while the rule matches.</source>
+        <translation>규칙이 일치하는 동안 다른 프로필(DPI 단계, 버튼, 보고율)로 전환해요.</translation>
+    </message>
+    <message>
+        <location filename="../pages/games.py" line="433"/>
         <source>Delete</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="449"/>
+        <location filename="../pages/games.py" line="453"/>
         <source>Edit rule</source>
         <translation>규칙 편집</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="453"/>
+        <location filename="../pages/games.py" line="457"/>
         <source>Any game</source>
         <translation>모든 게임</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="477"/>
+        <location filename="../pages/games.py" line="482"/>
         <source>Window class, e.g. firefox, mpv, org.kde.dolphin</source>
         <translation>창 클래스(예: firefox, mpv, org.kde.dolphin)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="479"/>
+        <location filename="../pages/games.py" line="484"/>
         <source>Matches the app exactly.</source>
         <translation>지정한 앱에만 일치해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="481"/>
+        <location filename="../pages/games.py" line="486"/>
         <source>Text in the window title, e.g. YouTube</source>
         <translation>창 제목에 포함된 텍스트(예: YouTube)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="483"/>
+        <location filename="../pages/games.py" line="488"/>
         <source>Matches any window title containing this text, upper or lower case.</source>
         <translation>대소문자 구분 없이 이 텍스트가 포함된 창 제목과 일치해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="485"/>
+        <location filename="../pages/games.py" line="490"/>
         <source>Text in the title, artist or page, e.g. youtube or One Piece</source>
         <translation>제목, 아티스트 또는 페이지의 텍스트(예: youtube, One Piece)</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="487"/>
+        <location filename="../pages/games.py" line="492"/>
         <source>Matches while something is playing (browsers, mpv, VLC, Spotify, anime apps…) and its title, artist or web address contains this text.</source>
         <translation>무언가 재생 중이고(브라우저, mpv, VLC, Spotify, 애니메이션 앱…) 그 제목, 아티스트 또는 웹 주소에 이 텍스트가 포함되어 있는 동안 일치해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="491"/>
+        <location filename="../pages/games.py" line="496"/>
         <source>Steam and Proton games are found automatically, including non-Steam games added to Steam.</source>
         <translation>Steam 및 Proton 게임은 자동으로 감지돼요. Steam에 추가한 비Steam 게임도 포함돼요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="494"/>
+        <location filename="../pages/games.py" line="499"/>
         <source>Recently seen…</source>
         <translation>최근 감지된 항목…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="507"/>
+        <location filename="../pages/games.py" line="512"/>
         <source>Lets the game drive the lights: live events in CS2 and Dota 2, and Proton games with Logitech lighting once the LIGHTSYNC bridge is on (Settings). Other games get their cover art colors.</source>
         <translation>게임이 조명을 제어해요. CS2와 Dota 2에서는 게임 속 이벤트에 실시간으로 반응하고, Logitech 조명을 지원하는 Proton 게임은 LIGHTSYNC 브리지(설정)를 켜면 연동돼요. 다른 게임은 커버 아트 색상을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="510"/>
+        <location filename="../pages/games.py" line="515"/>
         <source>Uses your Screen sampler settings from Lightsync.</source>
         <translation>LIGHTSYNC의 화면 샘플러 설정을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="511"/>
+        <location filename="../pages/games.py" line="516"/>
         <source>Uses your Audio visualizer settings from Lightsync.</source>
         <translation>LIGHTSYNC의 오디오 비주얼라이저 설정을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="512"/>
+        <location filename="../pages/games.py" line="517"/>
         <source>Uses your Color wave settings from Lightsync.</source>
         <translation>LIGHTSYNC의 색상 물결 설정을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="513"/>
+        <location filename="../pages/games.py" line="518"/>
         <source>Uses your DPI colors from Lightsync.</source>
         <translation>LIGHTSYNC의 DPI 색상을 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="528"/>
+        <location filename="../pages/games.py" line="534"/>
         <source>Type what to look for first.</source>
         <translation>먼저 찾을 텍스트를 입력하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="531"/>
-        <source>Pick a profile slot for this rule to switch to.</source>
-        <translation>이 규칙으로 전환할 프로필 슬롯을 선택하세요.</translation>
+        <location filename="../pages/games.py" line="537"/>
+        <source>Pick a profile for this rule to switch to.</source>
+        <translation>이 규칙이 전환할 프로필을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="550"/>
+        <location filename="../pages/games.py" line="591"/>
+        <source>{name} · on this computer</source>
+        <translation>{name} · 이 컴퓨터</translation>
+    </message>
+    <message>
+        <location filename="../pages/games.py" line="595"/>
+        <source>A profile that isn&apos;t there any more</source>
+        <translation>더 이상 없는 프로필</translation>
+    </message>
+    <message>
+        <location filename="../pages/games.py" line="556"/>
         <source>Rule “{name}” deleted</source>
         <translation>규칙 “{name}”을(를) 삭제했어요</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="570"/>
+        <location filename="../pages/games.py" line="576"/>
         <source>The mouse follows what you do: a game, an app, a video. The first rule that matches wins; when none does, your profile comes back.</source>
         <translation>마우스가 하고 있는 일을 따라가요: 게임, 앱, 동영상. 처음 맞는 규칙이 적용되고, 맞는 규칙이 없으면 원래 프로필로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="580"/>
+        <location filename="../pages/games.py" line="589"/>
         <source>Slot {value}</source>
         <translation>슬롯 {value}</translation>
     </message>
@@ -1591,27 +1743,37 @@ Continue?</source>
         <translation>재생 중인 미디어에 “{text}”이(가) 포함될 때</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="233"/>
+        <location filename="../labels.py" line="235"/>
+        <source>Profile “{name}”</source>
+        <translation>프로필 “{name}”</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="236"/>
+        <source>Profile deleted: pick another</source>
+        <translation>프로필이 삭제됨: 다른 프로필을 선택하세요</translation>
+    </message>
+    <message>
+        <location filename="../labels.py" line="239"/>
         <source>{lighting}, profile slot {slot}</source>
         <translation>{lighting}, 프로필 슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="235"/>
+        <location filename="../labels.py" line="241"/>
         <source>Profile slot {slot}</source>
         <translation>프로필 슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="236"/>
+        <location filename="../labels.py" line="242"/>
         <source>Nothing yet</source>
         <translation>아직 없음</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="239"/>
+        <location filename="../labels.py" line="245"/>
         <source>Any Steam game</source>
         <translation>모든 Steam 게임</translation>
     </message>
     <message>
-        <location filename="../labels.py" line="240"/>
+        <location filename="../labels.py" line="246"/>
         <source>Spotify album colors</source>
         <translation>Spotify 앨범 색상</translation>
     </message>
@@ -2032,328 +2194,341 @@ Continue?</source>
         <translation>앱이 실행</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="109"/>
+        <location filename="../pages/macros.py" line="110"/>
+        <source>{button} with G-Shift · {name}</source>
+        <translation>{button}(G-Shift) · {name}</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="113"/>
         <source>{button} with G-Shift · slot {slot}</source>
         <translation>{button}(G-Shift) · 슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="111"/>
+        <location filename="../pages/macros.py" line="115"/>
         <source>{button} · slot {slot}</source>
         <translation>{button} · 슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="117"/>
+        <location filename="../pages/macros.py" line="121"/>
         <source>Not on a button yet</source>
         <translation>아직 버튼에 없음</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="119"/>
+        <location filename="../pages/macros.py" line="123"/>
         <source>Pick it for a button under Buttons.</source>
         <translation>버튼 페이지에서 버튼에 지정하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="117"/>
+        <location filename="../pages/macros.py" line="121"/>
         <source>On {where}</source>
         <translation>할당 위치: {where}</translation>
     </message>
 </context>
 <context>
+    <name>MacroEngine</name>
+    <message>
+        <location filename="../macro_engine.py" line="538"/>
+        <source>G502 Hub can&apos;t press that key for a profile on this computer</source>
+        <translation>이 컴퓨터의 프로필에서는 G502 Hub가 그 키를 누를 수 없어요</translation>
+    </message>
+</context>
+<context>
     <name>MacrosPage</name>
     <message>
-        <location filename="../pages/macros.py" line="211"/>
+        <location filename="../pages/macros.py" line="215"/>
         <source>MACROS</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="251"/>
+        <location filename="../pages/macros.py" line="255"/>
         <source>Macros</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="260"/>
+        <location filename="../pages/macros.py" line="264"/>
         <source>Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, scrolling and waits. Run by G502 Hub, it can also type text, repeat while you hold the button and play steps when you let go, but needs the app running.</source>
         <translation>마우스에 저장한 매크로는 어떤 컴퓨터에서든 재생돼요(키, 미디어 키, 클릭, 스크롤, 대기). G502 Hub에서 실행하는 매크로는 텍스트 입력, 버튼을 누르고 있는 동안 반복, 버튼을 뗄 때 단계 재생도 할 수 있지만 앱이 실행 중이어야 해요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="255"/>
+        <location filename="../pages/macros.py" line="259"/>
         <source>+  New macro</source>
         <translation>+  새 매크로</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="257"/>
-        <location filename="../pages/macros.py" line="503"/>
+        <location filename="../pages/macros.py" line="261"/>
+        <location filename="../pages/macros.py" line="507"/>
         <source>New macro</source>
         <translation>새 매크로</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="282"/>
+        <location filename="../pages/macros.py" line="286"/>
         <source>Pick a macro to edit it, or make a new one.</source>
         <translation>편집할 매크로를 고르거나 새로 만드세요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="299"/>
+        <location filename="../pages/macros.py" line="303"/>
         <source>No macros yet.</source>
         <translation>아직 매크로가 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="309"/>
-        <location filename="../pages/macros.py" line="644"/>
-        <location filename="../pages/macros.py" line="659"/>
+        <location filename="../pages/macros.py" line="313"/>
+        <location filename="../pages/macros.py" line="648"/>
+        <location filename="../pages/macros.py" line="663"/>
         <source>Macro</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="315"/>
+        <location filename="../pages/macros.py" line="319"/>
         <source>Name</source>
         <translation>이름</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="327"/>
+        <location filename="../pages/macros.py" line="331"/>
         <source>Runs</source>
         <translation>실행 방식</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="328"/>
+        <location filename="../pages/macros.py" line="332"/>
         <source>Saved on the mouse</source>
         <translation>마우스에 저장</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="328"/>
+        <location filename="../pages/macros.py" line="332"/>
         <source>Run by G502 Hub</source>
         <translation>G502 Hub에서 실행</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="335"/>
+        <location filename="../pages/macros.py" line="339"/>
         <source>Plays</source>
         <translation>재생 방식</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="337"/>
+        <location filename="../pages/macros.py" line="341"/>
         <source>Once per press</source>
         <translation>누를 때마다 1회</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="338"/>
+        <location filename="../pages/macros.py" line="342"/>
         <source>Repeats while held</source>
         <translation>누르고 있는 동안 반복</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="339"/>
+        <location filename="../pages/macros.py" line="343"/>
         <source>Press to start, again to stop</source>
         <translation>누르면 시작, 다시 누르면 정지</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="340"/>
+        <location filename="../pages/macros.py" line="344"/>
         <source>On press, while held and on release</source>
         <translation>누를 때, 누르고 있는 동안, 뗄 때</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="352"/>
+        <location filename="../pages/macros.py" line="356"/>
         <source>Steps</source>
         <translation>단계</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="355"/>
+        <location filename="../pages/macros.py" line="359"/>
         <source>Drag to reorder</source>
         <translation>끌어서 순서 바꾸기</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="359"/>
+        <location filename="../pages/macros.py" line="363"/>
         <source>On press</source>
         <translation>누를 때</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="359"/>
+        <location filename="../pages/macros.py" line="363"/>
         <source>While held</source>
         <translation>누르고 있는 동안</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="359"/>
+        <location filename="../pages/macros.py" line="363"/>
         <source>On release</source>
         <translation>뗄 때</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="385"/>
+        <location filename="../pages/macros.py" line="389"/>
         <source>Hold for</source>
         <translation>누르는 시간</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="392"/>
+        <location filename="../pages/macros.py" line="396"/>
         <source>a tap</source>
         <translation>짧게 누름</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="555"/>
+        <location filename="../pages/macros.py" line="559"/>
         <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
         <translation>시간 제한 없이 누르고 있으려면 ‘버튼’ 페이지의 ‘토글’을 사용하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="556"/>
+        <location filename="../pages/macros.py" line="560"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>키 또는 클릭 단계를 선택하면 누르는 시간을 설정할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="399"/>
+        <location filename="../pages/macros.py" line="403"/>
         <source>Add a step</source>
         <translation>단계 추가</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="400"/>
+        <location filename="../pages/macros.py" line="404"/>
         <source>Key</source>
         <translation>키</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="400"/>
+        <location filename="../pages/macros.py" line="404"/>
         <source>Text</source>
         <translation>텍스트</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="400"/>
+        <location filename="../pages/macros.py" line="404"/>
         <source>Wait</source>
         <translation>대기</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="400"/>
+        <location filename="../pages/macros.py" line="404"/>
         <source>Mouse</source>
         <translation>마우스</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="401"/>
+        <location filename="../pages/macros.py" line="405"/>
         <source>Media</source>
         <translation>미디어</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="419"/>
+        <location filename="../pages/macros.py" line="423"/>
         <source>Recording keeps the waits between your key presses.</source>
         <translation>녹화할 때 키를 누르는 사이의 대기 시간도 저장돼요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="425"/>
+        <location filename="../pages/macros.py" line="429"/>
         <source>Text to type, e.g. gg wp</source>
         <translation>입력할 텍스트(예: gg wp)</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="427"/>
+        <location filename="../pages/macros.py" line="431"/>
         <source>Add text</source>
         <translation>텍스트 추가</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="440"/>
+        <location filename="../pages/macros.py" line="444"/>
         <source>Add wait</source>
         <translation>대기 추가</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="448"/>
+        <location filename="../pages/macros.py" line="452"/>
         <source>Left click</source>
         <translation>왼쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="449"/>
+        <location filename="../pages/macros.py" line="453"/>
         <source>Right click</source>
         <translation>오른쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="450"/>
+        <location filename="../pages/macros.py" line="454"/>
         <source>Middle click</source>
         <translation>가운데 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="451"/>
+        <location filename="../pages/macros.py" line="455"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="452"/>
+        <location filename="../pages/macros.py" line="456"/>
         <source>Forward</source>
         <translation>앞으로</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="458"/>
+        <location filename="../pages/macros.py" line="462"/>
         <source>Scroll up</source>
         <translation>위로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="458"/>
+        <location filename="../pages/macros.py" line="462"/>
         <source>Scroll down</source>
         <translation>아래로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="473"/>
+        <location filename="../pages/macros.py" line="477"/>
         <source>Delete macro</source>
         <translation>매크로 삭제</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="483"/>
+        <location filename="../pages/macros.py" line="487"/>
         <source>Save macro</source>
         <translation>매크로 저장</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="479"/>
+        <location filename="../pages/macros.py" line="483"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="378"/>
+        <location filename="../pages/macros.py" line="382"/>
         <source>Move up</source>
         <translation>위로 이동</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="378"/>
+        <location filename="../pages/macros.py" line="382"/>
         <source>Move down</source>
         <translation>아래로 이동</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="503"/>
+        <location filename="../pages/macros.py" line="507"/>
         <source>Edit macro</source>
         <translation>매크로 편집</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="534"/>
+        <location filename="../pages/macros.py" line="538"/>
         <source>Steps · {count}</source>
         <translation>단계 · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="592"/>
+        <location filename="../pages/macros.py" line="596"/>
         <source>Macro “{name}” deleted</source>
         <translation>매크로 “{name}”을(를) 삭제했어요</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="634"/>
+        <location filename="../pages/macros.py" line="638"/>
         <source>Plays once when you press the button.</source>
         <translation>버튼을 누르면 한 번 재생해요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="635"/>
+        <location filename="../pages/macros.py" line="639"/>
         <source>Repeats until you let go of the button.</source>
         <translation>버튼을 뗄 때까지 반복해요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="636"/>
+        <location filename="../pages/macros.py" line="640"/>
         <source>Plays when you let go of the button.</source>
         <translation>버튼을 뗄 때 재생해요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="640"/>
+        <location filename="../pages/macros.py" line="644"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>앱에서 실행하므로 크기 제한이 없어요. G502 Hub가 실행 중이 아닐 때는 할당된 버튼이 작동하지 않아요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="649"/>
+        <location filename="../pages/macros.py" line="653"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>마우스 메모리 {capacity}바이트 중 {size}바이트를 사용해요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="654"/>
+        <location filename="../pages/macros.py" line="658"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>마우스에 저장할 수 없어요: {error}. 대신 “G502 Hub에서 실행”을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="663"/>
+        <location filename="../pages/macros.py" line="667"/>
         <source>Add at least one step.</source>
         <translation>단계를 하나 이상 추가하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="669"/>
+        <location filename="../pages/macros.py" line="673"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>마우스에 저장할 수 없어요: {error}</translation>
     </message>
@@ -2361,187 +2536,197 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="364"/>
-        <source>Active onboard profile</source>
-        <translation>사용 중인 온보드 프로필</translation>
-    </message>
-    <message>
-        <location filename="../app.py" line="602"/>
+        <location filename="../app.py" line="622"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="734"/>
+        <location filename="../app.py" line="754"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>프로필 {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="735"/>
+        <location filename="../app.py" line="755"/>
         <source>PROFILE {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="358"/>
+        <location filename="../app.py" line="360"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>마우스와 연결 방식</translation>
     </message>
     <message>
-        <location filename="../app.py" line="389"/>
+        <location filename="../app.py" line="366"/>
+        <source>The profile in use</source>
+        <translation>사용 중인 프로필</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="391"/>
         <source>See what&apos;s new and how to update</source>
         <translation>새로운 점과 업데이트 방법 보기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="394"/>
+        <location filename="../app.py" line="396"/>
         <source>Help</source>
         <translation>도움말</translation>
     </message>
     <message>
-        <location filename="../app.py" line="410"/>
+        <location filename="../app.py" line="412"/>
         <source>On the mouse</source>
         <translation>마우스 본체</translation>
     </message>
     <message>
-        <location filename="../app.py" line="413"/>
+        <location filename="../app.py" line="415"/>
         <source>Profile {n}</source>
         <translation>프로필 {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="416"/>
         <source>In the G9 cycle</source>
         <translation>G9 순환에 포함</translation>
     </message>
     <message>
-        <location filename="../app.py" line="414"/>
+        <location filename="../app.py" line="416"/>
         <source>Not in the G9 cycle</source>
         <translation>G9 순환에서 제외</translation>
     </message>
     <message>
-        <location filename="../app.py" line="415"/>
+        <location filename="../app.py" line="417"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="419"/>
+        <location filename="../app.py" line="422"/>
+        <source>On this computer</source>
+        <translation>이 컴퓨터</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="430"/>
+        <source>{count} more…</source>
+        <translation>{count}개 더…</translation>
+    </message>
+    <message>
+        <location filename="../app.py" line="432"/>
         <source>Manage profiles</source>
         <translation>프로필 관리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="437"/>
+        <location filename="../app.py" line="450"/>
         <source>Firmware</source>
         <translation>펌웨어</translation>
     </message>
     <message>
-        <location filename="../app.py" line="438"/>
+        <location filename="../app.py" line="451"/>
         <source>Onboard memory</source>
         <translation>온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="438"/>
+        <location filename="../app.py" line="451"/>
         <source>Format {format} · {count} profiles</source>
         <translation>형식 {format} · 프로필 {count}개</translation>
     </message>
     <message>
-        <location filename="../app.py" line="442"/>
+        <location filename="../app.py" line="455"/>
         <source>Back up the mouse now</source>
         <translation>지금 마우스 백업</translation>
     </message>
     <message>
-        <location filename="../app.py" line="443"/>
+        <location filename="../app.py" line="456"/>
         <source>Restore a backup…</source>
         <translation>백업 복원…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="445"/>
+        <location filename="../app.py" line="458"/>
         <source>Open the backups folder</source>
         <translation>백업 폴더 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="447"/>
+        <location filename="../app.py" line="460"/>
         <source>Copy details for a bug report</source>
         <translation>버그 신고용으로 정보 복사</translation>
     </message>
     <message>
-        <location filename="../app.py" line="449"/>
+        <location filename="../app.py" line="462"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>복사했어요. 버그 신고에 붙여넣어 주세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="453"/>
+        <location filename="../app.py" line="466"/>
         <source>Backing up…</source>
         <translation>백업하는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="454"/>
+        <location filename="../app.py" line="467"/>
         <source>Backup failed: {error}</source>
         <translation>백업 실패: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="455"/>
+        <location filename="../app.py" line="468"/>
         <source>Saved a backup of the mouse</source>
         <translation>마우스 백업을 저장했어요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="459"/>
+        <location filename="../app.py" line="472"/>
         <source>Take the tour</source>
         <translation>둘러보기 시작</translation>
     </message>
     <message>
-        <location filename="../app.py" line="462"/>
+        <location filename="../app.py" line="475"/>
         <source>Report a bug</source>
         <translation>버그 신고</translation>
     </message>
     <message>
-        <location filename="../app.py" line="464"/>
+        <location filename="../app.py" line="477"/>
         <source>Website and guides</source>
         <translation>웹사이트와 안내서</translation>
     </message>
     <message>
-        <location filename="../app.py" line="466"/>
+        <location filename="../app.py" line="479"/>
         <source>About G502 Hub</source>
         <translation>G502 Hub 정보</translation>
     </message>
     <message>
-        <location filename="../app.py" line="471"/>
+        <location filename="../app.py" line="484"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · 온보드 메모리</translation>
     </message>
     <message>
-        <location filename="../app.py" line="671"/>
+        <location filename="../app.py" line="691"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · 절전 중</translation>
     </message>
     <message>
-        <location filename="../app.py" line="681"/>
+        <location filename="../app.py" line="701"/>
         <source>No mouse</source>
         <translation>마우스 없음</translation>
     </message>
     <message>
-        <location filename="../app.py" line="681"/>
+        <location filename="../app.py" line="701"/>
         <source>Looking for your mouse…</source>
         <translation>마우스를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="744"/>
+        <location filename="../app.py" line="766"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd(Piper)가 실행 중이라 G-Shift 레이어를 덮어쓸 수 있어요. Piper를 닫거나 ratbagd를 중지하세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="756"/>
+        <location filename="../app.py" line="780"/>
         <source>Profile {slot}</source>
         <translation>프로필 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="757"/>
+        <location filename="../app.py" line="781"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="789"/>
+        <location filename="../app.py" line="813"/>
         <source>Welcome to G502 Hub</source>
         <translation>G502 Hub에 오신 것을 환영해요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="790"/>
+        <location filename="../app.py" line="814"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2550,7 +2735,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="794"/>
+        <location filename="../app.py" line="818"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2559,32 +2744,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 변경한 내용은 마우스 자체에 저장되므로 이 앱이 없어도 어떤 컴퓨터에서든 그대로 작동해요. 이 짧은 둘러보기에서 각 기능의 위치를 알려 드릴게요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="797"/>
+        <location filename="../app.py" line="821"/>
         <source>Profiles</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="798"/>
+        <location filename="../app.py" line="822"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>마우스에는 프로필이 {n}개 있어요. 여기 표시된 프로필이 현재 사용 중이에요. 여기서 다른 프로필을 선택하거나 마우스의 G9 버튼을 누르세요. 모든 페이지에서 여기 표시된 프로필을 편집해요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="803"/>
+        <location filename="../app.py" line="827"/>
         <source>Lighting</source>
         <translation>조명</translation>
     </message>
     <message>
-        <location filename="../app.py" line="804"/>
+        <location filename="../app.py" line="828"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>DPI 조명과 로고의 색상과 효과를 설정하고 마우스에 저장해요. 라이브 효과는 앱이 실행되는 동안 화면, 음악 또는 게임에 맞춰 바뀌어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="808"/>
+        <location filename="../app.py" line="832"/>
         <source>Buttons</source>
         <translation>버튼</translation>
     </message>
     <message>
-        <location filename="../app.py" line="809"/>
+        <location filename="../app.py" line="833"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2593,97 +2778,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어요. G-Shift로 설정한 버튼을 누르고 있는 동안 이 동작이 사용돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="813"/>
+        <location filename="../app.py" line="837"/>
         <source>Sensitivity</source>
         <translation>감도</translation>
     </message>
     <message>
-        <location filename="../app.py" line="814"/>
+        <location filename="../app.py" line="838"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>DPI 레벨은 최대 5개예요. G8과 G7 버튼으로 레벨을 올리고 내리며, G6 버튼을 누르고 있는 동안에는 스나이퍼 레벨이 적용돼요. 사용 중인 레벨은 상단 바에 표시돼요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="817"/>
+        <location filename="../app.py" line="841"/>
         <source>Onboard profiles</source>
         <translation>온보드 프로필</translation>
     </message>
     <message>
-        <location filename="../app.py" line="818"/>
+        <location filename="../app.py" line="842"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>각 프로필의 이름을 정하고, G9 순환에서 제외하고, 다른 슬롯에 복사하고, 파일로 저장하거나 초기화할 수 있어요. 마우스 메모리 백업은 카드 아래에 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="833"/>
+        <location filename="../app.py" line="857"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>G502 Hub 자동 시작, 트레이 상주, 언어 변경을 설정해요. 업데이트는 정보에 있고, 상단의 ? 버튼을 누르면 이 둘러보기를 다시 볼 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="912"/>
+        <location filename="../app.py" line="936"/>
         <source>{version} is out</source>
         <translation>{version} 출시</translation>
     </message>
     <message>
-        <location filename="../app.py" line="925"/>
+        <location filename="../app.py" line="949"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>G502 Hub {version} 버전이 나왔어요. 정보에서 업데이트하세요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="821"/>
+        <location filename="../app.py" line="845"/>
         <source>Macros</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../app.py" line="822"/>
+        <location filename="../app.py" line="846"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>키, 클릭, 스크롤, 대기를 녹화한 다음 매크로를 버튼에 할당하세요. 마우스에 저장한 매크로는 어디서든 작동하고, G502 Hub에서 실행하는 매크로는 텍스트 입력과 버튼을 누르고 있는 동안 반복도 할 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="826"/>
+        <location filename="../app.py" line="850"/>
         <source>Games &amp; apps</source>
         <translation>게임 및 앱</translation>
     </message>
     <message>
-        <location filename="../app.py" line="827"/>
+        <location filename="../app.py" line="851"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 조명을 바꾸거나 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="829"/>
+        <location filename="../app.py" line="853"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>게임, 앱, 동영상을 사용하는 동안 규칙에 따라 프로필을 전환하고, 끝나면 원래대로 돌아가요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="832"/>
+        <location filename="../app.py" line="856"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../app.py" line="860"/>
+        <location filename="../app.py" line="884"/>
         <source>Open G502 Hub</source>
         <translation>G502 Hub 열기</translation>
     </message>
     <message>
-        <location filename="../app.py" line="862"/>
+        <location filename="../app.py" line="886"/>
         <source>Live lighting</source>
         <translation>라이브 효과</translation>
     </message>
     <message>
-        <location filename="../app.py" line="866"/>
+        <location filename="../app.py" line="890"/>
         <source>Quit</source>
         <translation>종료</translation>
     </message>
     <message>
-        <location filename="../app.py" line="896"/>
+        <location filename="../app.py" line="920"/>
         <source>Live lighting: {effect}</source>
         <translation>라이브 효과: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="897"/>
+        <location filename="../app.py" line="921"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · {effect} 켜짐</translation>
     </message>
     <message>
-        <location filename="../app.py" line="962"/>
+        <location filename="../app.py" line="986"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub는 트레이에서 계속 실행돼요. 종료하려면 트레이 메뉴를 사용하세요.</translation>
     </message>
@@ -2691,12 +2876,12 @@ G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어�
 <context>
     <name>MemoryBar</name>
     <message>
-        <location filename="../pages/macros.py" line="193"/>
+        <location filename="../pages/macros.py" line="197"/>
         <source>Mouse memory</source>
         <translation>마우스 메모리</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="197"/>
+        <location filename="../pages/macros.py" line="201"/>
         <source>{size} of {capacity} bytes</source>
         <translation>{capacity}바이트 중 {size}</translation>
     </message>
@@ -2704,78 +2889,117 @@ G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어�
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="195"/>
+        <location filename="../state.py" line="225"/>
         <source>Looking for the mouse…</source>
         <translation>마우스를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="203"/>
+        <location filename="../state.py" line="233"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>마우스가 연결되어 있지만 이 사용자에게는 아직 접근 권한이 없어요.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="208"/>
+        <location filename="../state.py" line="238"/>
         <source>Could not read the mouse: {error}</source>
         <translation>마우스를 읽지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="214"/>
+        <location filename="../state.py" line="244"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>지원되는 G502를 찾을 수 없어요(연결되어 있나요?)</translation>
     </message>
     <message>
-        <location filename="../state.py" line="215"/>
-        <location filename="../state.py" line="291"/>
+        <location filename="../state.py" line="245"/>
+        <location filename="../state.py" line="360"/>
         <source>Mouse disconnected</source>
         <translation>마우스 연결이 끊어졌어요</translation>
     </message>
     <message>
-        <location filename="../state.py" line="232"/>
+        <location filename="../state.py" line="264"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>편집할 수 있도록 공장 기본 프로필을 마우스 메모리에 복사했어요</translation>
     </message>
     <message>
-        <location filename="../state.py" line="233"/>
+        <location filename="../state.py" line="265"/>
         <source>Ready</source>
         <translation>준비됨</translation>
     </message>
     <message>
-        <location filename="../state.py" line="240"/>
+        <location filename="../state.py" line="283"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>{model} 마우스가 절전 모드이거나 범위를 벗어났어요. 마우스를 움직여 깨우세요.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="320"/>
+        <location filename="../state.py" line="340"/>
+        <source>Another program keeps taking the mouse back, so the profile was turned off. Close Piper, Solaar or anything else that sets up the mouse.</source>
+        <translation>다른 프로그램이 계속 마우스를 가져가서 프로필을 껐어요. Piper, Solaar 등 마우스를 설정하는 프로그램을 닫아 주세요.</translation>
+    </message>
+    <message>
+        <location filename="../state.py" line="418"/>
+        <location filename="../state.py" line="431"/>
         <source>Unsaved changes…</source>
         <translation>저장되지 않은 변경 사항…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="348"/>
+        <location filename="../state.py" line="444"/>
+        <location filename="../state.py" line="476"/>
+        <location filename="../state.py" line="731"/>
         <source>Saving failed: {error}</source>
         <translation>저장하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="351"/>
+        <location filename="../state.py" line="446"/>
+        <source>Saved</source>
+        <translation>저장했어요</translation>
+    </message>
+    <message>
+        <location filename="../state.py" line="479"/>
         <source>Saved to mouse</source>
         <translation>마우스에 저장했어요</translation>
     </message>
     <message>
-        <location filename="../state.py" line="355"/>
+        <location filename="../state.py" line="483"/>
         <source>Saving to mouse…</source>
         <translation>마우스에 저장하는 중…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="374"/>
+        <location filename="../state.py" line="538"/>
+        <location filename="../state.py" line="624"/>
         <source>Could not switch profile: {error}</source>
         <translation>프로필을 전환하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="387"/>
+        <location filename="../state.py" line="557"/>
+        <source>this mouse can&apos;t do that</source>
+        <translation>이 마우스에서는 지원하지 않아요</translation>
+    </message>
+    <message>
+        <location filename="../state.py" line="560"/>
+        <source>Can&apos;t turn on “{name}”: {error}</source>
+        <translation>“{name}”을(를) 켤 수 없어요: {error}</translation>
+    </message>
+    <message>
+        <location filename="../state.py" line="718"/>
+        <source>Unnamed profile</source>
+        <translation>이름 없는 프로필</translation>
+    </message>
+    <message>
+        <location filename="../state.py" line="718"/>
+        <source>Profile {n}</source>
+        <translation>프로필 {n}</translation>
+    </message>
+    <message>
+        <location filename="../state.py" line="746"/>
+        <source>Couldn&apos;t delete it: {error}</source>
+        <translation>삭제하지 못했어요: {error}</translation>
+    </message>
+    <message>
+        <location filename="../state.py" line="756"/>
         <source>At least one profile has to stay included</source>
         <translation>프로필을 하나 이상 포함해야 해요</translation>
     </message>
     <message>
-        <location filename="../state.py" line="483"/>
+        <location filename="../state.py" line="852"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>매크로 메모리를 비우지 못했어요: {error}</translation>
     </message>
@@ -2837,54 +3061,54 @@ G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어�
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="129"/>
+        <location filename="../app.py" line="131"/>
         <source>Looking for the mouse…</source>
         <translation>마우스를 찾는 중…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="123"/>
-        <location filename="../app.py" line="215"/>
+        <location filename="../app.py" line="125"/>
+        <location filename="../app.py" line="217"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>케이블이나 리시버를 연결하세요. 무선 마우스는 살짝 움직여야 깨어날 수 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="118"/>
-        <location filename="../app.py" line="214"/>
+        <location filename="../app.py" line="120"/>
+        <location filename="../app.py" line="216"/>
         <source>Connect your mouse</source>
         <translation>마우스를 연결하세요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="171"/>
+        <location filename="../app.py" line="173"/>
         <source>Plugged in but not showing up?</source>
         <translation>연결했는데 보이지 않나요?</translation>
     </message>
     <message>
-        <location filename="../app.py" line="175"/>
+        <location filename="../app.py" line="177"/>
         <source>Linux needs a device rule before G502 Hub can open the mouse.</source>
         <translation>G502 Hub가 마우스를 열려면 Linux에 장치 규칙이 필요해요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="180"/>
+        <location filename="../app.py" line="182"/>
         <source>Allow access</source>
         <translation>접근 허용</translation>
     </message>
     <message>
-        <location filename="../app.py" line="182"/>
+        <location filename="../app.py" line="184"/>
         <source>Installs the device rule. It asks for your password.</source>
         <translation>장치 규칙을 설치해요. 비밀번호를 물어봐요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="206"/>
+        <location filename="../app.py" line="208"/>
         <source>Your {model} is asleep</source>
         <translation>{model}이(가) 절전 중이에요</translation>
     </message>
     <message>
-        <location filename="../app.py" line="207"/>
+        <location filename="../app.py" line="209"/>
         <source>Move it or click a button to wake it up. Everything you set is saved on the mouse.</source>
         <translation>움직이거나 버튼을 누르면 깨어나요. 설정한 내용은 모두 마우스에 저장돼 있어요.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="210"/>
+        <location filename="../app.py" line="212"/>
         <source>{percent} % when it went to sleep, {minutes} min ago</source>
         <translation>절전 시 {percent}%, {minutes}분 전</translation>
     </message>
@@ -2892,57 +3116,57 @@ G-Shift 탭에서는 모든 버튼에 두 번째 동작을 지정할 수 있어�
 <context>
     <name>ProfilesPage</name>
     <message>
-        <location filename="../pages/profiles.py" line="284"/>
+        <location filename="../pages/profiles.py" line="255"/>
         <source>PROFILES</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="295"/>
+        <location filename="../pages/profiles.py" line="268"/>
         <source>These profiles live on the mouse and work on any computer. G9 switches between the included ones.</source>
         <translation>이 프로필들은 마우스에 저장되어 어떤 컴퓨터에서든 작동해요. G9 버튼으로 순환에 포함된 프로필을 차례로 전환해요.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="295"/>
+        <location filename="../pages/profiles.py" line="268"/>
         <source>Profiles</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="317"/>
+        <location filename="../pages/profiles.py" line="291"/>
         <source>A full backup is taken automatically before the first change each session.</source>
         <translation>세션마다 처음 변경하기 전에 전체 백업이 자동으로 만들어져요.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="330"/>
+        <location filename="../pages/profiles.py" line="304"/>
         <source>Back up now</source>
         <translation>지금 백업</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="327"/>
+        <location filename="../pages/profiles.py" line="301"/>
         <source>Restore a backup…</source>
         <translation>백업 복원…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="322"/>
+        <location filename="../pages/profiles.py" line="296"/>
         <source>Open backups folder</source>
         <translation>백업 폴더 열기</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="345"/>
+        <location filename="../pages/profiles.py" line="332"/>
         <source>No backup yet</source>
         <translation>아직 백업이 없어요</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="350"/>
+        <location filename="../pages/profiles.py" line="337"/>
         <source>Backed up today at {time}</source>
         <translation>오늘 {time}에 백업함</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="352"/>
+        <location filename="../pages/profiles.py" line="339"/>
         <source>Last backup: {date}</source>
         <translation>마지막 백업: {date}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="359"/>
+        <location filename="../pages/profiles.py" line="346"/>
         <source>{name}
 Firmware {fw}
 Profile format {format}, {sectors} × {size} B onboard memory</source>
@@ -2951,43 +3175,43 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 프로필 형식 {format}, 온보드 메모리 {sectors} × {size} B</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="375"/>
+        <location filename="../pages/profiles.py" line="364"/>
         <source>Backing up…</source>
         <translation>백업하는 중…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="378"/>
-        <location filename="../pages/profiles.py" line="395"/>
+        <location filename="../pages/profiles.py" line="367"/>
+        <location filename="../pages/profiles.py" line="384"/>
         <source>Failed: {error}</source>
         <translation>실패했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="379"/>
+        <location filename="../pages/profiles.py" line="368"/>
         <source>Saved {path}</source>
         <translation>{path}에 저장했어요</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="385"/>
+        <location filename="../pages/profiles.py" line="374"/>
         <source>Restore backup</source>
         <translation>백업 복원</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="389"/>
+        <location filename="../pages/profiles.py" line="378"/>
         <source>Write this backup to the mouse? A backup of the current state is taken first.</source>
         <translation>이 백업을 마우스에 쓸까요? 먼저 현재 상태를 백업해요.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="392"/>
+        <location filename="../pages/profiles.py" line="381"/>
         <source>Restoring…</source>
         <translation>복원하는 중…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="397"/>
+        <location filename="../pages/profiles.py" line="386"/>
         <source>Restored {count} sector(s)</source>
         <translation>섹터 {count}개를 복원했어요</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="399"/>
+        <location filename="../pages/profiles.py" line="388"/>
         <source>The mouse already matches that backup</source>
         <translation>마우스가 이미 그 백업과 같은 상태예요</translation>
     </message>
@@ -3042,12 +3266,12 @@ Profile format {format}, {sectors} × {size} B onboard memory</source>
 <context>
     <name>RulesEngine</name>
     <message>
-        <location filename="../rules_engine.py" line="143"/>
+        <location filename="../rules_engine.py" line="163"/>
         <source>Rule “{name}” is on</source>
         <translation>규칙 “{name}” 적용 중</translation>
     </message>
     <message>
-        <location filename="../rules_engine.py" line="145"/>
+        <location filename="../rules_engine.py" line="165"/>
         <source>Rule “{name}” ended</source>
         <translation>규칙 “{name}” 적용이 끝났어요</translation>
     </message>
@@ -3727,137 +3951,143 @@ Runtime &amp; sandbox
 <context>
     <name>SlotCard</name>
     <message>
-        <location filename="../pages/profiles.py" line="81"/>
+        <location filename="../pages/profiles.py" line="82"/>
         <source>Slot {slot}</source>
         <translation>슬롯 {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="83"/>
+        <location filename="../pages/profiles.py" line="84"/>
         <source>ACTIVE</source>
         <translation>사용 중</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="98"/>
+        <location filename="../pages/profiles.py" line="99"/>
         <source>Profile {slot}</source>
         <translation>프로필 {slot}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="129"/>
+        <location filename="../pages/profiles.py" line="130"/>
         <source>Included when G9 cycles profiles</source>
         <translation>G9 프로필 순환에 포함</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="134"/>
+        <location filename="../pages/profiles.py" line="135"/>
         <source>Activate</source>
         <translation>활성화</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="142"/>
+        <location filename="../pages/profiles.py" line="143"/>
         <source>Export to a file…</source>
         <translation>파일로 내보내기…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="143"/>
+        <location filename="../pages/profiles.py" line="144"/>
         <source>Import from a file…</source>
         <translation>파일에서 가져오기…</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="149"/>
+        <location filename="../pages/profiles.py" line="147"/>
+        <source>This computer</source>
+        <translation>이 컴퓨터</translation>
+    </message>
+    <message>
+        <location filename="../pages/profiles.py" line="151"/>
         <source>Reset to factory profile</source>
         <translation>공장 기본 프로필로 초기화</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="145"/>
+        <location filename="../pages/profiles.py" line="146"/>
         <source>Copy this profile to</source>
         <translation>이 프로필을 복사할 위치</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="126"/>
+        <location filename="../pages/profiles.py" line="127"/>
         <source>In G9 cycle</source>
         <translation>G9 순환</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="137"/>
+        <location filename="../pages/profiles.py" line="138"/>
         <source>Edit</source>
         <translation>편집</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="138"/>
+        <location filename="../pages/profiles.py" line="139"/>
         <source>Change its DPI, buttons and lighting</source>
         <translation>DPI, 버튼, 조명 바꾸기</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="146"/>
+        <location filename="../pages/profiles.py" line="148"/>
         <source>Slot {other}</source>
         <translation>슬롯 {other}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="179"/>
+        <location filename="../pages/computer_profiles.py" line="37"/>
         <source>Export profile</source>
         <translation>프로필 내보내기</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="189"/>
+        <location filename="../pages/computer_profiles.py" line="48"/>
         <source>Couldn&apos;t save the file: {error}</source>
         <translation>파일을 저장하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="191"/>
-        <source>Exported slot {slot} to {path}</source>
-        <translation>슬롯 {slot} 내보내기 완료: {path}</translation>
+        <location filename="../pages/computer_profiles.py" line="50"/>
+        <source>Exported to {path}</source>
+        <translation>{path}(으)로 내보냈어요</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="194"/>
+        <location filename="../pages/computer_profiles.py" line="55"/>
+        <location filename="../pages/profiles.py" line="177"/>
         <source>Import profile</source>
         <translation>프로필 가져오기</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="203"/>
+        <location filename="../pages/computer_profiles.py" line="63"/>
         <source>Couldn&apos;t import {filename}: {error}</source>
         <translation>{filename} 파일을 가져오지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="206"/>
+        <location filename="../pages/profiles.py" line="174"/>
         <source>Replace slot {slot} with &quot;{name}&quot;? Your backup keeps the current one.</source>
         <translation>슬롯 {slot}의 내용을 “{name}” 프로필로 바꿀까요? 현재 프로필은 백업에 남아 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="213"/>
+        <location filename="../pages/profiles.py" line="182"/>
         <source>Replace slot {slot} with its factory profile? Your backup keeps the current one.</source>
         <translation>슬롯 {slot}의 내용을 공장 기본 프로필로 바꿀까요? 현재 프로필은 백업에 남아 있어요.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="214"/>
+        <location filename="../pages/profiles.py" line="183"/>
         <source>Reset slot</source>
         <translation>슬롯 초기화</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="218"/>
+        <location filename="../pages/profiles.py" line="188"/>
         <source>Overwrite slot {target} with slot {slot}?</source>
         <translation>슬롯 {target}에 슬롯 {slot}의 프로필을 덮어쓸까요?</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="219"/>
+        <location filename="../pages/profiles.py" line="189"/>
         <source>Copy profile</source>
         <translation>프로필 복사</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="237"/>
+        <location filename="../pages/profiles.py" line="208"/>
         <source>Empty. Activating it fills it with the factory profile.</source>
         <translation>비어 있어요. 활성화하면 공장 기본 프로필로 채워져요.</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="239"/>
+        <location filename="../pages/profiles.py" line="210"/>
         <source>{hz} Hz · 1 DPI level</source>
         <translation>{hz} Hz · DPI 레벨 1개</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="241"/>
+        <location filename="../pages/profiles.py" line="212"/>
         <source>{hz} Hz · {count} DPI levels</source>
         <translation>{hz} Hz · DPI 레벨 {count}개</translation>
     </message>
     <message>
-        <location filename="../pages/profiles.py" line="250"/>
+        <location filename="../pages/profiles.py" line="221"/>
         <source>custom</source>
         <translation>사용자 지정</translation>
     </message>
@@ -3865,17 +4095,17 @@ Runtime &amp; sandbox
 <context>
     <name>StepRow</name>
     <message>
-        <location filename="../pages/macros.py" line="141"/>
+        <location filename="../pages/macros.py" line="145"/>
         <source>Drag to reorder</source>
         <translation>끌어서 순서 바꾸기</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="158"/>
+        <location filename="../pages/macros.py" line="162"/>
         <source>tap</source>
         <translation>탭</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="165"/>
+        <location filename="../pages/macros.py" line="169"/>
         <source>Remove</source>
         <translation>제거</translation>
     </message>

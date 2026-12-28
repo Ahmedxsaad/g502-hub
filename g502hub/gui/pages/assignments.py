@@ -4,7 +4,7 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, Qt
 from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton,
                                QStackedWidget, QVBoxLayout, QWidget)
 
-from ... import keys
+from ... import computer, keys
 from ...buttons import HERO_BUTTONS
 from ...onboard import SPECIAL_CODES, Consumer, Disabled, Key, MouseButton, Special, Unassigned
 from .. import labels, theme
@@ -439,9 +439,13 @@ class AssignmentsPage(Page):
             self.toggle.setToolTip(self.tr("Set this button to a key or a mouse button first."))
         else:
             self.toggle.setToolTip("")
-        self.toggle_hint.setText(self.tr("G502 Hub does the toggling, so this button does nothing "
-                                         "while the app isn't running.") if held is not None else "")
-        self.toggle_hint.setVisible(held is not None)
+        hint = ""
+        if held is not None:
+            hint = self.tr("G502 Hub does the toggling, so this button does nothing while the app isn't running.")
+        elif isinstance(self.state.active_key, str) and computer.action(current) == ("profile", None):
+            hint = self.tr("This profile is on your computer: here the button goes back to the mouse's own profile.")
+        self.toggle_hint.setText(hint)
+        self.toggle_hint.setVisible(bool(hint))
         if held is not None:
             current = held
         for lst in self.choice_lists:

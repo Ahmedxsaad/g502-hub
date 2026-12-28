@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from PySide6.QtCore import QPoint, QPointF, QRectF, Qt
+from PySide6.QtCore import QCoreApplication, QPoint, QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QPainter, QRadialGradient
 from PySide6.QtWidgets import (QFileDialog, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMessageBox,
                                QPushButton, QToolButton, QVBoxLayout, QWidget)
@@ -34,7 +34,7 @@ def paint_light(widget, color, strong):
 
 def export_profile(parent, state, key):
     """Ask where, and save a profile (a slot's or a computer one) as a file to share."""
-    profile, title = state.profile(key), parent.tr("Export profile")
+    profile, title = state.profile(key), QCoreApplication.translate("SlotCard", "Export profile")
     name = (profile.label or f"G502 profile {key}").replace("/", "-")
     path, _ = QFileDialog.getSaveFileName(parent, title, str(Path.home() / f"{name}{sharing.SUFFIX}"),
                                           f"G502 Hub profiles (*{sharing.SUFFIX})")
@@ -45,14 +45,14 @@ def export_profile(parent, state, key):
     try:
         Path(path).write_text(sharing.export(profile, state.device_id))
     except OSError as e:
-        QMessageBox.warning(parent, title, parent.tr("Couldn't save the file: {error}").format(error=e))
+        QMessageBox.warning(parent, title, QCoreApplication.translate("SlotCard", "Couldn't save the file: {error}").format(error=e))
         return
-    state.status.emit("ok", parent.tr("Exported to {path}").format(path=path))
+    state.status.emit("ok", QCoreApplication.translate("SlotCard", "Exported to {path}").format(path=path))
 
 
 def import_profile(parent, state):
     """Ask for a shared profile's file and read it: (profile, its name, notes), or None."""
-    title = parent.tr("Import profile")
+    title = QCoreApplication.translate("SlotCard", "Import profile")
     path, _ = QFileDialog.getOpenFileName(parent, title, str(Path.home()),
                                           f"G502 Hub profiles (*{sharing.SUFFIX});;All files (*)")
     if not path:
@@ -60,7 +60,7 @@ def import_profile(parent, state):
     try:
         profile, notes = sharing.load(Path(path).read_text(), state.device_id, state.info.sector_size)
     except (OSError, UnicodeDecodeError, sharing.ShareError) as e:
-        QMessageBox.warning(parent, title, parent.tr("Couldn't import {filename}: {error}").format(
+        QMessageBox.warning(parent, title, QCoreApplication.translate("SlotCard", "Couldn't import {filename}: {error}").format(
             filename=Path(path).name, error=e))
         return None
     return profile, profile.label or Path(path).stem, notes
@@ -76,7 +76,7 @@ class ComputerCard(QFrame):
         self.color, self.active = theme.ACCENT, False
         self.setMinimumWidth(CARD_WIDTH - 30)
         body = QVBoxLayout(self)
-        body.setContentsMargins(18, 14, 14, 16)
+        body.setContentsMargins(18, 14, 18, 16)
         body.setSpacing(4)
         top = QHBoxLayout()
         top.setSpacing(8)
@@ -87,7 +87,7 @@ class ComputerCard(QFrame):
         top.addWidget(self.name, 1)
         self.badge = QLabel(self.tr("ACTIVE"))
         self.badge.setObjectName("ActivePill")
-        top.addWidget(self.badge)
+        top.addWidget(self.badge, 0, Qt.AlignmentFlag.AlignVCenter)
         self.more = QToolButton()
         self.more.setObjectName("More")
         self.more.setText("···")
@@ -133,7 +133,8 @@ class ComputerCard(QFrame):
         self.edit_btn.setVisible(active)
         if not self.name.hasFocus():
             self.name.setText(name)
-            self.name.setCursorPosition(0)  # a long name shows its start
+            self.name.setCursorPosition(0)  # a long name shows its start, and the rest in its tooltip
+            self.name.setToolTip(name)
         levels = len(profile.dpi_levels())
         self.summary.setText(self.tr("{hz} Hz · 1 DPI level").format(hz=profile.report_rate_hz) if levels == 1 else
                              self.tr("{hz} Hz · {count} DPI levels").format(hz=profile.report_rate_hz, count=levels))
@@ -220,8 +221,8 @@ class ComputerProfiles(QWidget):
         head.setSpacing(24)
         texts = QVBoxLayout()
         page_heading(texts, self.tr("On this computer"), self.tr(
-            "As many as you like, for your games and apps. G502 Hub plays their buttons, so they work while it "
-            "runs; the mouse goes back to its own profile when you quit."))
+            "As many as you like, for your games and apps. They work while G502 Hub runs; when you quit, the "
+            "mouse goes back to its own."))
         head.addLayout(texts, 1)
         self.new_btn = QPushButton(self.tr("+  New profile"))
         self.new_btn.setObjectName("Primary")
@@ -301,8 +302,8 @@ class ComputerProfiles(QWidget):
             profile, specials, lost = state.factory[(source - 1) % len(state.factory)], ({}, {}), 0
         added = self._add(profile, name or state.name_of(source), specials)
         if added and lost:
-            state.status.emit("info", self.tr("{count} buttons play macros made by another program. They do "
-                                                   "nothing in the copy: make those macros under Macros.").format(count=lost))
+            state.status.emit("info", self.tr("Macros made by another program can't be copied ({count}). "
+                                              "Make them again under Macros.").format(count=lost))
         return added
 
     def _from_factory(self):
