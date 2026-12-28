@@ -67,6 +67,11 @@ HID++ 4.2, profile format 2. Tested 2026-10-25.
   reported too, and the firmware still performs the special. A software layer
   can see every button, but needs the binding set to disabled to *replace*
   what the firmware does.
+- In **host mode**, fn 4 (setMouseButtonMapping) decides what the mouse sends
+  itself: one byte per slot, 1 to 16 for a HID button, 0 for nothing. A button
+  set to 0 is silent and still reported here, with no added delay (median
+  0.00 ms next to the mouse's own report, worst 1.22 ms). The profiles kept on
+  the computer work this way.
 
 ## LEDs
 - 0x8070 zone 0 (location 1, "primary") is the **DPI indicator lights**. Zone 1

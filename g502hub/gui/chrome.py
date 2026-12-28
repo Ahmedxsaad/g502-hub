@@ -711,6 +711,7 @@ class Toast(QWidget):
         self.icon.setPixmap(theme.icon("trash", color=theme.MUTED, size=16).pixmap(16, 16))
         row.addWidget(self.icon)
         self.label = QLabel()
+        self.label.setTextFormat(Qt.TextFormat.PlainText)  # it names things people made and shared
         row.addWidget(self.label)
         self.undo = QPushButton(QCoreApplication.translate("Chrome", "Undo"))
         self.undo.setObjectName("UndoButton")

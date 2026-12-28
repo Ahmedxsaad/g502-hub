@@ -885,7 +885,7 @@ cvuchener [`IMouseButtonSpy.h`](https://github.com/cvuchener/hidpp/blob/474ac10d
 | 1 | 0x1? | startMouseButtonSpy | none | none |
 | 2 | 0x2? | stopMouseButtonSpy | none | none |
 | 3 | 0x3? | getMouseButtonMapping | none | `m0 … m(n-1)`: one byte per physical button. 0 = disabled, 1-16 = HID button number. **[C08B]** = `01 02 … 0B`. |
-| 4 | 0x4? | setMouseButtonMapping | `m0 … m(n-1)` (≤ 16) | none. **[?]** The byte layout comes from cvuchener's docs and has not been verified on hardware. |
+| 4 | 0x4? | setMouseButtonMapping | `m0 … m(n-1)` (≤ 16) | none. **[C08B]** Verified (28 Dec 2026): one byte per button, as fn 3 returns it. A button set to 0 sends nothing in host mode, and the spy still reports it. |
 
 **Event 0 (mouseButtonEvent):** `11 FF <spyIdx> 00 maskHi maskLo 00…`. The mask is a BE16 bitmap of *currently held* physical buttons, where bit i means slot i (1-based ordinal i+1). Diff successive masks to get press and release. Several simultaneous changes can arrive in one report.
 
@@ -899,7 +899,7 @@ Semantics, quoted from cvuchener's header:
 - **Gotcha** reported in #1831: an `EVIOCGRAB` on the *kbd* evdev node that shares interface 1 made hidraw reads on that interface return stale or empty data. **[?]** This has not been explained.
 
 ### 7.3 How to build "G HUB-style software mode" on c08b
-None of the projects implements full host mode. The options below are derived from the semantics above, so treat them as a design proposal, not a recipe anyone has verified.
+G502 Hub uses A for app macros and toggles, and B for the profiles kept on the computer (`hostmode.py`, `computer.py`).
 
 **A. Stay in onboard mode and use spy as a tap.** Proven to work on G502 X PLUS, and lowest risk.
 1. In the active profile, bind each button you want handled in software to `80 00 FF FF` (HID no-op) or `FF FF FF FF`. The firmware then produces no native report for it. A `90 xx` binding would keep its firmware behaviour, such as a DPI change.
@@ -907,7 +907,7 @@ None of the projects implements full host mode. The options below are derived fr
 3. Native buttons you leave bound, such as L/R, keep working with zero added latency.
 4. G-Shift can be done in software. Track the state of whichever slot you treat as "shift" in the spy mask. The firmware's own `90 0B` G-Shift layer only works for firmware-encodable actions.
 
-**B. Host mode (setMode 2).** This matches cvuchener's description of what Host mode is for.
+**B. Host mode (setMode 2).** This matches cvuchener's description of what Host mode is for. Verified on c08b (28 Dec 2026): with the side buttons mapped to 0 the mouse sends nothing for them, all of them still reach the spy, and the spy's report arrives together with the mouse's own (median 0.00 ms apart, worst 1.22 ms, 33 clicks). DPI, report rate and lights follow the live commands, and setMode 1 brings the stored profile back.
 1. The profile DPI table, report rate, LED blocks and button bindings stop applying.
 2. Drive DPI with 0x2201 setSensorDpi and the rate with 0x8060 setReportRate.
 3. Drive LEDs with 0x8070, using setSwControl and volatile setZoneEffect.
@@ -916,9 +916,9 @@ None of the projects implements full host mode. The options below are derived fr
 6. Re-apply everything on each reconnect, because the mapping "is reset with the mouse".
 
 **[?]** Unknowns for B:
-- whether the mode persists across replug;
-- what DPI and rate the mouse uses right after entering host mode (probably the last 0x2201/0x8060 values);
-- what native HID button numbers G6-G9 and the tilts produce by default under the identity mapping `01..0B`.
+- whether the mode survives a replug, or a wireless mouse's sleep (G502 Hub puts the mouse back when it starts and when it reconnects);
+- whether a button held down while its mapping changes is let go (G502 Hub never changes a click's mapping during the click);
+- how the G502 X family and the Proteus mice behave: only c08b has been measured.
 
 ### 7.4 0x1B04 Reprogrammable Controls V4 (absent on c08b, for reference)
 Sources: libratbag [`hidpp20.c` L1269-1455](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L1269-L1455), Solaar `ReprogrammableKeyV4` / `KeyFlag` / `MappingFlag` ([`hidpp20.py` L91-131, L445-613, L761-779](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp20.py#L445-L613)), events in [`notifications.py` L364-377](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/notifications.py#L364-L377) and [`diversion.py` L1444-1458](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/diversion.py#L1444-L1458).
@@ -993,8 +993,8 @@ Events:
 1. ~~c08b getDescription bytes~~ Resolved by the probe: 16 sectors × 255 bytes, 5 ROM profiles, layout 0x0A, corded (§0.4).
 2. **0x8100 functions 9 and 10:** unknown. Do not probe them on a device you care about.
 3. **LED block to zone mapping on c08b:** whether block 0 is the "Primary" (DPI indicator) zone or the logo. What the "period" field `0x03E0` in getZoneEffectInfo means. What 0x1300 controls on this mouse.
-4. **0x8110 setMouseButtonMapping:** the byte format is unverified. It is also unknown whether start is required (pfps vs #1831), and what native HID buttons G6-G9 emit in host mode.
-5. **Host mode:** whether it persists across replug or power cycle. What DPI and rate apply on entry.
+4. ~~**0x8110 setMouseButtonMapping:** the byte format~~ Verified on c08b (§7.2). Whether start is required (pfps vs #1831) is still unknown; G502 Hub always sends it.
+5. **Host mode:** whether it persists across replug, power cycle or a wireless mouse's sleep. What DPI and rate apply on entry (G502 Hub sets both).
 6. **Macro pointer high nibble** (Solaar's MACRO_STOP 0x1 and MACRO_STOP_ALL 0x2): only Solaar documents it.
 7. **Profile bytes 16-31 on c08b**, the power and timeouts area: their meaning on a corded mouse. They are probably 0xFF and unused.
 8. **Color wave (0x04) parameter layout:** Solaar and OpenRGB disagree. c08b does not list wave anyway.

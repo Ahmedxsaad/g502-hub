@@ -33,7 +33,7 @@ from .pages.scripts import ScriptsPage
 from .pages.sensitivity import SensitivityPage
 from .pages.settings import SettingsPage
 from .rules_engine import RulesEngine
-from .widgets import ElideLabel
+from .widgets import ElideLabel, plain
 from .state import MouseState
 from .tour import Step, Tour
 from .updates import Updates
@@ -727,7 +727,7 @@ class MainWindow(QMainWindow):
         if icon and text:
             self.status_icon.setPixmap(theme.icon(icon[0], color=icon[1], active=icon[1], size=16).pixmap(16, 16))
         self.status_icon.setVisible(bool(icon and text) and self.state.connected)  # with no mouse, the middle says it
-        self.status_icon.setToolTip(text)  # what it means when a narrow window leaves no room for the words
+        self.status_icon.setToolTip(plain(text))  # what it means when a narrow window leaves no room for the words
         self.status_label.setProperty("kind", kind)
         self.status_label.style().unpolish(self.status_label)
         self.status_label.style().polish(self.status_label)

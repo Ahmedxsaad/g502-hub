@@ -1,17 +1,25 @@
 """Small reusable widgets: segmented tabs, color picker, slider rows, key capture."""
 
+import html
 from functools import lru_cache
 from math import atan2, cos, hypot, pi, sin
 
 import numpy as np
 from PySide6.QtCore import QPointF, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QConicalGradient, QFont, QFontMetrics, QImage, QLinearGradient, QPainter, QPen
+from PySide6.QtGui import Qt as GuiQt
 from PySide6.QtWidgets import (QAbstractButton, QButtonGroup, QCheckBox, QComboBox, QFrame, QGridLayout, QHBoxLayout, QLabel,
                                QLineEdit, QPushButton, QSizePolicy, QSlider, QSpinBox, QStyle,
                                QStyleOptionButton, QStylePainter, QVBoxLayout, QWidget)
 
 from .. import keys, settings
 from . import theme
+
+
+def plain(text):
+    """For a tooltip or a message box, which would read HTML in it: a name from a shared file, say,
+    shows as it's written."""
+    return f"<p>{html.escape(text)}</p>" if GuiQt.mightBeRichText(text) else text
 
 
 def heading(text):
@@ -1081,6 +1089,7 @@ class ElideLabel(QLabel):
     def __init__(self, text="", parent=None):
         super().__init__(parent)
         self._full = ""
+        self.setTextFormat(Qt.TextFormat.PlainText)
         self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.setText(text)
 
@@ -1108,4 +1117,4 @@ class ElideLabel(QLabel):
     def _elide(self):
         shown = self.fontMetrics().elidedText(self._full, Qt.TextElideMode.ElideRight, max(self.width(), 0))
         QLabel.setText(self, shown)
-        self.setToolTip(self._full if shown != self._full else "")
+        self.setToolTip(plain(self._full) if shown != self._full else "")

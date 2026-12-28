@@ -20,6 +20,10 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
   interrupted copy leaves the factory profiles in use.
 - **Never call hidden engineering features**: 0x1801, 0x1802, 0x1806, 0x180B, 0x18A1, 0x18B1,
   0x1E00, 0x1E22, 0x1EB0. The probe lists them and must never call them (a test checks 0x1E00).
+- **Host mode** (a computer profile is on) changes only the mouse's RAM. Enter and leave it only
+  through `hostmode.enter()`/`leave()`, never leave it on when the app quits, and wrap any job that
+  reads or writes the mouse's memory in `MouseState._on_memory()`. Left and right click always stay
+  with the mouse, except while G-Shift is held.
 - **Don't use Piper/ratbagd**: it overwrites the G-Shift layer. The app warns when ratbagd runs.
 - **Unknown bytes must survive**: decoders keep `raw` and encoders write over it (`onboard.py`).
   Never rebuild a sector from scratch.
@@ -148,6 +152,13 @@ source file attached to the release, not a git clone, so that GitHub counts inst
      portal, audio via `parec`, CS2/Dota GSI on :41502, the LIGHTSYNC UDP bridge on :41503).
    - `MacroEngine`: app macros disable the button on the mouse. The Button Spy (0x8110,
      its own hidraw fd and thread) then tells `MacroPlayer` (evdev uinput) to play.
+   - Computer profiles (#24): with one on, `state.active_key` is its id (`c` + 7 hex digits) and
+     `active_slot` is None. The mouse is in host mode: it sends only the buttons `button_mapping()`
+     leaves it, and `MacroEngine._play` plays the rest on the Button Spy's own thread, reading
+     `state.playing` (the `computer.Plan` and mapping the mouse really has, set on the device thread).
+     DPI buttons, G-Shift clicks and profile buttons go to the window's thread. The poll puts the
+     mouse back in host mode if another program took it out, and gives up after 3 times in 30 s.
+     `hostguard.py`, a small process holding the mouse open, restores it if the app dies.
    - `LuaEngine` (#27): the active profile's G HUB-style script, sandboxed Lua 5.3 (optional lupa,
      `effects/luaenv.py`) on its own thread, fed by the Button Spy. The page saves and runs a script
      only on Apply. `KeyboardMonitor` reads modifiers only, and only once a script asks.
@@ -178,6 +189,8 @@ g502hub/backup.py        dump/save/restore (~/.local/share/g502-hub/backups)
 g502hub/cli.py           command line (info, show, bind, set, led, backup, restore, spy, …)
 g502hub/buttons.py       the G502's buttons in HERO-slot order: CLI names, badges, short names
 g502hub/sharing.py       .g502profile files; settings.py: ~/.config/g502-hub/settings.json
+g502hub/computer.py      profiles kept on the computer: the Store (~/.config/g502-hub/profiles), button_mapping, Plan
+g502hub/hostmode.py      host mode for them: enter, leave, Guard; hostguard.py: the process that undoes it after a crash
 g502hub/rules.py         Games & apps rules; context.py: what's in front (KWin, MPRIS, Steam)
 g502hub/keys.py          HID usages ↔ names ↔ evdev; keylabels.py: layout-aware key labels
 g502hub/lightfx.py       live effect color maths; lightsync_bridge.py: the DLL into Proton prefixes
@@ -190,7 +203,8 @@ g502hub/gui/tour.py      the guided tour overlay
 g502hub/gui/mouse_view.py, photo.py, shapes.py   the mouse picture: a Photo per model (download/crop,
                          button spots, light areas), the LED glow
 g502hub/gui/live.py, macro_engine.py, rules_engine.py, lua_engine.py   the engines above
-g502hub/gui/pages/       lighting, assignments, sensitivity, profiles, macros, scripts, games, settings, about
+g502hub/gui/pages/       lighting, assignments, sensitivity, profiles, computer_profiles (its lower part), macros,
+                         scripts, games, settings, about
 g502hub/gui/theme.py     colors, stylesheet, painted icons; widgets.py: shared widgets
 g502hub/gui/labels.py    translated names (buttons in HERO-slot order); i18n.py: languages
 g502hub/gui/system.py    autostart, OSD, udev rule + PermissionFix; updates.py: update check

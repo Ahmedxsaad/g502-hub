@@ -423,9 +423,7 @@ class MouseState(QObject):
             return  # deleted, or made for another mouse
         mutate(self.profile(key))
         if key == self.computer_id:
-            levels = [i for i, _ in self.profile().dpi_levels()]
-            index = self.dpi_index if dpi_index is None else dpi_index
-            self.dpi_index = index if index in levels else self.profile().default_dpi_index
+            self.dpi_index = self._level(self.profile(), self.dpi_index if dpi_index is None else dpi_index)
         self._dirty[key] = True
         self.profileEdited.emit(key)
         self.status.emit("busy", self.tr("Unsaved changes…"))
@@ -563,18 +561,26 @@ class MouseState(QObject):
         if remember:
             self._remember_computer(key)
         self.sniping = False
-        profile, before = item.profile, self._host
-        levels = [i for i, _ in profile.dpi_levels()]
-        index = profile.default_dpi_index if profile.default_dpi_index in levels else (levels or [0])[0]
+        index, before = self._level(item.profile), self._host
 
         def done():
-            if self._heading == key:
-                self._heading = None
-            self.computer_id, self.active_slot, self.dpi_index = key, None, index
+            if self._heading != key:
+                return  # switched again meanwhile, or turned off: what came after decides
+            self._heading = None
+            self.computer_id, self.active_slot, self.dpi_index = key, None, self._level(item.profile, index)
             self.activeChanged.emit()
             self.lightsReset.emit()
             self._lights_started()
+            now = self._host_setup(key)
+            if self._host is not None and now != (self._host, self._plan):  # edited while the mouse was switching
+                self._set_up_host(*now, before=self._host)
         self._set_up_host(*self._host_setup(key, index), before=before, done=done)
+
+    @staticmethod
+    def _level(profile, index=None):
+        """The DPI level to be on: this one if the profile has it, else its default, else its first."""
+        levels = [i for i, _ in profile.dpi_levels()] or [0]
+        return next((i for i in (index, profile.default_dpi_index) if i in levels), levels[0])
 
     def _host_setup(self, key, dpi_index=None):
         """(HostSetup, Plan) of a computer profile."""

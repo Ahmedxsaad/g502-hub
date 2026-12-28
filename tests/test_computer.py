@@ -729,6 +729,35 @@ def test_edits_are_saved_and_apply_at_once(rig, home):
     assert ("ok", "Saved") in rig.messages
 
 
+def test_an_edit_while_the_mouse_is_switching_isnt_lost(rig):
+    key = rig.add(buttons={G4: Key(0, A)})
+    rig.state.activate(key)  # on its way: its level 1 (1600) is asked for
+
+    def change(p):
+        p.dpi[:], p.default_dpi_index = [400, 0, 0, 0, 0], 0
+        p.buttons[G4] = MouseButton(8)
+    rig.state.edit(change, slot=key)
+    rig.state.flush()  # saved before the mouse is there
+    rig.settle()
+    assert (rig.state.dpi_index, rig.dev.dpi) == (0, 400)
+    assert rig.dev.mapping[G4] == 4 and rig.state.playing[1][G4] == 4
+
+
+@pytest.mark.parametrize("then", ["another", "slot", "deleted"])
+def test_changing_ones_mind_while_the_mouse_is_switching(rig, then):
+    one, two = rig.add("One"), rig.add("Two")
+    seen = []
+    rig.state.activeChanged.connect(lambda: seen.append(rig.state.active_key))
+    rig.state.activate(one)
+    if then == "deleted":
+        rig.state.remove_computer_profile(one)
+    else:
+        rig.state.activate(two if then == "another" else 3)
+    rig.settle()
+    assert seen[-1:] == [{"another": two, "slot": 3, "deleted": 1}[then]] and one not in seen
+    assert (rig.dev.mode == MODE_HOST) == (then == "another") == (rig.state.playing is not None)
+
+
 def test_the_mouses_memory_can_be_changed_meanwhile(rig):
     """Saving a slot, backups and macros need the mouse's own mode: it goes there and comes back."""
     s, dev = rig.state, rig.dev
@@ -776,6 +805,16 @@ def test_unplugging_and_back(rig):
     assert dev.mode == MODE_HOST and s.connected
     rig.tap(G4)
     assert rig.uinput.keys == [(KEY_A, 1), (KEY_A, 0)]
+
+
+def test_names_from_files_are_never_html(app):
+    from g502hub.gui.widgets import ElideLabel, plain
+    from PySide6.QtCore import Qt
+    assert plain("Elden Ring") == "Elden Ring" and plain("Tom & Jerry") == "Tom & Jerry"
+    assert plain("<b>x</b>") == "<p>&lt;b&gt;x&lt;/b&gt;</p>"
+    label = ElideLabel("<img src=/etc/hostname>" * 9)
+    label.resize(40, 20)
+    assert label.textFormat() == Qt.TextFormat.PlainText and "<img" not in label.toolTip()
 
 
 def test_quitting_gives_the_mouse_back_and_starting_resumes(rig):

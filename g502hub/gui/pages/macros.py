@@ -120,6 +120,7 @@ class MacroCard(QFrame):
         on.addWidget(icon)
         uses_text = self.tr("On {where}").format(where=", ".join(where_parts)) if uses else self.tr("Not on a button yet")
         text = muted(uses_text, "Faint")
+        text.setTextFormat(Qt.TextFormat.PlainText)  # it names profiles
         text.setToolTip("" if uses else self.tr("Pick it for a button under Buttons."))
         on.addWidget(text, 1)
         col.addLayout(on)

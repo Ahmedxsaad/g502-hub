@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (QFileDialog, QFrame, QGridLayout, QHBoxLayout, QL
 from ... import sharing
 from .. import theme
 from ..chrome import Menu
-from ..widgets import ElideButton, muted, page_heading
+from ..widgets import ElideButton, muted, page_heading, plain
 
 NAME_LENGTH = 24  # what a profile's memory has room for
 CARD_WIDTH, GAP = 250, 16
@@ -45,7 +45,8 @@ def export_profile(parent, state, key):
     try:
         Path(path).write_text(sharing.export(profile, state.device_id))
     except OSError as e:
-        QMessageBox.warning(parent, title, QCoreApplication.translate("SlotCard", "Couldn't save the file: {error}").format(error=e))
+        QMessageBox.warning(parent, title, plain(
+            QCoreApplication.translate("SlotCard", "Couldn't save the file: {error}").format(error=e)))
         return
     state.status.emit("ok", QCoreApplication.translate("SlotCard", "Exported to {path}").format(path=path))
 
@@ -60,8 +61,9 @@ def import_profile(parent, state):
     try:
         profile, notes = sharing.load(Path(path).read_text(), state.device_id, state.info.sector_size)
     except (OSError, UnicodeDecodeError, sharing.ShareError) as e:
-        QMessageBox.warning(parent, title, QCoreApplication.translate("SlotCard", "Couldn't import {filename}: {error}").format(
-            filename=Path(path).name, error=e))
+        QMessageBox.warning(parent, title, plain(
+            QCoreApplication.translate("SlotCard", "Couldn't import {filename}: {error}").format(
+                filename=Path(path).name, error=e)))
         return None
     return profile, profile.label or Path(path).stem, notes
 
@@ -134,7 +136,7 @@ class ComputerCard(QFrame):
         if not self.name.hasFocus():
             self.name.setText(name)
             self.name.setCursorPosition(0)  # a long name shows its start, and the rest in its tooltip
-            self.name.setToolTip(name)
+            self.name.setToolTip(plain(name))
         levels = len(profile.dpi_levels())
         self.summary.setText(self.tr("{hz} Hz · 1 DPI level").format(hz=profile.report_rate_hz) if levels == 1 else
                              self.tr("{hz} Hz · {count} DPI levels").format(hz=profile.report_rate_hz, count=levels))
@@ -163,7 +165,7 @@ class ComputerCard(QFrame):
         state = self.section.state
         msg = self.tr("Overwrite slot {slot} of the mouse with “{name}”? Your backup keeps the current one.").format(
             slot=slot, name=state.name_of(self.key))
-        if QMessageBox.question(self, self.tr("Copy profile"), msg) == QMessageBox.StandardButton.Yes:
+        if QMessageBox.question(self, self.tr("Copy profile"), plain(msg)) == QMessageBox.StandardButton.Yes:
             self.section.to_slot(self.key, slot)
 
 
@@ -268,7 +270,8 @@ class ComputerProfiles(QWidget):
         if state.active_key:
             menu.row(self.tr("From the profile you're using"), lambda: self.copy(state.active_key, self.tr("New profile")),
                      sub=state.name_of(state.active_key), color=self.color_of(state.profile()))
-        menu.row(self.tr("From the factory profile"), self._from_factory, icon="undo")
+        if state.factory:
+            menu.row(self.tr("From the factory profile"), self._from_factory, icon="undo")
         menu.row(self.tr("From a file…"), self._from_file, icon="folder")
         menu.adjustSize()
         button = self.new_btn
@@ -298,7 +301,7 @@ class ComputerProfiles(QWidget):
         """A new computer profile like another one: a slot, or one from here."""
         state, profile = self.state, self.state.profile(source)
         specials, lost = self.macros.specials_for_computer(source) if self.macros is not None else (({}, {}), 0)
-        if source in state.empty:  # nothing in it yet: activating it would give it its factory profile
+        if source in state.empty and state.factory:  # nothing in it yet: activating it would give it its factory profile
             profile, specials, lost = state.factory[(source - 1) % len(state.factory)], ({}, {}), 0
         added = self._add(profile, name or state.name_of(source), specials)
         if added and lost:
@@ -315,7 +318,7 @@ class ComputerProfiles(QWidget):
             return
         profile, name, notes = found
         if self._add(profile, name) and notes:
-            QMessageBox.information(self, self.tr("Import profile"), "\n".join(f"• {n}" for n in notes))
+            QMessageBox.information(self, self.tr("Import profile"), plain("\n".join(f"• {n}" for n in notes)))
 
     def to_slot(self, key, slot):
         """Write a computer profile into one of the mouse's slots, with its macros and toggles."""

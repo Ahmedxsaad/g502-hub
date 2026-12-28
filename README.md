@@ -124,6 +124,13 @@ on Ubuntu, whose package only has Lua 5.1, `pip install --user --break-system-pa
 reset to factory, copy, **export to a file and import** (share your setup),
 plus full backups and restore.
 
+**Profiles on this computer**: as many more as you like, each with its own DPI
+levels, buttons, G-Shift layer, macros and lighting. Switch to them by hand or
+let a Games & apps rule do it. G502 Hub plays their buttons, so they need it
+running; left and right click always stay with the mouse. When you quit, the
+mouse goes back to its own profile, and nothing about them is written to its
+memory.
+
 **Games & apps**: rules like
 
 | When | Then |
@@ -177,6 +184,8 @@ protocol G HUB uses.
 - It never uses the hidden factory/engineering features of the firmware.
 - Live effects only change the lights' RAM: quitting brings the saved
   lighting straight back.
+- A profile kept on the computer only changes the mouse's RAM too. If the app
+  crashes while one is on, a small helper gives the mouse back its own profile.
 
 ## FAQ
 
@@ -260,6 +269,8 @@ g502hub/                  everything that works without a window
   onboard.py              reads and writes the profiles saved in the mouse
   backup.py               dump/restore of the mouse's memory
   sharing.py              profile files (.g502profile)
+  computer.py             the profiles kept on the computer: their files, and what the app does for each button
+  hostmode.py, hostguard.py   the mouse under the app's control for them, and what puts it back after a crash
   cli.py                  the g502hub command
   macros.py               your macros: their steps, and turning them into key presses or the mouse's format
   macro.py                the format the mouse itself stores a macro in
@@ -292,6 +303,7 @@ g502hub/gui/              the app (PySide6)
 
 g502hub/gui/pages/        one file per page
   assignments.py          the Buttons page
+  computer_profiles.py    the "On this computer" part of the Profiles page
   lighting.py, sensitivity.py, profiles.py, macros.py, scripts.py, games.py, settings.py, about.py
 
 bridge/logitechled/       the LogitechLed.dll stand-in (freestanding C)
