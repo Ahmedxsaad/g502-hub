@@ -2227,7 +2227,7 @@ Continue?</source>
 <context>
     <name>MacroEngine</name>
     <message>
-        <location filename="../macro_engine.py" line="551"/>
+        <location filename="../macro_engine.py" line="560"/>
         <source>G502 Hub can&apos;t press that key for a profile on this computer</source>
         <translation>对于保存在这台电脑上的配置，G502 Hub 无法按下该键</translation>
     </message>
@@ -2889,118 +2889,118 @@ G-Shift 选项卡可为每个按键设置第二功能，在按住设为 G-Shift 
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="236"/>
+        <location filename="../state.py" line="237"/>
         <source>Looking for the mouse…</source>
         <translation>正在查找鼠标…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="244"/>
+        <location filename="../state.py" line="245"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>鼠标已连接，但当前用户还没有访问它的权限。</translation>
     </message>
     <message>
-        <location filename="../state.py" line="249"/>
+        <location filename="../state.py" line="250"/>
         <source>Could not read the mouse: {error}</source>
         <translation>无法读取鼠标：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="255"/>
+        <location filename="../state.py" line="256"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>未找到支持的 G502（鼠标是否已连接？）</translation>
     </message>
     <message>
-        <location filename="../state.py" line="256"/>
-        <location filename="../state.py" line="385"/>
+        <location filename="../state.py" line="257"/>
+        <location filename="../state.py" line="392"/>
         <source>Mouse disconnected</source>
         <translation>鼠标已断开</translation>
     </message>
     <message>
-        <location filename="../state.py" line="275"/>
+        <location filename="../state.py" line="276"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>已将出厂配置复制到鼠标内存中，现在可以编辑了</translation>
     </message>
     <message>
-        <location filename="../state.py" line="276"/>
+        <location filename="../state.py" line="277"/>
         <source>Ready</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../state.py" line="294"/>
+        <location filename="../state.py" line="295"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>{model} 处于休眠状态或超出范围。移动鼠标即可唤醒。</translation>
     </message>
     <message>
-        <location filename="../state.py" line="354"/>
+        <location filename="../state.py" line="355"/>
         <source>Another program keeps taking the mouse back, so the profile was turned off. Close Piper, Solaar or anything else that sets up the mouse.</source>
         <translation>另一个程序不断夺回鼠标控制权，因此已关闭该配置。请关闭 Piper、Solaar 或其他设置鼠标的程序。</translation>
     </message>
     <message>
-        <location filename="../state.py" line="443"/>
-        <location filename="../state.py" line="454"/>
+        <location filename="../state.py" line="450"/>
+        <location filename="../state.py" line="461"/>
         <source>Unsaved changes…</source>
         <translation>有未保存的更改…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="467"/>
-        <location filename="../state.py" line="499"/>
-        <location filename="../state.py" line="699"/>
-        <location filename="../state.py" line="772"/>
+        <location filename="../state.py" line="474"/>
+        <location filename="../state.py" line="506"/>
+        <location filename="../state.py" line="717"/>
+        <location filename="../state.py" line="790"/>
         <source>Saving failed: {error}</source>
         <translation>保存失败：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="469"/>
+        <location filename="../state.py" line="476"/>
         <source>Saved</source>
         <translation>已保存</translation>
     </message>
     <message>
-        <location filename="../state.py" line="502"/>
+        <location filename="../state.py" line="509"/>
         <source>Saved to mouse</source>
         <translation>已保存到鼠标</translation>
     </message>
     <message>
-        <location filename="../state.py" line="506"/>
+        <location filename="../state.py" line="513"/>
         <source>Saving to mouse…</source>
         <translation>正在保存到鼠标…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="570"/>
-        <location filename="../state.py" line="658"/>
+        <location filename="../state.py" line="577"/>
+        <location filename="../state.py" line="674"/>
         <source>Could not switch profile: {error}</source>
         <translation>无法切换配置：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="589"/>
+        <location filename="../state.py" line="605"/>
         <source>this mouse can&apos;t do that</source>
         <translation>此鼠标不支持该功能</translation>
     </message>
     <message>
-        <location filename="../state.py" line="592"/>
+        <location filename="../state.py" line="608"/>
         <source>Can&apos;t turn on “{name}”: {error}</source>
         <translation>无法启用“{name}”：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="759"/>
+        <location filename="../state.py" line="777"/>
         <source>Unnamed profile</source>
         <translation>未命名配置</translation>
     </message>
     <message>
-        <location filename="../state.py" line="759"/>
+        <location filename="../state.py" line="777"/>
         <source>Profile {n}</source>
         <translation>配置 {n}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="787"/>
+        <location filename="../state.py" line="805"/>
         <source>Couldn&apos;t delete it: {error}</source>
         <translation>无法删除：{error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="797"/>
+        <location filename="../state.py" line="815"/>
         <source>At least one profile has to stay included</source>
         <translation>至少要保留一个配置参与循环</translation>
     </message>
     <message>
-        <location filename="../state.py" line="893"/>
+        <location filename="../state.py" line="911"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>无法释放宏内存：{error}</translation>
     </message>

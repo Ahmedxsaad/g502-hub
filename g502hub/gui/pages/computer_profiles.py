@@ -66,7 +66,7 @@ def import_profile(parent, state):
             QCoreApplication.translate("SlotCard", "Couldn't import {filename}: {error}").format(
                 filename=Path(path).name, error=e)))
         return None
-    if not any(isinstance(b, MouseButton) and b.mask & 1 for b in profile.buttons):
+    if not any(isinstance(b, MouseButton) and b.mask & 1 for b in profile.buttons[:state.info.button_count]):
         msg = QCoreApplication.translate("SlotCard", "This profile has no left click: while it's on, you can only click "
                                                      "with the keyboard or touchpad. Import it anyway?")
         if QMessageBox.question(parent, title, msg) != QMessageBox.StandardButton.Yes:

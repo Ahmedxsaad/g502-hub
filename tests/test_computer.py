@@ -6,6 +6,7 @@ import signal
 import subprocess
 import sys
 import time
+from collections import deque
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -13,7 +14,7 @@ import pytest
 
 from g502hub import computer, device, hostmode, macros, onboard, settings, sharing
 from g502hub.device import BUTTON_SPY, MODE_HOST, MODE_ONBOARD, ONBOARD_PROFILES
-from g502hub.hidpp import HidppError
+from g502hub.hidpp import Event, HidppError
 from g502hub.onboard import (SPECIAL_CODES, Consumer, Disabled, Key, LedEffect, Macro, MouseButton, Special,
                              Unassigned)
 from test_device import MemoryG502
@@ -181,8 +182,9 @@ class HostG502(MemoryG502):
         self.spy_fd = None
         self.fail = {}    # method name -> exception to raise
         self.gone = False
+        self.unread = []  # button masks the mouse reported since the last mapping change
         self.hidpp = SimpleNamespace(
-            index=0xFF, feature_index=lambda f: {BUTTON_SPY: 9, ONBOARD_PROFILES: 12}.get(f), close=lambda: None)
+            events=deque(), index=0xFF, feature_index=lambda f: {BUTTON_SPY: 9, ONBOARD_PROFILES: 12}.get(f), close=lambda: None)
 
     def _do(self, name, *args):
         if self.gone:
@@ -249,8 +251,15 @@ class HostG502(MemoryG502):
 
     def _call(self, feature, function, params=b"", **kw):
         assert (feature, function) == (BUTTON_SPY, 4)
+        self.on_mapping("before")
         self._do("mapping", tuple(params[:self.BUTTONS]))
+        self.hidpp.events.extend(Event(9, 0, mask.to_bytes(2, "big")) for mask in self.unread)
+        self.unread.clear()
         self.mapping = list(params[:self.BUTTONS])
+        self.on_mapping("after")
+
+    def on_mapping(self, when):
+        """For tests: just before the mouse takes a mapping, and before its answer arrives."""
 
     def set_dpi(self, dpi, sensor=0, dpi_y=None):
         self._do("dpi", dpi)
@@ -503,6 +512,7 @@ class Rig:
         for b in range(self.dev.BUTTONS):
             if (old ^ mask) >> b & 1 and self.dev.mode == MODE_HOST and self.dev.mapping[b]:
                 self.dev.sent.append((self.dev.mapping[b], bool(mask >> b & 1)))
+        self.dev.unread.append(mask)
         os.write(self.pipes[-1][1], bytes([0x10, 0xFF, 9, 0]) + mask.to_bytes(2, "big") + b"\0")
 
     def pump(self, seconds):
@@ -758,6 +768,17 @@ def test_an_edit_while_the_mouse_is_switching_isnt_lost(rig):
     assert rig.dev.mapping[G4] == 4 and rig.state.playing[1][G4] == 4
 
 
+@pytest.mark.parametrize("order", ["A2A", "2A2", "AB2A", "A2B2A", "AA2"])
+def test_switching_back_and_forth_ends_on_the_last_one(rig, order):
+    keys = {"A": rig.add("A", {G4: Key(0, A)}), "B": rig.add("B"), "2": 2}
+    for name in order:
+        rig.state.activate(keys[name])
+    rig.settle()
+    last = keys[order[-1]]
+    assert rig.state.active_key == last and rig.state.heading_key == last
+    assert (rig.dev.mode == MODE_HOST) == (rig.state.playing is not None) == isinstance(last, str)
+
+
 @pytest.mark.parametrize("then", ["another", "slot", "deleted"])
 def test_changing_ones_mind_while_the_mouse_is_switching(rig, then):
     one, two = rig.add("One"), rig.add("Two")
@@ -876,6 +897,83 @@ def test_a_click_that_beats_gshift_to_the_mouse_stays_whole(rig):
     rig.raw(0)
     rig.pump(0.03)
     assert rig.dev.mapping[LEFT] == 1 and not rig.uinput.keys
+
+
+@pytest.mark.parametrize("gshift", ["pressed", "let go"])
+@pytest.mark.parametrize("when", ["before", "after"])
+def test_a_click_right_at_the_change_ends_where_it_started(rig, gshift, when):
+    """The mouse says in which order they came: the click's report is before its answer, or after."""
+    dev, g = rig.dev, 1 << G5
+    rig.turn_on(rig.add(buttons={G5: special("gshift")}, gshift={LEFT: Key(0, W)}))
+    start, end = (0, g) if gshift == "pressed" else (g, 0)
+    if start:
+        rig.raw(start)
+        rig.pump(0.03)
+    dev.unread.clear()
+
+    def click(now):
+        if now == when:
+            del dev.on_mapping
+            rig.raw(end | 1)
+    dev.on_mapping = click
+    rig.raw(end)
+    rig.pump(0.04)
+    rig.raw(end)
+    rig.pump(0.04)
+    assert dev.sent in ([], [(1, True), (1, False)]) and not rig.uinput.held
+    natively = (gshift == "pressed") == (when == "before")  # who had left click when it went down
+    assert bool(dev.sent) == natively
+    assert dev.mapping[LEFT] == rig.state.playing[1][LEFT] == (0 if end else 1)
+
+
+def test_a_release_the_window_sees_late_spares_the_next_press(rig):
+    rig.turn_on(rig.add(buttons={G4: Key(0, A)}))
+    rig.state.bridge.call(rig.state._on_memory(lambda dev: time.sleep(0.04)))
+    end = time.monotonic() + 3
+    while rig.state.playing is not None and time.monotonic() < end:
+        time.sleep(0.001)
+    rig.raw(1 << G4)  # a tap for the mouse's own profile, which the window hears about later
+    rig.raw(0)
+    while (rig.state.playing is None or rig.dev.mode != MODE_HOST) and time.monotonic() < end:
+        time.sleep(0.001)
+    rig.raw(1 << G4)
+    time.sleep(0.02)
+    rig.settle()
+    assert rig.uinput.held == {KEY_A}
+    rig.raw(0)
+    rig.pump(0.02)
+    assert not rig.uinput.held
+
+
+def test_the_mouse_goes_on_its_cable_while_a_slot_is_on(rig, monkeypatch):
+    """The Button Spy already runs, for a toggle: it has to follow the mouse to its other node."""
+    air, cable = rig.dev, HostG502("/dev/cable")
+    air.path, air.index = "/dev/air", 1
+    rig.engine.set_toggle(rig.state.active_slot, 0, G5, Key(0, W))
+    rig.state.flush()
+    rig.settle()
+    key = rig.add(buttons={G4: Key(0, A)})
+    assert rig.engine.spy.path == "/dev/air"
+    monkeypatch.setattr(state_module, "G502", lambda: cable)
+    monkeypatch.setattr(hostmode, "_guard", lambda dev: None)
+    air.fail["led"] = HidppError(0x08, 9, 1, receiver=True)
+    rig.state.bridge.call(lambda dev: dev.set_led(0, LedEffect.fixed((1, 2, 3))))
+    rig.settle()
+    rig.turn_on(key)
+    assert cable.mode == MODE_HOST and rig.engine.spy.path == "/dev/cable"
+
+
+def test_what_was_on_its_way_when_the_mouse_was_lost_is_undone(rig):
+    key = rig.add(buttons={G4: Key(0, A)})
+    rig.turn_on(key)
+
+    def hang(dev):
+        time.sleep(0.02)
+        raise TimeoutError("no reply")
+    rig.state.bridge.call(hang)
+    rig.state.bridge.call(rig.state._on_memory(lambda dev: None))
+    rig.settle()
+    assert not rig.state.connected and rig.dev.mode == MODE_ONBOARD and rig.state.playing is None
 
 
 def test_the_sniper_button_let_go_during_a_memory_job(rig):
@@ -1330,8 +1428,8 @@ def test_a_shared_profile_from_a_file(rig, page, tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("answer", ["Yes", "No"])
 def test_a_shared_profile_without_a_left_click_is_asked_about(rig, page, tmp_path, monkeypatch, answer):
-    path = tmp_path / "prank.g502profile"
-    path.write_text(sharing.export(a_profile("Prank", {LEFT: Key(0, A)}), "046d:c08b"))
+    path = tmp_path / "prank.g502profile"  # with one on a button the mouse doesn't have
+    path.write_text(sharing.export(a_profile("Prank", {LEFT: Key(0, A), 13: MouseButton(1)}), "046d:c08b"))
     monkeypatch.setattr(computer_profiles.QFileDialog, "getOpenFileName", lambda *a: (str(path), ""))
     asked = []
     monkeypatch.setattr(QMessageBox, "question", lambda *a: asked.append(a[-1]) or getattr(QMessageBox.StandardButton, answer))

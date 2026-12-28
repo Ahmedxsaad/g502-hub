@@ -157,6 +157,7 @@ class MouseState(QObject):
         # device thread as soon as the mouse has it, and read on the Button Spy's.
         self.playing = None
         self._heading = None  # the key activate() was last asked for, until the mouse is on it
+        self._switch = 0  # counts the switches asked for: only the last one's answer matters
         self._host = None  # the hostmode.HostSetup the mouse has, once the jobs on their way are done
         self._plan = None  # what its buttons do (computer.Plan)
         self._taken_back = []  # when the mouse had to be put back in host mode
@@ -373,8 +374,14 @@ class MouseState(QObject):
     def _dropped(self, error):
         """Whatever request it was. With a computer profile on, the mouse may be back on its own profile
         by now, or be another node (it was put on its cable): start over, or its buttons stay dead."""
-        if self._host is not None:
-            self.lost(error)
+        if self._host is None or not self.connected:
+            return
+        self.lost(error)
+
+        def job(dev):
+            self.playing = None
+            hostmode.leave(dev)
+        self.bridge.call(job)  # what was already on its way may take it over again, with nobody watching the buttons
 
     def _polled(self, result, error):
         if error:
@@ -551,7 +558,7 @@ class MouseState(QObject):
         if not self.directory.entries[slot - 1].enabled:
             self.set_slot_enabled(slot, True)  # the mouse won't switch to a disabled slot
         sector = self.sector_of(slot)
-        self._heading = slot
+        switch = self._new_switch(slot)
         if remember:
             self._remember_computer(None)
         host, self._host = self._host, None
@@ -564,19 +571,28 @@ class MouseState(QObject):
             return dev.get_current_dpi_index() if host is not None else None
 
         def done(dpi_index, error):
-            if self._heading == slot:
-                self._heading = None
             if error:
+                if switch == self._switch:
+                    self._heading = None
                 self.status.emit("error", self.tr("Could not switch profile: {error}").format(error=error))
                 if host is not None:
                     self._start_over()
                 return
+            if switch != self._switch:
+                return  # switched again meanwhile: what came after decides
+            self._heading = None
             self.computer_id, self.active_slot, self.sniping = None, slot, False
             self.dpi_index = self.profile(slot).default_dpi_index if dpi_index is None else dpi_index
             self.activeChanged.emit()
             self._lights_reset(show=host is not None)
 
         self.bridge.call(job, done)
+
+    def _new_switch(self, key):
+        """The mouse is being switched to this profile, or None for back to its own."""
+        self._heading = key
+        self._switch += 1
+        return self._switch
 
     # ------------------------------------------------------------ computer profiles
 
@@ -585,7 +601,7 @@ class MouseState(QObject):
         if item is None or not self.connected or self._closing:
             return
         self.flush()
-        heading, self._heading = self._heading, key
+        heading, self._heading = self._heading, key  # so that the Button Spy starts
         problem = self.ready_to_play() if self.host_buttons else self.tr("this mouse can't do that")
         if problem:  # its buttons would do nothing at all
             self._heading = heading
@@ -595,10 +611,10 @@ class MouseState(QObject):
         if remember:
             self._remember_computer(key)
         self.sniping = False
-        index, before = self._level(item.profile), self._host
+        index, before, switch = self._level(item.profile), self._host, self._new_switch(key)
 
         def done():
-            if self._heading != key:
+            if switch != self._switch:
                 return  # switched again meanwhile, or turned off: what came after decides
             self._heading = None
             self.computer_id, self.active_slot, self.dpi_index = key, None, self._level(item.profile, index)
@@ -606,7 +622,7 @@ class MouseState(QObject):
             self.lightsReset.emit()
             self._lights_started()
             now = self._host_setup(key)
-            if self._host is not None and now != (self._host, self._plan):  # edited while the mouse was switching
+            if self.connected and self._host and now != (self._host, self._plan):  # edited while the mouse was switching
                 self._set_up_host(*now, before=self._host)
         self._set_up_host(*self._host_setup(key, index), before=before, done=done)
 
@@ -663,7 +679,8 @@ class MouseState(QObject):
 
     def _start_over(self):
         """The mouse isn't as it should be: read it again, which puts it on its own profile first."""
-        self.computer_id = self._heading = self._host = None
+        self.computer_id = self._host = None
+        self._new_switch(None)
         self._set_connected(False)
         self.load()
 
@@ -672,7 +689,8 @@ class MouseState(QObject):
         if self._host is None:
             return
         self._remember_computer(None)
-        self._host = self._heading = None
+        self._host = None
+        self._new_switch(None)
 
         def job(dev):
             self.playing = None
@@ -711,8 +729,8 @@ class MouseState(QObject):
                 wanted = plan.wanted(mask)
                 if playing[1] == wanted:
                     return
-                dev.set_button_mapping(wanted)
-                if held() & plan.handed_over:  # it went down just now: whoever has it keeps it
+                before = dev.set_button_mapping(wanted)
+                if before and before & plan.handed_over:  # one went down just before: whoever has it keeps it
                     dev.set_button_mapping(playing[1])
                     return
                 self.playing = plan, wanted  # and look again: what changed until now went by the old one

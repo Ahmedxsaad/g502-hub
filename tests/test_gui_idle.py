@@ -69,7 +69,8 @@ def test_button_events_reach_macro_player_on_gui_thread(app, monkeypatch, mode):
     real_spy = spy.ButtonSpy
     monkeypatch.setattr(spy, "ButtonSpy", lambda *args, **kw: real_spy(*args, fd=r, **kw))
     state = State()
-    state.bridge = SimpleNamespace(call=lambda job, done=None: done((None, 9), None) if done else None)
+    state.bridge = SimpleNamespace(dropped=SimpleNamespace(connect=lambda slot: None),
+                                   call=lambda job, done=None: done((None, 9), None) if done else None)
     state.connected = True
     engine = macro_engine.MacroEngine(state, SimpleNamespace(typing=None))
     engine.macros = [SimpleNamespace(id="test", mode=mode)]
@@ -110,6 +111,7 @@ def test_toggles_latch_on_press_and_persist(app, monkeypatch):
     class State(QObject):
         connectedChanged = Signal(bool)
         activeChanged = Signal()
+        bridge = SimpleNamespace(dropped=SimpleNamespace(connect=lambda slot: None))
         active_slot = heading_key = 1
         playing = None
         connected = False

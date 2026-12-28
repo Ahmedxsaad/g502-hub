@@ -903,12 +903,19 @@ class G502:
 
     def set_button_mapping(self, mapping):
         """Change spy_mapping(); buttons left out send their own HID button. Kept in RAM, and only
-        used in host mode; the spy reports every button either way (verified on c08b)."""
+        used in host mode; the spy reports every button either way (verified on c08b).
+
+        Returns the buttons held (a mask) when it changed, or None if no button did anything since
+        the last request: reports that come before the mouse's answer are from before the change."""
         mapping, count = list(mapping), self.spy_button_count()
         if len(mapping) > count or not all(0 <= n <= 16 for n in mapping):
             raise ValueError(f"bad button mapping {mapping}")
         mapping += range(len(mapping) + 1, count + 1)
+        events, spy = self.hidpp.events, self.hidpp.feature_index(BUTTON_SPY)
+        events.clear()
         self._call(BUTTON_SPY, 4, bytes(mapping).ljust(16, b"\0"))
+        masks = [int.from_bytes(e.params[:2], "big") for e in events if (e.feature_index, e.event_id) == (spy, 0)]
+        return masks[-1] if masks else None
 
     def spy_events(self, timeout):
         """Yield (mask) for each button-state report within `timeout` seconds."""

@@ -917,7 +917,7 @@ G502 Hub uses A for app macros and toggles, and B for the profiles kept on the c
 
 **[?]** Unknowns for B:
 - whether the mode survives a replug, or a wireless mouse's sleep (G502 Hub puts the mouse back when it starts and when it reconnects);
-- whether a button held down while its mapping changes is let go (G502 Hub never changes a click's mapping during the click);
+- whether a button held down while its mapping changes is let go (G502 Hub waits for a click to end before it changes that click's mapping, and undoes the change if one began just before it);
 - how the G502 X family and the Proteus mice behave: only c08b has been measured.
 
 ### 7.4 0x1B04 Reprogrammable Controls V4 (absent on c08b, for reference)

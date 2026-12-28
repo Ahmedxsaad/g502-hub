@@ -2227,7 +2227,7 @@ Continue?</source>
 <context>
     <name>MacroEngine</name>
     <message>
-        <location filename="../macro_engine.py" line="551"/>
+        <location filename="../macro_engine.py" line="560"/>
         <source>G502 Hub can&apos;t press that key for a profile on this computer</source>
         <translation>G502 Hub не может нажать эту клавишу для профиля на компьютере</translation>
     </message>
@@ -2889,118 +2889,118 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="236"/>
+        <location filename="../state.py" line="237"/>
         <source>Looking for the mouse…</source>
         <translation>Поиск мыши…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="244"/>
+        <location filename="../state.py" line="245"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>Мышь подключена, но у этого пользователя пока нет к ней доступа.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="249"/>
+        <location filename="../state.py" line="250"/>
         <source>Could not read the mouse: {error}</source>
         <translation>Не удалось прочитать данные мыши: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="255"/>
+        <location filename="../state.py" line="256"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>Поддерживаемая G502 не найдена (она подключена?)</translation>
     </message>
     <message>
-        <location filename="../state.py" line="256"/>
-        <location filename="../state.py" line="385"/>
+        <location filename="../state.py" line="257"/>
+        <location filename="../state.py" line="392"/>
         <source>Mouse disconnected</source>
         <translation>Мышь отключена</translation>
     </message>
     <message>
-        <location filename="../state.py" line="275"/>
+        <location filename="../state.py" line="276"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>Заводские профили скопированы в память мыши, теперь их можно изменять</translation>
     </message>
     <message>
-        <location filename="../state.py" line="276"/>
+        <location filename="../state.py" line="277"/>
         <source>Ready</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="../state.py" line="294"/>
+        <location filename="../state.py" line="295"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>{model} в режиме сна или вне зоны действия. Пошевелите мышь, чтобы разбудить её.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="354"/>
+        <location filename="../state.py" line="355"/>
         <source>Another program keeps taking the mouse back, so the profile was turned off. Close Piper, Solaar or anything else that sets up the mouse.</source>
         <translation>Другая программа постоянно перехватывает мышь, поэтому профиль выключен. Закройте Piper, Solaar и другие программы, которые настраивают мышь.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="443"/>
-        <location filename="../state.py" line="454"/>
+        <location filename="../state.py" line="450"/>
+        <location filename="../state.py" line="461"/>
         <source>Unsaved changes…</source>
         <translation>Несохранённые изменения…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="467"/>
-        <location filename="../state.py" line="499"/>
-        <location filename="../state.py" line="699"/>
-        <location filename="../state.py" line="772"/>
+        <location filename="../state.py" line="474"/>
+        <location filename="../state.py" line="506"/>
+        <location filename="../state.py" line="717"/>
+        <location filename="../state.py" line="790"/>
         <source>Saving failed: {error}</source>
         <translation>Ошибка сохранения: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="469"/>
+        <location filename="../state.py" line="476"/>
         <source>Saved</source>
         <translation>Сохранено</translation>
     </message>
     <message>
-        <location filename="../state.py" line="502"/>
+        <location filename="../state.py" line="509"/>
         <source>Saved to mouse</source>
         <translation>Сохранено в мыши</translation>
     </message>
     <message>
-        <location filename="../state.py" line="506"/>
+        <location filename="../state.py" line="513"/>
         <source>Saving to mouse…</source>
         <translation>Сохранение в мышь…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="570"/>
-        <location filename="../state.py" line="658"/>
+        <location filename="../state.py" line="577"/>
+        <location filename="../state.py" line="674"/>
         <source>Could not switch profile: {error}</source>
         <translation>Не удалось переключить профиль: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="589"/>
+        <location filename="../state.py" line="605"/>
         <source>this mouse can&apos;t do that</source>
         <translation>эта мышь так не умеет</translation>
     </message>
     <message>
-        <location filename="../state.py" line="592"/>
+        <location filename="../state.py" line="608"/>
         <source>Can&apos;t turn on “{name}”: {error}</source>
         <translation>Не удалось включить «{name}»: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="759"/>
+        <location filename="../state.py" line="777"/>
         <source>Unnamed profile</source>
         <translation>Профиль без названия</translation>
     </message>
     <message>
-        <location filename="../state.py" line="759"/>
+        <location filename="../state.py" line="777"/>
         <source>Profile {n}</source>
         <translation>Профиль {n}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="787"/>
+        <location filename="../state.py" line="805"/>
         <source>Couldn&apos;t delete it: {error}</source>
         <translation>Не удалось удалить: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="797"/>
+        <location filename="../state.py" line="815"/>
         <source>At least one profile has to stay included</source>
         <translation>Хотя бы один профиль должен оставаться в переборе</translation>
     </message>
     <message>
-        <location filename="../state.py" line="893"/>
+        <location filename="../state.py" line="911"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>Не удалось освободить память для макросов: {error}</translation>
     </message>

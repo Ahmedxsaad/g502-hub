@@ -2227,7 +2227,7 @@ Continuare?</translation>
 <context>
     <name>MacroEngine</name>
     <message>
-        <location filename="../macro_engine.py" line="551"/>
+        <location filename="../macro_engine.py" line="560"/>
         <source>G502 Hub can&apos;t press that key for a profile on this computer</source>
         <translation>G502 Hub non può premere quel tasto per un profilo su questo computer</translation>
     </message>
@@ -2889,118 +2889,118 @@ La scheda G-Shift dà a ogni pulsante una seconda azione, usata mentre tieni pre
 <context>
     <name>MouseState</name>
     <message>
-        <location filename="../state.py" line="236"/>
+        <location filename="../state.py" line="237"/>
         <source>Looking for the mouse…</source>
         <translation>Ricerca del mouse…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="244"/>
+        <location filename="../state.py" line="245"/>
         <source>The mouse is plugged in, but this user isn&apos;t allowed to open it yet.</source>
         <translation>Il mouse è collegato, ma questo utente non ha ancora il permesso di accedervi.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="249"/>
+        <location filename="../state.py" line="250"/>
         <source>Could not read the mouse: {error}</source>
         <translation>Impossibile leggere il mouse: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="255"/>
+        <location filename="../state.py" line="256"/>
         <source>No supported G502 found (is it plugged in?)</source>
         <translation>Nessun G502 supportato trovato (è collegato?)</translation>
     </message>
     <message>
-        <location filename="../state.py" line="256"/>
-        <location filename="../state.py" line="385"/>
+        <location filename="../state.py" line="257"/>
+        <location filename="../state.py" line="392"/>
         <source>Mouse disconnected</source>
         <translation>Mouse scollegato</translation>
     </message>
     <message>
-        <location filename="../state.py" line="275"/>
+        <location filename="../state.py" line="276"/>
         <source>Copied the factory profiles to the mouse&apos;s memory, so they can be edited</source>
         <translation>Profili di fabbrica copiati nella memoria del mouse, così puoi modificarli</translation>
     </message>
     <message>
-        <location filename="../state.py" line="276"/>
+        <location filename="../state.py" line="277"/>
         <source>Ready</source>
         <translation>Pronto</translation>
     </message>
     <message>
-        <location filename="../state.py" line="294"/>
+        <location filename="../state.py" line="295"/>
         <source>The {model} is asleep or out of range. Move it to wake it up.</source>
         <translation>Il {model} è in sospensione o fuori portata. Muovilo per riattivarlo.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="354"/>
+        <location filename="../state.py" line="355"/>
         <source>Another program keeps taking the mouse back, so the profile was turned off. Close Piper, Solaar or anything else that sets up the mouse.</source>
         <translation>Un altro programma continua a riprendere il controllo del mouse, quindi il profilo è stato disattivato. Chiudi Piper, Solaar o altri programmi che configurano il mouse.</translation>
     </message>
     <message>
-        <location filename="../state.py" line="443"/>
-        <location filename="../state.py" line="454"/>
+        <location filename="../state.py" line="450"/>
+        <location filename="../state.py" line="461"/>
         <source>Unsaved changes…</source>
         <translation>Modifiche non salvate…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="467"/>
-        <location filename="../state.py" line="499"/>
-        <location filename="../state.py" line="699"/>
-        <location filename="../state.py" line="772"/>
+        <location filename="../state.py" line="474"/>
+        <location filename="../state.py" line="506"/>
+        <location filename="../state.py" line="717"/>
+        <location filename="../state.py" line="790"/>
         <source>Saving failed: {error}</source>
         <translation>Salvataggio non riuscito: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="469"/>
+        <location filename="../state.py" line="476"/>
         <source>Saved</source>
         <translation>Salvato</translation>
     </message>
     <message>
-        <location filename="../state.py" line="502"/>
+        <location filename="../state.py" line="509"/>
         <source>Saved to mouse</source>
         <translation>Salvato sul mouse</translation>
     </message>
     <message>
-        <location filename="../state.py" line="506"/>
+        <location filename="../state.py" line="513"/>
         <source>Saving to mouse…</source>
         <translation>Salvataggio sul mouse…</translation>
     </message>
     <message>
-        <location filename="../state.py" line="570"/>
-        <location filename="../state.py" line="658"/>
+        <location filename="../state.py" line="577"/>
+        <location filename="../state.py" line="674"/>
         <source>Could not switch profile: {error}</source>
         <translation>Impossibile cambiare profilo: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="589"/>
+        <location filename="../state.py" line="605"/>
         <source>this mouse can&apos;t do that</source>
         <translation>questo mouse non lo supporta</translation>
     </message>
     <message>
-        <location filename="../state.py" line="592"/>
+        <location filename="../state.py" line="608"/>
         <source>Can&apos;t turn on “{name}”: {error}</source>
         <translation>Impossibile attivare “{name}”: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="759"/>
+        <location filename="../state.py" line="777"/>
         <source>Unnamed profile</source>
         <translation>Profilo senza nome</translation>
     </message>
     <message>
-        <location filename="../state.py" line="759"/>
+        <location filename="../state.py" line="777"/>
         <source>Profile {n}</source>
         <translation>Profilo {n}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="787"/>
+        <location filename="../state.py" line="805"/>
         <source>Couldn&apos;t delete it: {error}</source>
         <translation>Impossibile eliminarlo: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="797"/>
+        <location filename="../state.py" line="815"/>
         <source>At least one profile has to stay included</source>
         <translation>Almeno un profilo deve restare incluso</translation>
     </message>
     <message>
-        <location filename="../state.py" line="893"/>
+        <location filename="../state.py" line="911"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>Impossibile liberare la memoria delle macro: {error}</translation>
     </message>

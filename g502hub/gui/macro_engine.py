@@ -80,6 +80,7 @@ class MacroEngine(QObject):
         self._buttons_changed.connect(self._tick, Qt.ConnectionType.QueuedConnection)
         self._asked.connect(self._do, Qt.ConnectionType.QueuedConnection)
         state.connectedChanged.connect(lambda _: self.sync(restart=True))
+        state.bridge.dropped.connect(self._reopened)
         state.activeChanged.connect(self.sync)
         state.ready_to_play = self.get_ready
         state.app_action = self.app_action
@@ -373,6 +374,12 @@ class MacroEngine(QObject):
                 self._cant_watch(self.spy.error)
         self.state.bridge.call(job, started)
 
+    def _reopened(self, _error):
+        """The next request opens the mouse again, maybe elsewhere (it was put on its cable): watch
+        its buttons there."""
+        if self.spy is not None:
+            self.sync(restart=True)
+
     def _cant_watch(self, why):
         self.error = f"Can't watch the buttons: {why}"
         if isinstance(self.state.computer_id or self.state.heading_key, str):
@@ -441,7 +448,9 @@ class MacroEngine(QObject):
                     continue
                 key = (slot, layer, button)
                 if not new & bit:  # released: stop whatever this button started, on either layer
-                    self.player.let_go(_started_by(button))
+                    # but not what _play started since, if it's down again
+                    again = spy.mask & bit
+                    self.player.let_go(lambda k: _started_by(button)(k) and not (again and isinstance(k[0], str)))
                     down.discard(button)
                     continue
                 down.add(button)
