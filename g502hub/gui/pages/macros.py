@@ -105,7 +105,11 @@ class MacroCard(QFrame):
         for slot, layer, b in uses:
             positions = page.state.positions
             b_name = BUTTON_NAMES.get(positions[b] if b < len(positions) else b, b)
-            if layer:
+            if isinstance(slot, str):  # a profile on this computer: its own name
+                name = page.state.name_of(slot)
+                where_parts.append(self.tr("{button} with G-Shift · {name}").format(button=b_name, name=name)
+                                   if layer else f"{b_name} · {name}")
+            elif layer:
                 where_parts.append(self.tr("{button} with G-Shift · slot {slot}").format(button=b_name, slot=slot))
             else:
                 where_parts.append(self.tr("{button} · slot {slot}").format(button=b_name, slot=slot))

@@ -334,9 +334,9 @@ class AssignmentsPage(Page):
                     return
         slot, layer = self.slot, self.layer
         if toggle and self._can_toggle() and toggleable(binding):
-            self.engine.set_toggle(self.state.active_slot, layer, slot, binding)
+            self.engine.set_toggle(self.state.active_key, layer, slot, binding)
         else:
-            self.engine.unassign_app(self.state.active_slot, layer, slot)
+            self.engine.unassign_app(self.state.active_key, layer, slot)
             self.state.edit(lambda p: (p.gshift if layer else p.buttons).__setitem__(slot, binding))
         self.state.free_macro_pages()  # if this button played a macro stored in the mouse
 
@@ -348,7 +348,7 @@ class AssignmentsPage(Page):
         profile = self.state.profile()
         if profile is None:
             return
-        slot = self.state.active_slot
+        slot = self.state.active_key
         held = self.engine.toggle_on(slot, self.layer, self.slot)
         if on and held is None:
             self._assign(self._bindings(profile)[self.slot], toggle=True)
@@ -358,13 +358,14 @@ class AssignmentsPage(Page):
 
     def _describe(self, button, binding):
         """What a button does, as shown on this page."""
-        slot = self.state.active_slot
+        slot = self.state.active_key
         held = self.engine.toggle_on(slot, self.layer, button)
         if held is not None:
             return self.tr("{action} (toggle), run by the app").format(action=labels.binding(held, self.keylabels))
         macro = self.engine.macro_on(slot, self.layer, button, binding)
         if macro:
-            where = self.tr("saved on the mouse") if macro.target == "mouse" else self.tr("run by the app")
+            on_mouse = macro.target == "mouse" and not isinstance(slot, str)
+            where = self.tr("saved on the mouse") if on_mouse else self.tr("run by the app")
             return f"Macro “{macro.name}”, {where}"
         return labels.binding(binding, self.keylabels)
 
@@ -374,12 +375,14 @@ class AssignmentsPage(Page):
                 err_text = self.tr("Couldn't put the macro on {button}: {error}").format(button=labels.button_name(self.slot, self.state.positions), error=error)
                 self.state.status.emit("error", err_text)
             self.refresh()
-        self.engine.assign(self.state.active_slot, self.layer, self.slot, macro_id, done)
+        self.engine.assign(self.state.active_key, self.layer, self.slot, macro_id, done)
 
     def _show_macros(self, current):
         if self.macro_list is not None:
             self.macro_list.deleteLater()
         where = {"mouse": self.tr("saved on the mouse"), "app": self.tr("run by the app")}
+        if isinstance(self.state.active_key, str):  # the app plays all of a computer profile
+            where["mouse"] = where["app"]
         choices = [(m.id, m.name) for m in self.engine.macros]
         self.macro_list = ActionList(choices, {i: where.get(m.target, m.target) for i, m in enumerate(self.engine.macros)})
         self.macro_list.changed.connect(self._assign_macro)
@@ -392,7 +395,8 @@ class AssignmentsPage(Page):
         if self.layer:
             self._assign(Unassigned(), toggle=False)
             return
-        slot = self.state.active_slot
+        slot = self.state.active_key
+        slot = 1 if isinstance(slot, str) else slot
         factory = self.state.factory[(slot - 1) % len(self.state.factory)]
         self._assign(factory.buttons[self.slot], toggle=False)
 
@@ -405,8 +409,8 @@ class AssignmentsPage(Page):
                               for i in range(len(self.state.positions))}
         self.view.set_selected([self.slot])
         current = bindings[self.slot]
-        held = self.engine.toggle_on(self.state.active_slot, self.layer, self.slot)
-        macro = None if held else self.engine.macro_on(self.state.active_slot, self.layer, self.slot, current)
+        held = self.engine.toggle_on(self.state.active_key, self.layer, self.slot)
+        macro = None if held else self.engine.macro_on(self.state.active_key, self.layer, self.slot, current)
         self.button_name.setText(labels.button_name(self.slot, self.state.positions))
         prefix = self.tr("G-Shift layer: ") if self.layer else ""
         self.current.setText(prefix + self._describe(self.slot, current))

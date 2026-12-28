@@ -22,7 +22,7 @@ def app():
 def page_with(binding):
     profile = SimpleNamespace(buttons=[MouseButton(1 << i) for i in range(5)] + [binding] + [Disabled()] * 5,
                               gshift=[Unassigned()] * 11)
-    state = MagicMock(active_slot=1, positions=tuple(range(11)), factory=[])
+    state = MagicMock(active_slot=1, active_key=1, positions=tuple(range(11)), factory=[])
     state.profile.return_value = profile
     state.edit.side_effect = lambda change: change(profile)
     engine = MagicMock(macros=[], toggle_on=lambda *a: None, macro_on=lambda *a: None)

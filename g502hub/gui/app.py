@@ -17,6 +17,7 @@ from ..keylabels import KeyLabels
 from . import system, theme
 from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
                      RailMarker, Readout, Toast, UpdatePill, connection_text)
+from ..rules import ANY_GAME, Rule
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
 from .lua_engine import LuaEngine
@@ -47,6 +48,7 @@ RAIL = (SensitivityPage, AssignmentsPage, LightingPage, ProfilesPage, MacrosPage
         AboutPage)
 RAIL_DIVIDER_AFTER = ProfilesPage
 RAIL_BOTTOM = (SettingsPage, AboutPage)
+MENU_PROFILES = 8  # computer profiles listed in the top bar's menu; the rest are on the Profiles page
 RAIL_COMPACT_BELOW = 720  # a window this low gets shorter rail buttons
 PANEL_WIDTH = 440  # the settings column
 
@@ -233,7 +235,7 @@ class MainWindow(QMainWindow):
         self.lua = LuaEngine(self.state, self.macros)
         self.view = MouseView()
         self.updates = Updates(self)
-        self._shown_slot = None
+        self._shown_profile = None  # its key (MouseState.active_key)
         self._resumed = False
 
         # the rail runs the whole height, the mark at its top; the top bar and the pages sit beside it
@@ -251,7 +253,7 @@ class MainWindow(QMainWindow):
         body.setSpacing(0)
         col.addLayout(body, 1)
 
-        self._page_extra = {AssignmentsPage: (self.macros,), LightingPage: (self.live,), MacrosPage: (self.macros,),
+        self._page_extra = {ProfilesPage: (self.macros, self.rules), AssignmentsPage: (self.macros,), LightingPage: (self.live,), MacrosPage: (self.macros,),
                             GamesPage: (self.rules,), ScriptsPage: (self.lua,), SettingsPage: (self.updates,), AboutPage: (self.updates,)}
         # Pages are built the first time they open: most of the window's memory, and the app often
         # runs for days in the tray without opening them
@@ -361,7 +363,7 @@ class MainWindow(QMainWindow):
         left.addStretch()
         row.addLayout(left, 1)
         self.profile_box = ProfilePill()
-        self.profile_box.setToolTip(self.tr("Active onboard profile"))
+        self.profile_box.setToolTip(self.tr("The profile in use"))
         self.profile_box.clicked.connect(self._profile_menu)
         row.addWidget(self.profile_box)
         right = QHBoxLayout()
@@ -415,6 +417,17 @@ class MainWindow(QMainWindow):
             sub = self.tr("{cycle} · {hz} Hz").format(cycle=cycle, hz=profile.report_rate_hz)
             menu.row(f"{n} · {name}", lambda n=n: s.activate(n), sub=sub, color=self._profile_color(profile),
                      checked=n == s.active_slot)
+        mine = s.computer_profiles() if s.host_buttons else []
+        if mine:
+            menu.caption(self.tr("On this computer"))
+            shown = mine[:MENU_PROFILES]
+            if s.computer_id and s.computer_id not in [item.id for item in shown]:
+                shown[-1:] = [s.computer.get(s.computer_id)]  # the one in use always shows
+            for item in shown:
+                menu.row(s.name_of(item.id), lambda key=item.id: s.activate(key),
+                         color=self._profile_color(item.profile), checked=item.id == s.computer_id)
+            if len(mine) > len(shown):
+                menu.row(self.tr("{count} more…").format(count=len(mine) - len(shown)), lambda: self.open_page(ProfilesPage))
         menu.addSeparator()
         menu.row(self.tr("Manage profiles"), lambda: self.open_page(ProfilesPage), icon="profiles")
         self._popup(menu, self.profile_box)
@@ -498,7 +511,9 @@ class MainWindow(QMainWindow):
     def _wire(self, page, i):
         """What a page asks of the window."""
         if isinstance(page, ProfilesPage):
-            page.open_editor = lambda: self.open_page(SensitivityPage)
+            page.open_editor = page.computer.open_editor = lambda: self.open_page(SensitivityPage)
+            page.computer.toast = self.toast.show_message
+            page.computer.new_rule = self._new_rule_for
         if isinstance(page, (MacrosPage, GamesPage)):
             page.toast = self.toast.show_message
         if isinstance(page, SensitivityPage):  # a dot on its rail button while changes wait for Apply
@@ -511,6 +526,11 @@ class MainWindow(QMainWindow):
             page.open_about = lambda: self.open_page(AboutPage)
         if isinstance(page, AboutPage):
             page.restart_app = self.restart
+
+    def _new_rule_for(self, key):
+        """A new rule that switches to a computer profile, ready to say when."""
+        self.open_page(GamesPage)
+        self.page.edit(Rule(self.state.name_of(key), "game", ANY_GAME, profile=key), new=True)
 
     def show_page(self, i):
         self.page_at(i)
@@ -609,7 +629,7 @@ class MainWindow(QMainWindow):
         self._show_lighting(bool(s.zones))
         self.live.mouse_loaded()
         self._fill_profile_box()
-        self._shown_slot = self.state.active_slot
+        self._shown_profile = self.state.active_key
         self._sync_center()
         if self.page is not None:
             self.page.activate()
@@ -628,15 +648,15 @@ class MainWindow(QMainWindow):
         self._show_osd()
         self._fill_profile_box()
         self._sync_light()
-        if self.state.active_slot != self._shown_slot:
-            self._shown_slot = self.state.active_slot
+        if self.state.active_key != self._shown_profile:
+            self._shown_profile = self.state.active_key
             if self.page is not None:
                 self.page.reset()
         elif self.page is not None:
             self.page.refresh()
 
     def _profile_edited(self, slot):
-        if self.page is not None and (slot == self.state.active_slot or isinstance(self.page, (ProfilesPage, ScriptsPage))):
+        if self.page is not None and (slot == self.state.active_key or isinstance(self.page, (ProfilesPage, ScriptsPage))):
             self.page.refresh()
         self._fill_profile_box()
         self._sync_light()
@@ -734,6 +754,8 @@ class MainWindow(QMainWindow):
             text = (self.tr("PROFILE {n}:  {name}").format(n=s.active_slot, name=profile.label.upper())
                     if profile.label else self.tr("PROFILE {n}").format(n=s.active_slot))
             self.profile_box.show_profile(text, self._profile_color(profile))
+        elif s.computer_id and profile is not None:
+            self.profile_box.show_profile(s.name_of(s.computer_id).upper(), self._profile_color(profile))
         levels = [slot for slot, _ in profile.dpi_levels()] if profile else []
         if profile and s.dpi_index in levels:
             self.live_dpi.show_dpi(profile.dpi[s.dpi_index], levels.index(s.dpi_index) + 1, len(levels))
@@ -747,12 +769,14 @@ class MainWindow(QMainWindow):
     def _show_osd(self):
         """Popup on DPI or profile changes, like G HUB's."""
         s = self.state
-        now = (s.active_slot, s.dpi_index)
+        now = (s.active_key, s.dpi_index)
         before, self._osd_seen = getattr(self, "_osd_seen", None), now
         if before is None or before == now or not settings.load().get("osd", True):
             return
         profile = s.profile()
-        if now[0] != before[0]:
+        if now[0] != before[0] and s.computer_id:
+            system.show_osd(s.name_of(s.computer_id))
+        elif now[0] != before[0]:
             name = profile.label if profile and profile.label else self.tr("Profile {slot}").format(slot=now[0])
             system.show_osd(self.tr("{name}  ·  slot {slot}").format(name=name, slot=now[0]))
         elif profile and now[1] is not None and now[1] < 5 and profile.dpi[now[1]]:

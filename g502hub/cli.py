@@ -72,6 +72,17 @@ def zone_label(dev, zone):
     return f"{zones[zone].name} (zone {zone})" if zone < len(zones) else f"zone {zone}"
 
 
+# Commands about the mouse's own profiles, or that would stop the app from seeing the buttons. While
+# G502 Hub has a profile of the computer on, the mouse is in host mode and the app is in charge of it.
+ONBOARD_ONLY = {"restore", "activate", "set", "bind", "led", "enable", "disable", "spy"}
+
+
+def check_mode(dev, command):
+    if command in ONBOARD_ONLY and dev.get_mode() != MODE_ONBOARD:
+        raise ValueError("the mouse is in host mode: a profile kept on the computer is on. Switch to one of the "
+                         "mouse's own in G502 Hub first (or, if it isn't running, run: g502hub mode onboard)")
+
+
 class Session:
     """Wraps a device and makes one automatic backup before the first write."""
 
@@ -395,6 +406,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         with G502() as dev:
+            check_mode(dev, args.cmd)
             args.func(dev, args)
     except (DeviceNotFound, ValueError, IOError, HidppError, TimeoutError) as e:
         sys.exit(f"g502hub: {e}")

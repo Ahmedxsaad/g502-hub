@@ -4,16 +4,17 @@ import time
 from math import log2
 from pathlib import Path
 
-from PySide6.QtCore import QPointF, QRectF, Qt, QUrl
-from PySide6.QtGui import QColor, QDesktopServices, QFont, QPainter, QRadialGradient
+from PySide6.QtCore import QRectF, Qt, QUrl
+from PySide6.QtGui import QColor, QDesktopServices, QFont, QPainter
 from PySide6.QtWidgets import (QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit,
                                QMenu, QMessageBox, QPushButton, QScrollArea, QToolButton, QVBoxLayout, QWidget)
 
-from ... import backup, sharing
+from ... import backup
 from .. import labels, theme
 from ..chrome import glow
 from ..widgets import LedSwatch, Switch, heading, muted, page_heading
 from . import Page
+from .computer_profiles import ComputerProfiles, export_profile, import_profile, paint_light
 from .sensitivity import dpi_label
 
 
@@ -143,6 +144,7 @@ class SlotCard(QFrame):
         menu.addAction(theme.icon("history"), self.tr("Import from a file…"), self._import)
         menu.addSeparator()
         copy = menu.addMenu(theme.icon("copy"), self.tr("Copy this profile to"))
+        self.to_computer = copy.addAction(self.tr("This computer"), lambda: page.computer.copy(slot))
         self.copy_actions = {other: copy.addAction(self.tr("Slot {other}").format(other=other),
                                                    lambda o=other: self._copy(o))
                              for other in range(1, 6) if other != slot}
@@ -151,19 +153,7 @@ class SlotCard(QFrame):
 
     def paintEvent(self, e):
         super().paintEvent(e)
-        # the profile's own light, glowing from the top of its card
-        p = QPainter(self)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        c = QColor(self.color)
-        g = QRadialGradient(QPointF(self.width() / 2, -20), self.width() * 0.85)
-        c.setAlphaF(0.30 if self.active else 0.13)
-        g.setColorAt(0, c)
-        c.setAlphaF(0)
-        g.setColorAt(1, c)
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(g)
-        p.setClipRect(self.rect().adjusted(1, 1, -1, -1))
-        p.drawRoundedRect(QRectF(self.rect()).adjusted(1, 1, -1, -1), 17, 17)
+        paint_light(self, self.color, self.active)
 
     def _renamed(self):
         text = self.name.text().strip() or None  # empty = the firmware's default name
@@ -174,49 +164,30 @@ class SlotCard(QFrame):
             self.page.state.edit(lambda p: setattr(p, "name", text), slot=self.slot, reload=False)
 
     def _export(self):
-        profile = self.page.state.profile(self.slot)
-        name = (profile.label or f"G502 profile {self.slot}").replace("/", "-")
-        title = self.tr("Export profile")
-        path, _ = QFileDialog.getSaveFileName(self, title, str(Path.home() / f"{name}{sharing.SUFFIX}"),
-                                              f"G502 Hub profiles (*{sharing.SUFFIX})")
-        if not path:
-            return
-        if not path.endswith(sharing.SUFFIX):
-            path += sharing.SUFFIX
-        try:
-            Path(path).write_text(sharing.export(profile, self.page.state.device_id))
-        except OSError as e:
-            QMessageBox.warning(self, title, self.tr("Couldn't save the file: {error}").format(error=e))
-            return
-        self.page.state.status.emit("ok", self.tr("Exported slot {slot} to {path}").format(slot=self.slot, path=path))
+        export_profile(self, self.page.state, self.slot)
 
     def _import(self):
-        title = self.tr("Import profile")
-        path, _ = QFileDialog.getOpenFileName(self, title, str(Path.home()),
-                                              f"G502 Hub profiles (*{sharing.SUFFIX});;All files (*)")
-        if not path:
+        found = import_profile(self, self.page.state)
+        if found is None:
             return
-        try:
-            s = self.page.state
-            profile, notes = sharing.load(Path(path).read_text(), s.device_id, s.info.sector_size)
-        except (OSError, UnicodeDecodeError, sharing.ShareError) as e:
-            QMessageBox.warning(self, title, self.tr("Couldn't import {filename}: {error}").format(filename=Path(path).name, error=e))
-            return
-        name = profile.label or Path(path).stem
+        profile, name, notes = found
         text = self.tr("Replace slot {slot} with \"{name}\"? Your backup keeps the current one.").format(slot=self.slot, name=name)
         if notes:
             text += "\n\n" + "\n".join(f"• {n}" for n in notes)
-        if QMessageBox.question(self, title, text) == QMessageBox.StandardButton.Yes:
+        if QMessageBox.question(self, self.tr("Import profile"), text) == QMessageBox.StandardButton.Yes:
+            self.page.set_specials(self.slot)
             self.page.state.replace_slot(self.slot, profile)
 
     def _reset(self):
         msg = self.tr("Replace slot {slot} with its factory profile? Your backup keeps the current one.").format(slot=self.slot)
         if QMessageBox.question(self, self.tr("Reset slot"), msg) == QMessageBox.StandardButton.Yes:
+            self.page.set_specials(self.slot)
             self.page.state.reset_slot(self.slot)
 
     def _copy(self, target):
         msg = self.tr("Overwrite slot {target} with slot {slot}?").format(target=target, slot=self.slot)
         if QMessageBox.question(self, self.tr("Copy profile"), msg) == QMessageBox.StandardButton.Yes:
+            self.page.set_specials(target, like=self.slot)
             self.page.state.copy_slot(self.slot, target)
 
     def show_profile(self, profile, enabled, active, has_lights=True, empty=False, lights=2):
@@ -283,8 +254,10 @@ class ProfilesPage(Page):
     def title(self):
         return self.tr("PROFILES")
 
-    def __init__(self, *args):
-        super().__init__(*args)
+    def __init__(self, state, view, keylabels, macros=None, rules=None):
+        super().__init__(state, view, keylabels)
+        self.macros = macros
+        self.computer = ComputerProfiles(state, macros, rules)
         self.open_editor = None  # set by the window: open the page that edits the active profile
         self.center = QScrollArea()
         self.center.setWidgetResizable(True)
@@ -297,6 +270,7 @@ class ProfilesPage(Page):
         self.cards = [SlotCard(self, n) for n in range(1, 6)]  # the HERO's 5; others have fewer
         self.slots = Cards(self.cards)
         col.addWidget(self.slots)
+        col.addWidget(self.computer)
 
         strip = QFrame()
         strip.setObjectName("Strip")
@@ -337,6 +311,19 @@ class ProfilesPage(Page):
         col.addWidget(self.device)
         col.addStretch()
         self.center.setWidget(inner)
+        state.computerChanged.connect(self.refresh)
+        if rules is not None:
+            rules.changed.connect(self._rules_changed)
+
+    def set_specials(self, slot, like=None):
+        """Another profile is going into a slot: forget the app macros and toggles that were on its
+        buttons, for those of the slot it's copied from."""
+        if self.macros is not None:
+            self.macros.set_specials(slot, self.macros.specials(like) if like else ({}, {}))
+
+    def _rules_changed(self):
+        if self.state.connected and self.center.isVisible():  # the cards say which rules use them
+            self.computer.refresh()
 
     def _show_last_backup(self):
         newest = max(backup.BACKUP_DIR.glob("*.json"), key=lambda f: f.stat().st_mtime, default=None) \
@@ -363,12 +350,14 @@ class ProfilesPage(Page):
         count = len(s.directory.entries)
         for card in self.cards:
             card.setVisible(card.slot <= count)
+            card.to_computer.setVisible(bool(s.host_buttons))
             for other, action in card.copy_actions.items():
                 action.setVisible(other <= count)
         for card, entry, profile in zip(self.cards, s.directory.entries, s.profiles):
             card.show_profile(profile, entry.enabled, card.slot == s.active_slot, bool(s.zones),
                               card.slot in s.empty, lights=len(s.zones))
         self.slots.reflow()
+        self.computer.refresh()
         self._show_last_backup()
 
     def _backup(self):

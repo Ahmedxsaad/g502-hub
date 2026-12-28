@@ -42,6 +42,7 @@ class Rule:
     color: str = "#14b4ff"    # for color / breathing
     period_ms: int = 4000     # for breathing
     slot: int | None = None   # onboard profile slot to switch to (its DPI levels, buttons...)
+    profile: str | None = None  # or the id of a profile on the computer (computer.py)
     enabled: bool = True
     id: str = field(default_factory=lambda: new_id())
 
@@ -79,6 +80,8 @@ class Rule:
             parts.append(LIGHTING[self.lighting])
         if self.slot:
             parts.append(f"profile slot {self.slot}")
+        if self.profile:
+            parts.append("a profile on this computer")
         return ", ".join(parts) or "nothing yet"
 
     def to_dict(self):
@@ -92,6 +95,8 @@ class Rule:
             raise ValueError(f"unknown trigger {rule.trigger!r}")
         if rule.lighting is not None and rule.lighting not in LIGHTING:
             rule.lighting = None
+        if not isinstance(rule.profile, str) or not rule.profile:
+            rule.profile = None
         return rule
 
 

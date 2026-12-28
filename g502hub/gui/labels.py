@@ -222,13 +222,19 @@ def rule_trigger(rule, game_names=None):
     return QCoreApplication.translate("Labels", "While playing media contains “{text}”").format(text=rule.value)
 
 
-def rule_action(rule):
-    """"Color #ff0000, profile slot 2", in the window's language."""
+def rule_action(rule, profile_name=lambda key: None):
+    """"Color #ff0000, profile slot 2", in the window's language. profile_name(id): what a profile on
+    the computer is called, or None if it's gone."""
     from ..rules import LIGHTING
     light = None
     if rule.lighting:
         name = QCoreApplication.translate("GamesPage", LIGHTING[rule.lighting])
         light = f"{name} {rule.color}" if rule.lighting in ("color", "breathing") else name
+    if rule.profile:
+        name = profile_name(rule.profile)
+        profile = (QCoreApplication.translate("Labels", "Profile “{name}”").format(name=name) if name else
+                   QCoreApplication.translate("Labels", "Profile deleted: pick another"))
+        return f"{light} · {profile}" if light else profile
     if light and rule.slot:
         return QCoreApplication.translate("Labels", "{lighting}, profile slot {slot}").format(lighting=light, slot=rule.slot)
     if rule.slot:

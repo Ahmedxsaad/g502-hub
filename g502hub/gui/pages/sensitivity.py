@@ -438,7 +438,7 @@ class SensitivityPage(Page):
 
     def _edit(self, change, dpi_index=None):
         if not self.pending:
-            self.pending_slot = self.state.active_slot
+            self.pending_slot = self.state.active_key
         self.pending.append(change)
         if dpi_index is not None:
             self.pending_index = dpi_index
@@ -476,7 +476,7 @@ class SensitivityPage(Page):
 
     def _slot_changed(self):
         """Another profile came up (G9, the picker, a rule): the draft was for the one before."""
-        if self.pending and self.state.active_slot != self.pending_slot:
+        if self.pending and self.state.active_key != self.pending_slot:
             self._clear()
             self.state.status.emit("info", self.tr("The DPI changes weren't applied: the profile changed."))
             self.refresh()

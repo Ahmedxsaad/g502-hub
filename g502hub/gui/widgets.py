@@ -1038,11 +1038,22 @@ class Dropdown(QComboBox):
 
     def __init__(self, choices, parent=None):
         super().__init__(parent)
+        self._choices, self.values = None, []
+        self.set_choices(choices)
+        self.activated.connect(lambda i: self.changed.emit(self.values[i]))
+
+    def set_choices(self, choices):
+        """Other choices; the chosen one stays if it's still among them."""
+        choices = list(choices)
+        if choices == self._choices:
+            return  # it may be open right now
+        chosen, self._choices = self.value(), choices
+        self.clear()
         self.values = []
         for value, label in choices:
             self.addItem(label, value)
             self.values.append(value)
-        self.activated.connect(lambda i: self.changed.emit(self.values[i]))
+        self.set_value(chosen)
 
     def value(self):
         i = self.currentIndex()

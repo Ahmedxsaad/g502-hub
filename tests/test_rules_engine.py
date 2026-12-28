@@ -26,7 +26,7 @@ def engine(monkeypatch):
     clock = SimpleNamespace(now=100.0)
     monkeypatch.setattr(rules_engine.time, "monotonic", lambda: clock.now)
     monkeypatch.setattr(rules_engine.settings, "load", lambda: {})
-    state = MagicMock(connected=True, active_slot=1)
+    state = MagicMock(connected=True, heading_key=1)
     live = SimpleNamespace(override=None)
     live.set_override = lambda spec: setattr(live, "override", spec)
     e = RulesEngine(state, live)
@@ -45,7 +45,7 @@ def tick(e, ctx, seconds=0.3):
 def test_a_short_gap_keeps_the_rule_on(engine):
     tick(engine, playing("Song A"))
     assert engine.active.name == "Spotify" and engine.live.override["lighting"] == "audio"
-    engine.state.activate.assert_called_once_with(2)
+    engine.state.activate.assert_called_once_with(2, remember=False)
     for _ in range(5):  # 1.5 s between tracks: nothing playing
         tick(engine, IDLE)
     assert engine.active.name == "Spotify" and engine.live.override["lighting"] == "audio"
@@ -55,11 +55,11 @@ def test_a_short_gap_keeps_the_rule_on(engine):
 
 def test_the_rule_ends_once_the_gap_lasts(engine):
     tick(engine, playing("Song A"))
-    engine.state.active_slot = 2
+    engine.state.heading_key = 2
     for _ in range(12):  # 3.6 s
         tick(engine, IDLE)
     assert engine.active is None and engine.live.override is None
-    engine.state.activate.assert_called_with(1)  # back to the profile from before
+    engine.state.activate.assert_called_with(1, remember=False)  # back to the profile from before
 
 
 def test_turning_a_rule_off_ends_it_at_once(engine):

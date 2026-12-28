@@ -156,7 +156,7 @@ class RuleCard(QFrame):
             dot.setFixedSize(8, 8)
             dot.setStyleSheet(f"background: {rule.color}; border-radius: 4px;")
             action.addWidget(dot, 0, Qt.AlignmentFlag.AlignVCenter)
-        action.addWidget(muted(labels.rule_action(rule), "Faint"), 1)
+        action.addWidget(muted(labels.rule_action(rule, page.profile_name), "Faint"), 1)
         texts.addLayout(action)
         row.addLayout(texts, 1)
         on = Switch()
@@ -208,6 +208,7 @@ class GamesPage(Page):
         self.layout.addStretch()
         self._show_intro()
         engine.changed.connect(self._engine_changed)
+        state.computerChanged.connect(self.refresh)
 
     # ------------------------------------------------------------ list
 
@@ -417,11 +418,14 @@ class GamesPage(Page):
         lcol.addWidget(self.lighting_hint)
         col.addWidget(self.lighting_box)
 
-        col.addWidget(heading(self.tr("Profile slot")))
-        col.addWidget(muted(self.tr("Switch to an onboard profile (its DPI levels, buttons and report rate) "
+        col.addWidget(heading(self.tr("Profile")))
+        col.addWidget(muted(self.tr("Switch to another profile (its DPI levels, buttons and report rate) "
                                     "while the rule matches."), "Faint"))
-        slot_choices = [(None, self.tr("Don't change"))] + [(n, self.tr("Slot {n}").format(n=n)) for n in range(1, 6)]
-        self.slot = Dropdown(slot_choices)
+        self.slot = Dropdown([])  # a slot, or the id of a profile on the computer
+        # a long profile name mustn't widen the panel
+        self.slot.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        self.slot.setMinimumContentsLength(10)
+        self.slot_names()
         col.addWidget(self.slot)
 
         col.addSpacing(6)
@@ -461,7 +465,8 @@ class GamesPage(Page):
         self.lighting_box.setVisible(self._has_lights())
         self.color.set_color(QColor(r.color))
         self.period.set_value(r.period_ms)
-        self.slot.set_value(r.slot)
+        self.slot_names(missing=r.profile)
+        self.slot.set_value(r.profile or r.slot)
         self.delete_btn.setVisible(not new)
         self._show_value_inputs()
         self._show_lighting_inputs()
@@ -523,12 +528,13 @@ class GamesPage(Page):
         r.lighting = self.lighting.value() if self._has_lights() else None
         r.color = self.color.color().name()
         r.period_ms = self.period.slider.value()
-        r.slot = self.slot.value()
+        target = self.slot.value()
+        r.slot, r.profile = (None, target) if isinstance(target, str) else (target, None)
         if not r.value:
             self.value_hint.setText(self.tr("Type what to look for first."))
             return
-        if not r.lighting and not r.slot and not self._has_lights():
-            self.value_hint.setText(self.tr("Pick a profile slot for this rule to switch to."))
+        if not r.lighting and not target and not self._has_lights():
+            self.value_hint.setText(self.tr("Pick a profile for this rule to switch to."))
             return
         if self.editing_new:
             self.engine.add(r)
@@ -570,11 +576,21 @@ class GamesPage(Page):
         self.intro.setText(self.tr("The mouse follows what you do: a game, an app, a video. The first rule that "
                                    "matches wins; when none does, your profile comes back."))
 
-    def slot_names(self):
-        count = len(self.state.profiles) or 5  # the HERO's 5 until a mouse is read
-        for value in self.slot.values:
-            if value:
-                self.slot.set_choice_visible(value, value <= count)
-                profile = self.state.profile(value) if value <= len(self.state.profiles) else None
-                name_suffix = f" · {profile.label}" if profile and profile.label else ""
-                self.slot.set_choice_text(value, self.tr("Slot {value}").format(value=value) + name_suffix)
+    def profile_name(self, key):
+        """What a profile on the computer is called, or None if it's gone."""
+        return self.state.name_of(key) if self.state.computer_profile(key) is not None else None
+
+    def slot_names(self, missing=None):
+        """Every profile a rule can switch to. missing: one its rule has, listed even if it was deleted."""
+        s = self.state
+        choices = [(None, self.tr("Don't change"))]
+        for n in range(1, (len(s.profiles) or 5) + 1):  # the HERO's 5 until a mouse is read
+            profile = s.profile(n) if n <= len(s.profiles) else None
+            choices.append((n, self.tr("Slot {value}").format(value=n) +
+                            (f" · {profile.label}" if profile and profile.label else "")))
+        choices += [(item.id, self.tr("{name} · on this computer").format(name=s.name_of(item.id)))
+                    for item in s.computer_profiles()]
+        missing = missing or (self.editing.profile if self.editing else None)
+        if missing and missing not in [key for key, _ in choices]:
+            choices.append((missing, self.tr("A profile that isn't there any more")))
+        self.slot.set_choices(choices)

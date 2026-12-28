@@ -28,7 +28,8 @@ class RulesEngine(QObject):
         self.error = None
         self.seen_apps = []    # recently active window classes, newest first
         self.seen_media = []   # recently playing media titles, newest first
-        self._slot_before = None  # where to go back to when a rule that switched slots ends
+        self._before = None  # the profile to go back to when a rule that switched profiles ends
+        self._waiting = False  # a rule wants another profile, but the mouse isn't there
         self._gone_since = None  # when the active rule stopped matching (it ends after GRACE_S)
         self._timer = QTimer(self, interval=TICK_MS)
         self._timer.timeout.connect(self._tick)
@@ -91,6 +92,8 @@ class RulesEngine(QObject):
         rule = self._settled(rules.first_match(self.rules, ctx))
         if (rule.to_dict() if rule else None) != (self.active.to_dict() if self.active else None):
             self._switch(rule)
+        elif self._waiting and self.state.connected:
+            self._show_profile(rule)
         # Recomputed every tick, so e.g. "any game" follows the game that's running; while a rule
         # waits out its grace, it keeps the game it had (no flash of the fallback color)
         game, art = ctx.game, rules.art_for(rule, ctx)
@@ -126,19 +129,36 @@ class RulesEngine(QObject):
             seen.insert(0, value)
             del seen[keep:]
 
+    def target(self, rule):
+        """The key of the profile a rule switches to, or None (also when it was deleted)."""
+        if rule is None:
+            return None
+        if rule.profile:
+            return rule.profile if self.state.computer_profile(rule.profile) is not None else None
+        return rule.slot
+
+    def _show_profile(self, rule, before=None):
+        """Switch to the profile a rule wants, or back once none does. before: the rule until now."""
+        s, target = self.state, self.target(rule)
+        self._waiting = bool(target) and not s.connected
+        if target and s.connected:
+            if self._before is None:
+                self._before = s.heading_key
+            if s.heading_key != target:
+                s.activate(target, remember=False)
+        elif self._before is not None and not target:
+            # Go back, unless the user moved to another profile meanwhile
+            if s.connected and before is not None and s.heading_key == self.target(before):
+                if isinstance(self._before, str) and s.computer_profile(self._before) is None:
+                    s.leave_computer()  # it was deleted meanwhile
+                else:
+                    s.activate(self._before, remember=False)
+            self._before = None
+
     def _switch(self, rule):
         before, self.active = self.active, rule
         s = self.state
-        if rule and rule.slot and s.connected:
-            if self._slot_before is None:
-                self._slot_before = s.active_slot
-            if s.active_slot != rule.slot:
-                s.activate(rule.slot)
-        elif self._slot_before is not None:
-            # Go back, unless the user moved to another slot meanwhile
-            if s.connected and before is not None and s.active_slot == before.slot:
-                s.activate(self._slot_before)
-            self._slot_before = None
+        self._show_profile(rule, before)
         if rule:
             s.status.emit("ok", self.tr("Rule “{name}” is on").format(name=rule.name))
         elif before:

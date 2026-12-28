@@ -878,3 +878,311 @@ def test_specials_follow_a_copy(rig):
     assert set(engine.uses(macro.id)) == {(1, 0, G4), (key, 0, G4)}
     engine.set_specials(key)
     assert engine.specials(key) == ({}, {}) and engine.specials(1)[1] == {f"0:{G5}": Key(0, W)}
+
+
+# ------------------------------------------------------------ rules
+
+from g502hub import context  # noqa: E402
+from g502hub.gui import rules_engine  # noqa: E402
+from g502hub.rules import Rule  # noqa: E402
+
+GAME = context.Context(app="eldenring", title="", pid=1, game=context.Game(1245620, "ELDEN RING", 1, None), media=())
+DESKTOP = context.Context(app="plasmashell", title="", pid=None, game=None, media=())
+
+
+@pytest.fixture
+def rules(rig, monkeypatch):
+    clock = SimpleNamespace(now=1000.0)
+    monkeypatch.setattr(rules_engine, "time", SimpleNamespace(monotonic=lambda: clock.now))
+    engine = rules_engine.RulesEngine(rig.state, SimpleNamespace(override=None, set_override=lambda spec: None))
+    engine.watcher = SimpleNamespace(current=lambda: engine.ctx)
+
+    def tick(ctx, seconds=0.3):
+        engine.ctx = ctx
+        clock.now += seconds
+        engine._tick()
+        rig.settle()
+    engine.tick = tick
+
+    def ended():
+        engine.tick(DESKTOP)
+        engine.tick(DESKTOP, rules_engine.GRACE_S + 1)
+    engine.ended = ended
+    return engine
+
+
+def test_a_rule_brings_a_computer_profile_and_takes_it_away(rig, rules):
+    key, slot = rig.add("Elden Ring", {G4: Key(0, A)}), rig.state.active_slot
+    rules.rules = [Rule("Elden Ring", "game", "1245620", profile=key)]
+    rules.tick(GAME)
+    assert rig.state.active_key == key and rig.dev.mode == MODE_HOST
+    rig.tap(G4)
+    assert rig.uinput.keys == [(KEY_A, 1), (KEY_A, 0)]
+    rules.ended()
+    assert rig.state.active_key == slot and rig.dev.mode == MODE_ONBOARD
+    assert settings.load().get("computer_profile") is None
+
+
+def test_a_rule_goes_back_to_the_computer_profile_from_before(rig, rules):
+    mine, game = rig.add("Desk"), rig.add("Game")
+    rig.turn_on(mine)
+    rules.rules = [Rule("Any", "game", "any", profile=game), Rule("Two", "app", "firefox", slot=2)]
+    rules.tick(GAME)
+    assert rig.state.active_key == game
+    rules.tick(context.Context(app="firefox", title="", pid=None, game=None, media=()))
+    assert rig.state.active_key == 2  # another rule takes over
+    rules.ended()
+    assert rig.state.active_key == mine and settings.load()["computer_profile"] == mine
+
+
+def test_a_rule_leaves_the_users_own_choice_alone(rig, rules):
+    game = rig.add("Game")
+    rules.rules = [Rule("Any", "game", "any", profile=game)]
+    rules.tick(GAME)
+    rig.turn_on(3)  # the user picks another one while playing
+    rules.ended()
+    assert rig.state.active_key == 3
+
+
+def test_a_rule_with_a_deleted_profile(rig, rules):
+    mine, game = rig.add("Desk"), rig.add("Game")
+    slot = rig.state.active_slot
+    rules.rules = [Rule("Any", "game", "any", profile=game)]
+    rig.turn_on(mine)
+    rules.tick(GAME)
+    rig.state.remove_computer_profile(mine)  # nothing to go back to
+    rules.ended()
+    assert rig.state.active_key == slot and rig.dev.mode == MODE_ONBOARD
+    rig.state.remove_computer_profile(game)
+    rules.tick(GAME)
+    assert rules.active is not None and rig.state.active_key == slot
+
+
+def test_a_rule_waits_for_the_mouse(rig, rules):
+    key = rig.add("Game")
+    rules.rules = [Rule("Any", "game", "any", profile=key)]
+    rig.dev.gone = True
+    rig.state._poll()
+    rig.settle()
+    rules.tick(GAME)
+    rig.dev.gone = False
+    rig.state.load()
+    rig.settle(lambda: rig.state.connected)
+    rules.tick(GAME)
+    assert rig.state.active_key == key
+
+
+def test_rules_keep_their_profile_on_disk():
+    rule = Rule("Any", "game", "any", profile="c1234567")
+    assert Rule.from_dict(json.loads(json.dumps(rule.to_dict()))) == rule
+    old = {k: v for k, v in rule.to_dict().items() if k != "profile"}
+    assert Rule.from_dict(old).profile is None and Rule.from_dict({**old, "profile": 7}).profile is None
+
+
+# ------------------------------------------------------------ the pages
+
+from unittest.mock import MagicMock  # noqa: E402
+
+from PySide6.QtWidgets import QMessageBox  # noqa: E402
+
+from g502hub.gui import labels  # noqa: E402
+from g502hub.gui.pages import computer_profiles  # noqa: E402
+from g502hub.gui.pages.assignments import AssignmentsPage  # noqa: E402
+from g502hub.gui.pages.games import GamesPage  # noqa: E402
+from g502hub.gui.pages.profiles import ProfilesPage  # noqa: E402
+
+
+@pytest.fixture
+def page(rig):
+    rules = MagicMock(rules=[], seen_media=[], seen_apps=[], active=None, context=None)
+    p = ProfilesPage(rig.state, MagicMock(), MagicMock(), rig.engine, rules)
+    p.undo = []
+    p.computer.toast = lambda text, undo: p.undo.append(undo)
+    p.refresh()
+    yield p
+    p.center.deleteLater()
+
+
+def names(page):
+    return [card.name.text() for card in page.computer.cards.values()]
+
+
+def test_the_page_makes_renames_and_deletes(rig, page):
+    section, state = page.computer, rig.state
+    assert not section.none.isHidden() and section.cards == {}
+    key = section.copy(state.active_key, "New profile")
+    again = section.copy(key)
+    assert names(page) == ["New profile", "New profile 2"] and section.none.isHidden()
+    card = section.cards[key]
+    card.name.setText("Zelda")
+    card._renamed()
+    state.flush()
+    page.refresh()
+    assert names(page) == ["New profile 2", "Zelda"] and section.cards[key] is card
+    card.name.setText("   ")
+    card._renamed()
+    assert card.name.text() == "Zelda"  # it can't go without a name
+    rig.engine.set_toggle(key, 0, G4, Key(0, W))
+    section.delete(key)
+    assert names(page) == ["New profile 2"] and rig.engine.specials(key) == ({}, {})
+    page.undo[-1]()
+    assert names(page) == ["New profile 2", "Zelda"] and rig.engine.specials(key)[1] == {f"0:{G4}": Key(0, W)}
+    card = section.cards[again]
+    assert not card.activate_btn.isHidden() and card.edit_btn.isHidden()
+    card.activate_btn.click()
+    rig.settle()
+    page.refresh()
+    assert state.active_key == again and card.active and not card.edit_btn.isHidden()
+    assert not any(c.active for c in page.cards)
+
+
+def test_long_names_stay_within_the_profiles_memory(rig, page):
+    section = page.computer
+    long = "The Elder Scrolls V Skyrim"
+    first, second = section.copy(1, long), section.copy(1, long)
+    assert rig.state.name_of(first) == long[:24]
+    assert rig.state.name_of(second) == long[:22] + " 2" and len(rig.state.name_of(second)) == 24
+    emoji = section.copy(1, "🎮" * 24)
+    assert computer.Store().get(emoji).profile.name == "🎮" * 12  # two units each
+
+
+def test_an_empty_slot_is_copied_as_its_factory_profile(rig, page):
+    rig.state.empty.add(2)
+    rig.state.profiles[1] = onboard.Profile.decode(b"\xff" * 255)
+    key = page.computer.copy(2, "Fresh")
+    assert computer.Store().get(key).profile.dpi == rig.state.factory[1 % len(rig.state.factory)].dpi
+
+
+def test_a_card_says_which_rules_bring_it(rig, page):
+    key = page.computer.copy(1, "Elden Ring")
+    page.computer.rules.rules = [Rule("ELDEN RING", "game", "1245620", profile=key),
+                                 Rule("Off", "game", "1", profile=key, enabled=False)]
+    page.refresh()
+    assert page.computer.cards[key].used.text() == "Comes on with: ELDEN RING"
+
+
+def test_copying_to_the_mouse_takes_macros_and_toggles(rig, page, monkeypatch):
+    engine, state = rig.engine, rig.state
+    engine.save(macros.Macro("Loot", [macros.Step("key", {"combo": "a"})], mode="once", target="mouse"))
+    engine.save(macros.Macro("Chat", [macros.Step("key", {"combo": "b"})], mode="toggle", target="app"))
+    loot, chat = engine.macros
+    key = state.add_computer_profile(a_profile("Game"))
+    engine.assign(key, 0, G4, loot.id)
+    engine.assign(key, 0, G5, chat.id)
+    engine.set_toggle(key, 0, 5, Key(0, W))
+    engine.set_toggle(3, 0, 6, Key(0, B))  # the slot's own, which goes
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.Yes)
+    page.computer.cards[key]._to_slot(3)
+    state.flush()
+    rig.settle()
+    state.flush()
+    rig.settle()
+    saved = onboard.Profile.decode(rig.dev.sectors[3])
+    assert saved.name == "Game" and isinstance(saved.buttons[G4], Macro)
+    assert engine.specials(3) == ({f"0:{G5}": chat.id}, {"0:5": Key(0, W)})
+    assert {(3, 0, G4), (key, 0, G4)} <= set(engine.uses(loot.id))
+
+
+def test_replacing_a_slot_forgets_its_app_macros(rig, page, monkeypatch):
+    engine = rig.engine
+    monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.Yes)
+    engine.set_toggle(1, 0, G4, Key(0, W))
+    page.cards[0]._copy(2)
+    assert engine.specials(2)[1] == {f"0:{G4}": Key(0, W)}  # its buttons were copied, so was this
+    page.cards[1]._reset()
+    assert engine.specials(2) == ({}, {}) and engine.specials(1)[1]
+
+
+def test_a_shared_profile_from_a_file(rig, page, tmp_path, monkeypatch):
+    path = tmp_path / "friend.g502profile"
+    path.write_text(sharing.export(a_profile("Aim", {G4: Macro(9, 0)}), "046d:c08b"))
+    monkeypatch.setattr(computer_profiles.QFileDialog, "getOpenFileName", lambda *a: (str(path), ""))
+    told = []
+    monkeypatch.setattr(QMessageBox, "information", lambda *a: told.append(a[-1]))
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a: told.append(a[-1]))
+    page.computer._from_file()
+    assert names(page) == ["Aim"] and "macro" in told[0]
+    path.write_text("junk")
+    page.computer._from_file()
+    assert names(page) == ["Aim"] and "friend.g502profile" in told[1]
+
+
+def test_a_mouse_without_host_mode_has_no_section(rig, page):
+    key = page.computer.copy(1, "Nope")
+    rig.state.host_buttons = 0
+    page.refresh()
+    assert page.computer.isHidden() and not page.cards[0].to_computer.isVisible()
+    slot = rig.state.active_slot
+    rig.turn_on(key)
+    assert rig.state.active_key == slot and rig.dev.mode == MODE_ONBOARD
+
+
+def test_the_buttons_page_edits_the_computer_profile(rig):
+    key = rig.add("Game")
+    rig.turn_on(key)
+    before = dict(rig.dev.sectors)
+    view, keylabels = MagicMock(), rig.engine.keylabels
+    keylabels.usage_for = lambda char: A
+    keylabels.combo = lambda mods, usage: "A"
+    keylabels.key = lambda usage: "A"
+    p = AssignmentsPage(rig.state, view, keylabels, rig.engine)
+    p.on_view_click(G4)
+    p._assign(Key(0, B))
+    rig.state.flush()
+    rig.settle()
+    rig.tap(G4)
+    assert rig.uinput.keys == [(KEY_B, 1), (KEY_B, 0)]
+    p._assign(Key(0, W), toggle=True)
+    assert rig.engine.toggle_on(key, 0, G4) == Key(0, W)
+    p._restore_default()
+    assert rig.engine.specials(key) == ({}, {}) and rig.state.profile(key).buttons[G4] == rig.state.factory[0].buttons[G4]
+    assert rig.dev.sectors == before
+    p.panel.deleteLater()
+
+
+def test_the_rule_editor_lists_them(rig):
+    key = rig.add("Elden Ring")
+    rule = Rule("Game", "game", "any", profile=key)
+    engine = MagicMock(rules=[rule], seen_media=[], seen_apps=[], active=None, context=None, error=None)
+    p = GamesPage(rig.state, MagicMock(), MagicMock(), engine)
+    p.edit(rule)
+    assert p.slot.value() == key and p.slot.values == [None, 1, 2, 3, 4, 5, key]
+    assert labels.rule_action(rule, p.profile_name) == "Profile “Elden Ring”"
+    p.slot.set_value(2)
+    p._save()
+    saved = engine.update.call_args[0][0]
+    assert (saved.slot, saved.profile) == (2, None)
+    p.edit(rule)
+    rig.state.remove_computer_profile(key)
+    assert p.slot.value() == key  # opening a rule never changes it behind your back
+    p._save()
+    assert engine.update.call_args[0][0].profile == key
+    assert "deleted" in labels.rule_action(rule, p.profile_name)
+    p.panel.deleteLater()
+
+
+# ------------------------------------------------------------ the command line
+
+def test_the_command_line_stays_out_of_the_way(monkeypatch, capsys):
+    from g502hub import cli
+    dev = HostG502()
+    dev.mode = MODE_HOST
+    monkeypatch.setattr(cli, "G502", lambda: _Opened(dev))
+    for command in (["activate", "2"], ["bind", "1", "g4", "back"], ["spy", "--seconds", "0"], ["disable", "2"]):
+        with pytest.raises(SystemExit, match="host mode"):
+            cli.main(command)
+    assert dev.log == [] and dev.writes == []
+    cli.main(["mode", "onboard"])
+    cli.main(["activate", "2"])
+    assert dev.current == 2
+
+
+class _Opened:
+    def __init__(self, dev):
+        self.dev = dev
+
+    def __enter__(self):
+        return self.dev
+
+    def __exit__(self, *exc):
+        pass

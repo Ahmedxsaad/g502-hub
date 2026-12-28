@@ -71,7 +71,7 @@ def draft_page():
             return [(i, d) for i, d in enumerate(self.dpi) if d not in (0, 0xFFFF)]
     profile = Profile(dpi=[800, 1600, 3200, 0, 0], default_dpi_index=1, shift_dpi_index=0,
                       report_interval_ms=1, buttons=[Unassigned()] * 11)
-    state = MagicMock(dpi_ranges=[(100, 25600, 50)], dpi_range=(100, 25600, 50), dpi_index=1, active_slot=1)
+    state = MagicMock(dpi_ranges=[(100, 25600, 50)], dpi_range=(100, 25600, 50), dpi_index=1, active_key=1)
     state.profile.return_value = profile
     state.edit.side_effect = lambda fn, **kw: fn(profile)
     page = SensitivityPage(state, MagicMock(), MagicMock())
@@ -109,7 +109,7 @@ def test_discard_goes_back_to_whats_on_the_mouse(app):
 def test_a_profile_switch_drops_the_draft(app):
     page, profile, state = draft_page()
     page._set_dpi(0, 1000)
-    state.active_slot = 2
+    state.active_key = 2
     page._slot_changed()
     assert not page.pending and page.apply_bar.isHidden()
     state.status.emit.assert_called()
