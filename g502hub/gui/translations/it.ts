@@ -361,6 +361,11 @@
         <translation>Canc</translation>
     </message>
     <message>
+        <location filename="../pages/assignments.py" line="47"/>
+        <source>Scroll Lock</source>
+        <translation>Bloc Scorr</translation>
+    </message>
+    <message>
         <location filename="../pages/assignments.py" line="63"/>
         <source>BUTTONS</source>
         <translation>PULSANTI</translation>

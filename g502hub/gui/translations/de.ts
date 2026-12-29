@@ -361,6 +361,11 @@
         <translation>Entf</translation>
     </message>
     <message>
+        <location filename="../pages/assignments.py" line="47"/>
+        <source>Scroll Lock</source>
+        <translation>Rollen</translation>
+    </message>
+    <message>
         <location filename="../pages/assignments.py" line="63"/>
         <source>BUTTONS</source>
         <translation>TASTEN</translation>

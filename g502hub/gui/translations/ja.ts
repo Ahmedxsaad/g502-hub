@@ -361,6 +361,11 @@
         <translation>Delete</translation>
     </message>
     <message>
+        <location filename="../pages/assignments.py" line="47"/>
+        <source>Scroll Lock</source>
+        <translation>Scroll Lock</translation>
+    </message>
+    <message>
         <location filename="../pages/assignments.py" line="63"/>
         <source>BUTTONS</source>
         <translation>ボタン</translation>

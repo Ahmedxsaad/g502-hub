@@ -361,6 +361,11 @@
         <translation>删除</translation>
     </message>
     <message>
+        <location filename="../pages/assignments.py" line="47"/>
+        <source>Scroll Lock</source>
+        <translation>滚动锁定</translation>
+    </message>
+    <message>
         <location filename="../pages/assignments.py" line="72"/>
         <source>Primary</source>
         <translation>默认层</translation>

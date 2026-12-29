@@ -361,6 +361,11 @@
         <translation>Supr</translation>
     </message>
     <message>
+        <location filename="../pages/assignments.py" line="47"/>
+        <source>Scroll Lock</source>
+        <translation>Bloq Despl</translation>
+    </message>
+    <message>
         <location filename="../pages/assignments.py" line="63"/>
         <source>BUTTONS</source>
         <translation>BOTONES</translation>
