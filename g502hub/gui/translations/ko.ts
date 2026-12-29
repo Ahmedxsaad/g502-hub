@@ -361,224 +361,229 @@
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="62"/>
+        <location filename="../pages/assignments.py" line="47"/>
+        <source>Scroll Lock</source>
+        <translation>Scroll Lock</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="63"/>
         <source>BUTTONS</source>
         <translation>버튼</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="71"/>
+        <location filename="../pages/assignments.py" line="72"/>
         <source>Primary</source>
         <translation>기본</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="71"/>
+        <location filename="../pages/assignments.py" line="72"/>
         <source>G-Shift</source>
         <translation>G-Shift</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="107"/>
+        <location filename="../pages/assignments.py" line="108"/>
         <source>Reset</source>
         <translation>초기화</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="110"/>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="111"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>Restore default</source>
         <translation>기본값으로 복원</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="113"/>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="114"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>Disable</source>
         <translation>비활성화</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="131"/>
+        <location filename="../pages/assignments.py" line="132"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>토글: 한 번 누르면 누른 상태가 유지되고, 다시 누르면 해제돼요</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="151"/>
+        <location filename="../pages/assignments.py" line="152"/>
         <source>Search every action</source>
         <translation>모든 동작 검색</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Commands</source>
         <translation>명령</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Keys</source>
         <translation>키</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Media</source>
         <translation>미디어</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="157"/>
+        <location filename="../pages/assignments.py" line="158"/>
         <source>Macros</source>
         <translation>매크로</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="163"/>
+        <location filename="../pages/assignments.py" line="164"/>
         <source>Nothing matches that.</source>
         <translation>일치하는 항목이 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="169"/>
+        <location filename="../pages/assignments.py" line="170"/>
         <source>Mouse</source>
         <translation>마우스</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="170"/>
+        <location filename="../pages/assignments.py" line="171"/>
         <source>Left click</source>
         <translation>왼쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="171"/>
+        <location filename="../pages/assignments.py" line="172"/>
         <source>Right click</source>
         <translation>오른쪽 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="172"/>
+        <location filename="../pages/assignments.py" line="173"/>
         <source>Middle click</source>
         <translation>가운데 클릭</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="173"/>
+        <location filename="../pages/assignments.py" line="174"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="174"/>
+        <location filename="../pages/assignments.py" line="175"/>
         <source>Forward</source>
         <translation>앞으로</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="176"/>
+        <location filename="../pages/assignments.py" line="177"/>
         <source>Scroll</source>
         <translation>스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="177"/>
+        <location filename="../pages/assignments.py" line="178"/>
         <source>Scroll left</source>
         <translation>왼쪽으로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="178"/>
+        <location filename="../pages/assignments.py" line="179"/>
         <source>Scroll right</source>
         <translation>오른쪽으로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="179"/>
+        <location filename="../pages/assignments.py" line="180"/>
         <source>Scroll up</source>
         <translation>위로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="180"/>
+        <location filename="../pages/assignments.py" line="181"/>
         <source>Scroll down</source>
         <translation>아래로 스크롤</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="182"/>
+        <location filename="../pages/assignments.py" line="183"/>
         <source>Sensitivity</source>
         <translation>감도</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="183"/>
+        <location filename="../pages/assignments.py" line="184"/>
         <source>DPI up</source>
         <translation>DPI 증가</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="184"/>
+        <location filename="../pages/assignments.py" line="185"/>
         <source>DPI down</source>
         <translation>DPI 감소</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="185"/>
+        <location filename="../pages/assignments.py" line="186"/>
         <source>DPI cycle</source>
         <translation>DPI 순환</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="186"/>
+        <location filename="../pages/assignments.py" line="187"/>
         <source>DPI default</source>
         <translation>DPI 기본값</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="187"/>
+        <location filename="../pages/assignments.py" line="188"/>
         <source>DPI shift (sniper)</source>
         <translation>DPI 시프트(스나이퍼)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="189"/>
+        <location filename="../pages/assignments.py" line="190"/>
         <source>Profiles</source>
         <translation>프로필</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="190"/>
+        <location filename="../pages/assignments.py" line="191"/>
         <source>Next profile</source>
         <translation>다음 프로필</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="191"/>
+        <location filename="../pages/assignments.py" line="192"/>
         <source>Previous profile</source>
         <translation>이전 프로필</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="192"/>
+        <location filename="../pages/assignments.py" line="193"/>
         <source>Cycle profiles</source>
         <translation>프로필 순환</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="194"/>
+        <location filename="../pages/assignments.py" line="195"/>
         <source>Layers</source>
         <translation>레이어</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="195"/>
+        <location filename="../pages/assignments.py" line="196"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift(누르고 있기)</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="238"/>
+        <location filename="../pages/assignments.py" line="239"/>
         <source>Keys most keyboards don&apos;t have</source>
         <translation>대부분의 키보드에 없는 키</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="246"/>
+        <location filename="../pages/assignments.py" line="247"/>
         <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
         <translation>Linux에서는 일부 키가 다른 기능을 합니다. F20은 마이크 음소거, F21~F23은 터치패드 제어입니다. 일반 키로 사용하려면 데스크톱의 키보드 옵션에서 “F13-F24 키를 일반 펑션 키로 사용”을 켜세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="223"/>
+        <location filename="../pages/assignments.py" line="224"/>
         <source>Common shortcuts</source>
         <translation>자주 쓰는 단축키</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="70"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Buttons</source>
         <translation>버튼</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="70"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Pick a button on the mouse, then choose what it does.</source>
         <translation>마우스에서 버튼을 고른 다음 동작을 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="273"/>
+        <location filename="../pages/assignments.py" line="274"/>
         <source>Make a macro…</source>
         <translation>매크로 만들기…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="328"/>
+        <location filename="../pages/assignments.py" line="329"/>
         <source>Remove left click?</source>
         <translation>왼쪽 클릭을 해제할까요?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="329"/>
+        <location filename="../pages/assignments.py" line="330"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -587,64 +592,64 @@ Continue?</source>
 계속할까요?</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="364"/>
+        <location filename="../pages/assignments.py" line="365"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action}(토글), 앱에서 실행</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="368"/>
+        <location filename="../pages/assignments.py" line="383"/>
         <source>saved on the mouse</source>
         <translation>마우스에 저장됨</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="367"/>
-        <location filename="../pages/assignments.py" line="382"/>
+        <location filename="../pages/assignments.py" line="368"/>
+        <location filename="../pages/assignments.py" line="383"/>
         <source>run by the app</source>
         <translation>앱에서 실행</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="374"/>
+        <location filename="../pages/assignments.py" line="375"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>{button}에 매크로를 할당하지 못했어요: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="388"/>
+        <location filename="../pages/assignments.py" line="389"/>
         <source>Pick a macro for this button.</source>
         <translation>이 버튼에 할당할 매크로를 선택하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="389"/>
+        <location filename="../pages/assignments.py" line="390"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>아직 매크로가 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="411"/>
+        <location filename="../pages/assignments.py" line="412"/>
         <source>G-Shift layer: </source>
         <translation>G-Shift 레이어: </translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="433"/>
+        <location filename="../pages/assignments.py" line="434"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>언제든 클릭할 수 있도록 G1은 토글할 수 없어요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="435"/>
+        <location filename="../pages/assignments.py" line="436"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>먼저 이 버튼에 키나 마우스 버튼을 할당하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="438"/>
+        <location filename="../pages/assignments.py" line="439"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>토글은 G502 Hub가 처리하므로 앱이 실행 중이 아닐 때는 이 버튼이 작동하지 않아요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="448"/>
+        <location filename="../pages/assignments.py" line="449"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>기본 레이어에 아직 G-Shift로 설정된 버튼이 없어요. 이 레이어를 사용하려면 버튼 하나(G6 추천)를 G-Shift로 설정하세요.</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="451"/>
+        <location filename="../pages/assignments.py" line="452"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>G-Shift 버튼을 누르고 있는 동안에는 버튼이 대신 이 동작을 해요.</translation>
     </message>
