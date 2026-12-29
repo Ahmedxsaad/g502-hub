@@ -916,7 +916,7 @@ G502 Hub uses A for app macros and toggles, and B for the profiles kept on the c
 6. Re-apply everything on each reconnect, because the mapping "is reset with the mouse".
 
 **[?]** Unknowns for B:
-- whether the mode survives a replug, or a wireless mouse's sleep (G502 Hub puts the mouse back when it starts and when it reconnects);
+- whether the mode itself survives a replug, or a wireless mouse's sleep. It doesn't matter to G502 Hub, which sets the mouse up again when it reconnects (verified on c08b by unplugging it, 29 Dec 2026; not yet on a wireless one);
 - whether a button held down while its mapping changes is let go (G502 Hub waits for a click to end before it changes that click's mapping, and undoes the change if one began just before it);
 - how the G502 X family and the Proteus mice behave: only c08b has been measured.
 
