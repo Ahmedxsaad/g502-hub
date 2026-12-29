@@ -44,6 +44,7 @@ SHORTCUTS = [
     (QT_TRANSLATE_NOOP("AssignmentsPage", "Escape"), 0x00, "@esc"),
     (QT_TRANSLATE_NOOP("AssignmentsPage", "Enter"), 0x00, "@enter"),
     (QT_TRANSLATE_NOOP("AssignmentsPage", "Delete"), 0x00, "@delete"),
+    (QT_TRANSLATE_NOOP("AssignmentsPage", "Scroll Lock"), 0x00, "@scrolllock"),
 ]
 
 

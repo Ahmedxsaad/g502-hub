@@ -361,209 +361,214 @@
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="71"/>
+        <location filename="../pages/assignments.py" line="47"/>
+        <source>Scroll Lock</source>
+        <translation>滚动锁定</translation>
+    </message>
+    <message>
+        <location filename="../pages/assignments.py" line="72"/>
         <source>Primary</source>
         <translation>默认层</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="71"/>
+        <location filename="../pages/assignments.py" line="72"/>
         <source>G-Shift</source>
         <translation>G-Shift 层</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="107"/>
+        <location filename="../pages/assignments.py" line="108"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="110"/>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="111"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>Restore default</source>
         <translation>恢复默认</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="113"/>
-        <location filename="../pages/assignments.py" line="123"/>
+        <location filename="../pages/assignments.py" line="114"/>
+        <location filename="../pages/assignments.py" line="124"/>
         <source>Disable</source>
         <translation>禁用此键</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="131"/>
+        <location filename="../pages/assignments.py" line="132"/>
         <source>Toggle: press once to hold it down, again to let go</source>
         <translation>切换模式：按一下保持按下，再按一下松开</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="151"/>
+        <location filename="../pages/assignments.py" line="152"/>
         <source>Search every action</source>
         <translation>搜索所有功能</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Commands</source>
         <translation>常用指令</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Keys</source>
         <translation>按键输入</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="156"/>
+        <location filename="../pages/assignments.py" line="157"/>
         <source>Media</source>
         <translation>多媒体</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="157"/>
+        <location filename="../pages/assignments.py" line="158"/>
         <source>Macros</source>
         <translation>宏指令</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="163"/>
+        <location filename="../pages/assignments.py" line="164"/>
         <source>Nothing matches that.</source>
         <translation>没有匹配的项。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="169"/>
+        <location filename="../pages/assignments.py" line="170"/>
         <source>Mouse</source>
         <translation>鼠标动作</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="170"/>
+        <location filename="../pages/assignments.py" line="171"/>
         <source>Left click</source>
         <translation>左键单击</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="171"/>
+        <location filename="../pages/assignments.py" line="172"/>
         <source>Right click</source>
         <translation>右键单击</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="172"/>
+        <location filename="../pages/assignments.py" line="173"/>
         <source>Middle click</source>
         <translation>中键单击</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="173"/>
+        <location filename="../pages/assignments.py" line="174"/>
         <source>Back</source>
         <translation>后退键</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="174"/>
+        <location filename="../pages/assignments.py" line="175"/>
         <source>Forward</source>
         <translation>前进键</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="176"/>
+        <location filename="../pages/assignments.py" line="177"/>
         <source>Scroll</source>
         <translation>滚轮动作</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="177"/>
+        <location filename="../pages/assignments.py" line="178"/>
         <source>Scroll left</source>
         <translation>向左滚动</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="178"/>
+        <location filename="../pages/assignments.py" line="179"/>
         <source>Scroll right</source>
         <translation>向右滚动</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="179"/>
+        <location filename="../pages/assignments.py" line="180"/>
         <source>Scroll up</source>
         <translation>向上滚动</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="180"/>
+        <location filename="../pages/assignments.py" line="181"/>
         <source>Scroll down</source>
         <translation>向下滚动</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="182"/>
+        <location filename="../pages/assignments.py" line="183"/>
         <source>Sensitivity</source>
         <translation>灵敏度调节</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="183"/>
+        <location filename="../pages/assignments.py" line="184"/>
         <source>DPI up</source>
         <translation>DPI 增加</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="184"/>
+        <location filename="../pages/assignments.py" line="185"/>
         <source>DPI down</source>
         <translation>DPI 减少</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="185"/>
+        <location filename="../pages/assignments.py" line="186"/>
         <source>DPI cycle</source>
         <translation>DPI 循环切换</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="186"/>
+        <location filename="../pages/assignments.py" line="187"/>
         <source>DPI default</source>
         <translation>恢复默认 DPI</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="187"/>
+        <location filename="../pages/assignments.py" line="188"/>
         <source>DPI shift (sniper)</source>
         <translation>DPI 切换（狙击键）</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="189"/>
+        <location filename="../pages/assignments.py" line="190"/>
         <source>Profiles</source>
         <translation>配置文件</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="190"/>
+        <location filename="../pages/assignments.py" line="191"/>
         <source>Next profile</source>
         <translation>下一个配置文件</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="191"/>
+        <location filename="../pages/assignments.py" line="192"/>
         <source>Previous profile</source>
         <translation>上一个配置文件</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="192"/>
+        <location filename="../pages/assignments.py" line="193"/>
         <source>Cycle profiles</source>
         <translation>循环切换配置</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="194"/>
+        <location filename="../pages/assignments.py" line="195"/>
         <source>Layers</source>
         <translation>按键层切换</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="195"/>
+        <location filename="../pages/assignments.py" line="196"/>
         <source>G-Shift (hold)</source>
         <translation>G-Shift（按住切换）</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="238"/>
+        <location filename="../pages/assignments.py" line="239"/>
         <source>Keys most keyboards don&apos;t have</source>
         <translation>大多数键盘没有的按键</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="246"/>
+        <location filename="../pages/assignments.py" line="247"/>
         <source>Linux gives some of these another job: F20 mutes the microphone, F21 to F23 control the touchpad. To use them as plain keys, turn on “Use F13-F24 as usual function keys” in your desktop&apos;s keyboard options.</source>
         <translation>Linux 会让其中一些按键执行其他功能：F20 将麦克风静音，F21 至 F23 控制触摸板。要将它们用作普通按键，请在桌面的键盘选项中启用“将 F13-F24 用作平常的功能键”。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="223"/>
+        <location filename="../pages/assignments.py" line="224"/>
         <source>Common shortcuts</source>
         <translation>系统常用快捷键</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="273"/>
+        <location filename="../pages/assignments.py" line="274"/>
         <source>Make a macro…</source>
         <translation>创建新宏…</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="328"/>
+        <location filename="../pages/assignments.py" line="329"/>
         <source>Remove left click?</source>
         <translation>是否移除左键单击功能？</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="329"/>
+        <location filename="../pages/assignments.py" line="330"/>
         <source>No other button is set to Left click. Without one you can only click with the keyboard or touchpad until you change it back.
 
 Continue?</source>
@@ -572,84 +577,84 @@ Continue?</source>
 是否继续？</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="364"/>
+        <location filename="../pages/assignments.py" line="365"/>
         <source>{action} (toggle), run by the app</source>
         <translation>{action}（切换），电脑应用运行</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="375"/>
+        <location filename="../pages/assignments.py" line="376"/>
         <source>Couldn&apos;t put the macro on {button}: {error}</source>
         <translation>无法将宏分配给 {button}：{error}</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="368"/>
-        <location filename="../pages/assignments.py" line="383"/>
+        <location filename="../pages/assignments.py" line="369"/>
+        <location filename="../pages/assignments.py" line="384"/>
         <source>saved on the mouse</source>
         <translation>板载内存运行</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="62"/>
+        <location filename="../pages/assignments.py" line="63"/>
         <source>BUTTONS</source>
         <translation>按键</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="70"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Buttons</source>
         <translation>按键功能分配</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="70"/>
+        <location filename="../pages/assignments.py" line="71"/>
         <source>Pick a button on the mouse, then choose what it does.</source>
         <translation>在鼠标上选择一个按键，然后设置它的功能。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="368"/>
-        <location filename="../pages/assignments.py" line="383"/>
+        <location filename="../pages/assignments.py" line="369"/>
+        <location filename="../pages/assignments.py" line="384"/>
         <source>run by the app</source>
         <translation>电脑应用运行</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="391"/>
+        <location filename="../pages/assignments.py" line="392"/>
         <source>Pick a macro for this button.</source>
         <translation>请为此按键选择要绑定的宏。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="392"/>
+        <location filename="../pages/assignments.py" line="393"/>
         <source>You don&apos;t have any macros yet.</source>
         <translation>尚未创建任何宏，点击下方按钮开始创建。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="415"/>
+        <location filename="../pages/assignments.py" line="416"/>
         <source>G-Shift layer: </source>
         <translation>G-Shift 层：</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="437"/>
+        <location filename="../pages/assignments.py" line="438"/>
         <source>G1 can&apos;t toggle, so you can always click.</source>
         <translation>G1 不能设为切换，以确保始终可以点击。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="439"/>
+        <location filename="../pages/assignments.py" line="440"/>
         <source>Set this button to a key or a mouse button first.</source>
         <translation>请先将此按键设为键盘按键或鼠标按键。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="444"/>
+        <location filename="../pages/assignments.py" line="445"/>
         <source>G502 Hub does the toggling, so this button does nothing while the app isn&apos;t running.</source>
         <translation>切换由 G502 Hub 完成，应用未运行时此按键不起作用。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="446"/>
+        <location filename="../pages/assignments.py" line="447"/>
         <source>This profile is on your computer: here the button goes back to the mouse&apos;s own profile.</source>
         <translation>此配置保存在电脑上：在这里，该按键会切回鼠标自身的配置。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="456"/>
+        <location filename="../pages/assignments.py" line="457"/>
         <source>No button is set to G-Shift on the primary layer yet. Set one (G6 works well) to use this layer.</source>
         <translation>默认层尚未配置 G-Shift 键。请先在默认层指定一个按键（推荐拇指 G6 键）作为 G-Shift 触发键。</translation>
     </message>
     <message>
-        <location filename="../pages/assignments.py" line="459"/>
+        <location filename="../pages/assignments.py" line="460"/>
         <source>While the G-Shift button is held, buttons do this instead.</source>
         <translation>在按住 G-Shift 键期间，按下各按键将触发本层的备用功能。</translation>
     </message>
