@@ -60,9 +60,10 @@ class MacroEngine(QObject):
         self.keylabels = keylabels
         saved = settings.load()
         self.macros = macros.load(saved.get("macros"))
-        self.app_buttons = dict(saved.get("app_macros", {}))  # "slot:layer:button" -> macro id
+        # "slot:layer:button" -> macro id; for a profile on the computer, its id instead of the slot
+        self.app_buttons = {**saved.get("app_macros", {}), **saved.get("computer_macros", {})}
         self.toggles = {}  # "slot:layer:button" -> the Key or MouseButton it holds down
-        for key, raw in dict(saved.get("app_toggles", {})).items():
+        for key, raw in {**saved.get("app_toggles", {}), **saved.get("computer_toggles", {})}.items():
             try:
                 binding = onboard.Binding.decode(bytes.fromhex(raw))
             except (TypeError, ValueError, IndexError):
@@ -113,8 +114,13 @@ class MacroEngine(QObject):
         self.sync()
 
     def _persist(self):
-        settings.update(macros=[m.to_dict() for m in self.macros], app_macros=self.app_buttons,
-                        app_toggles={k: b.encode().hex() for k, b in self.toggles.items()})
+        toggles = {k: b.encode().hex() for k, b in self.toggles.items()}
+        # Apart from the slots' own: versions before computer profiles can't read those keys, and
+        # someone may go back to one
+        settings.update(macros=[m.to_dict() for m in self.macros],
+                        **{f"{kind}_{name}": {k: v for k, v in keys.items() if k.startswith("c") == (kind == "computer")}
+                           for name, keys in (("macros", self.app_buttons), ("toggles", toggles))
+                           for kind in ("app", "computer")})
         self.changed.emit()
 
     # ------------------------------------------------------------ where they're used

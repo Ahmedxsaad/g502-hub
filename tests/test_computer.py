@@ -1411,6 +1411,23 @@ def test_copying_to_the_mouse_takes_macros_and_toggles(rig, page, monkeypatch):
     assert {(3, 0, G4), (key, 0, G4)} <= set(engine.uses(loot.id))
 
 
+def test_settings_stay_readable_for_older_versions(rig):
+    """They take each key of these two apart with int()."""
+    from g502hub.gui import macro_engine
+    key, engine = rig.add(), rig.engine
+    engine.save(macros.Macro("m", [macros.Step("key", {"combo": "a"})], target="app"))
+    mid = engine.macros[-1].id
+    for where in (key, 2):
+        engine.assign(where, 0, G4, mid)
+        engine.set_toggle(where, 1, G5, Key(0, W))
+    saved = settings.load()
+    for name in ("app_macros", "app_toggles"):
+        assert [[int(x) for x in k.split(":")][0] for k in saved[name]] == [2]
+    assert list(saved["computer_macros"]) == [f"{key}:0:{G4}"] and list(saved["computer_toggles"]) == [f"{key}:1:{G5}"]
+    again = macro_engine.MacroEngine(rig.state, engine.keylabels)
+    assert again.app_buttons == engine.app_buttons and again.toggles == engine.toggles and len(again.toggles) == 2
+
+
 def test_replacing_a_slot_forgets_its_app_macros(rig, page, monkeypatch):
     engine = rig.engine
     monkeypatch.setattr(QMessageBox, "question", lambda *a: QMessageBox.StandardButton.Yes)
