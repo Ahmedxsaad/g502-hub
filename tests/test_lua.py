@@ -650,6 +650,7 @@ def _make_qt_harness(monkeypatch, tmp_path):
         activeChanged = Signal()
         connectedChanged = Signal(bool)
         status = Signal(str, str)
+        dropped = Signal(object)  # the bridge's
 
         def __init__(self):
             super().__init__()
@@ -666,7 +667,7 @@ def _make_qt_harness(monkeypatch, tmp_path):
             ]
             self.previewed_dpi = []
             self.activated_slots = []
-            self.bridge = SimpleNamespace(call=lambda fn, done=None: None)
+            self.bridge = SimpleNamespace(call=lambda fn, done=None: None, dropped=self.dropped)
 
         def profile(self, slot=None):
             s = slot or self.active_slot
@@ -907,7 +908,6 @@ def test_piecewise_dpi_snapping_and_gui_thread_macro_player(monkeypatch, tmp_pat
     real_macros = macro_engine_mod.MacroEngine(state, SimpleNamespace(typing=None))
     real_macros.macros = [SimpleNamespace(id="m1", name="Burst")]
     state.connected = True
-    state.bridge = SimpleNamespace(call=lambda job, done=None: None)
 
     engine = LuaEngine(state, real_macros, sink=RecordingSink(), enable_kbdmon=False)
     try:
