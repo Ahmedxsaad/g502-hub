@@ -669,6 +669,9 @@ def _make_qt_harness(monkeypatch, tmp_path):
             self.activated_slots = []
             self.bridge = SimpleNamespace(call=lambda fn, done=None: None, dropped=self.dropped)
 
+        computer_id = playing = None  # no computer profile
+        heading_key = property(lambda self: self.active_slot)
+
         def profile(self, slot=None):
             s = slot or self.active_slot
             return self.profiles[s - 1] if 1 <= s <= len(self.profiles) else None
