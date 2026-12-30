@@ -242,6 +242,9 @@ function look() {
   nav.classList.toggle("on-band", sections.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34 && s.classList.contains("band"); }));
 }
 
+// ------------------------------------------------------------------ what it costs: the bars fill the first time they're seen
+if (!calm) { const load = $(".load"); load.classList.add("waiting"); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { load.classList.remove("waiting"); o.disconnect(); } }, { threshold: .6 }).observe(load); }
+
 // ------------------------------------------------------------------ first screen
 const answer = $("#answer"), dots = $(".dots");
 const TICK = '<svg viewBox="0 0 18 18" fill="none" stroke="#1f9d4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.6l4 4L15 4.8"/></svg>';
