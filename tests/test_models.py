@@ -602,5 +602,5 @@ def test_every_model_has_what_the_app_needs(model):
     assert (root / shot).exists(), "make its picture: QT_QPA_PLATFORM=offscreen tools/screenshots.py --models"
     assert shot in (root / "README.md").read_text(), "add it to the README's Supported mice table"
     site = (root / "website/index.html").read_text()
-    assert f"<h3>{model.name}</h3>" in site, "add its card to the website's mice section"
+    assert f">{model.name}</th>" in site, "add it to the website's mice section"
     assert len({m.name for m in device.ALL_MODELS}) == len(device.ALL_MODELS)

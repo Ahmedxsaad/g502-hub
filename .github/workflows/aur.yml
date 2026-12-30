@@ -26,6 +26,25 @@ jobs:
           fetch-depth: 0
       - name: Compare the AUR package with packaging/aur
         run: sh tools/check-aur.sh
+      - name: Compare its version with the latest release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ours=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          theirs=$(curl -fsSg "https://aur.archlinux.org/rpc/v5/info?arg[]=g502-hub" | jq -r '.results[0].Version') || theirs=
+          echo "ours ${ours#v}, on the AUR ${theirs:-unknown}"
+          case "$theirs" in
+            "${ours#v}"-*) echo "is=latest" >> "$GITHUB_OUTPUT" ;;
+            [0-9]*) echo "is=behind" >> "$GITHUB_OUTPUT" ;;
+          esac
+      # website/aur.js looks at which of these two ran; being behind for a while is no failure
+      - name: The AUR has the latest release
+        if: steps.version.outputs.is == 'latest'
+        run: "true"
+      - name: The AUR is behind the latest release
+        if: steps.version.outputs.is == 'behind'
+        run: "true"
 
   # The AUR package downloads this file, so a release without it, or with another one, breaks it
   source-file:

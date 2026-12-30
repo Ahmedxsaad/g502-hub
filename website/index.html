@@ -3,900 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>G502 Hub</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="G502 Hub is an unofficial G HUB alternative for Logitech G502 mice on Linux (HERO, Proteus Spectrum, Proteus Core, LIGHTSPEED, X LIGHTSPEED, X, X PLUS): DPI levels, onboard profiles, button remapping, macros, and lighting that follows your screen, music and games.">
+<title>G502 Hub: set up your Logitech G502 on Linux</title>
+<meta name="description" content="A free G HUB alternative for Logitech G502 mice on Linux. DPI, buttons, G-Shift, macros, lights, and a profile for every game. Works with the HERO, LIGHTSPEED, Proteus and X models.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11141b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://g502hub.ahmedxsaad.me/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://g502hub.ahmedxsaad.me/">
-<meta property="og:title" content="G502 Hub: an unofficial G HUB alternative for G502 mice on Linux">
-<meta property="og:description" content="DPI levels and sniper, onboard profiles, G-Shift, macros, and lighting that follows your screen, your music and your games. Free and open source.">
+<meta property="og:title" content="G502 Hub: the G502 app Linux never got">
+<meta property="og:description" content="DPI, buttons, macros, lights, and a profile for every game. Free and open source.">
 <meta property="og:image" content="https://g502hub.ahmedxsaad.me/screenshots/profiles.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2314b4ff'/%3E%3C/svg%3E">
-<style>
-/* Fonts are served from this site (SIL Open Font License, see fonts/), never from a third party */
-@font-face { font-family: "Big Shoulders Display"; src: url("fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
-</style>
-<style>
-/* Layout: a lab bench lit by the mouse. The hero rig drives --z0/--z1 (the DPI lights and the logo);
-   the whole page picks up that light. One dark world on purpose: an RGB mouse glows in the dark. */
-:root {
-  --void: #07080b;        /* page */
-  --carbon: #0e1016;      /* bands */
-  --graphite: #171a22;    /* raised panels */
-  --seam: #262a35;        /* hairlines */
-  --ink: #e9ebf1;         /* text */
-  --dust: #8d93a3;        /* secondary text */
-  --heat: #ff4d3d;        /* sniper red */
-  --z0: #ff2d95;          /* DPI lights, set live by the rig */
-  --z1: #14b4ff;          /* logo, set live by the rig */
-  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
-  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --wrap: 1160px;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--void); color: var(--ink);
-  font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30;
-  background: var(--void);
-}
-a { color: inherit; }
-img { max-width: 100%; height: auto; display: block; }
-[hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--z1); outline-offset: 3px; border-radius: 4px; }
-.wrap {
-  width: 100%; max-width: var(--wrap); margin-inline: auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
-.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dust); }
-h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: .95; letter-spacing: .01em; }
-h2 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 900; text-transform: uppercase; }
-h3 { font-size: 30px; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
-p { margin: 0; max-width: 62ch; }
-.muted { color: var(--dust); }
-code, kbd, .mono { font-family: var(--mono); font-size: .88em; }
-
-/* ------------------------------------------------------------ nav */
-nav.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: color-mix(in oklab, var(--void) 82%, transparent); backdrop-filter: blur(14px);
-  border-bottom: 1px solid color-mix(in oklab, var(--seam) 70%, transparent);
-}
-nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
-.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 22px/1 var(--display); letter-spacing: .12em; }
-.mark i { width: 12px; height: 12px; border-radius: 50%; background: var(--z1); box-shadow: 0 0 14px var(--z1), 0 0 3px var(--z1); }
-nav.top ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 15px; }
-nav.top ul a { text-decoration: none; color: var(--dust); }
-nav.top ul a:hover { color: var(--ink); }
-@media (max-width: 720px) { nav.top ul li.opt { display: none; } }
-
-/* ------------------------------------------------------------ hero */
-.hero { position: relative; overflow: hidden; padding-block: 56px 40px; }
-.hero::before {
-  content: ""; position: absolute; inset: -20% -10% auto auto; width: 80vw; height: 120%; pointer-events: none;
-  background:
-    radial-gradient(closest-side at 62% 52%, color-mix(in oklab, var(--z1) 24%, transparent), transparent),
-    radial-gradient(closest-side at 50% 40%, color-mix(in oklab, var(--z0) 16%, transparent), transparent 80%);
-  filter: blur(10px); transition: background .2s linear;
-}
-.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(58px, 9vw, 128px); font-weight: 900; text-transform: uppercase; margin-block: 18px 22px; }
-.hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
-.hero h1 .lit { color: var(--z1); text-shadow: 0 0 28px color-mix(in oklab, var(--z1) 55%, transparent); }
-.hero p.lede { font-size: 19px; color: color-mix(in oklab, var(--ink) 82%, var(--dust)); }
-.install-chip { margin-top: 30px; display: flex; align-items: stretch; max-width: 600px; border: 1px solid var(--seam); border-radius: 12px; background: var(--carbon); overflow: hidden; }
-.install-chip code { flex: 1; min-width: 0; padding: 15px 16px; overflow-x: auto; white-space: nowrap; color: var(--ink); font-size: 14px; }
-.install-chip code b { color: var(--z1); font-weight: 600; }
-.copy {
-  border: 0; border-left: 1px solid var(--seam); background: var(--graphite); color: var(--ink);
-  font: 600 13px/1 var(--body); padding: 0 18px; cursor: pointer; letter-spacing: .04em;
-}
-.copy:hover { background: color-mix(in oklab, var(--graphite) 70%, var(--z1)); }
-.copy.done { color: var(--z1); }
-.hero .alt { margin-top: 14px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-
-/* the rig */
-.rig { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 18px; align-items: center; }
-.rig .panel { display: grid; gap: 10px; align-self: center; }
-.fx { display: grid; gap: 6px; }
-.fx button {
-  text-align: left; border: 1px solid var(--seam); background: var(--carbon); color: var(--dust);
-  font: 500 14px/1 var(--body); padding: 10px 12px; border-radius: 9px; cursor: pointer;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.fx button:hover { color: var(--ink); border-color: color-mix(in oklab, var(--seam) 50%, var(--z1)); }
-.fx button[aria-pressed="true"] { color: var(--ink); border-color: var(--z1); background: color-mix(in oklab, var(--carbon) 80%, var(--z1)); }
-.fx button small { font: 600 10px/1 var(--mono); color: var(--dust); letter-spacing: .08em; }
-.swatches { display: flex; flex-wrap: wrap; gap: 7px; }
-.swatches button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
-.swatches button[aria-pressed="true"] { border-color: var(--ink); }
-.stage { border: 1px solid var(--seam); border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
-.stage canvas { width: 100%; height: 100%; display: block; }
-.readout { font: 900 44px/1 var(--display); letter-spacing: .02em; text-align: center; }
-.readout small { display: block; font: 600 11px/1.4 var(--mono); color: var(--dust); letter-spacing: .12em; }
-.caption { font-size: 13px; color: var(--dust); line-height: 1.45; min-height: 3.2em; }
-.hint { position: absolute; left: 0; bottom: -6px; font: 600 11px/1 var(--mono); color: var(--dust); letter-spacing: .08em; }
-.photo { position: relative; justify-self: center; width: 100%; max-width: 340px; }
-.photo canvas { width: 100%; height: auto; display: block; cursor: default; }
-.photo canvas.clickable { cursor: pointer; }
-.nophoto { position: absolute; inset: 30% 6% auto; text-align: center; font-size: 14px; color: var(--dust); }
-@media (max-width: 900px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .rig { grid-template-columns: minmax(0, 1fr); }
-  .rig .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-  .fx { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; }
-  .photo { max-width: 260px; }
-}
-
-/* ------------------------------------------------------------ DPI ruler */
-.ruler { background: var(--carbon); border-block: 1px solid var(--seam); padding-block: 34px; }
-.ruler .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 30px; align-items: center; }
-.ruler h3 { font-size: 26px; }
-.ruler .wrap > div:first-child { display: grid; gap: 10px; }
-.ruler svg { width: 100%; height: auto; overflow: visible; }
-.ruler text { font: 600 11px var(--mono); fill: var(--dust); }
-.ruler .lvl circle { fill: var(--graphite); stroke: var(--dust); stroke-width: 1.4; }
-.ruler .lvl.default circle { fill: var(--z1); stroke: var(--z1); }
-.ruler .lvl.sniper circle.ring { fill: none; stroke: var(--heat); stroke-width: 2; }
-.ruler .lvl text { fill: var(--ink); text-anchor: middle; font-weight: 600; }
-@media (max-width: 720px) { .ruler .wrap { grid-template-columns: minmax(0, 1fr); } }
-
-/* ------------------------------------------------------------ mice */
-.mice { padding-block: 96px 10px; }
-.mice .head { display: grid; gap: 16px; margin-bottom: 36px; }
-.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 16px; }
-.models figure { margin: 0; border: 1px solid var(--seam); border-radius: 14px; background: var(--carbon); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
-.models .shot { height: 340px; display: flex; justify-content: center; padding: 24px; background: radial-gradient(60% 55% at 50% 50%, #14202b, var(--void)); }
-.models .shot img { height: 100%; width: auto; }
-.models figcaption { padding: 16px 18px 20px; display: grid; gap: 8px; align-content: start; border-top: 1px solid var(--seam); }
-.models h3 { font-size: 26px; }
-.models .spec { font: 500 13px/1.6 var(--mono); color: var(--dust); }
-.models .spec b { color: var(--ink); font-weight: 600; }
-.models .note { font-size: 14px; color: var(--dust); }
-@media (max-width: 620px) { .models { grid-template-columns: minmax(0, 1fr); } .models .shot { height: 280px; } }
-
-/* ------------------------------------------------------------ chapters */
-section.chapter { padding-block: 96px 30px; }
-.chapter .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 54px; align-items: center; }
-.chapter.flip .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.chapter.flip .copytext { order: 2; }
-.copytext { display: grid; gap: 18px; }
-.copytext ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
-.copytext li { padding-left: 22px; position: relative; color: color-mix(in oklab, var(--ink) 86%, var(--dust)); }
-.copytext li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--z1); box-shadow: 0 0 10px var(--z1); }
-.copytext li b { color: var(--ink); font-weight: 600; }
-.appwin, .window {
-  margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--seam); background: var(--void);
-  box-shadow: 0 30px 80px -30px #000, 0 0 0 1px #000, 0 0 60px -20px color-mix(in oklab, var(--z1) 45%, transparent);
-  transform: perspective(1600px) rotateY(-4deg); transition: transform .5s ease;
-}
-.chapter.flip .appwin, .chapter.flip .window { transform: perspective(1600px) rotateY(4deg); }
-.appwin:hover, .window:hover { transform: none; }
-.appbar {
-  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--seam);
-  font: 600 10px/1 var(--body); letter-spacing: .1em; color: var(--dust);
-}
-.appbar b { color: var(--ink); font-weight: 700; margin-right: auto; }
-.appbar .pill { border: 1px solid var(--seam); border-radius: 99px; padding: 5px 10px; white-space: nowrap; }
-.appbody { display: grid; grid-template-columns: 502fr 778fr; background: radial-gradient(60% 70% at 70% 55%, #14202b, var(--void)); }
-.appbody img { width: 100%; height: auto; }
-.appbody canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
-.appwin figcaption { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--dust); padding: 8px 12px; border-top: 1px solid var(--seam); }
-.window .bar { height: 30px; display: flex; align-items: center; gap: 7px; padding-inline: 12px; border-bottom: 1px solid var(--seam); }
-.window .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--seam); }
-.window .bar span { margin-left: 8px; font: 600 11px var(--mono); color: var(--dust); letter-spacing: .06em; }
-@media (max-width: 560px) { .appbar .pill { display: none; } }
-@media (max-width: 900px) {
-  .chapter .wrap, .chapter.flip .wrap { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .chapter.flip .copytext { order: 0; }
-  .appwin, .window, .chapter.flip .appwin, .chapter.flip .window { transform: none; }
-}
-
-/* ------------------------------------------------------------ rules */
-.rules { padding-block: 110px 40px; }
-.rules .head { display: grid; gap: 16px; margin-bottom: 40px; }
-.rulelist { display: grid; gap: 10px; }
-.rule {
-  display: grid; grid-template-columns: 70px minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 14px;
-  padding: 16px 18px; border: 1px solid var(--seam); border-radius: 12px; background: var(--carbon);
-}
-.rule .k { font: 600 11px var(--mono); letter-spacing: .12em; color: var(--dust); }
-.rule .arrow { color: var(--dust); text-align: center; font-family: var(--mono); }
-.rule .then { display: flex; align-items: center; gap: 10px; }
-.rule .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-.rule.on { border-color: var(--z1); box-shadow: 0 0 0 1px color-mix(in oklab, var(--z1) 40%, transparent) inset; }
-.rule.on .k::after { content: " · ACTIVE"; color: var(--z1); }
-.twocol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-.cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 60px; }
-.card { border: 1px solid var(--seam); border-radius: 14px; padding: 26px; background: linear-gradient(160deg, var(--graphite), var(--carbon)); display: grid; gap: 12px; align-content: start; }
-.card .tag { font: 600 11px var(--mono); letter-spacing: .12em; color: var(--z1); }
-@media (max-width: 900px) {
-  .twocol, .cards { grid-template-columns: minmax(0, 1fr); }
-  .rule { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .rule .arrow { display: none; }
-}
-
-/* ------------------------------------------------------------ safety log */
-.safety { padding-block: 110px 40px; }
-.log {
-  font: 400 13.5px/1.75 var(--mono); background: #05060a; border: 1px solid var(--seam); border-radius: 12px;
-  padding: 22px 24px; overflow-x: auto; white-space: pre; color: var(--dust);
-}
-.log .c { color: var(--ink); }
-.log .ok { color: #3ddc84; }
-.log .h { color: var(--z1); }
-
-/* ------------------------------------------------------------ install */
-.install { padding-block: 120px 60px; }
-.install .box { border: 1px solid var(--seam); border-radius: 16px; background: var(--carbon); overflow: hidden; margin-top: 34px; }
-.tabs { display: flex; border-bottom: 1px solid var(--seam); overflow-x: auto; }
-.tabs button {
-  border: 0; background: none; color: var(--dust); font: 600 14px/1 var(--body); padding: 16px 20px; cursor: pointer;
-  border-bottom: 2px solid transparent; white-space: nowrap;
-}
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--z1); }
-.tabpanel { padding: 24px; display: grid; gap: 14px; }
-.term { display: flex; align-items: stretch; border: 1px solid var(--seam); border-radius: 10px; background: #05060a; overflow: hidden; }
-.term pre { margin: 0; flex: 1; min-width: 0; padding: 16px; overflow-x: auto; font: 400 14px/1.7 var(--mono); color: var(--ink); }
-.term pre .p { color: var(--z1); user-select: none; }
-.reqs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
-.reqs div { border-top: 1px solid var(--seam); padding-top: 14px; font-size: 15px; }
-.reqs b { display: block; font: 800 20px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 6px; }
-@media (max-width: 720px) { .reqs { grid-template-columns: minmax(0, 1fr); } }
-
-/* ------------------------------------------------------------ faq + footer */
-.faq { padding-block: 90px 40px; }
-.faq details { border-bottom: 1px solid var(--seam); padding-block: 18px; }
-.faq summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-.faq summary::after { content: "+"; font-family: var(--mono); color: var(--z1); }
-.faq details[open] summary::after { content: "−"; }
-.faq details p { margin-top: 10px; color: var(--dust); }
-footer { margin-top: 80px; border-top: 1px solid var(--seam); background: var(--carbon); padding-block: 40px; }
-footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: start; }
-footer .made { font: 900 30px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
-footer .made span { color: var(--z1); }
-footer .links { display: flex; gap: 18px; flex-wrap: wrap; }
-footer .links.project { grid-column: 1 / -1; font-size: 14px; color: var(--dust); }
-footer .fine { grid-column: 1 / -1; font-size: 13px; color: var(--dust); max-width: 90ch; }
-@media (max-width: 720px) { footer .wrap { grid-template-columns: minmax(0, 1fr); } }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .appwin, .window, .chapter.flip .appwin, .chapter.flip .window { transform: none; transition: none; }
-  .hero::before { transition: none; }
-}
-</style>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://resource.logitechg.com" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>/* before the first paint, so the page never flashes in the wrong theme */
+try { document.documentElement.dataset.theme = localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch { document.documentElement.dataset.theme = "light"; }</script>
+<script type="module" src="site.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
 
-<nav class="top" aria-label="Main">
-  <div class="wrap">
-    <a class="mark" href="#top"><i></i>G502 HUB</a>
-    <ul>
-      <li class="opt"><a href="#mice">Mice</a></li>
-      <li class="opt"><a href="#lighting">Features</a></li>
-      <li class="opt"><a href="#rules">Rules</a></li>
-      <li><a href="#install">Install</a></li>
-      <li class="opt"><a href="#faq">FAQ</a></li>
-      <li><a href="https://github.com/Ahmedxsaad/g502-hub">GitHub ↗</a></li>
-    </ul>
-  </div>
+<nav class="on-band" aria-label="Main">
+  <a class="brand" href="#top">
+    <svg viewBox="100 60 312 392" aria-hidden="true"><path fill="currentColor" d="M302 68L366.8 108.3L374.4 113.6L381.3 119.5L388.2 127.1L394.1 135.4L399 144.6L401.5 150.7L403.9 157.7L408.1 173.1L410.6 187.8L411.8 201.7L412 246L411.5 261.1L409.6 279.6L407.6 290.5L405.6 299.5L402.7 310.2L398.7 322.4L394.6 332.8L390 343L383.9 354.7L368.8 380.9L360.1 394.3L354.5 401.6L347.6 409.6L340.2 417.2L332.4 424.3L324 431L317.7 435.4L310.3 439.8L302 443.8L301.9 364.8L301 358.5L299.9 354.1L297.6 348.4L294.7 343.1L292 339.4L289.1 336L284.6 332L280.9 329.3L277 327.1L272.8 325.2L268.5 323.7L263.9 322.7L259.2 322.1L254.4 322L249.6 322.4L245 323.3L240.6 324.6L236.4 326.4L228.6 331.1L221.9 337.1L219.1 340.6L216.5 344.4L214.4 348.4L212.6 352.6L210.7 360.1L210 368L210 443.8L202.7 440.3L196.1 436.6L189.8 432.3L182.7 426.9L169.9 415.4L164.4 409.6L157.5 401.6L151.1 393.2L146 385.4L129.1 356.4L121.2 341.3L114.6 325.9L109.3 310.2L105.1 294.1L102.2 277.8L100.5 261.1L100 246L100.2 201.7L101.7 185.8L104.8 169.2L109.7 152.9L111.9 147L114.7 141.1L118.6 134.3L122.2 129.1L126.3 124.2L130.7 119.5L137.6 113.6L144.1 109L210 68L210 201.6L211 209.5L213.2 216.8L215.1 221L217.3 224.9L220 228.6L222.9 232L229.8 237.8L235 240.9L239.2 242.8L243.5 244.3L248.1 245.3L252.8 245.9L257.6 246L262.4 245.6L267 244.7L271.4 243.4L277 240.9L282.2 237.8L286.9 234.1L290.1 230.9L293.8 226.2L296.9 221L298.8 216.8L300.3 212.5L301.6 206.4L302 200L302 68Z"/><rect class="wheel" x="232" y="112" width="48" height="112" rx="24"/></svg>
+    G502 Hub</a>
+  <a class="opt" href="#games">Features</a>
+  <a class="opt" href="#compare">Compare</a>
+  <a class="opt" href="#questions">Questions</a>
+  <a class="opt" href="https://github.com/Ahmedxsaad/g502-hub">GitHub</a>
+  <button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="25" cy="2" r="7.4" fill="#000"/></mask>
+      <circle class="disc" cx="12" cy="12" r="5.6" fill="currentColor" mask="url(#moon)"/>
+      <g class="rays" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5"/></g></svg>
+  </button>
+  <a class="button" href="#install">Install</a>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
+<div id="rig" aria-hidden="true"><div class="halo a"></div><div class="halo b"></div><div class="shadow"></div><canvas id="mouse"></canvas></div>
+
+<main id="main">
+<section class="band" id="top">
+  <div>
+    <h1>The G502 app Linux never got</h1>
+    <p class="lead">Set up your DPI, buttons, macros and lights, and give every game its own profile.</p>
+    <div class="fits">
+      <label for="model">My mouse is the</label>
+      <span class="pick"><select id="model">
+        <option value="hero">G502 HERO</option>
+        <option value="lightspeed">G502 LIGHTSPEED</option>
+        <option value="spectrum">G502 Proteus Spectrum</option>
+        <option value="core">G502 Proteus Core</option>
+        <option value="x">G502 X</option>
+        <option value="xls">G502 X LIGHTSPEED</option>
+        <option value="xplus">G502 X PLUS</option>
+        <option value="other">Another mouse</option>
+      </select></span>
+      <p class="answer" id="answer" aria-live="polite"></p>
+    </div>
+    <p class="go"><a class="button" href="#install">Install</a> <a class="plain" href="https://github.com/Ahmedxsaad/g502-hub">See the code on GitHub</a></p>
+    <p class="trust">Free and open source. No account, no tracking.</p>
+  </div>
+  <div class="slot" data-turn="7" data-tilt="1">
+    <div class="dots" role="group" aria-label="Color of the lights"></div>
+    <noscript><img alt="Logitech G502 HERO from above" src="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_824/f_webp/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png"></noscript>
+  </div>
+</section>
+
+<section id="games">
+  <div>
+    <h2>Open a game, your mouse is ready</h2>
+    <p class="lead">Buttons, DPI and lights change by themselves, and yours come back when you close it.</p>
+    <ol id="rules"></ol>
+  </div>
+  <div class="slot" data-turn="-11" data-tilt=".9"></div>
+</section>
+
+<section class="band" id="buttons">
+  <div class="head">
     <div>
-      <div class="eyebrow">Unofficial · for Logitech G502 mice · Linux</div>
-      <h1>All of your <span class="lit">G502</span> <em>on Linux</em></h1>
-      <p class="lede">An unofficial G HUB alternative: DPI levels and sniper, five onboard profiles, button remapping with G-Shift, macros, and lighting that follows your screen, your music and your games. Free, open source, and no Windows anywhere.</p>
-      <div class="install-chip">
-        <code id="oneliner">curl -fsSL https://g502hub.ahmedxsaad.me/<b>install.sh</b> | sh</code>
-        <button class="copy" type="button" data-copy="oneliner">Copy</button>
-      </div>
-      <div class="alt muted">
-        <a href="#install">Other ways to install</a>
-      </div>
+      <h2>Every button does two things</h2>
+      <p class="lead">Hold G-Shift and all the others change. Press a button on your own mouse to find it here.</p>
     </div>
+    <button class="shift" id="shift" type="button" aria-pressed="false"><i></i>Hold G-Shift</button>
+  </div>
+  <div class="stage" id="stage">
+    <svg class="lines" aria-hidden="true"></svg>
+    <div class="slot" data-turn="0" data-tilt="0"></div>
+    <ul class="keys l"></ul><ul class="keys r"></ul>
+  </div>
+</section>
 
-    <div class="rig" aria-label="Lighting demo">
-      <div class="photo">
-        <canvas id="mouse" width="618" height="1110" role="img" aria-label="The Logitech G502 HERO from above, its DPI lights and logo lit by the effect you pick"></canvas>
-        <p class="nophoto" id="nophoto" hidden>The picture of the mouse is Logitech's product photo, loaded from logitechg.com. It didn't load just now, but the effects below still run.</p>
-      </div>
-      <div class="panel">
-        <div class="fx" role="group" aria-label="Lighting effect">
-          <button type="button" data-fx="fixed">Fixed <small>MOUSE</small></button>
-          <button type="button" data-fx="breathing">Breathing <small>MOUSE</small></button>
-          <button type="button" data-fx="cycle">Cycle <small>MOUSE</small></button>
-          <button type="button" data-fx="wave">Wave <small>LIVE</small></button>
-          <button type="button" data-fx="screen" aria-pressed="true">Screen <small>LIVE</small></button>
-          <button type="button" data-fx="audio">Audio <small>LIVE</small></button>
-          <button type="button" data-fx="dpi">DPI <small>LIVE</small></button>
-        </div>
-        <div class="swatches" id="swatches" aria-label="Color" hidden></div>
-        <div class="stage" id="stage"><canvas id="film" width="160" height="90" aria-label="A demo film the screen sampler follows"></canvas></div>
-        <div class="readout" id="readout" hidden>1600<small>DPI · LEVEL 3/5</small></div>
-        <p class="caption" id="caption">Screen sampler: the lights follow what's on your screen. Here, a demo film.</p>
-      </div>
-      <span class="hint" id="hint" hidden>TRY G7 / G8 ON THE MOUSE</span>
+<section id="lights">
+  <div>
+    <h2>Lights that follow your screen</h2>
+    <p class="lead">Films, games and music set the color, live. Or save one color in the mouse and forget about it.</p>
+    <div class="screen">
+      <canvas id="film" width="640" height="360" role="slider" tabindex="0" aria-label="Height of the sun in the film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas>
+      <div class="zones"><i></i><i></i></div>
+      <span class="tip">Drag the sun</span>
+    </div>
+    <div class="under">
+      <div><span style="--c: var(--z0)">DPI lights: the left edge</span><span style="--c: var(--z1)">Logo: the middle</span></div>
+      <div class="tabs" role="group" aria-label="What the lights follow"><button type="button" data-live="film" aria-pressed="true">Film</button><button type="button" data-live="music" aria-pressed="false">Music</button></div>
     </div>
   </div>
-</header>
+  <div class="slot" data-turn="13" data-tilt="1.2"></div>
+</section>
 
-<section class="ruler" aria-label="DPI range">
-  <div class="wrap">
+<section id="app">
+  <h2>One window for all of it</h2>
+  <div class="tabs" role="tablist" aria-label="Pages of the app"></div>
+  <div class="window"></div>
+  <p class="say" aria-live="polite"></p>
+</section>
+
+<section class="band" id="compare">
+  <h2>Why not Piper or Solaar?</h2>
+  <p class="lead">They’re good, and they work with many more mice. G502 Hub only does the G502, so it goes further with it.</p>
+  <div class="scroll cards" tabindex="0" role="region" aria-label="Comparison">
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">G502 Hub</th><th scope="col">Piper</th><th scope="col">Solaar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Buttons, DPI and profiles</th><td class="yes">Yes</td><td class="yes">Yes</td><td>DPI, the rest by editing a file</td></tr>
+      <tr><th scope="row">A second set with G-Shift</th><td class="yes">Yes</td><td>No</td><td>By editing a file</td></tr>
+      <tr><th scope="row">Changes with your game</th><td class="yes">Yes</td><td>No</td><td>With rules, limited on Wayland</td></tr>
+      <tr><th scope="row">Lights that follow the screen</th><td class="yes">Yes</td><td>No</td><td>No</td></tr>
+      <tr><th scope="row">G HUB Lua scripts</th><td class="yes">Most of them</td><td>No</td><td>No</td></tr>
+      <tr><th scope="row">Mice that aren’t a G502</th><td>No</td><td class="yes">Many, from several brands</td><td class="yes">Most of Logitech’s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Checked in December 2026. OpenLogi is another good one, made for Logitech’s office mice; its G502 support was still being worked on. Something changed? <a class="link" href="#feedback">Tell me</a>.</p>
+</section>
+
+<section id="safe">
+  <h2>Easy to try, easy to undo</h2>
+  <div class="three">
+    <div><h3>Backed up first</h3><p>Your mouse’s memory is copied before the first change. You can go back to any copy.</p></div>
+    <div><h3>Works without the app</h3><p>DPI, buttons and simple lights are saved in the mouse, so they follow it to any computer.</p></div>
+    <div><h3>Stays on your computer</h3><p>What’s on your screen and what you hear are never sent anywhere. There’s no account to make.</p></div>
+  </div>
+  <div class="also">
+    <h3>Also in there</h3>
+    <div class="three">
+      <div><h4>Macros</h4><p>Record them or build them step by step</p></div>
+      <div><h4>Toggle keys</h4><p>Press once to hold, again to let go</p></div>
+      <div><h4>Lua scripts</h4><p>Most of your G HUB scripts just work</p></div>
+      <div><h4>Battery</h4><p>In the app and in your tray</p></div>
+      <div><h4>DPI on screen</h4><p>A small popup when you change it</p></div>
+      <div><h4>Report rate</h4><p>From 125 to 1000 Hz</p></div>
+      <div><h4>Proton games</h4><p>Their Logitech lights work too (experimental)</p></div>
+      <div><h4>Shared setups</h4><p>Save a profile to a file, open it anywhere</p></div>
+      <div><h4>13 languages</h4><p>It follows your system</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mice">
+  <div class="split">
+    <div><h2>Seven mice so far</h2><p class="lead">Yours isn’t here? Two safe commands are all it takes to <a class="link" href="https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md">help add it</a>.</p></div>
+    <div class="scroll cards" style="margin-top: 0" tabindex="0" role="region" aria-label="Supported mice"><table>
+      <thead><tr><th scope="col">Mouse</th><th scope="col">Connection</th><th scope="col">Lights</th><th scope="col">Battery</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">G502 HERO</th><td>Cable</td><td class="yes">Yes</td><td>No battery</td></tr>
+        <tr><th scope="row">G502 Proteus Spectrum</th><td>Cable</td><td class="yes">Yes</td><td>No battery</td></tr>
+        <tr><th scope="row">G502 Proteus Core</th><td>Cable</td><td>Not yet</td><td>No battery</td></tr>
+        <tr><th scope="row">G502 LIGHTSPEED</th><td>Cable or wireless</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">G502 X</th><td>Cable</td><td>It has none</td><td>No battery</td></tr>
+        <tr><th scope="row">G502 X LIGHTSPEED</th><td>Cable or wireless</td><td>It has none</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">G502 X PLUS</th><td>Cable or wireless</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>One line and you’re set</h2>
+  <div class="tabs" role="tablist" aria-label="Ways to install">
+    <button type="button" role="tab" id="t-line" aria-controls="p-line" aria-selected="true">Any of them</button>
+    <button type="button" role="tab" id="t-arch" aria-controls="p-arch" aria-selected="false">Arch</button>
+    <button type="button" role="tab" id="t-deb" aria-controls="p-deb" aria-selected="false">Ubuntu</button>
+    <button type="button" role="tab" id="t-src" aria-controls="p-src" aria-selected="false">From source</button>
+  </div>
+  <div class="panel" id="p-line" role="tabpanel" aria-labelledby="t-line">
+    <div class="command"><pre>curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh</pre><button class="button" type="button" data-copy>Copy</button></div>
+    <p>For Arch, Fedora and Ubuntu 26.04 or later. It asks for your password to install what it needs. Like to know what you run? <a class="link" href="/install.sh">Read the script first</a>. To remove everything, run the same line with <code>-s -- --uninstall</code> at the end.</p>
+  </div>
+  <div class="panel" id="p-arch" role="tabpanel" aria-labelledby="t-arch" hidden>
+    <div class="command"><pre>yay -S g502-hub</pre><button class="button" type="button" data-copy>Copy</button></div>
+    <p>For Arch, EndeavourOS, Manjaro and CachyOS. A volunteer keeps this package, not us, so it’s compared with our own recipe several times a day. <a class="link" href="/aur">Is it up to date and unchanged?</a></p>
+  </div>
+  <div class="panel" id="p-deb" role="tabpanel" aria-labelledby="t-deb" hidden>
+    <div class="command"><pre>sudo apt install ./g502-hub_*_all.deb</pre><button class="button" type="button" data-copy>Copy</button></div>
+    <p>For Ubuntu 26.04 or later. Download the .deb from the <a class="link" href="https://github.com/Ahmedxsaad/g502-hub/releases/latest">latest release</a> first, then run this in the same folder.</p>
+  </div>
+  <div class="panel" id="p-src" role="tabpanel" aria-labelledby="t-src" hidden>
+    <div class="command"><pre>git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub
+sudo install -m644 udev/70-g502-hub.rules /etc/udev/rules.d/
+sudo udevadm control --reload && sudo udevadm trigger
+python3 -m g502hub.gui</pre><button class="button" type="button" data-copy>Copy</button></div>
+    <p>Needs Python 3.11 or later, PySide6 and numpy. The <a class="link" href="https://github.com/Ahmedxsaad/g502-hub#readme">README</a> lists what each extra feature uses.</p>
+  </div>
+  <p class="fine">Using Piper? Quit it first: it overwrites G-Shift when it saves.</p>
+</section>
+
+<section class="band" id="questions">
+  <div class="split">
+    <h2>Questions</h2>
     <div>
-      <div class="eyebrow">HERO 25K sensor</div>
-      <h3>100 to 25,600 DPI</h3>
-    </div>
-    <svg viewBox="-20 0 1040 70" role="img" aria-label="DPI scale from 100 to 25,600 with five levels marked: 400, 800, 1600 as default, 3200, 6400, and 400 as sniper">
-      <line x1="0" y1="34" x2="1000" y2="34" stroke="#262a35" stroke-width="4" stroke-linecap="round"/>
-      <g stroke="#3b404c">
-        <line x1="0" y1="44" x2="0" y2="52"/><line x1="125" y1="44" x2="125" y2="52"/><line x1="250" y1="44" x2="250" y2="52"/>
-        <line x1="375" y1="44" x2="375" y2="52"/><line x1="500" y1="44" x2="500" y2="52"/><line x1="625" y1="44" x2="625" y2="52"/>
-        <line x1="750" y1="44" x2="750" y2="52"/><line x1="875" y1="44" x2="875" y2="52"/><line x1="1000" y1="44" x2="1000" y2="52"/>
-      </g>
-      <g text-anchor="middle">
-        <text x="0" y="66">100</text><text x="125" y="66">200</text><text x="250" y="66">400</text><text x="375" y="66">800</text>
-        <text x="500" y="66">1600</text><text x="625" y="66">3200</text><text x="750" y="66">6400</text><text x="875" y="66">12.8k</text><text x="1000" y="66">25.6k</text>
-      </g>
-      <g class="lvl sniper"><circle class="ring" cx="250" cy="34" r="14"/><circle cx="250" cy="34" r="9"/><text x="250" y="38">1</text></g>
-      <g class="lvl"><circle cx="375" cy="34" r="9"/><text x="375" y="38">2</text></g>
-      <g class="lvl default"><circle cx="500" cy="34" r="9"/><text x="500" y="38" style="fill:#001018">3</text></g>
-      <g class="lvl"><circle cx="625" cy="34" r="9"/><text x="625" y="38">4</text></g>
-      <g class="lvl"><circle cx="750" cy="34" r="9"/><text x="750" y="38">5</text></g>
-      <text x="250" y="12" text-anchor="middle" style="fill:#ff4d3d">SNIPER</text>
-      <text x="500" y="12" text-anchor="middle" style="fill:var(--z1)">DEFAULT</text>
-    </svg>
-  </div>
-</section>
-
-<section class="mice" id="mice">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Works with</div>
-      <h2>Seven G502s</h2>
-      <p class="muted">Each with its own buttons, profile slots and picture in the app. The photos are Logitech's, loaded from logitechg.com.</p>
-    </div>
-    <div class="models">
-      <figure>
-        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 2x" width="320" height="575" alt="The Logitech G502 HERO from above" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <h3>G502 HERO</h3>
-          <p class="spec"><b>Wired</b> · 046d:c08b<br>5 profiles · DPI lights and logo</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 2x" width="320" height="575" alt="The Logitech G502 HERO, which has the same shape as the Proteus Spectrum" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <h3>G502 Proteus Spectrum</h3>
-          <p class="spec"><b>Wired</b> · 046d:c332<br>3 profiles · DPI lights and logo</p>
-          <p class="note">Pictured: the HERO, which has the same shape. The app shows it for the Proteus too.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 2x" width="320" height="575" alt="The Logitech G502 HERO, which has the same shape as the Proteus Core" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <h3>G502 Proteus Core</h3>
-          <p class="spec"><b>Wired</b> · 046d:c07d<br>3 profiles · lights not supported yet</p>
-          <p class="note">Pictured: the HERO, which has the same shape. The app shows it for the first G502 too.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png 2x" width="320" height="575" alt="The Logitech G502 HERO, which has the same shape as the Proteus Core" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <h3>G502 LIGHTSPEED</h3>
-          <p class="spec"><b>Cable or LIGHTSPEED receiver</b> · 046d:c08d<br>5 profiles · battery level · DPI lights and logo</p>
-          <p class="note">Pictured: the HERO, which has the same shape. The app shows it for the LIGHTSPEED too.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 2x" width="320" height="561" alt="The Logitech G502 X LIGHTSPEED from above" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <h3>G502 X LIGHTSPEED</h3>
-          <p class="spec"><b>Cable, LIGHTSPEED receiver or POWERPLAY</b> · 046d:c098<br>5 profiles · battery level · no lights</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 2x" width="320" height="561" alt="The Logitech G502 X LIGHTSPEED, which has the same shape as the wired G502 X" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <h3>G502 X</h3>
-          <p class="spec"><b>Wired</b> · 046d:c099<br>5 profiles · no lights</p>
-          <p class="note">Pictured: the X LIGHTSPEED, which has the same shape. The app shows it for the wired X too.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <div class="shot"><img src="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png" srcset="https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_320/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 1x, https://resource.logitechg.com/c_crop,x_725,y_140,w_1055,h_1850/c_scale,w_640/f_auto/content/dam/gaming/en/products/g502x-lightspeed/gallery/g502-x-lightspeed-mouse-top-angle-black-gallery-1.png 2x" width="320" height="561" alt="The Logitech G502 X LIGHTSPEED, which has the same shape as the wired G502 X" loading="lazy" decoding="async"></div>
-        <figcaption>
-          <h3>G502 X PLUS</h3>
-          <p class="spec"><b>Cable or LIGHTSPEED receiver</b> · 046d:c095<br>5 profiles · battery level · lights</p>
-          <p class="note">Pictured: the X LIGHTSPEED, which has the same shape. The app shows it for the X PLUS too.</p>
-        </figcaption>
-      </figure>
-    </div>
-    <p class="muted" style="margin-top: 22px">Want another Logitech mouse supported? <a href="https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md">Here's how to help</a>: two read-only commands and an issue. That's how the X got added.</p>
-  </div>
-</section>
-
-<section class="chapter" id="lighting">
-  <div class="wrap">
-    <div class="copytext">
-      <div class="eyebrow">Lighting</div>
-      <h2>Lighting that watches with you</h2>
-      <p class="muted">Effects saved on the mouse work anywhere. Live effects run from the tray and react to what's happening.</p>
-      <ul>
-        <li><b>Screen sampler</b> for films, videos and games, per zone: the whole screen, the center, or an edge.</li>
-        <li><b>Audio visualizer</b> in pulse, spectrum or rainbow-beat style, from whatever is playing.</li>
-        <li><b>Color wave</b> and <b>DPI colors</b>, so you always see which level you're on.</li>
-        <li>Fixed, breathing and color cycle stored in the mouse, with a color wheel and your own saved colors.</li>
-      </ul>
-    </div>
-    <figure class="appwin" data-colors="#ff2d95,#00e5ff">
-      <div class="appbar"><b>G502 HERO</b><span class="pill">PROFILE 2</span><span class="pill dpi">1600 DPI · LEVEL 3/4</span></div>
-      <div class="appbody">
-        <img src="screenshots/lighting-live-panel.webp" width="1072" height="1456" alt="The Lighting page with the screen sampler selected" loading="eager">
-        <canvas class="lit" width="778" height="736" aria-hidden="true"></canvas>
-      </div>
-      <figcaption>LIGHTSYNC · LIVE EFFECTS</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="chapter flip" id="sensitivity">
-  <div class="wrap">
-    <div class="copytext">
-      <div class="eyebrow">Sensitivity</div>
-      <h2>DPI, exactly as you want it</h2>
-      <p class="muted">Drag levels on the track, then click Apply: the mouse only changes when you say so.</p>
-      <ul>
-        <li><b>Five levels</b> from 100 to 25,600 in 50-DPI steps, with a default and a sniper level.</li>
-        <li><b>Report rate</b> from 125 to 1000 Hz.</li>
-        <li>An <b>on-screen popup</b> shows the new DPI when you press G7 or G8.</li>
-      </ul>
-    </div>
-    <figure class="appwin" data-colors="#14b4ff,#14b4ff">
-      <div class="appbar"><b>G502 HERO</b><span class="pill">PROFILE 2</span><span class="pill dpi">1600 DPI · LEVEL 3/4</span></div>
-      <div class="appbody">
-        <img src="screenshots/sensitivity-panel.webp" width="1072" height="1456" alt="The Sensitivity page with four DPI levels on a track and the report rate at 1000 Hz" loading="lazy">
-        <canvas class="lit" width="778" height="736" aria-hidden="true"></canvas>
-      </div>
-      <figcaption>SENSITIVITY</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="chapter" id="assignments">
-  <div class="wrap">
-    <div class="copytext">
-      <div class="eyebrow">Buttons</div>
-      <h2>Eleven buttons, two layers</h2>
-      <p class="muted">Hold G-Shift and every button does something else.</p>
-      <ul>
-        <li><b>Any key combination</b>, labelled for your keyboard layout: QWERTY, AZERTY, QWERTZ and the rest. F13 to F24 too.</li>
-        <li>Mouse buttons, scrolling, DPI and profile controls, and <b>media keys</b>.</li>
-        <li><b>Macros</b> recorded or built step by step, with how long each key is held: saved on the mouse, or run by the app to type text, repeat while held, or do one thing on press and another on release.</li>
-        <li><b>Toggle</b> a key or mouse button: press once to hold it down, again to let go. The app does this one, so it needs to be running.</li>
-        <li><b>Lua scripts</b> like G HUB's, one per profile, with examples to start from. The app runs these too.</li>
-        <li>Everything else is stored in the mouse, so it works on any computer.</li>
-      </ul>
-    </div>
-    <figure class="appwin" data-colors="#3ddc84,#3ddc84">
-      <div class="appbar"><b>G502 HERO</b><span class="pill">PROFILE 2</span><span class="pill dpi">1600 DPI · LEVEL 3/4</span></div>
-      <div class="appbody">
-        <img src="screenshots/assignments-panel.webp" width="1072" height="1456" alt="The Buttons page with the G6 sniper button selected" loading="lazy">
-        <canvas class="lit" width="778" height="736" aria-hidden="true"></canvas>
-      </div>
-      <figcaption>BUTTONS</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="chapter flip" id="profiles">
-  <div class="wrap">
-    <div class="copytext">
-      <div class="eyebrow">Profiles</div>
-      <h2>Five setups that live in the mouse</h2>
-      <p class="muted">G9 switches between them, with or without the app.</p>
-      <ul>
-        <li><b>Export a profile to a file</b> and share it; import someone else's into any slot.</li>
-        <li>Rename, reorder the G9 cycle, copy, or reset a slot to factory.</li>
-        <li>A <b>full backup</b> of the mouse's memory before the first change of every session.</li>
-      </ul>
-    </div>
-    <figure class="window full" style="margin:0">
-      <div class="bar"><i></i><i></i><i></i><span>PROFILES</span></div>
-      <img src="screenshots/profiles.webp" width="1920" height="1200" alt="The Profiles page with five onboard slots" loading="lazy">
-    </figure>
-  </div>
-</section>
-
-<section class="rules" id="rules">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Games &amp; apps</div>
-      <h2>Rules that know what you're doing</h2>
-      <p class="muted">The first rule that matches wins. When none does, your normal lighting and profile come back on their own.</p>
-    </div>
-    <div class="twocol">
-      <div class="rulelist" id="rulelist">
-        <div class="rule on"><span class="k">WHEN</span><span>YouTube is playing</span><span class="arrow">→</span><span class="then"><i class="dot" style="background:#ff1e1e"></i>Red</span></div>
-        <div class="rule"><span class="k">WHEN</span><span>“One Piece” is playing</span><span class="arrow">→</span><span class="then"><i class="dot" style="background:#ff8a00"></i>Orange breathing, slot 3</span></div>
-        <div class="rule"><span class="k">WHEN</span><span>Spotify is playing</span><span class="arrow">→</span><span class="then"><i class="dot" style="background:conic-gradient(#ff2d95,#ffb067,#7c4dff,#ff2d95)"></i>The album's colors</span></div>
-        <div class="rule"><span class="k">WHEN</span><span>Any Steam game runs</span><span class="arrow">→</span><span class="then"><i class="dot" style="background:conic-gradient(#09c6ff,#ffc08e,#09c6ff)"></i>Cover art colors, slot 1</span></div>
-        <div class="rule"><span class="k">WHEN</span><span>Counter-Strike 2 runs</span><span class="arrow">→</span><span class="then"><i class="dot" style="background:linear-gradient(90deg,#3ddc84,#ffd400,#ff2a2a)"></i>Health, bomb, flashbangs</span></div>
-        <div class="rule"><span class="k">WHEN</span><span>mpv is in front</span><span class="arrow">→</span><span class="then"><i class="dot" style="background:#7c4dff"></i>Screen sampler</span></div>
-      </div>
-      <figure class="appwin" data-colors="#ff1e1e,#ff1e1e">
-      <div class="appbar"><b>G502 HERO</b><span class="pill">PROFILE 2</span><span class="pill dpi">1600 DPI · LEVEL 3/4</span></div>
-      <div class="appbody">
-        <img src="screenshots/games-panel.webp" width="1072" height="1456" alt="The Games and apps page with a YouTube rule active" loading="lazy">
-        <canvas class="lit" width="778" height="736" aria-hidden="true"></canvas>
-      </div>
-      <figcaption>GAMES & APPS</figcaption>
-    </figure>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <div class="tag">CS2 · DOTA 2</div>
-        <h3>The game drives the lights</h3>
-        <p class="muted">Through Valve's official Game State Integration: health on the logo, your team color on the DPI lights, a red beep that speeds up as the bomb counts down, a white flash for flashbangs. Set it up with one click.</p>
-      </div>
-      <div class="card">
-        <div class="tag">PROTON · EXPERIMENTAL</div>
-        <h3>LIGHTSYNC games, through Proton</h3>
-        <p class="muted">Games like GTA V, Borderlands 3 or The Last of Us Part I talk to Logitech's lighting SDK. G502 Hub adds a small stand-in for it to that game's Proton prefix, so the game lights your mouse the way it does on Windows.</p>
-      </div>
+      <details open><summary>Do I need Windows, Wine or G HUB?</summary><p>No. It’s a Linux app that talks to the mouse directly.</p></details>
+      <details><summary>Can it break my mouse?</summary><p>It only writes to the part that holds your profiles, checks every write, and never touches the firmware. Your mouse’s memory is backed up before the first change, and you can put it back from the Profiles page.</p></details>
+      <details><summary>Does it work on Wayland, and on my desktop?</summary><p>Yes, it’s built on Wayland. Everything works on KDE Plasma. On other desktops, rules can follow your games and your music, but not other apps or window titles yet.</p></details>
+      <details><summary>Will my settings work without the app?</summary><p>DPI, buttons, report rate and saved lights will, on any computer. Rules, live lights, Lua scripts and the extra profiles kept on your computer need the app, which sits quietly in the tray.</p></details>
+      <details><summary>Can I use my G HUB Lua scripts?</summary><p>Most of them. Paste one, or import a .lua file or a Logitech XML profile. They run in the app and can’t reach your files or the network.</p></details>
+      <details><summary>Does anything leave my computer?</summary><p>No. The app goes online for two things: Logitech’s picture of the mouse, once, and a daily look on GitHub for a new version, which you can turn off.</p></details>
+      <details><summary>Is this made by Logitech?</summary><p>No. It’s an independent project, not connected to Logitech in any way.</p></details>
     </div>
   </div>
 </section>
 
-<section class="safety" id="safety">
-  <div class="wrap twocol">
-    <div class="copytext">
-      <div class="eyebrow">Safety</div>
-      <h2>Built not to brick anything</h2>
-      <ul>
-        <li>Talks to the mouse over <b>HID++ 2.0</b>, the protocol G HUB uses, with no kernel driver and no root.</li>
-        <li>Backs up the whole onboard memory before the first change of a session, and every backup can be restored.</li>
-        <li>Writes only the user profile area, never the factory profiles, and <b>reads every write back</b>.</li>
-        <li>Keeps bytes it doesn't understand exactly as they were.</li>
-      </ul>
-    </div>
-    <div>
-      <div class="eyebrow" style="margin-bottom:12px">What a save does</div>
-<div class="log" role="img" aria-label="An example of the steps the app takes when it saves a profile"><span class="h">backup</span>  <span class="c">onboard-20261025-180055.json</span>   16 sectors + 6 ROM
-<span class="h">write </span>  <span class="c">sector 0x0002</span>  255 bytes   crc 0xcb2f
-<span class="h">verify</span>  read back                <span class="ok">✓ identical</span>
-<span class="h">reload</span>  slot 2 → 3 → 2           <span class="ok">✓ 0.1 s</span>
-<span class="h">dpi   </span>  level 3 · 1600           <span class="ok">✓ kept</span></div>
-    </div>
+<section id="feedback">
+  <div class="split">
+    <div><h2>Something missing?</h2><p class="lead">Profiles for every game, the battery in the tray and support for most of these mice all started as a message from someone who uses it.</p></div>
+    <form id="tell">
+      <div class="kinds" role="group" aria-label="What is it about?">
+        <button type="button" data-kind="idea" aria-pressed="true">I have an idea</button>
+        <button type="button" data-kind="bug" aria-pressed="false">Something’s broken</button>
+        <button type="button" data-kind="mouse" aria-pressed="false">My mouse isn’t here</button>
+      </div>
+      <textarea id="words" aria-label="Your message"></textarea>
+      <p class="go"><button class="button" type="submit">Continue on GitHub</button> <span class="soft">Nothing is sent until you post it there.</span></p>
+    </form>
   </div>
 </section>
-
-<section class="install" id="install">
-  <div class="wrap">
-    <div class="eyebrow">Install</div>
-    <h2>One line. Then plug in the mouse.</h2>
-    <div class="box">
-      <div class="tabs" role="tablist" aria-label="Ways to install">
-        <button type="button" role="tab" id="tab-line" aria-selected="true" aria-controls="panel-line">One line</button>
-        <button type="button" role="tab" id="tab-deb" aria-selected="false" aria-controls="panel-deb">Ubuntu package</button>
-        <button type="button" role="tab" id="tab-aur" aria-selected="false" aria-controls="panel-aur">Arch package</button>
-        <button type="button" role="tab" id="tab-src" aria-selected="false" aria-controls="panel-src">From source</button>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="panel-line" aria-labelledby="tab-line">
-        <div class="term"><pre id="cmd-line"><span class="p">$ </span>curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh</pre><button class="copy" type="button" data-copy="cmd-line">Copy</button></div>
-        <p class="muted">Installs what it needs with your package manager (it asks for your password), adds the permission rule that lets your user talk to the mouse, and puts G502 Hub in your applications menu. After that, the About page tells you when there's a new version and updates it with one click. Remove it with the same line plus <code>-s -- --uninstall</code>.</p>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="panel-deb" aria-labelledby="tab-deb" hidden>
-        <div class="term"><pre id="cmd-deb"><span class="p">$ </span>sudo apt install ./g502-hub_*_all.deb</pre><button class="copy" type="button" data-copy="cmd-deb">Copy</button></div>
-        <p class="muted">For Ubuntu 26.04 and later. Download the <code>.deb</code> from the <a href="https://github.com/Ahmedxsaad/g502-hub/releases/latest">latest release</a>, then install it with apt from the folder you saved it in: apt fetches everything it needs, the permission rule included. The About page tells you when there's a new version; install the new <code>.deb</code> the same way.</p>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="panel-aur" aria-labelledby="tab-aur" hidden>
-        <div class="term"><pre id="cmd-aur"><span class="p">$ </span>git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/aur
-<span class="p">$ </span>makepkg -si</pre><button class="copy" type="button" data-copy="cmd-aur">Copy</button></div>
-        <p class="muted">For Arch, EndeavourOS, Manjaro and CachyOS: builds a real pacman package, the Proton bridge included, so <code>pacman -R g502-hub</code> removes it cleanly. It's also on the AUR: <code>yay -S g502-hub</code>.</p>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="panel-src" aria-labelledby="tab-src" hidden>
-        <div class="term"><pre id="cmd-src"><span class="p">$ </span>git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub
-<span class="p">$ </span>sudo install -m644 udev/70-g502-hub.rules /etc/udev/rules.d/
-<span class="p">$ </span>sudo udevadm control --reload && sudo udevadm trigger
-<span class="p">$ </span>python3 -m g502hub.gui</pre><button class="copy" type="button" data-copy="cmd-src">Copy</button></div>
-        <p class="muted">Needs Python 3.11+, PySide6 and numpy; the live effects also use GStreamer with PipeWire, PyGObject, dbus-fast and parec, macros run by the app use python-evdev, and Lua scripts use lupa with Lua 5.3.</p>
-      </div>
-    </div>
-    <div class="reqs">
-      <div><b>Mouse</b>Logitech G502 HERO, wired (USB 046d:c08b), G502 Proteus Spectrum (046d:c332), the first G502 (Proteus Core, 046d:c07d), the wireless G502 LIGHTSPEED on its cable (046d:c08d) or its receiver, G502 X LIGHTSPEED on its cable (046d:c098), its receiver or a POWERPLAY mousepad, the wired G502 X (046d:c099), or the G502 X PLUS on its cable (046d:c095) or its receiver.</div>
-      <div><b>System</b>Built on EndeavourOS with KDE Plasma 6 on Wayland. The installer and the Ubuntu package are tested on Ubuntu 26.04; Fedora: best effort.</div>
-      <div><b>Close Piper</b>ratbagd rewrites the mouse's G-Shift layer when it saves, so quit it first.</div>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <div class="eyebrow">FAQ</div>
-    <h2 style="margin-bottom:20px">Questions</h2>
-    <details><summary>Does it need Windows, Wine or G HUB?</summary><p>No. G502 Hub is a native Linux app that talks to the mouse directly. Wine only comes in if you want Proton games to drive the lights.</p></details>
-    <details><summary>Does anything leave my computer?</summary><p>No. Screen and sound are analysed on your machine and never sent anywhere. The app only goes online to download the product photo of the mouse once, and to ask GitHub once a day whether there's a new version, which you can turn off on the About page.</p></details>
-    <details><summary>Will my settings work without the app?</summary><p>Yes. DPI, buttons, report rate and the saved lighting live in the mouse's own memory, on Linux, Windows or a console. Live effects and rules need the app running, which it does quietly in the tray.</p></details>
-    <details><summary>What about other G502 models?</summary><p>The wired G502 HERO, the G502 Proteus Spectrum, the first G502 (Proteus Core), the wireless G502 LIGHTSPEED, the G502 X LIGHTSPEED (cable, receiver or POWERPLAY), the wired G502 X and the G502 X PLUS. If you have another one and want to help, <a href="https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md">here's how</a>: two read-only commands and an "Another mouse" issue.</p></details>
-    <details><summary>Is it in my language?</summary><p>G502 Hub is in English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe, Русский, العربية, 日本語, 한국어 and 简体中文. It follows your system language, and you can pick another in Settings. Corrections from native speakers are welcome on GitHub.</p></details>
-    <details><summary>Macros?</summary><p>Yes, two kinds. Saved on the mouse, a macro plays on any computer: keys, media keys, clicks, scrolling and waits. Run by G502 Hub, it can also type text in your keyboard layout, repeat while you hold the button, toggle on and off, or play different steps on press, while held and on release. Record one by typing, or build it step by step.</p></details>
-    <details><summary>Can I use my G HUB Lua scripts?</summary><p>Most of them, yes. Open the Scripts page, pick a profile and paste the script, or import a <code>.lua</code> file or a Logitech XML profile. G HUB's functions and key names work, such as <code>OnEvent</code>, <code>PressKey</code> and <code>PressMacro</code>. The few that do nothing in G HUB do nothing here either. One exception for now: <code>GetMousePosition</code> only knows where the cursor is on Hyprland. They run in the app, without access to your files or the network, so keep G502 Hub running. They need lupa with Lua 5.3: <a href="https://github.com/Ahmedxsaad/g502-hub#what-it-does">how to get it</a>.</p></details>
-  </div>
-</section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <div class="made">Made by <a href="https://ahmedxsaad.me" style="text-decoration:none"><span>Ahmed Saad</span></a></div>
-    <div class="links">
-      <a href="https://ahmedxsaad.me">ahmedxsaad.me</a>
-      <a href="https://github.com/Ahmedxsaad">GitHub</a>
-      <a href="https://www.linkedin.com/in/ahmedsaad0/">LinkedIn</a>
-    </div>
-    <div class="links project">
-      <a href="https://github.com/Ahmedxsaad/g502-hub">Source code</a>
-      <a href="https://github.com/Ahmedxsaad/g502-hub/issues">Report a bug</a>
-      <a href="https://github.com/Ahmedxsaad/g502-hub/blob/main/LICENSE">License (GPL-3.0)</a>
-      <a href="/legal">Legal &amp; privacy</a>
-    </div>
-    <p class="fine">An unofficial, independent project. Not affiliated with, endorsed or supported by Logitech. Logitech, Logitech G, G HUB, LIGHTSYNC, HERO and G502 are trademarks of Logitech Europe S.A.; Counter-Strike 2, Dota 2 and Steam are trademarks of Valve Corporation. The mouse photo on this page is Logitech's, loaded straight from logitechg.com; it isn't hosted here, and the app downloads its own copy from Logitech the first time it starts. No cookies, no tracking.</p>
+  <div class="row">
+    <a class="brand" href="#top"><svg viewBox="100 60 312 392" aria-hidden="true"><path fill="currentColor" d="M302 68L366.8 108.3L374.4 113.6L381.3 119.5L388.2 127.1L394.1 135.4L399 144.6L401.5 150.7L403.9 157.7L408.1 173.1L410.6 187.8L411.8 201.7L412 246L411.5 261.1L409.6 279.6L407.6 290.5L405.6 299.5L402.7 310.2L398.7 322.4L394.6 332.8L390 343L383.9 354.7L368.8 380.9L360.1 394.3L354.5 401.6L347.6 409.6L340.2 417.2L332.4 424.3L324 431L317.7 435.4L310.3 439.8L302 443.8L301.9 364.8L301 358.5L299.9 354.1L297.6 348.4L294.7 343.1L292 339.4L289.1 336L284.6 332L280.9 329.3L277 327.1L272.8 325.2L268.5 323.7L263.9 322.7L259.2 322.1L254.4 322L249.6 322.4L245 323.3L240.6 324.6L236.4 326.4L228.6 331.1L221.9 337.1L219.1 340.6L216.5 344.4L214.4 348.4L212.6 352.6L210.7 360.1L210 368L210 443.8L202.7 440.3L196.1 436.6L189.8 432.3L182.7 426.9L169.9 415.4L164.4 409.6L157.5 401.6L151.1 393.2L146 385.4L129.1 356.4L121.2 341.3L114.6 325.9L109.3 310.2L105.1 294.1L102.2 277.8L100.5 261.1L100 246L100.2 201.7L101.7 185.8L104.8 169.2L109.7 152.9L111.9 147L114.7 141.1L118.6 134.3L122.2 129.1L126.3 124.2L130.7 119.5L137.6 113.6L144.1 109L210 68L210 201.6L211 209.5L213.2 216.8L215.1 221L217.3 224.9L220 228.6L222.9 232L229.8 237.8L235 240.9L239.2 242.8L243.5 244.3L248.1 245.3L252.8 245.9L257.6 246L262.4 245.6L267 244.7L271.4 243.4L277 240.9L282.2 237.8L286.9 234.1L290.1 230.9L293.8 226.2L296.9 221L298.8 216.8L300.3 212.5L301.6 206.4L302 200L302 68Z"/><rect class="wheel" x="232" y="112" width="48" height="112" rx="24"/></svg>G502 Hub</a>
+    <a href="https://github.com/Ahmedxsaad/g502-hub">Source code</a><a href="#feedback">Feedback</a><a href="/legal">Legal and privacy</a><a href="https://ahmedxsaad.me">Made by Ahmed Saad</a>
   </div>
+  <p>Not affiliated with, endorsed or supported by Logitech. Logitech, Logitech G, G HUB, LIGHTSYNC, LIGHTSPEED, HERO and G502 are trademarks of Logitech Europe S.A.; Counter-Strike 2 and Steam are trademarks of Valve Corporation. The mouse photo is Logitech’s, loaded straight from logitechg.com and not hosted here. No cookies, no tracking.</p>
 </footer>
-
-<script>
-(() => {
-  const root = document.documentElement;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const $ = (s) => document.querySelector(s);
-
-  // ---------------------------------------------------------- copy buttons
-  document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const el = document.getElementById(btn.dataset.copy);
-      const text = el.innerText.replace(/^\$ /gm, "").trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = "Copied"; btn.classList.add("done");
-        setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600);
-      } catch {
-        const range = document.createRange(); range.selectNodeContents(el);
-        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-        btn.textContent = "Press Ctrl+C";
-      }
-    });
-  });
-
-  // ---------------------------------------------------------- install tabs
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  tabs.forEach((tab) => tab.addEventListener("click", () => {
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute("aria-selected", on);
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-  }));
-
-  // ---------------------------------------------------------- the lighting rig
-  // Same maths as the app's lightfx: colors are [r, g, b] in 0..1
-  const hsv = (h, s, v) => {
-    const f = (n) => { const k = (n + h * 6) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
-    return [f(5), f(3), f(1)];
-  };
-  const hex = (c) => "#" + c.map((x) => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, "0")).join("");
-  const fromHex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  const scale = (c, a) => c.map((x) => x * a);
-  const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
-
-  const SWATCHES = ["#14b4ff", "#ff2d95", "#ff1e1e", "#ff8a00", "#ffd400", "#3ddc84", "#7c4dff", "#ffffff"];
-  const DPI = [{ dpi: 400, c: "#ff2a2a" }, { dpi: 800, c: "#ffd400" }, { dpi: 1600, c: "#3ddc84" },
-               { dpi: 3200, c: "#14b4ff" }, { dpi: 6400, c: "#a040ff" }];
-  const CAPTIONS = {
-    fixed: "Fixed: one color, saved in the mouse. Pick one below.",
-    breathing: "Breathing: fades in and out, saved in the mouse.",
-    cycle: "Color cycle: slowly through every hue, saved in the mouse.",
-    wave: "Color wave: a rainbow flowing from the DPI lights to the logo.",
-    screen: "Screen sampler: the lights follow what's on your screen. Here, a demo film.",
-    audio: "Audio visualizer: kicks with the bass of whatever is playing. Here, a silent demo beat.",
-    dpi: "DPI colors: each level has its own color. Press G7 or G8 on the mouse.",
-  };
-  let fx = "screen", color = fromHex(SWATCHES[0]), level = 2;
-  const sw = $("#swatches");
-  SWATCHES.forEach((c, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.style.background = c; b.setAttribute("aria-label", c);
-    b.setAttribute("aria-pressed", i === 0);
-    b.addEventListener("click", () => {
-      color = fromHex(c);
-      sw.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      if (still) frame(0);
-    });
-    sw.appendChild(b);
-  });
-  const fxButtons = document.querySelectorAll("[data-fx]");
-  fxButtons.forEach((b) => b.addEventListener("click", () => {
-    fx = b.dataset.fx;
-    fxButtons.forEach((x) => x.setAttribute("aria-pressed", x === b));
-    sw.hidden = !(fx === "fixed" || fx === "breathing");
-    $("#stage").hidden = !(fx === "screen" || fx === "audio");
-    $("#readout").hidden = $("#hint").hidden = fx !== "dpi";
-    $("#caption").textContent = CAPTIONS[fx];
-    if (still) frame(0);
-  }));
-  // ---------------------------------------------------------- Logitech's photo, lit like in the app
-  // Loaded straight from Logitech's server (it's their image; nothing of it is hosted here).
-  const PHOTO = window.G502_PHOTO || "https://resource.logitechg.com/c_crop,x_730,y_130,w_1030,h_1850/c_scale,w_618/f_png/" +
-    "content/dam/gaming/en/non-braid/hyjal-g502-hero/2025/g502-hero-mouse-top-angle-gallery-1.png";
-  const W = 618, H = 1110;
-  // Lit areas in the photo, as in the app (g502hub/gui/photo.py): box, glow center, glow radius
-  const LEDS = [{ x: 112, y: 529, w: 41, h: 116, cx: 132, cy: 586, r: 70 },
-                { x: 202, y: 704, w: 98, h: 100, cx: 251, cy: 754, r: 120 }];
-  const KEYS = [{ key: "G8", x0: 100, y0: 244, x1: 168, y1: 338 }, { key: "G7", x0: 92, y0: 334, x1: 168, y1: 404 }];
-  let base = null, masks = null;
-
-  function prepare(img) {
-    // Split the photo into an "LEDs off" base and one light mask per zone (same maths as the app)
-    const c = document.createElement("canvas"); c.width = W; c.height = H;
-    const g2 = c.getContext("2d", { willReadFrequently: true });
-    g2.drawImage(img, 0, 0, W, H);
-    const all = g2.getImageData(0, 0, W, H);
-    masks = LEDS.map((L) => {
-      const px = g2.getImageData(L.x, L.y, L.w, L.h), d = px.data, n = L.w * L.h;
-      const strength = new Float32Array(n), mxs = new Float32Array(n);
-      let peak = 1e-6;
-      for (let i = 0; i < n; i++) {
-        const r = d[i * 4] / 255, gg = d[i * 4 + 1] / 255, b = d[i * 4 + 2] / 255;
-        const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), sat = mx ? (mx - mn) / mx : 0;
-        const blue = b - Math.max(r, gg) * .55;
-        strength[i] = blue > .05 ? Math.min(1, Math.max(0, (sat - .18) / .35)) * Math.min(1, Math.max(0, (mx - .08) / .3)) : 0;
-        mxs[i] = mx; peak = Math.max(peak, mx);
-      }
-      const m = document.createElement("canvas"); m.width = L.w; m.height = L.h;
-      const mg = m.getContext("2d"), md = mg.createImageData(L.w, L.h);
-      for (let i = 0; i < n; i++) {
-        const s0 = strength[i], off = mxs[i] * .28 + .05;
-        const o = ((L.y + Math.floor(i / L.w)) * W + L.x + (i % L.w)) * 4;
-        all.data[o] = (d[i * 4] / 255 * (1 - s0) + off * .94 * s0) * 255;       // LEDs off: dark smoked plastic
-        all.data[o + 1] = (d[i * 4 + 1] / 255 * (1 - s0) + off * .98 * s0) * 255;
-        all.data[o + 2] = (d[i * 4 + 2] / 255 * (1 - s0) + off * s0) * 255;
-        md.data[i * 4] = md.data[i * 4 + 1] = md.data[i * 4 + 2] = 255;
-        md.data[i * 4 + 3] = Math.min(1, s0 * (.55 + .45 * mxs[i] / peak)) * 255;
-      }
-      mg.putImageData(md, 0, 0);
-      return m;
-    });
-    g2.putImageData(all, 0, 0);
-    base = c;
-  }
-
-  const tint = document.createElement("canvas"), tg = tint.getContext("2d");
-  function paint(ctx, z0, z1, dx = 0, dy = 0, scale = 1) {
-    ctx.save(); ctx.translate(dx, dy); ctx.scale(scale, scale);
-    ctx.drawImage(base, 0, 0);
-    [z0, z1].forEach((color, zone) => {
-      const L = LEDS[zone], hx = hex(color);
-      if (Math.max(...color) < .03) return;
-      ctx.globalCompositeOperation = "lighter";
-      const glow = ctx.createRadialGradient(L.cx, L.cy, 0, L.cx, L.cy, L.r);
-      glow.addColorStop(0, hx + "5a"); glow.addColorStop(.45, hx + "1c"); glow.addColorStop(1, hx + "00");
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(L.cx, L.cy, L.r, 0, 7); ctx.fill();
-      ctx.globalCompositeOperation = "source-over";
-      tint.width = L.w; tint.height = L.h;
-      tg.fillStyle = hx; tg.fillRect(0, 0, L.w, L.h);
-      tg.globalCompositeOperation = "destination-in"; tg.drawImage(masks[zone], 0, 0); tg.globalCompositeOperation = "source-over";
-      ctx.drawImage(tint, L.x, L.y);
-    });
-    ctx.restore();
-  }
-
-  const hero = $("#mouse"), hctx = hero.getContext("2d");
-  hero.addEventListener("click", (e) => {
-    if (fx !== "dpi") return;
-    const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
-    const hit = KEYS.find((k) => x >= k.x0 && x <= k.x1 && y >= k.y0 && y <= k.y1);
-    if (!hit) return;
-    level = Math.max(0, Math.min(DPI.length - 1, level + (hit.key === "G8" ? 1 : -1)));
-    if (still) frame(0);
-  });
-
-  function litWindows() {   // each feature window: the photo, lit in that section's colors
-    document.querySelectorAll(".appwin canvas.lit").forEach((cv) => {
-      const [c0, c1] = cv.closest(".appwin").dataset.colors.split(",").map(fromHex);
-      const ctx = cv.getContext("2d"), scale = cv.height / H * .94;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      paint(ctx, c0, c1, (cv.width - W * scale) / 2, cv.height * .03, scale);
-    });
-  }
-
-  const photo = new Image();
-  photo.crossOrigin = "anonymous";
-  photo.onload = () => {
-    try { prepare(photo); } catch { base = null; }
-    if (!base) { $("#nophoto").hidden = false; return; }
-    litWindows();
-    if (still) frame(0);
-  };
-  photo.onerror = () => { $("#nophoto").hidden = false; };
-  photo.src = PHOTO;
-
-  // A tiny procedural film for the screen sampler: dusk, ocean, neon city
-  const film = $("#film"), g = film.getContext("2d", { willReadFrequently: true });
-  const SCENES = [
-    (t) => { const sky = g.createLinearGradient(0, 0, 0, 90); sky.addColorStop(0, "#2b0f4c"); sky.addColorStop(.6, "#ff5e3a"); sky.addColorStop(1, "#ffb36b");
-             g.fillStyle = sky; g.fillRect(0, 0, 160, 90); g.fillStyle = "#ffd97a"; g.beginPath(); g.arc(80, 70 - t * 18, 14, 0, 7); g.fill();
-             g.fillStyle = "#14081f"; g.fillRect(0, 74, 160, 16); },
-    (t) => { const sea = g.createLinearGradient(0, 0, 0, 90); sea.addColorStop(0, "#04273d"); sea.addColorStop(1, "#00c2c7");
-             g.fillStyle = sea; g.fillRect(0, 0, 160, 90); g.fillStyle = "#7ff6ff55";
-             for (let i = 0; i < 6; i++) { g.fillRect(0, 30 + i * 10 + Math.sin(t * 6 + i) * 3, 160, 2); } },
-    (t) => { g.fillStyle = "#06040d"; g.fillRect(0, 0, 160, 90);
-             for (let i = 0; i < 9; i++) { const h = 20 + ((i * 37) % 50); g.fillStyle = i % 3 ? "#1a1230" : "#22173d"; g.fillRect(i * 18, 90 - h, 16, h); }
-             g.fillStyle = `hsl(${(310 + t * 80) % 360} 100% 60%)`; g.fillRect(20 + t * 90, 30, 30, 6);
-             g.fillStyle = "#00e5ff"; g.fillRect(110 - t * 60, 50, 22, 4); },
-  ];
-  const vivid = (x0, x1) => {   // weighted toward saturated, bright pixels; brightness follows the scene
-    const d = g.getImageData(x0, 0, x1 - x0, 90).data;
-    let r = 0, gg = 0, b = 0, w = 0, scene = 0;
-    for (let i = 0; i < d.length; i += 16) {
-      const R = d[i] / 255, G = d[i + 1] / 255, B = d[i + 2] / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B);
-      const s = mx ? (mx - mn) / mx : 0, wt = s * s * mx * mx + 1e-4;
-      r += R * wt; gg += G * wt; b += B * wt; w += wt; scene += mx * mx;
-    }
-    const c = [r / w, gg / w, b / w], peak = Math.max(...c) || 1, lit = Math.min(1, .15 + Math.sqrt(scene / (d.length / 16)) * 1.6);
-    return c.map((x) => x / peak * lit);
-  };
-  const drawBeat = (t, kick) => {
-    g.fillStyle = "#05060a"; g.fillRect(0, 0, 160, 90);
-    for (let i = 0; i < 16; i++) {
-      const f = i / 15, v = Math.max(.08, (1 - f) * kick * .9 + Math.abs(Math.sin(t * 9 + i * 1.7)) * .35 * (1 - kick * .5));
-      g.fillStyle = hex(hsv(.66 - .66 * f, 1, 1)); g.fillRect(6 + i * 9.4, 84 - v * 74, 7, v * 74);
-    }
-  };
-
-  let cur0 = null, cur1 = null, last = 0;
-  function frame(ms) {
-    const t = ms / 1000;
-    let z0, z1, smooth = 1;
-    if (fx === "fixed") { z0 = z1 = color; }
-    else if (fx === "breathing") { const p = (1 - Math.cos(2 * Math.PI * t / 4)) / 2; z0 = z1 = scale(color, .06 + .94 * p); }
-    else if (fx === "cycle") { z0 = z1 = hsv((t / 8) % 1, 1, 1); }
-    else if (fx === "wave") { z0 = hsv((t / 6) % 1, 1, 1); z1 = hsv((t / 6 - .18 + 1) % 1, 1, 1); }
-    else if (fx === "screen") {
-      const n = (t / 5) % SCENES.length, scene = Math.floor(n);
-      SCENES[scene](n - scene); z0 = vivid(0, 160); z1 = vivid(32, 128); smooth = .18;
-    } else if (fx === "audio") {
-      const beat = (t * 2) % 1, kick = Math.pow(1 - beat, 3);
-      drawBeat(t, kick); z0 = scale(fromHex("#ff2d95"), .1 + .9 * kick); z1 = scale(fromHex("#14b4ff"), .15 + .85 * kick);
-    } else { z0 = z1 = fromHex(DPI[level].c); }
-    if (fx === "dpi") $("#readout").innerHTML = `${DPI[level].dpi}<small>DPI · LEVEL ${level + 1}/5</small>`;
-    cur0 = cur0 && smooth < 1 ? mix(cur0, z0, smooth) : z0;
-    cur1 = cur1 && smooth < 1 ? mix(cur1, z1, smooth) : z1;
-    if (ms - last > 30 || still) {
-      root.style.setProperty("--z0", hex(cur0)); root.style.setProperty("--z1", hex(cur1));
-      if (base) { hctx.clearRect(0, 0, W, H); paint(hctx, cur0, cur1); }
-      hero.classList.toggle("clickable", fx === "dpi");
-      last = ms;
-    }
-    if (!still) requestAnimationFrame(frame);
-  }
-  if (still) {   // no animation: show a still, lit frame and update on clicks
-    fx = "fixed"; fxButtons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.fx === "fixed"));
-    sw.hidden = false; $("#stage").hidden = true; $("#caption").textContent = CAPTIONS.fixed;
-    SCENES[0](0); frame(0);
-  } else {
-    requestAnimationFrame(frame);
-  }
-})();
-</script>
 </body>
 </html>

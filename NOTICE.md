@@ -59,7 +59,7 @@ your package manager and are not included in this repository.
 The app's icons are from [Lucide](https://lucide.dev) (ISC license, with parts from
 Feather under MIT). They are included in `g502hub/gui/assets/lucide/` with their license.
 
-The website serves its own copies of the Big Shoulders Display, Instrument Sans
+The website serves its own copies of the Instrument Sans
 and JetBrains Mono fonts, all under the SIL Open Font License (the license
 files are in `website/fonts/`).
 
