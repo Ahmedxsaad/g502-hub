@@ -85,8 +85,8 @@ On openSUSE Tumbleweed and Fedora 45, [throttlemeister](https://github.com/throt
 download one there, or add the repository to get updates.
 
 Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). The installer and
-the Debian package are tested on Ubuntu 26.04. Fedora package names in the
-installer are best effort; reports welcome.
+the Debian package are tested on Ubuntu 26.04. On the Fedora side, the installer is
+reported working on Nobara (#24).
 
 Close Piper / ratbagd while using G502 Hub: ratbagd overwrites the mouse's
 G-Shift layer whenever it saves.

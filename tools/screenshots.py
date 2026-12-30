@@ -37,7 +37,7 @@ from PySide6.QtCore import QRectF, QSize, Qt, QTimer  # noqa: E402
 from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter, QPainterPath, QPen, QRadialGradient  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from g502hub import backup, context, device, onboard, scripts, settings  # noqa: E402
+from g502hub import backup, computer, context, device, onboard, scripts, settings  # noqa: E402
 from g502hub.effects import luaenv, screen  # noqa: E402
 from g502hub.macros import Macro, Step  # noqa: E402
 from g502hub.rules import Rule  # noqa: E402
@@ -161,6 +161,11 @@ class FixtureMouse(device.G502):
     def set_current_dpi_index(self, index):
         self.dpi_index = index
 
+    has_button_spy = True  # so Profiles shows the ones kept on the computer; none is turned on here
+
+    def spy_button_count(self):
+        return 11
+
     def spy_start(self):
         raise OSError("no button spy for a simulated mouse")
 
@@ -242,6 +247,23 @@ class DemoWatcher:
 
 
 context.ContextWatcher = DemoWatcher
+
+
+def demo_profiles():
+    """Three profiles on the computer, made from the mouse's first one; returns their ids by name."""
+    first, ids = onboard.Profile.decode(FixtureMouse().read_sector(1)), {}
+    for name, color, levels in (("Blender", (255, 138, 0), (800, 1600, 0, 0, 0)),
+                                ("Counter-Strike 2", (255, 30, 30), (400, 800, 1600, 0, 0)),
+                                ("Might and Magic", (0, 200, 120), (1200, 2400, 3200, 6400, 0))):
+        p = onboard.Profile.decode(first.encode())
+        p.name, p.dpi, p.default_dpi_index, p.shift_dpi_index = name, list(levels), 1, 0
+        for block in range(2):
+            p.set_led(block, onboard.LedEffect(0x01, color))
+        ids[name] = computer.Store().add(p, MODEL.device_id).id
+    return ids
+
+
+ON_COMPUTER = demo_profiles()
 settings.update(tour_done=True, macros=[m.to_dict() for m in (
     Macro("Copy line", [Step("key", {"combo": "home"}), Step("key", {"combo": "shift+end"}),
                         Step("delay", {"ms": 30}), Step("key", {"combo": "ctrl+c"})], target="mouse"),
@@ -251,7 +273,7 @@ settings.update(tour_done=True, macros=[m.to_dict() for m in (
     Rule("YouTube", "media", "youtube", lighting="color", color="#ff1e1e").to_dict(),
     Rule("Anime night", "media", "one piece", lighting="breathing", color="#ff8a00").to_dict(),
     Rule("Any Steam game", "game", "any", lighting="art", slot=1).to_dict(),
-    Rule("Counter-Strike 2", "game", "730", lighting="game").to_dict(),
+    Rule("Counter-Strike 2", "game", "730", lighting="game", profile=ON_COMPUTER["Counter-Strike 2"]).to_dict(),
 ], live={"effect": "screen", "on": False, "options": {"screen": {"dpi_area": "left"}}}, colors=["#ff2d95", "#7c4dff", "#00e5ff"])
 
 from g502hub.gui import lua_engine, macro_engine, theme, updates  # noqa: E402
