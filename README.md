@@ -90,8 +90,8 @@ curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh
   </tr>
 </table>
 
-It speaks 13 languages, and in the tray it uses under 2 % of one processor core
-(measured with a G502 HERO on an Intel i5-1235U).
+It speaks 13 languages. In the tray it uses under 2 % of one processor core, or about 6 % while the
+lights follow your screen (measured with a G502 HERO on an Intel i5-1235U).
 
 <details>
 <summary><b>Every feature in detail</b></summary>
