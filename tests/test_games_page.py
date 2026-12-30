@@ -19,7 +19,7 @@ def app():
 
 def page_with(rules, ctx=None, active=None):
     engine = MagicMock(seen_media=[], seen_apps=[], rules=rules, error=None, context=ctx, active=active)
-    engine.watcher.errors = {}
+    engine.watcher.errors, engine.watcher.only_on_plasma = {}, False
     state = MagicMock(connected=True, zones=[1, 2], profiles=[MagicMock()] * 5)
     page = GamesPage(state, MagicMock(), MagicMock(), engine)
     page.refresh()
@@ -33,6 +33,20 @@ def test_right_now_names_whats_playing_once(app):
     page, _ = page_with([youtube], ctx, youtube)
     assert page.now_title.text() == "Song"
     assert page.now.text().splitlines() == ["Playing in Firefox · YouTube"]  # where, then the rule on it
+
+
+def test_it_says_when_this_desktop_hides_its_windows(app):
+    page, engine = page_with([], context.Context(app="", title="", pid=None, game=None, media=()))
+    engine.watcher.errors = {"kwin": "RuntimeError: org.freedesktop.DBus.Error.ServiceUnknown: no org.kde.KWin"}
+    engine.watcher.only_on_plasma = True
+    page.refresh()
+    assert "KDE Plasma" in page.now.text() and "ServiceUnknown" not in page.now.text()
+    for trigger in ("app", "title", "media", "game"):
+        page.edit(Rule("New", trigger, "any"), new=True)
+        assert ("KDE Plasma" in page.value_hint.text()) == (trigger in ("app", "title"))
+    engine.watcher.errors, engine.watcher.only_on_plasma = {"kwin": "RuntimeError: KWin refused"}, False
+    page.refresh()
+    assert "KWin refused" in page.now.text()  # on Plasma, what really went wrong
 
 
 def test_a_rule_card_opens_its_rule_and_the_editor_can_delete_it(app):

@@ -19,6 +19,9 @@ KWIN_PLUGIN = "g502hub-activewindow"
 CONTEXT_IFACE = "io.github.g502hub.Context"
 MPRIS_PREFIX = "org.mpris.MediaPlayer2."
 STEAM_SCAN_S = 2.0
+# Another window in front often means a game started or ended: look for that right away, once the windows
+# have settled, and a second time for a game that takes a moment to go. A scan takes 1 to 2 ms.
+SETTLE_S, SECOND_LOOK_S = 0.2, 0.5
 # Steam's own runtimes, run with a SteamAppId of their own
 STEAM_TOOLS = {228980, 1070560, 1391110, 1493710, 1628350, 1826330, 1887720, 2180100, 2230260,
                2348590, 2805730, 3658110}
@@ -361,6 +364,7 @@ class ContextWatcher:
         self._loop = None
         self._stop_async = None
         self._stop = threading.Event()
+        self._look = threading.Event()  # another window is in front
         self._threads = []
         self._script_path = None
 
@@ -377,6 +381,7 @@ class ContextWatcher:
 
     def stop(self):
         self._stop.set()
+        self._look.set()
         loop, stop = self._loop, self._stop_async
         if loop is not None and stop is not None:
             try:
@@ -395,6 +400,17 @@ class ContextWatcher:
         games = pick_games(running, self._scanner, pid, app) if running else []
         return Context(app, title, pid, games[0] if games else None, order_media(players))
 
+    def _set_window(self, app, title, pid):
+        with self._lock:
+            before, self._window = self._window, (app, title, pid)
+        if (app, pid) != (before[0], before[2]):  # not for every new title
+            self._look.set()
+
+    @property
+    def only_on_plasma(self):
+        """There's no KWin here to say which window is in front."""
+        return "ServiceUnknown" in self.errors.get("kwin", "")
+
     def _error(self, source, message):
         with self._lock:
             if message is None:
@@ -405,6 +421,7 @@ class ContextWatcher:
     # ------------------------------------------------------------ Steam
 
     def _steam_thread(self):
+        wait = STEAM_SCAN_S
         while not self._stop.is_set():
             try:
                 running = self._scanner.scan()
@@ -413,7 +430,12 @@ class ContextWatcher:
                 self._error("steam", None)
             except Exception as e:  # keep scanning; report why
                 self._error("steam", f"{type(e).__name__}: {e}")
-            self._stop.wait(STEAM_SCAN_S)
+            if self._look.wait(wait):
+                self._look.clear()
+                self._stop.wait(SETTLE_S)
+                wait = SECOND_LOOK_S
+            else:
+                wait = STEAM_SCAN_S
 
     # ------------------------------------------------------------ D-Bus
 
@@ -466,8 +488,7 @@ class ContextWatcher:
 
     async def _start_kwin(self, bus):
         def on_window(app, caption, pid):
-            with self._lock:
-                self._window = (app.lower(), caption, int(pid) if pid.isdigit() else None)
+            self._set_window(app.lower(), caption, int(pid) if pid.isdigit() else None)
 
         bus.export("/Context", _context_interface(on_window))
         runtime = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp")

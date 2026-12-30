@@ -359,11 +359,16 @@ class GamesPage(Page):
             lines[0] = f"{lines[0]} · {e.active.name}"  # "Playing in Firefox · YouTube", as designed
         else:
             lines.append(self.tr("Rule: {name}").format(name=e.active.name) if e.active else self.tr("No rule matches"))
-        for source, problem in (e.watcher.errors or {}).items():
-            lines.append(f"({source}: {problem})")
+        for source, problem in dict(e.watcher.errors).items():
+            lines.append(self._only_on_plasma() if source == "kwin" and e.watcher.only_on_plasma else
+                         f"({source}: {problem})")
         self.now_title.setText(title if len(title) <= 70 else title[:69] + "…")
         self.cover.setVisible(ctx is not None and bool(ctx.media or ctx.game or ctx.app))
         self.now.setText("\n".join(lines))
+
+    def _only_on_plasma(self):
+        return self.tr("Rules for apps and window titles only work on KDE Plasma for now. On this desktop, "
+                       "G502 Hub can't see which window is in front.")
 
     def _engine_changed(self):
         self._show_now()
@@ -495,6 +500,8 @@ class GamesPage(Page):
             seen = []
             self.value_hint.setText(self.tr("Steam and Proton games are found automatically, "
                                             "including non-Steam games added to Steam."))
+        if trigger in ("app", "title") and self.engine.watcher is not None and self.engine.watcher.only_on_plasma:
+            self.value_hint.setText(self._only_on_plasma())
         if seen:
             self.recent.addItem(self.tr("Recently seen…"), None)
             for v in seen:

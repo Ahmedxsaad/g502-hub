@@ -1,4 +1,5 @@
 import os
+import time
 from pathlib import Path
 
 import pytest
@@ -183,6 +184,44 @@ def test_watcher_snapshot_before_start(tmp_path):
     c = w.current()
     assert (c.app, c.title, c.pid, c.game, c.media) == ("", "", None, None, ())
     w.stop()  # stopping a watcher that never started is fine
+
+
+def wait_for(what, seconds=3.0):
+    end = time.monotonic() + seconds
+    while not what():
+        assert time.monotonic() < end, "it never happened"
+        time.sleep(0.005)
+
+
+def test_another_window_in_front_looks_for_games_at_once(tmp_path, monkeypatch):
+    """A game that ended doesn't wait for the next scan, and only another window counts, not a new title."""
+    monkeypatch.setattr(context, "STEAM_SCAN_S", 60)
+    monkeypatch.setattr(context, "SETTLE_S", 0.01)
+    monkeypatch.setattr(context, "SECOND_LOOK_S", 0.02)
+    w = context.ContextWatcher(proc=tmp_path, steam=tmp_path)
+    monkeypatch.setattr(w, "_dbus_thread", lambda: None)
+    scans = []
+    w._scanner.scan = lambda: scans.append(time.monotonic()) or {}
+    w.start()
+    wait_for(lambda: len(scans) == 1)
+    w._set_window("game", "Level 1", 7)
+    wait_for(lambda: len(scans) == 3)  # and a second look
+    for n in range(20):
+        w._set_window("game", f"Level {n}", 7)
+    time.sleep(0.1)
+    assert len(scans) == 3 and w.current().title == "Level 19"
+    t = time.monotonic()
+    w.stop()
+    assert time.monotonic() - t < 1 and w._threads == []
+
+
+def test_only_a_desktop_without_kwin_is_not_plasma(tmp_path):
+    w = context.ContextWatcher(proc=tmp_path, steam=tmp_path)
+    assert not w.only_on_plasma
+    w._error("kwin", "RuntimeError: org.freedesktop.DBus.Error.ServiceUnknown: The name org.kde.KWin was not provided")
+    assert w.only_on_plasma
+    w._error("kwin", "RuntimeError: KWin refused to load the active-window script")
+    assert not w.only_on_plasma
 
 
 def test_installed_games_lists_games_not_tools(tmp_path):

@@ -8,10 +8,11 @@ from .. import rules, settings
 from ..rules import Rule
 
 TICK_MS = 300
-# How long a rule stays on after what it matched goes away. A song changing, a pause between
-# tracks or a notification taking the focus for a moment then doesn't flip the lights (and the
-# profile) back to the usual ones and back again.
-GRACE_S = 3.0
+# How long a rule stays on after what it matched goes away. A notification taking the focus for a
+# moment then doesn't flip the lights (and the profile) back to the usual ones and back again, nor
+# does a song changing or a pause between tracks, which take longer.
+GRACE_S = 1.0
+MEDIA_GRACE_S = 3.0
 
 
 class RulesEngine(QObject):
@@ -31,7 +32,7 @@ class RulesEngine(QObject):
         self._before = None  # the profile to go back to when a rule that switched profiles ends
         self._ours = None  # the profile that rule switched to
         self._waiting = False  # there's a profile to switch to or go back to, but the mouse isn't there
-        self._gone_since = None  # when the active rule stopped matching (it ends after GRACE_S)
+        self._gone_since = None  # when the active rule stopped matching (it ends after its grace)
         self._timer = QTimer(self, interval=TICK_MS)
         self._timer.timeout.connect(self._tick)
 
@@ -106,7 +107,7 @@ class RulesEngine(QObject):
             "game": game, "art": art, "name": rule.name})
 
     def _settled(self, rule):
-        """The rule to apply: the one that matches, but the active one for GRACE_S more seconds when
+        """The rule to apply: the one that matches, but the active one for its grace when
         nothing does (another rule matching takes over at once, and so does turning a rule off)."""
         active = self.active
         if rule is not None or active is None:
@@ -116,7 +117,7 @@ class RulesEngine(QObject):
         now = time.monotonic()
         if self._gone_since is None:
             self._gone_since = now
-        if still_on and now - self._gone_since < GRACE_S:
+        if still_on and now - self._gone_since < (MEDIA_GRACE_S if active.trigger == "media" else GRACE_S):
             current = next(r for r in self.rules if r.id == active.id)
             return current  # as it is now, should it have been edited meanwhile
         self._gone_since = None
