@@ -170,7 +170,8 @@ function frame(ms) {
   const look = {
     x: p.x + away * innerWidth * .75, y: p.y + start * innerHeight * .24 + Math.sin(swing * .8) * 5 * drift, h: p.h,
     pitch: clamp(p.pitch - now.y * 9 * tilt + now.pitch + start * 24, -8, 84), yaw: p.yaw + now.x * 13 * tilt + float * 1.6, heading: p.head + now.head + now.x * 4 * tilt - start * 120 + away * 140,
-    apart: Math.max(-.02, now.apart + away * .9), wheel: now.wheel, sweep: now.x * .32 + Math.sin(swing * .5) * .06 * drift, shade: (1 - now.night) * ease * (1 - .35 * clamp(now.apart)),
+    apart: Math.max(-.02, now.apart + away * .9), wheel: now.wheel, sweep: now.x * .32 + Math.sin(swing * .5) * .06 * drift, shade: (1 - now.night) * ease * (1 - .35 * clamp(now.apart)) * clamp(p.y / p.h * 4),   // no shadow left behind by a mouse that has scrolled away
+   
     reach: small.matches ? .16 : mix(2.5, .12, clamp((-Math.sin((p.head + now.head) * Math.PI / 180) - .55) * 4)),   // no cable across the words
     night: now.night, room: now.room, z0: now.z0, z1: now.z1, accent: mouse.info.leds ? chosen : CYAN, parts, shine: calm ? 0 : clamp((ms - sheen) / 1100),
   };
