@@ -5,8 +5,9 @@ from types import SimpleNamespace
 import pytest
 
 pytest.importorskip("PySide6")
-from PySide6.QtCore import QObject
-from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import QObject, Qt
+from PySide6.QtGui import QColor, QImage, QPainter
+from PySide6.QtWidgets import QApplication, QWidget
 
 from g502hub.gui import app as app_mod
 
@@ -131,28 +132,80 @@ def test_asleep_the_tray_shows_the_last_level_and_unplugged_none(tray):
     assert not isinstance(icon, tuple) and tip == "G502 Hub"
 
 
-def test_the_battery_icon_is_the_desktops_own(monkeypatch):
+@pytest.fixture
+def panel(monkeypatch, tmp_path):
+    """panel(desktop, scheme, plasmarc, the look-and-feel's plasmarc) -> is the panel taken for a dark one?"""
     from g502hub.gui import chrome
-    themes = {"breeze": lambda n: n[8:11].isdigit(), "adwaita": lambda n: "level" in n, "plain": lambda n: n.count("-") < 3 and not any(c.isdigit() for c in n)}
 
-    def name(theme, *battery):
-        monkeypatch.setattr(chrome, "QIcon", SimpleNamespace(hasThemeIcon=themes[theme], fromTheme=lambda n: n))
-        return chrome.battery_icon(*battery)
-    assert [name("breeze", p, False) for p in (0, 4, 16, 84, 100, 130)] == [
-        "battery-000", "battery-000", "battery-020", "battery-080", "battery-100", "battery-100"]
-    assert name("breeze", 52, True) == "battery-050-charging"
-    assert (name("adwaita", 52, False), name("adwaita", 52, True), name("adwaita", 100, True)) == (
-        "battery-level-50-symbolic", "battery-level-50-charging-symbolic", "battery-level-100-charged-symbolic")
-    assert [name("plain", p, c) for p, c in ((90, False), (50, True), (20, False), (5, False))] == [
-        "battery-full", "battery-good-charging", "battery-low", "battery-caution"]
+    def is_dark(desktop, scheme="Dark", own=None, default=None):
+        monkeypatch.setenv("XDG_CURRENT_DESKTOP", desktop)
+        monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+        (tmp_path / "kdedefaults").mkdir(exist_ok=True)
+        for path, text in ((tmp_path / "plasmarc", own), (tmp_path / "kdedefaults" / "plasmarc", default)):
+            path.unlink(missing_ok=True)
+            if text is not None:
+                path.write_text(text)
+        hints = SimpleNamespace(colorScheme=lambda: getattr(Qt.ColorScheme, scheme))
+        monkeypatch.setattr(chrome, "QGuiApplication", SimpleNamespace(styleHints=lambda: hints))
+        return chrome.panel_is_dark()
+    return is_dark
 
 
-@pytest.mark.parametrize("percent", [-1, 0, 3, 50, 100, 255])
-def test_a_theme_without_battery_icons_gets_one_drawn(monkeypatch, percent):
+def test_the_panel_follows_the_color_scheme(panel):
+    assert panel("KDE", "Dark") and not panel("KDE", "Light")
+    assert not panel("XFCE", "Light") and panel("sway", "Unknown")
+    assert panel("GNOME", "Light") and panel("ubuntu:GNOME", "Light")  # its top bar is black anyway
+
+
+def test_a_plasma_theme_of_its_own_decides(panel):
+    assert panel("KDE", "Light", own="[Theme]\nname=breeze-dark\n")
+    assert not panel("KDE", "Dark", own="[Theme]\nname=breeze-light\n")
+    assert panel("KDE", "Light", default="[Theme]\nname=breeze-dark\n")  # Breeze Twilight
+    assert not panel("KDE", "Light", own="[Theme]\nname=default\n", default="[Theme]\nname=breeze-dark\n")
+    assert not panel("KDE", "Light", own="[Wallpapers]\nname=/dark.png\n")
+    assert panel("KDE", "Light", own="[Wallpapers]\nusersWallpapers=/a.png\n\n[Theme]\nx=1\nname=McSur-dark\n")
+
+
+@pytest.mark.parametrize("dark", [True, False])
+@pytest.mark.parametrize("percent", [-1, 0, 3, 15, 16, 50, 100, 255])
+def test_the_battery_can_be_seen_on_its_panel(monkeypatch, percent, dark):
     from g502hub.gui import chrome
-    monkeypatch.setattr(chrome.QIcon, "hasThemeIcon", staticmethod(lambda n: False))
+    monkeypatch.setattr(chrome, "panel_is_dark", lambda: dark)
+    behind = QColor("#1b1e20" if dark else "#eff0f1")
     for charging in (False, True):
         icon = chrome.battery_icon(percent, charging)
-        for size in (16, 22, 32, 48, 64):
-            image = icon.pixmap(size, size).toImage()
-            assert not image.isNull() and any(image.pixelColor(x, image.height() // 2).alpha() for x in range(image.width()))
+        for size in (16, 22, 24, 32, 44, 48, 64):
+            image = QImage(size, size, QImage.Format.Format_RGB32)
+            image.fill(behind)
+            p = QPainter(image)
+            p.drawPixmap(0, 0, icon.pixmap(size, size))
+            p.end()
+            row = [image.pixelColor(x, size // 2) for x in range(size)]
+            assert max(abs(c.lightness() - behind.lightness()) for c in row) > 50
+
+
+def test_the_battery_fills_with_the_level(monkeypatch):
+    from g502hub.gui import chrome, theme
+
+    def filled(percent, color):
+        image = chrome._battery_pixmap(22, percent, False, False).toImage()
+        return sum(image.pixelColor(x, 11).name() == QColor(color).name() for x in range(3, 17))
+    assert [filled(p, theme.OK) for p in (50, 100)] == [7, 14]
+    assert filled(30, theme.AMBER) == 4 and filled(10, theme.DANGER) == 2
+
+
+def test_another_color_scheme_redraws_the_tray_icon(monkeypatch):
+    changed, shown = [], []
+    hints = SimpleNamespace(colorSchemeChanged=SimpleNamespace(connect=changed.append))
+    monkeypatch.setattr(app_mod, "QGuiApplication", SimpleNamespace(styleHints=lambda: hints))
+    monkeypatch.setattr(app_mod.QSystemTrayIcon, "isSystemTrayAvailable", staticmethod(lambda: True))
+
+    class Main(QWidget):
+        _show_window = _tray_live_toggled = quit = lambda self, *_: None
+
+        def _show_tray(self, tray=None):
+            shown.append(tray)
+    window = Main()
+    app_mod.MainWindow._make_tray(window).hide()
+    changed[0]("Light")
+    assert len(shown) == 2

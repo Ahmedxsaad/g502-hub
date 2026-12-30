@@ -5,7 +5,7 @@ import sys
 import time
 
 from PySide6.QtCore import QCoreApplication, QPoint, Qt, QTimer, QUrl
-from PySide6.QtGui import QAction, QColor, QDesktopServices, QIcon, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QColor, QDesktopServices, QGuiApplication, QIcon, QKeySequence, QShortcut
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, QLabel,
                                QMainWindow, QMenu, QPushButton, QSizePolicy, QStackedWidget, QSystemTrayIcon,
@@ -896,6 +896,7 @@ class MainWindow(QMainWindow):
         tray.activated.connect(lambda reason: self._show_window()
                                if reason == QSystemTrayIcon.ActivationReason.Trigger else None)
         self._show_tray(tray)
+        QGuiApplication.styleHints().colorSchemeChanged.connect(lambda _: self._show_tray())  # light or dark
         tray.show()
         return tray
 

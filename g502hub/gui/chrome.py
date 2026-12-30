@@ -4,10 +4,14 @@ Painted rather than styled: these are the parts seen on every page, so they get 
 small capitals and the soft glow of a lit LED.
 """
 
+import os
+import re
+from pathlib import Path
+
 from PySide6.QtCore import (QCoreApplication, QEasingCurve, QPoint, QPointF, QPropertyAnimation, QRectF, QSize,
                             Qt, Signal)
-from PySide6.QtGui import (QColor, QFont, QFontMetrics, QIcon, QPainter, QPen, QPixmap, QPolygonF,
-                           QRadialGradient)
+from PySide6.QtGui import (QColor, QFont, QFontMetrics, QGuiApplication, QIcon, QPainter, QPen, QPixmap,
+                           QPolygonF, QRadialGradient)
 from PySide6.QtWidgets import QAbstractButton, QMenu, QWidget, QWidgetAction
 
 from . import theme
@@ -70,41 +74,72 @@ def battery_text(percent, charging):
             QCoreApplication.translate("Chrome", "Battery: {percent} %")).format(percent=percent)
 
 
+def panel_is_dark():
+    """Whether the desktop's panel is dark, and the tray in it. Plasma's can have a theme of its own (in
+    Breeze Twilight the apps are light and the panel dark), and GNOME's top bar is always black."""
+    desktop = os.environ.get("XDG_CURRENT_DESKTOP", "")
+    if "GNOME" in desktop:
+        return True
+    if "KDE" in desktop:
+        config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        for path in (config / "plasmarc", config / "kdedefaults" / "plasmarc"):
+            try:
+                theme_name = re.search(r"^\[Theme\]\n(?:(?!\[).*\n)*?name=(.+)$", path.read_text(errors="replace"), re.M)
+            except OSError:
+                continue
+            if theme_name:
+                name = theme_name[1].lower()
+                if "dark" in name or "light" in name:
+                    return "dark" in name
+                break  # "default" follows the color scheme
+    return QGuiApplication.styleHints().colorScheme() != Qt.ColorScheme.Light
+
+
 def battery_icon(percent, charging):
-    """The desktop's own battery icon for this level, so it suits a light panel as well as a dark one;
-    one drawn here if its icon theme has none."""
-    ten, end = round(min(100, max(0, percent)) / 10) * 10, "-charging" if charging else ""
-    word = "full" if percent >= 80 else "good" if percent >= 40 else "low" if percent >= 15 else "caution"
-    names = [f"battery-{ten:03d}{end}",                                                # Breeze
-             f"battery-level-{ten}-charg{'ed' if ten == 100 else 'ing'}-symbolic" if charging else
-             f"battery-level-{ten}-symbolic",                                          # Adwaita
-             f"battery-{word}{end}"]                                                   # the standard names
-    for name in names:
-        if QIcon.hasThemeIcon(name):
-            return QIcon.fromTheme(name)
+    """The top bar's battery as a tray icon: a cell filled to the level, with a bolt in it while it charges."""
+    percent, dark = min(100, max(0, percent)), panel_is_dark()
     icon = QIcon()
-    for size in (22, 32, 44, 64):
-        icon.addPixmap(_battery_pixmap(size, percent, charging))
+    for size in (16, 22, 24, 28, 32, 33, 44, 48, 64, 66):  # a panel's icons at the usual screen scales
+        icon.addPixmap(_battery_pixmap(size, percent, charging, dark))
     return icon
 
 
-def _battery_pixmap(size, percent, charging):
+def _battery_pixmap(size, percent, charging, dark):
+    """Drawn on a grid of 22, whose lines fall on whole pixels at 22, 44 and 66; 24 and 48 get a margin."""
     pixmap = QPixmap(size, size)
     pixmap.fill(Qt.GlobalColor.transparent)
     p = QPainter(pixmap)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    p.scale(size / 22, size / 22)
-    p.setPen(QPen(QColor("#8b95a5"), 1.5))  # seen on light and dark panels
-    p.drawRoundedRect(QRectF(1.75, 5.75, 16.5, 10.5), 2.5, 2.5)
+    scale = size // 22 if size % 24 == 0 else size / 22
+    p.translate((size - 22 * scale) / 2, (size - 22 * scale) / 2)
+    p.scale(scale, scale)
+    ink, paper = (theme.TEXT, "#000000") if dark else ("#232629", "#ffffff")
+    line = QColor(theme.DANGER if percent <= 15 and not charging else ink)
+    rim = QColor(paper)  # can't be seen on the panel it's made for, and keeps the shape on any other
+    rim.setAlphaF(0.35)
+    level = QRectF(3, 7, max(2.0, 14 * percent / 100), 8)
+    color = battery_color(percent, charging)
+    p.setBrush(Qt.BrushStyle.NoBrush)
+    p.setPen(QPen(rim, 1))
+    p.drawRoundedRect(QRectF(0.5, 4.5, 19, 13), 4, 4)
+    if dark:
+        glow(p, level.center(), 8, color, 0.35)
+        p.setBrush(Qt.BrushStyle.NoBrush)
+    p.setPen(QPen(line, 1))
+    p.drawRoundedRect(QRectF(1.5, 5.5, 17, 11), 3, 3)
     p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(QColor("#8b95a5"))
-    p.drawRoundedRect(QRectF(19.5, 9, 1.75, 4), 0.8, 0.8)
-    p.setBrush(QColor(battery_color(percent, charging)))
-    p.drawRoundedRect(QRectF(3.75, 7.75, max(1.5, 12.5 * min(100, max(0, percent)) / 100), 6.5), 1, 1)
+    p.setBrush(line)
+    p.drawRoundedRect(QRectF(19.75, 9, 1.75, 4), 0.75, 0.75)
+    p.setBrush(QColor(color))
+    p.drawRoundedRect(level, 1.5, 1.5)
     if charging:
-        bolt = QPolygonF([QPointF(11, 4), QPointF(6.5, 12), QPointF(9.8, 12), QPointF(8.8, 18), QPointF(13.5, 9.8), QPointF(10.2, 9.8)])
-        p.setPen(QPen(QColor(theme.BG), 0.8))
-        p.setBrush(QColor("#ffffff"))
+        bolt = QPolygonF([QPointF(*c) for c in ((12.2, 4.2), (6, 11.7), (9.4, 11.7), (7.8, 17.8), (14, 10.3), (10.6, 10.3))])
+        p.setCompositionMode(QPainter.CompositionMode.CompositionMode_Clear)  # a gap around it, whatever is behind
+        p.setPen(QPen(Qt.GlobalColor.black, 2.4, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
+        p.drawPolygon(bolt)
+        p.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(ink))
         p.drawPolygon(bolt)
     p.end()
     return pixmap
