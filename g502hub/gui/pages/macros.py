@@ -221,6 +221,8 @@ class MacrosPage(Page):
         super().__init__(state, view, keylabels)
         self.engine = engine
         self.toast = None  # set by the window: a note with Undo
+        self.close_toast = lambda undo: None  # and this too: takes that note away
+        self._undo_steps = None  # what Undo does in the note about removed steps
         self.editing, self.editing_new = None, False
         self._showing_sequence = False
         self.center = QWidget()
@@ -514,7 +516,14 @@ class MacrosPage(Page):
         col.setSpacing(8)
         return w, col
 
+    def _steps_settled(self):
+        """The macro was saved, left or another one opened: its removed steps can't come back."""
+        if self._undo_steps is not None:
+            self.close_toast(self._undo_steps)
+            self._undo_steps = None
+
     def edit(self, macro, new=False):
+        self._steps_settled()
         self.editing, self.editing_new = copy.deepcopy(macro), new
         self.editor_title.setText(self.tr("New macro") if new else self.tr("Edit macro"))
         self.name.setText(macro.name)
@@ -645,7 +654,8 @@ class MacrosPage(Page):
             del part[i]
         self._show_steps(select=[min(rows[0], len(part) - 1)])
         if len(rows) > 1 and self.toast:
-            self.toast(self.tr("Steps removed: {count}").format(count=len(rows)), lambda: self._put_back(macro, part, gone))
+            self._undo_steps = lambda: self._put_back(macro, part, gone)
+            self.toast(self.tr("Steps removed: {count}").format(count=len(rows)), self._undo_steps)
 
     def _put_back(self, macro, part, gone):
         if self.editing is not macro:
@@ -718,6 +728,7 @@ class MacrosPage(Page):
     def _close(self):
         if self.recorder.isChecked():
             self.recorder.setChecked(False)
+        self._steps_settled()
         self.editing = None
         self.editing_new = False
         self.pages.setCurrentIndex(0)

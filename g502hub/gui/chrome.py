@@ -778,6 +778,12 @@ class Toast(QWidget):
         self.raise_()
         self._timer.start()
 
+    def dismiss(self, undo):
+        """Hide the message this undo came with, unless another one is shown by now."""
+        if self._action is undo:
+            self._action = None
+            self.hide()
+
     def place(self):
         parent = self.parentWidget()
         self.adjustSize()

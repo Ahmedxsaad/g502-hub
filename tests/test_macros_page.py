@@ -149,6 +149,30 @@ def test_undo_after_the_macro_was_closed_changes_nothing(app):
     assert page.editing is None
 
 
+@pytest.mark.parametrize("leave", ["_close", "_save", "other"])
+def test_the_note_about_removed_steps_goes_with_the_editor(app, leave):
+    from PySide6.QtWidgets import QWidget
+    from g502hub.gui.chrome import Toast
+    m = Macro("m", keys(*"abcd"), target="app")
+    page, _ = page_with(m)
+    window = QWidget()
+    window.resize(900, 600)
+    toast = Toast(window)
+    page.toast, page.close_toast = toast.show_message, toast.dismiss
+    page.edit(m)
+    select(page, 0, 1)
+    page._remove()
+    assert not toast.isHidden()
+    page.edit(Macro("n", keys("z"))) if leave == "other" else getattr(page, leave)()
+    assert toast.isHidden()
+    page.edit(m)
+    select(page, 0, 1)
+    page._remove()
+    toast.show_message("Macro deleted", lambda: None)  # another note meanwhile
+    page._close()
+    assert not toast.isHidden()
+
+
 def test_undo_puts_steps_back_in_the_part_they_were_in(app):
     m = Macro("m", keys("a"), mode="sequence", target="app", hold_steps=keys("b", "c"), release_steps=keys("d"))
     page, _ = page_with(m)

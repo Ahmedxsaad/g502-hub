@@ -517,6 +517,8 @@ class MainWindow(QMainWindow):
             page.computer.new_rule = self._new_rule_for
         if isinstance(page, (MacrosPage, GamesPage)):
             page.toast = self.toast.show_message
+        if isinstance(page, MacrosPage):
+            page.close_toast = self.toast.dismiss
         if isinstance(page, SensitivityPage):  # a dot on its rail button while changes wait for Apply
             page.on_pending = lambda on, b=self.rail_group.button(i): (setattr(b, "badge", on), b.update())
         if isinstance(page, AssignmentsPage):
