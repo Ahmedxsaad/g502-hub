@@ -76,8 +76,8 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
   `BUTTON_GUIDE` and `GUIDE_HERO_SLOTS` there stay aligned.
 - The version appears in `pyproject.toml`, `g502hub/__init__.py`, `packaging/aur/PKGBUILD` and
   `.SRCINFO`, and `packaging/local/PKGBUILD` (the same package, built from a checkout).
-- `website/mouse.js` re-implements the photos' LED masks from `gui/photo.py`, with the mouse's shape
-  and parts measured on the same pictures.
+- `website/mouse.js` places the 3D mouse, its logo and its buttons in the coordinates of the app's
+  pictures (`gui/photo.py`). `website/3d/` is packed from heraSK's CC0 model (see NOTICE.md).
 - Every model in `device.ALL_MODELS` has a column in the README's "Supported mice" table
   (`docs/screenshots/models/<slug>.webp`) and a card in the website's mice section (a test checks).
 - `effects/lightsync.py` constants mirror `bridge/logitechled/protocol.h` (a test checks them).

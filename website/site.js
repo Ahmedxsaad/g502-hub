@@ -37,14 +37,14 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
 });
 
 // ------------------------------------------------------------------ what's on the page
-const MODELS = {   // its picture, its screenshots (docs/screenshots/), what works
+const MODELS = {   // its look (mouse.js), its screenshots (docs/screenshots/), what works
   hero: ["hero", "", "It works, lights included."],
-  lightspeed: ["hero", "g502-lightspeed", "It works by cable or wireless, lights and battery included."],
-  spectrum: ["hero", "g502-proteus-spectrum", "It works, lights included."],
-  core: ["hero", "g502-proteus-core", "It works. Its lights can’t be changed yet."],
+  lightspeed: ["lightspeed", "g502-lightspeed", "It works by cable or wireless, lights and battery included."],
+  spectrum: ["spectrum", "g502-proteus-spectrum", "It works, lights included."],
+  core: ["core", "g502-proteus-core", "It works. Its lights can’t be changed yet."],
   x: ["x", "g502-x", "It works. This one has no lights to set."],
-  xls: ["x", "g502-x-lightspeed", "It works by cable or wireless, battery included."],
-  xplus: ["x", "g502-x-plus", "It works by cable or wireless, lights and battery included."],
+  xls: ["xls", "g502-x-lightspeed", "It works by cable or wireless, battery included."],
+  xplus: ["xplus", "g502-x-plus", "It works by cable or wireless, lights and battery included."],
   other: [null, null, "Not yet."],
 };
 const LIT = ["hero", "lightspeed", "spectrum", "xplus"];   // the ones with a Lighting page
@@ -77,7 +77,7 @@ let mouse = null, model = "hero", chosen = CYAN, section = "top", rule = 0, live
 const now = { x: 0, y: 0, night: 0, room: 0, z0: [0, 0, 0], z1: [0, 0, 0], apart: 1.7, gone: 0, wheel: 0, head: 0, pitch: 0 }, speed = { apart: 0, head: 0, pitch: 0 };
 const aim = { x: 0, y: 0, wheel: 0, gone: 0 }, at = { x: 0, y: 0 }, shown = {};
 const parts = Object.fromEntries(PARTS.map((k) => [k, { down: 0, glow: 0, flip: 0 }])), down = new Set(), lit = new Set();
-let running = false, swing = 0, last = 0, started = 0, touched = 0, grab = null, shifted = false, shiftedAt = -1e9;
+let running = false, sheen = 0, swing = 0, last = 0, started = 0, touched = 0, grab = null, shifted = false, shiftedAt = -1e9;
 
 function wake() { if (!running && mouse) { running = true; last = performance.now(); pace.n = 0; requestAnimationFrame(loop); } }
 function loop(ms) { if (frame(ms) && !document.hidden) requestAnimationFrame(loop); else running = false; }
@@ -108,7 +108,7 @@ function place() {   // between two resting places, it travels along as the page
 
 function lights(ms) {   // the two colors wanted right now
   const t = ms / 1000;
-  if (!mouse.info.leds.length && section !== "lights") return [[.5, .56, .62], [.5, .56, .62]];
+  if (!mouse.info.leds && section !== "lights") return [[.5, .56, .62], [.5, .56, .62]];
   if (section === "games") {
     const r = RULES[rule], a = rgb(r.color);
     if (rule === 0) {   // health going down, then a new round
@@ -119,7 +119,7 @@ function lights(ms) {   // the two colors wanted right now
     return [a, rgb(r.second ?? r.color)];
   }
   if (section === "lights") return filmColors(t);
-  return [chosen, chosen];
+  return model === "core" ? [CYAN, CYAN] : [chosen, chosen];   // the first G502 is only ever blue
 }
 
 function frame(ms) {
@@ -163,6 +163,7 @@ function frame(ms) {
     part.flip = k < 1 && k > 0 && !["G9", "mode"].includes(key) ? (shifted ? 360 : -360) * k * k * (3 - 2 * k) : 0;
     if (k < 1) moving = true;
   }
+  if (ms - sheen < 1100) moving = true;
   if (!calm) swing += dt;
   const drift = calm ? 0 : clamp(4 - (ms - touched) / 2000);   // floats a little, then rests
   const away = now.gone ** 2, float = Math.sin(swing * 1.1) * drift, start = 1 - ease, tilt = p.open > .5 ? .55 : 1;
@@ -170,7 +171,8 @@ function frame(ms) {
     x: p.x + away * innerWidth * .75, y: p.y + start * innerHeight * .24 + Math.sin(swing * .8) * 5 * drift, h: p.h,
     pitch: clamp(p.pitch - now.y * 9 * tilt + now.pitch + start * 24, -8, 84), yaw: p.yaw + now.x * 13 * tilt + float * 1.6, heading: p.head + now.head + now.x * 4 * tilt - start * 120 + away * 140,
     apart: Math.max(-.02, now.apart + away * .9), wheel: now.wheel, sweep: now.x * .32 + Math.sin(swing * .5) * .06 * drift, shade: (1 - now.night) * ease * (1 - .35 * clamp(now.apart)),
-    reach: small.matches ? .1 : 2.5, night: now.night, room: now.room, z0: now.z0, z1: now.z1, accent: mouse.info.leds.length ? chosen : CYAN, parts,
+    reach: small.matches ? .16 : mix(2.5, .12, clamp((-Math.sin((p.head + now.head) * Math.PI / 180) - .55) * 4)),   // no cable across the words
+    night: now.night, room: now.room, z0: now.z0, z1: now.z1, accent: mouse.info.leds ? chosen : CYAN, parts, shine: calm ? 0 : clamp((ms - sheen) / 1100),
   };
   rig.style.opacity = (p.fade ?? 1) * Math.min(1, ease * 1.6);
   halos.style.transform = `translate3d(${look.x}px, ${look.y}px, 0) scale(${p.h / 900})`;
@@ -250,17 +252,19 @@ for (const [name, c] of Object.entries(COLORS)) {
 }
 async function pickModel(name) {
   model = name;
-  const [photo, , says] = MODELS[name];
-  answer.innerHTML = photo ? `${TICK}<span>${says}</span>` : `<span>${says} <a class="link" href="https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md">Two safe commands help add it</a></span>`;
+  const [skin, , says] = MODELS[name];
+  answer.innerHTML = skin ? `${TICK}<span>${says}</span>` : `<span>${says} <a class="link" href="https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md">Two safe commands help add it</a></span>`;
   dots.hidden = !["hero", "lightspeed", "spectrum"].includes(name);
   showApp();
-  if (!mouse || !photo || mouse.name === photo) return;
-  try { await swapTo(photo); } catch { /* the other photo didn't load: keep this one */ }
+  if (!mouse || !skin || mouse.name === skin) return;
+  try { await swapTo(skin); } catch { /* it didn't load: keep this one */ }
   aim.gone = 0; stir();
 }
-async function swapTo(photo) {   // flies out in pieces, comes back as the other one
+async function swapTo(skin) {   // flies out in pieces, comes back as the other one, unless another was picked meanwhile
+  const wanted = () => MODELS[model][0] === skin; await mouse.load(skin); if (!wanted()) return;
   if (!calm) { aim.gone = 1; stir(); await new Promise((r) => setTimeout(r, 420)); }
-  await mouse.show(photo);
+  if (!wanted()) return;
+  await mouse.show(skin); sheen = performance.now() + 250;
   if (stage.classList.contains("ready")) arrange();
 }
 $("#model").addEventListener("change", (e) => pickModel(e.target.value));
@@ -292,11 +296,10 @@ for (const [key, alone, shifted, side] of KEYS) {
   g.innerHTML = '<path pathLength="1"/><circle/>'; lines.append(g); callouts[key] = { li, g, side };
 }
 function light(key, on) { const c = callouts[key]; if (!c) return; c.li.classList.toggle("on", on); c.g.classList.toggle("on", on); lit[on ? "add" : "delete"](key); wake(); }
-const flat = ({ parts, wheel, Tilt }, key) => (key === "Tilt" ? Tilt : key === "Wheel" ? [(wheel.x[0] + wheel.x[1]) / 2, wheel.y] : parts[key].at);
 function spots() {   // where each button is, inside the stage
   const box = stage.getBoundingClientRect(), s = stageSlot.getBoundingClientRect(), [w, h] = MICE.hero.size;
   return Object.fromEntries(KEYS.map(([key]) => {
-    const [x, y] = mouse ? mouse.spot(key, 1) : flat(MICE.hero, key);
+    const [x, y] = mouse ? mouse.spot(key, 1) : MICE.hero.spots[key];
     return [key, mouse ? [x - box.x, y - box.y] : [s.x - box.x + x / w * s.width, s.y - box.y + y / h * s.height]];
   }));
 }
@@ -325,7 +328,7 @@ function trace(where) {   // the lines stay on the buttons while the mouse moves
 
 function setShift(on) {
   if (shifted === on) return;
-  shifted = on; shiftedAt = performance.now(); shift.setAttribute("aria-pressed", on); light("G9", on);
+  shifted = on; shiftedAt = sheen = performance.now(); shift.setAttribute("aria-pressed", on); light("G9", on);
   Object.values(callouts).forEach(({ li }) => {
     $("span", li).textContent = on ? li.dataset.shifted : li.dataset.alone;
     li.classList.remove("flip"); void li.offsetWidth; if (li.dataset.alone !== li.dataset.shifted) li.classList.add("flip");

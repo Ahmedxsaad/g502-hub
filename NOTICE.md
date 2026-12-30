@@ -23,9 +23,15 @@ The picture of the mouse in the app is Logitech's product photo. The photo file
 is not part of this project's code or packages: each installation downloads it
 once, directly from Logitech's website (logitechg.com), the first time the app
 starts, and keeps it in `~/.local/share/g502-hub/` for that user. The project
-website loads it the same way, from Logitech's server, and lays it over its own
-3D shape. Screenshots of the app, in this repository and on the website, show the
+website shows the G502 X with its photo, loaded the same way, from Logitech's
+server. Screenshots of the app, in this repository and on the website, show the
 app as it looks, with that photo in it.
+
+## The 3D mouse on the website
+
+The G502 in 3D on the website (`website/3d/`) is made from a model of the mouse by
+heraSK, published under CC0 1.0 (public domain). We split it into its parts,
+simplified it, replaced its materials and drew the current logo.
 
 ## How the mouse is supported
 
