@@ -44,7 +44,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          apt-get install -y -qq python3-pytest dbus >/dev/null
+          apt-get install -y -qq python3-pytest python3-pyside6.qttest dbus >/dev/null
           python3 -m pytest -q -p no:cacheprovider
       - uses: actions/upload-artifact@v7
         with:
