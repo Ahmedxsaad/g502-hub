@@ -132,6 +132,17 @@ class SettingsPage(Page):
                                 "work while G502 Hub runs. Settings saved on the mouse work either way."))
         col.addWidget(tray)
         col.addWidget(line())
+        self.battery_row = QWidget()  # for a mouse that has a battery
+        bcol = QVBoxLayout(self.battery_row)
+        bcol.setContentsMargins(0, 0, 0, 0)
+        bcol.setSpacing(col.spacing())
+        self.tray_battery = Switch()
+        self.tray_battery.setChecked(settings.load().get("tray_battery", False))
+        self.tray_battery.toggled.connect(self._tray_battery_toggled)
+        bcol.addWidget(setting(self.tr("Show the mouse's battery in the tray"),
+                               self.tr("The tray icon becomes a battery. Point at it to see the percentage."), self.tray_battery))
+        bcol.addWidget(line())
+        col.addWidget(self.battery_row)
         self.osd = Switch()
         self.osd.setChecked(settings.load().get("osd", True))
         self.osd.toggled.connect(lambda on: settings.update(osd=on))
@@ -229,7 +240,12 @@ class SettingsPage(Page):
                 self.tr("The new language shows after a restart. Restart now?")) == QMessageBox.StandardButton.Yes:
             self.restart_app()
 
+    def _tray_battery_toggled(self, on):
+        settings.update(tray_battery=on)
+        self.state.batteryChanged.emit()  # the window's tray icon follows it
+
     def refresh(self):
+        self.battery_row.setVisible(self.state.battery is not None)
         ready = self.view.skin.ready
         photo_desc = self.tr("Logitech's product photo of the {model}. It's their image, so G502 Hub doesn't include "
                              "it: it was downloaded from logitechg.com the first time the app saw this mouse, and is "

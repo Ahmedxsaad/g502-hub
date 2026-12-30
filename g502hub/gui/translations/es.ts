@@ -662,62 +662,62 @@ Continue?</source>
 <context>
     <name>Chrome</name>
     <message>
-        <location filename="../chrome.py" line="212"/>
+        <location filename="../chrome.py" line="258"/>
         <source>Cable</source>
         <translation>Cable</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="213"/>
+        <location filename="../chrome.py" line="259"/>
         <source>LIGHTSPEED receiver</source>
         <translation>Receptor LIGHTSPEED</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="214"/>
+        <location filename="../chrome.py" line="260"/>
         <source>POWERPLAY</source>
         <translation>POWERPLAY</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="215"/>
+        <location filename="../chrome.py" line="261"/>
         <source>Wireless</source>
         <translation>Inalámbrico</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="320"/>
+        <location filename="../chrome.py" line="366"/>
         <source>Current DPI on the mouse: level {level} of {total}</source>
         <translation>DPI actual del ratón: nivel {level} de {total}</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="371"/>
+        <location filename="../chrome.py" line="69"/>
         <source>Battery: {percent} %, charging</source>
         <translation>Batería: {percent} %, cargando</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="372"/>
+        <location filename="../chrome.py" line="70"/>
         <source>Battery: {percent} %</source>
         <translation>Batería: {percent} %</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="381"/>
+        <location filename="../chrome.py" line="426"/>
         <source>{percent}%</source>
         <translation>{percent} %</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="593"/>
+        <location filename="../chrome.py" line="638"/>
         <source>Battery</source>
         <translation>Batería</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="596"/>
+        <location filename="../chrome.py" line="641"/>
         <source>{percent} %, charging</source>
         <translation>{percent} %, cargando</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="597"/>
+        <location filename="../chrome.py" line="642"/>
         <source>{percent} %</source>
         <translation>{percent} %</translation>
     </message>
     <message>
-        <location filename="../chrome.py" line="716"/>
+        <location filename="../chrome.py" line="761"/>
         <source>Undo</source>
         <translation>Deshacer</translation>
     </message>
@@ -962,7 +962,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/games.py" line="310"/>
-        <location filename="../pages/games.py" line="453"/>
+        <location filename="../pages/games.py" line="458"/>
         <source>New rule</source>
         <translation>Nueva regla</translation>
     </message>
@@ -993,7 +993,7 @@ Continue?</source>
         <translation>En primer plano: {app}{sub}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="509"/>
+        <location filename="../pages/games.py" line="516"/>
         <source>Takes two colors from the picture of what&apos;s playing: the album in Spotify, the video&apos;s thumbnail, or the game&apos;s cover in your Steam library. They change with each song.</source>
         <translation>Toma dos colores de la imagen de lo que suena: el álbum en Spotify, la miniatura del vídeo o la portada del juego en tu biblioteca de Steam. Cambian con cada canción.</translation>
     </message>
@@ -1019,44 +1019,44 @@ Continue?</source>
         <translation>Ninguna regla coincide</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="380"/>
-        <location filename="../pages/games.py" line="525"/>
+        <location filename="../pages/games.py" line="385"/>
+        <location filename="../pages/games.py" line="532"/>
         <source>Rule</source>
         <translation>Regla</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="384"/>
+        <location filename="../pages/games.py" line="389"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="389"/>
+        <location filename="../pages/games.py" line="394"/>
         <source>When</source>
         <translation>Cuándo</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="408"/>
+        <location filename="../pages/games.py" line="413"/>
         <source>Lighting</source>
         <translation>Iluminación</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="409"/>
-        <location filename="../pages/games.py" line="586"/>
+        <location filename="../pages/games.py" line="414"/>
+        <location filename="../pages/games.py" line="593"/>
         <source>Don&apos;t change</source>
         <translation>No cambiar</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="415"/>
+        <location filename="../pages/games.py" line="420"/>
         <source>Breathing speed</source>
         <translation>Velocidad de respiración</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="443"/>
+        <location filename="../pages/games.py" line="448"/>
         <source>Save rule</source>
         <translation>Guardar regla</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="439"/>
+        <location filename="../pages/games.py" line="444"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -1071,127 +1071,132 @@ Continue?</source>
         <translation>Reproduciéndose en {player}</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="421"/>
+        <location filename="../pages/games.py" line="370"/>
+        <source>Rules for apps and window titles only work on KDE Plasma for now. On this desktop, G502 Hub can&apos;t see which window is in front.</source>
+        <translation>Por ahora, las reglas para apps y títulos de ventana solo funcionan en KDE Plasma. En este escritorio, G502 Hub no puede ver qué ventana está en primer plano.</translation>
+    </message>
+    <message>
+        <location filename="../pages/games.py" line="426"/>
         <source>Profile</source>
         <translation>Perfil</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="422"/>
+        <location filename="../pages/games.py" line="427"/>
         <source>Switch to another profile (its DPI levels, buttons and report rate) while the rule matches.</source>
         <translation>Cambia a otro perfil (sus niveles de DPI, botones y tasa de sondeo) mientras se cumpla la regla.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="433"/>
+        <location filename="../pages/games.py" line="438"/>
         <source>Delete</source>
         <translation>Supr</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="453"/>
+        <location filename="../pages/games.py" line="458"/>
         <source>Edit rule</source>
         <translation>Editar regla</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="457"/>
+        <location filename="../pages/games.py" line="462"/>
         <source>Any game</source>
         <translation>Cualquier juego</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="482"/>
+        <location filename="../pages/games.py" line="487"/>
         <source>Window class, e.g. firefox, mpv, org.kde.dolphin</source>
         <translation>Clase de ventana, p. ej. firefox, mpv, org.kde.dolphin</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="484"/>
+        <location filename="../pages/games.py" line="489"/>
         <source>Matches the app exactly.</source>
         <translation>Coincide exactamente con la app.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="486"/>
+        <location filename="../pages/games.py" line="491"/>
         <source>Text in the window title, e.g. YouTube</source>
         <translation>Texto del título de la ventana, p. ej. YouTube</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="488"/>
+        <location filename="../pages/games.py" line="493"/>
         <source>Matches any window title containing this text, upper or lower case.</source>
         <translation>Coincide con cualquier título de ventana que contenga este texto, en mayúsculas o minúsculas.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="490"/>
+        <location filename="../pages/games.py" line="495"/>
         <source>Text in the title, artist or page, e.g. youtube or One Piece</source>
         <translation>Texto del título, artista o página, p. ej. youtube o One Piece</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="492"/>
+        <location filename="../pages/games.py" line="497"/>
         <source>Matches while something is playing (browsers, mpv, VLC, Spotify, anime apps…) and its title, artist or web address contains this text.</source>
         <translation>Coincide mientras se reproduce algo (navegadores, mpv, VLC, Spotify, apps de anime…) y su título, artista o dirección web contiene este texto.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="496"/>
+        <location filename="../pages/games.py" line="501"/>
         <source>Steam and Proton games are found automatically, including non-Steam games added to Steam.</source>
         <translation>Los juegos de Steam y Proton se detectan automáticamente, incluidos los juegos ajenos a Steam que hayas añadido a Steam.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="499"/>
+        <location filename="../pages/games.py" line="506"/>
         <source>Recently seen…</source>
         <translation>Vistos recientemente…</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="512"/>
+        <location filename="../pages/games.py" line="519"/>
         <source>Lets the game drive the lights: live events in CS2 and Dota 2, and Proton games with Logitech lighting once the LIGHTSYNC bridge is on (Settings). Other games get their cover art colors.</source>
         <translation>Deja que el juego controle las luces: eventos en vivo en CS2 y Dota 2, y juegos de Proton con iluminación de Logitech cuando el puente LIGHTSYNC está activado (Ajustes). Los demás juegos usan los colores de su portada.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="515"/>
+        <location filename="../pages/games.py" line="522"/>
         <source>Uses your Screen sampler settings from Lightsync.</source>
         <translation>Usa tus ajustes de Muestreo de pantalla de Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="516"/>
+        <location filename="../pages/games.py" line="523"/>
         <source>Uses your Audio visualizer settings from Lightsync.</source>
         <translation>Usa tus ajustes de Visualizador de audio de Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="517"/>
+        <location filename="../pages/games.py" line="524"/>
         <source>Uses your Color wave settings from Lightsync.</source>
         <translation>Usa tus ajustes de Onda de color de Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="518"/>
+        <location filename="../pages/games.py" line="525"/>
         <source>Uses your DPI colors from Lightsync.</source>
         <translation>Usa tus Colores de DPI de Lightsync.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="534"/>
+        <location filename="../pages/games.py" line="541"/>
         <source>Type what to look for first.</source>
         <translation>Primero escribe qué buscar.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="537"/>
+        <location filename="../pages/games.py" line="544"/>
         <source>Pick a profile for this rule to switch to.</source>
         <translation>Elige un perfil al que cambie esta regla.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="591"/>
+        <location filename="../pages/games.py" line="598"/>
         <source>{name} · on this computer</source>
         <translation>{name} · en este equipo</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="595"/>
+        <location filename="../pages/games.py" line="602"/>
         <source>A profile that isn&apos;t there any more</source>
         <translation>Un perfil que ya no existe</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="556"/>
+        <location filename="../pages/games.py" line="563"/>
         <source>Rule “{name}” deleted</source>
         <translation>Regla «{name}» eliminada</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="576"/>
+        <location filename="../pages/games.py" line="583"/>
         <source>The mouse follows what you do: a game, an app, a video. The first rule that matches wins; when none does, your profile comes back.</source>
         <translation>El ratón sigue lo que haces: un juego, una app, un vídeo. Gana la primera regla que coincida; cuando ninguna coincide, vuelve tu perfil.</translation>
     </message>
     <message>
-        <location filename="../pages/games.py" line="589"/>
+        <location filename="../pages/games.py" line="596"/>
         <source>Slot {value}</source>
         <translation>Ranura {value}</translation>
     </message>
@@ -2232,7 +2237,7 @@ Continue?</source>
 <context>
     <name>MacroEngine</name>
     <message>
-        <location filename="../macro_engine.py" line="560"/>
+        <location filename="../macro_engine.py" line="566"/>
         <source>G502 Hub can&apos;t press that key for a profile on this computer</source>
         <translation>G502 Hub no puede pulsar esa tecla en un perfil de este equipo</translation>
     </message>
@@ -2261,7 +2266,7 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/macros.py" line="262"/>
-        <location filename="../pages/macros.py" line="508"/>
+        <location filename="../pages/macros.py" line="519"/>
         <source>New macro</source>
         <translation>Nueva macro</translation>
     </message>
@@ -2277,8 +2282,8 @@ Continue?</source>
     </message>
     <message>
         <location filename="../pages/macros.py" line="314"/>
-        <location filename="../pages/macros.py" line="649"/>
-        <location filename="../pages/macros.py" line="664"/>
+        <location filename="../pages/macros.py" line="688"/>
+        <location filename="../pages/macros.py" line="703"/>
         <source>Macro</source>
         <translation>Macro</translation>
     </message>
@@ -2353,187 +2358,202 @@ Continue?</source>
         <translation>Al soltar</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="390"/>
+        <location filename="../pages/macros.py" line="393"/>
+        <source>Remove</source>
+        <translation>Quitar</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="396"/>
+        <source>Removes the selected steps, like the Delete key. Click with Shift or Ctrl to select several, or press Ctrl+A for all of them.</source>
+        <translation>Quita los pasos seleccionados, igual que la tecla Supr. Haz clic con Mayús o Ctrl para seleccionar varios, o pulsa Ctrl+A para seleccionarlos todos.</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="401"/>
         <source>Hold for</source>
         <translation>Mantener durante</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="397"/>
+        <location filename="../pages/macros.py" line="408"/>
         <source>a tap</source>
         <translation>un toque</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="560"/>
+        <location filename="../pages/macros.py" line="578"/>
         <source>To hold it with no time limit, use Toggle on the Buttons page instead.</source>
         <translation>Para mantenerlo pulsado sin límite de tiempo, usa «Alternar» en la página «Botones».</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="561"/>
+        <location filename="../pages/macros.py" line="579"/>
         <source>Select a key or click step to set how long it&apos;s held down.</source>
         <translation>Selecciona un paso de tecla o de clic para fijar cuánto tiempo se mantiene pulsado.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="404"/>
+        <location filename="../pages/macros.py" line="415"/>
         <source>Add a step</source>
         <translation>Añadir un paso</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="405"/>
+        <location filename="../pages/macros.py" line="416"/>
         <source>Key</source>
         <translation>Tecla</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="405"/>
+        <location filename="../pages/macros.py" line="416"/>
         <source>Text</source>
         <translation>Texto</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="405"/>
+        <location filename="../pages/macros.py" line="416"/>
         <source>Wait</source>
         <translation>Espera</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="405"/>
+        <location filename="../pages/macros.py" line="416"/>
         <source>Mouse</source>
         <translation>Ratón</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="406"/>
+        <location filename="../pages/macros.py" line="417"/>
         <source>Media</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="424"/>
+        <location filename="../pages/macros.py" line="435"/>
         <source>Recording keeps the waits between your key presses.</source>
         <translation>La grabación conserva las esperas entre tus pulsaciones de teclas.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="430"/>
+        <location filename="../pages/macros.py" line="441"/>
         <source>Text to type, e.g. gg wp</source>
         <translation>Texto que escribir, p. ej. gg wp</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="432"/>
+        <location filename="../pages/macros.py" line="443"/>
         <source>Add text</source>
         <translation>Añadir texto</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="445"/>
+        <location filename="../pages/macros.py" line="456"/>
         <source>Add wait</source>
         <translation>Añadir espera</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="453"/>
+        <location filename="../pages/macros.py" line="464"/>
         <source>Left click</source>
         <translation>Clic izquierdo</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="454"/>
+        <location filename="../pages/macros.py" line="465"/>
         <source>Right click</source>
         <translation>Clic derecho</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="455"/>
+        <location filename="../pages/macros.py" line="466"/>
         <source>Middle click</source>
         <translation>Clic central</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="456"/>
+        <location filename="../pages/macros.py" line="467"/>
         <source>Back</source>
         <translation>Atrás</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="457"/>
+        <location filename="../pages/macros.py" line="468"/>
         <source>Forward</source>
         <translation>Adelante</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="463"/>
+        <location filename="../pages/macros.py" line="474"/>
         <source>Scroll up</source>
         <translation>Desplazar arriba</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="463"/>
+        <location filename="../pages/macros.py" line="474"/>
         <source>Scroll down</source>
         <translation>Desplazar abajo</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="478"/>
+        <location filename="../pages/macros.py" line="489"/>
         <source>Delete macro</source>
         <translation>Eliminar macro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="488"/>
+        <location filename="../pages/macros.py" line="499"/>
         <source>Save macro</source>
         <translation>Guardar macro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="484"/>
+        <location filename="../pages/macros.py" line="495"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="383"/>
+        <location filename="../pages/macros.py" line="387"/>
         <source>Move up</source>
         <translation>Subir</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="383"/>
+        <location filename="../pages/macros.py" line="387"/>
         <source>Move down</source>
         <translation>Bajar</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="508"/>
+        <location filename="../pages/macros.py" line="519"/>
         <source>Edit macro</source>
         <translation>Editar macro</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="539"/>
+        <location filename="../pages/macros.py" line="551"/>
         <source>Steps · {count}</source>
         <translation>Pasos · {count}</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="597"/>
+        <location filename="../pages/macros.py" line="618"/>
         <source>Macro “{name}” deleted</source>
         <translation>Macro «{name}» eliminada</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="639"/>
+        <location filename="../pages/macros.py" line="648"/>
+        <source>Steps removed: {count}</source>
+        <translation>Pasos quitados: {count}</translation>
+    </message>
+    <message>
+        <location filename="../pages/macros.py" line="678"/>
         <source>Plays once when you press the button.</source>
         <translation>Se reproduce una vez al pulsar el botón.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="640"/>
+        <location filename="../pages/macros.py" line="679"/>
         <source>Repeats until you let go of the button.</source>
         <translation>Se repite hasta que sueltes el botón.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="641"/>
+        <location filename="../pages/macros.py" line="680"/>
         <source>Plays when you let go of the button.</source>
         <translation>Se reproduce al soltar el botón.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="645"/>
+        <location filename="../pages/macros.py" line="684"/>
         <source>Runs from the app, so there&apos;s no size limit. Its button does nothing while G502 Hub isn&apos;t running.</source>
         <translation>Se ejecuta desde la app, así que no tiene límite de tamaño. Su botón no hace nada mientras G502 Hub no esté en marcha.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="654"/>
+        <location filename="../pages/macros.py" line="693"/>
         <source>Uses {size} of {capacity} bytes of mouse memory.</source>
         <translation>Usa {size} de {capacity} bytes de la memoria del ratón.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="659"/>
+        <location filename="../pages/macros.py" line="698"/>
         <source>Can&apos;t be saved on the mouse: {error}. Choose “Run by G502 Hub” instead.</source>
         <translation>No se puede guardar en el ratón: {error}. Elige “Ejecutada por G502 Hub”.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="668"/>
+        <location filename="../pages/macros.py" line="707"/>
         <source>Add at least one step.</source>
         <translation>Añade al menos un paso.</translation>
     </message>
     <message>
-        <location filename="../pages/macros.py" line="674"/>
+        <location filename="../pages/macros.py" line="713"/>
         <source>Can&apos;t be saved on the mouse: {error}</source>
         <translation>No se puede guardar en el ratón: {error}</translation>
     </message>
@@ -2541,197 +2561,197 @@ Continue?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../app.py" line="622"/>
+        <location filename="../app.py" line="623"/>
         <source>{page}  (Ctrl+{n})</source>
         <translation>{page}  (Ctrl+{n})</translation>
     </message>
     <message>
-        <location filename="../app.py" line="754"/>
+        <location filename="../app.py" line="757"/>
         <source>PROFILE {n}:  {name}</source>
         <translation>PERFIL {n}:  {name}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="755"/>
+        <location filename="../app.py" line="758"/>
         <source>PROFILE {n}</source>
         <translation>PERFIL {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="360"/>
+        <location filename="../app.py" line="361"/>
         <source>The mouse, and how it&apos;s connected</source>
         <translation>El ratón y cómo está conectado</translation>
     </message>
     <message>
-        <location filename="../app.py" line="366"/>
+        <location filename="../app.py" line="367"/>
         <source>The profile in use</source>
         <translation>El perfil en uso</translation>
     </message>
     <message>
-        <location filename="../app.py" line="391"/>
+        <location filename="../app.py" line="392"/>
         <source>See what&apos;s new and how to update</source>
         <translation>Ver las novedades y cómo actualizar</translation>
     </message>
     <message>
-        <location filename="../app.py" line="396"/>
+        <location filename="../app.py" line="397"/>
         <source>Help</source>
         <translation>Ayuda</translation>
     </message>
     <message>
-        <location filename="../app.py" line="412"/>
+        <location filename="../app.py" line="413"/>
         <source>On the mouse</source>
         <translation>En el ratón</translation>
     </message>
     <message>
-        <location filename="../app.py" line="415"/>
+        <location filename="../app.py" line="416"/>
         <source>Profile {n}</source>
         <translation>Perfil {n}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="416"/>
+        <location filename="../app.py" line="417"/>
         <source>In the G9 cycle</source>
         <translation>En el ciclo de G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="416"/>
+        <location filename="../app.py" line="417"/>
         <source>Not in the G9 cycle</source>
         <translation>Fuera del ciclo de G9</translation>
     </message>
     <message>
-        <location filename="../app.py" line="417"/>
+        <location filename="../app.py" line="418"/>
         <source>{cycle} · {hz} Hz</source>
         <translation>{cycle} · {hz} Hz</translation>
     </message>
     <message>
-        <location filename="../app.py" line="422"/>
+        <location filename="../app.py" line="423"/>
         <source>On this computer</source>
         <translation>En este equipo</translation>
     </message>
     <message>
-        <location filename="../app.py" line="430"/>
+        <location filename="../app.py" line="431"/>
         <source>{count} more…</source>
         <translation>{count} más…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="432"/>
+        <location filename="../app.py" line="433"/>
         <source>Manage profiles</source>
         <translation>Gestionar perfiles</translation>
     </message>
     <message>
-        <location filename="../app.py" line="450"/>
+        <location filename="../app.py" line="451"/>
         <source>Firmware</source>
         <translation>Firmware</translation>
     </message>
     <message>
-        <location filename="../app.py" line="451"/>
+        <location filename="../app.py" line="452"/>
         <source>Onboard memory</source>
         <translation>Memoria integrada</translation>
     </message>
     <message>
-        <location filename="../app.py" line="451"/>
+        <location filename="../app.py" line="452"/>
         <source>Format {format} · {count} profiles</source>
         <translation>Formato {format} · {count} perfiles</translation>
     </message>
     <message>
-        <location filename="../app.py" line="455"/>
+        <location filename="../app.py" line="456"/>
         <source>Back up the mouse now</source>
         <translation>Crear copia del ratón ahora</translation>
     </message>
     <message>
-        <location filename="../app.py" line="456"/>
+        <location filename="../app.py" line="457"/>
         <source>Restore a backup…</source>
         <translation>Restaurar una copia…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="458"/>
+        <location filename="../app.py" line="459"/>
         <source>Open the backups folder</source>
         <translation>Abrir la carpeta de copias</translation>
     </message>
     <message>
-        <location filename="../app.py" line="460"/>
+        <location filename="../app.py" line="461"/>
         <source>Copy details for a bug report</source>
         <translation>Copiar datos para un informe de error</translation>
     </message>
     <message>
-        <location filename="../app.py" line="462"/>
+        <location filename="../app.py" line="463"/>
         <source>Copied. Paste it into your bug report.</source>
         <translation>Copiado. Pégalo en tu informe de error.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="466"/>
+        <location filename="../app.py" line="467"/>
         <source>Backing up…</source>
         <translation>Creando copia de seguridad…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="467"/>
+        <location filename="../app.py" line="468"/>
         <source>Backup failed: {error}</source>
         <translation>La copia ha fallado: {error}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="468"/>
+        <location filename="../app.py" line="469"/>
         <source>Saved a backup of the mouse</source>
         <translation>Copia del ratón guardada</translation>
     </message>
     <message>
-        <location filename="../app.py" line="472"/>
+        <location filename="../app.py" line="473"/>
         <source>Take the tour</source>
         <translation>Hacer el recorrido</translation>
     </message>
     <message>
-        <location filename="../app.py" line="475"/>
+        <location filename="../app.py" line="476"/>
         <source>Report a bug</source>
         <translation>Informar de un error</translation>
     </message>
     <message>
-        <location filename="../app.py" line="477"/>
+        <location filename="../app.py" line="478"/>
         <source>Website and guides</source>
         <translation>Sitio web y guías</translation>
     </message>
     <message>
-        <location filename="../app.py" line="479"/>
+        <location filename="../app.py" line="480"/>
         <source>About G502 Hub</source>
         <translation>Acerca de G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="484"/>
+        <location filename="../app.py" line="485"/>
         <source>{connection} · onboard memory</source>
         <translation>{connection} · memoria integrada</translation>
     </message>
     <message>
-        <location filename="../app.py" line="691"/>
+        <location filename="../app.py" line="693"/>
         <source>{connection} · asleep</source>
         <translation>{connection} · en reposo</translation>
     </message>
     <message>
-        <location filename="../app.py" line="701"/>
+        <location filename="../app.py" line="703"/>
         <source>No mouse</source>
         <translation>Sin ratón</translation>
     </message>
     <message>
-        <location filename="../app.py" line="701"/>
+        <location filename="../app.py" line="703"/>
         <source>Looking for your mouse…</source>
         <translation>Buscando tu ratón…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="766"/>
+        <location filename="../app.py" line="769"/>
         <source>ratbagd (Piper) is running and may overwrite your G-Shift layer. Close Piper / stop ratbagd.</source>
         <translation>ratbagd (Piper) está en marcha y puede sobrescribir tu capa G-Shift. Cierra Piper / detén ratbagd.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="780"/>
+        <location filename="../app.py" line="783"/>
         <source>Profile {slot}</source>
         <translation>Perfil {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="781"/>
+        <location filename="../app.py" line="784"/>
         <source>{name}  ·  slot {slot}</source>
         <translation>{name}  ·  ranura {slot}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="813"/>
+        <location filename="../app.py" line="816"/>
         <source>Welcome to G502 Hub</source>
         <translation>Te damos la bienvenida a G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="814"/>
+        <location filename="../app.py" line="817"/>
         <source>Set up your {model} on Linux: lighting, buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2740,7 +2760,7 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Lo que cambias se guarda en el propio ratón, así que sigue funcionando en cualquier equipo, incluso sin esta app. Este breve recorrido te muestra dónde está todo.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="818"/>
+        <location filename="../app.py" line="821"/>
         <source>Set up your {model} on Linux: buttons, DPI, profiles and macros.
 
 What you change is saved on the mouse itself, so it keeps working on any computer, even without this app. This short tour shows where everything is.</source>
@@ -2749,32 +2769,32 @@ What you change is saved on the mouse itself, so it keeps working on any compute
 Lo que cambias se guarda en el propio ratón, así que sigue funcionando en cualquier equipo, incluso sin esta app. Este breve recorrido te muestra dónde está todo.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="821"/>
+        <location filename="../app.py" line="824"/>
         <source>Profiles</source>
         <translation>Perfiles</translation>
     </message>
     <message>
-        <location filename="../app.py" line="822"/>
+        <location filename="../app.py" line="825"/>
         <source>Your mouse holds {n} profiles. This is the one in use: pick another here, or press G9 on the mouse. Every page edits the profile shown here.</source>
         <translation>Tu ratón guarda {n} perfiles. Este es el que está en uso: elige otro aquí o pulsa G9 en el ratón. Todas las páginas editan el perfil que se muestra aquí.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="827"/>
+        <location filename="../app.py" line="830"/>
         <source>Lighting</source>
         <translation>Iluminación</translation>
     </message>
     <message>
-        <location filename="../app.py" line="828"/>
+        <location filename="../app.py" line="831"/>
         <source>Colors and effects for the DPI lights and the logo, saved on the mouse. Live effects follow your screen, your music or your game while the app runs.</source>
         <translation>Colores y efectos para las luces de DPI y el logo, guardados en el ratón. Los efectos en vivo siguen tu pantalla, tu música o tu juego mientras la app está en marcha.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="832"/>
+        <location filename="../app.py" line="835"/>
         <source>Buttons</source>
         <translation>Botones</translation>
     </message>
     <message>
-        <location filename="../app.py" line="833"/>
+        <location filename="../app.py" line="836"/>
         <source>Click a button on the picture, then choose what it does on the left: a click, a key, a media key, a DPI change or a macro. Try it now.
 
 The G-Shift tab gives every button a second action, used while you hold the button set to G-Shift.</source>
@@ -2783,97 +2803,97 @@ The G-Shift tab gives every button a second action, used while you hold the butt
 La pestaña G-Shift da a cada botón una segunda acción, que se usa mientras mantienes pulsado el botón asignado a G-Shift.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="837"/>
+        <location filename="../app.py" line="840"/>
         <source>Sensitivity</source>
         <translation>Sensibilidad</translation>
     </message>
     <message>
-        <location filename="../app.py" line="838"/>
+        <location filename="../app.py" line="841"/>
         <source>Up to 5 DPI levels: G8 and G7 step up and down through them, and the sniper level applies while you hold G6. The top bar shows the level in use.</source>
         <translation>Hasta 5 niveles de DPI: G8 y G7 suben y bajan entre ellos, y el nivel de francotirador se aplica mientras mantienes pulsado G6. La barra superior muestra el nivel en uso.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="841"/>
+        <location filename="../app.py" line="844"/>
         <source>Onboard profiles</source>
         <translation>Perfiles integrados</translation>
     </message>
     <message>
-        <location filename="../app.py" line="842"/>
+        <location filename="../app.py" line="845"/>
         <source>Name each profile, leave it out of the G9 cycle, copy it to another slot, save it to a file or reset it. Backups of the mouse&apos;s memory are under the cards.</source>
         <translation>Pon nombre a cada perfil, exclúyelo del ciclo de G9, cópialo a otra ranura, guárdalo en un archivo o restablécelo. Las copias de seguridad de la memoria del ratón están debajo de las tarjetas.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="857"/>
+        <location filename="../app.py" line="860"/>
         <source>Start G502 Hub with your computer, keep it in the tray and change the language. Updates are in About, and the ? button at the top shows this tour again.</source>
         <translation>Inicia G502 Hub con tu equipo, mantenlo en la bandeja y cambia el idioma. Las actualizaciones están en Acerca de, y el botón ? de arriba vuelve a mostrar este recorrido.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="936"/>
+        <location filename="../app.py" line="952"/>
         <source>{version} is out</source>
         <translation>Ya salió la {version}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="949"/>
+        <location filename="../app.py" line="965"/>
         <source>G502 Hub {version} is out. See About to update it.</source>
         <translation>Ya está disponible G502 Hub {version}. Actualízalo desde Acerca de.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="845"/>
+        <location filename="../app.py" line="848"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location filename="../app.py" line="846"/>
+        <location filename="../app.py" line="849"/>
         <source>Record keys, clicks, scrolling and waits, then put the macro on a button. Macros saved on the mouse work anywhere; ones run by G502 Hub can also type text and repeat while you hold the button.</source>
         <translation>Graba teclas, clics, desplazamiento y esperas, y luego asigna la macro a un botón. Las macros guardadas en el ratón funcionan en cualquier sitio; las que ejecuta G502 Hub también pueden escribir texto y repetirse mientras mantienes pulsado el botón.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="850"/>
+        <location filename="../app.py" line="853"/>
         <source>Games &amp; apps</source>
         <translation>Juegos y apps</translation>
     </message>
     <message>
-        <location filename="../app.py" line="851"/>
+        <location filename="../app.py" line="854"/>
         <source>Rules change the lighting or switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Las reglas cambian la iluminación o el perfil mientras un juego, una app o un vídeo está en primer plano, y lo restauran cuando desaparece.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="853"/>
+        <location filename="../app.py" line="856"/>
         <source>Rules switch profile while a game, an app or a video is in front, and switch back when it&apos;s gone.</source>
         <translation>Las reglas cambian el perfil mientras un juego, una app o un vídeo está en primer plano, y lo restauran cuando desaparece.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="856"/>
+        <location filename="../app.py" line="859"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../app.py" line="884"/>
+        <location filename="../app.py" line="886"/>
         <source>Open G502 Hub</source>
         <translation>Abrir G502 Hub</translation>
     </message>
     <message>
-        <location filename="../app.py" line="886"/>
+        <location filename="../app.py" line="888"/>
         <source>Live lighting</source>
         <translation>Iluminación en vivo</translation>
     </message>
     <message>
-        <location filename="../app.py" line="890"/>
+        <location filename="../app.py" line="892"/>
         <source>Quit</source>
         <translation>Salir</translation>
     </message>
     <message>
-        <location filename="../app.py" line="920"/>
+        <location filename="../app.py" line="936"/>
         <source>Live lighting: {effect}</source>
         <translation>Iluminación en vivo: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="921"/>
+        <location filename="../app.py" line="908"/>
         <source>G502 Hub · {effect} on</source>
         <translation>G502 Hub · efecto activo: {effect}</translation>
     </message>
     <message>
-        <location filename="../app.py" line="986"/>
+        <location filename="../app.py" line="1002"/>
         <source>G502 Hub keeps running in the tray. Quit it from the tray menu.</source>
         <translation>G502 Hub sigue funcionando en la bandeja. Puedes salir desde el menú de la bandeja.</translation>
     </message>
@@ -2948,8 +2968,8 @@ La pestaña G-Shift da a cada botón una segunda acción, que se usa mientras ma
     <message>
         <location filename="../state.py" line="474"/>
         <location filename="../state.py" line="506"/>
-        <location filename="../state.py" line="717"/>
-        <location filename="../state.py" line="790"/>
+        <location filename="../state.py" line="724"/>
+        <location filename="../state.py" line="802"/>
         <source>Saving failed: {error}</source>
         <translation>Error al guardar: {error}</translation>
     </message>
@@ -2970,7 +2990,7 @@ La pestaña G-Shift da a cada botón una segunda acción, que se usa mientras ma
     </message>
     <message>
         <location filename="../state.py" line="577"/>
-        <location filename="../state.py" line="674"/>
+        <location filename="../state.py" line="681"/>
         <source>Could not switch profile: {error}</source>
         <translation>No se pudo cambiar de perfil: {error}</translation>
     </message>
@@ -2985,27 +3005,27 @@ La pestaña G-Shift da a cada botón una segunda acción, que se usa mientras ma
         <translation>No se puede activar «{name}»: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="777"/>
+        <location filename="../state.py" line="789"/>
         <source>Unnamed profile</source>
         <translation>Perfil sin nombre</translation>
     </message>
     <message>
-        <location filename="../state.py" line="777"/>
+        <location filename="../state.py" line="789"/>
         <source>Profile {n}</source>
         <translation>Perfil {n}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="805"/>
+        <location filename="../state.py" line="817"/>
         <source>Couldn&apos;t delete it: {error}</source>
         <translation>No se pudo eliminar: {error}</translation>
     </message>
     <message>
-        <location filename="../state.py" line="815"/>
+        <location filename="../state.py" line="827"/>
         <source>At least one profile has to stay included</source>
         <translation>Al menos un perfil debe seguir incluido</translation>
     </message>
     <message>
-        <location filename="../state.py" line="911"/>
+        <location filename="../state.py" line="923"/>
         <source>Couldn&apos;t free macro memory: {error}</source>
         <translation>No se pudo liberar la memoria de macros: {error}</translation>
     </message>
@@ -3067,54 +3087,54 @@ La pestaña G-Shift da a cada botón una segunda acción, que se usa mientras ma
 <context>
     <name>Placeholder</name>
     <message>
-        <location filename="../app.py" line="131"/>
+        <location filename="../app.py" line="132"/>
         <source>Looking for the mouse…</source>
         <translation>Buscando el ratón…</translation>
     </message>
     <message>
-        <location filename="../app.py" line="125"/>
-        <location filename="../app.py" line="217"/>
+        <location filename="../app.py" line="126"/>
+        <location filename="../app.py" line="218"/>
         <source>Plug in its cable or its receiver. A wireless mouse may need a nudge to wake up.</source>
         <translation>Conecta el cable o el receptor. Puede que un ratón inalámbrico necesite un pequeño movimiento para despertarse.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="120"/>
-        <location filename="../app.py" line="216"/>
+        <location filename="../app.py" line="121"/>
+        <location filename="../app.py" line="217"/>
         <source>Connect your mouse</source>
         <translation>Conecta tu ratón</translation>
     </message>
     <message>
-        <location filename="../app.py" line="173"/>
+        <location filename="../app.py" line="174"/>
         <source>Plugged in but not showing up?</source>
         <translation>¿Conectado pero no aparece?</translation>
     </message>
     <message>
-        <location filename="../app.py" line="177"/>
+        <location filename="../app.py" line="178"/>
         <source>Linux needs a device rule before G502 Hub can open the mouse.</source>
         <translation>Linux necesita una regla de dispositivo para que G502 Hub pueda abrir el ratón.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="182"/>
+        <location filename="../app.py" line="183"/>
         <source>Allow access</source>
         <translation>Permitir acceso</translation>
     </message>
     <message>
-        <location filename="../app.py" line="184"/>
+        <location filename="../app.py" line="185"/>
         <source>Installs the device rule. It asks for your password.</source>
         <translation>Instala la regla del dispositivo. Pide tu contraseña.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="208"/>
+        <location filename="../app.py" line="209"/>
         <source>Your {model} is asleep</source>
         <translation>Tu {model} está en reposo</translation>
     </message>
     <message>
-        <location filename="../app.py" line="209"/>
+        <location filename="../app.py" line="210"/>
         <source>Move it or click a button to wake it up. Everything you set is saved on the mouse.</source>
         <translation>Muévelo o pulsa un botón para despertarlo. Todo lo que configuraste está guardado en el ratón.</translation>
     </message>
     <message>
-        <location filename="../app.py" line="212"/>
+        <location filename="../app.py" line="213"/>
         <source>{percent} % when it went to sleep, {minutes} min ago</source>
         <translation>{percent} % al entrar en reposo, hace {minutes} min</translation>
     </message>
@@ -3272,12 +3292,12 @@ Formato de perfil {format}, {sectors} × {size} B de memoria integrada</translat
 <context>
     <name>RulesEngine</name>
     <message>
-        <location filename="../rules_engine.py" line="167"/>
+        <location filename="../rules_engine.py" line="168"/>
         <source>Rule “{name}” is on</source>
         <translation>Regla “{name}” activa</translation>
     </message>
     <message>
-        <location filename="../rules_engine.py" line="169"/>
+        <location filename="../rules_engine.py" line="170"/>
         <source>Rule “{name}” ended</source>
         <translation>Regla “{name}” finalizada</translation>
     </message>
@@ -3743,12 +3763,12 @@ Runtime &amp; sandbox
         <translation>Seguir en la bandeja al cerrar la ventana</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="143"/>
+        <location filename="../pages/settings.py" line="154"/>
         <source>Updates</source>
         <translation>Actualizaciones</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="138"/>
+        <location filename="../pages/settings.py" line="149"/>
         <source>Show DPI and profile changes on screen</source>
         <translation>Mostrar en pantalla los cambios de DPI y de perfil</translation>
     </message>
@@ -3763,73 +3783,73 @@ Runtime &amp; sandbox
         <translation>En la bandeja, listo para tus reglas y efectos en vivo.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="139"/>
+        <location filename="../pages/settings.py" line="150"/>
         <source>Uses the KDE Plasma on-screen display.</source>
         <translation>Usa los avisos en pantalla de KDE Plasma.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="141"/>
+        <location filename="../pages/settings.py" line="152"/>
         <source>Updates in About</source>
         <translation>Actualizaciones en Acerca de</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="147"/>
+        <location filename="../pages/settings.py" line="158"/>
         <source>Mouse picture</source>
         <translation>Imagen del ratón</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="152"/>
+        <location filename="../pages/settings.py" line="163"/>
         <source>Logitech&apos;s photo of your mouse</source>
         <translation>La foto de Logitech de tu ratón</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="159"/>
+        <location filename="../pages/settings.py" line="170"/>
         <source>Device access</source>
         <translation>Acceso al dispositivo</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="165"/>
-        <location filename="../pages/settings.py" line="255"/>
+        <location filename="../pages/settings.py" line="176"/>
+        <location filename="../pages/settings.py" line="271"/>
         <source>Allow access (asks for your password)</source>
         <translation>Permitir acceso (pide tu contraseña)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="180"/>
+        <location filename="../pages/settings.py" line="191"/>
         <source>Game integrations</source>
         <translation>Integraciones con juegos</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="181"/>
+        <location filename="../pages/settings.py" line="192"/>
         <source>Used by rules with “Game-driven” lighting (Games &amp; apps).</source>
         <translation>Lo usan las reglas con iluminación “Controlada por el juego” (Juegos y apps).</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="192"/>
+        <location filename="../pages/settings.py" line="203"/>
         <source>Restart the game after setting this up. Dota 2 also needs -gamestateintegration in its Steam launch options.</source>
         <translation>Reinicia el juego después de configurarlo. Dota 2 también necesita -gamestateintegration en sus opciones de lanzamiento de Steam.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="196"/>
+        <location filename="../pages/settings.py" line="207"/>
         <source>LIGHTSYNC bridge for Proton games</source>
         <translation>Puente LIGHTSYNC para juegos de Proton</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="197"/>
+        <location filename="../pages/settings.py" line="208"/>
         <source>Windows games with Logitech lighting (like Uncharted, The Last of Us or GTA V) can drive the mouse through Proton, like with G HUB on Windows. Turn it on per game; it adds a small LogitechLed.dll to that game&apos;s Proton prefix, nothing in the game itself.</source>
         <translation>Los juegos de Windows con iluminación de Logitech (como Uncharted, The Last of Us o GTA V) pueden controlar el ratón a través de Proton, como con G HUB en Windows. Actívalo para cada juego: añade un pequeño LogitechLed.dll al prefijo de Proton de ese juego, sin tocar el juego en sí.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="228"/>
+        <location filename="../pages/settings.py" line="239"/>
         <source>Restart G502 Hub?</source>
         <translation>¿Reiniciar G502 Hub?</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="229"/>
+        <location filename="../pages/settings.py" line="240"/>
         <source>The new language shows after a restart. Restart now?</source>
         <translation>El nuevo idioma se aplicará al reiniciar. ¿Reiniciar ahora?</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="214"/>
+        <location filename="../pages/settings.py" line="225"/>
         <source>G502 Hub {version} is out (you have {current}).</source>
         <translation>Ya está disponible G502 Hub {version} (tienes la {current}).</translation>
     </message>
@@ -3839,117 +3859,127 @@ Runtime &amp; sandbox
         <translation>Las reglas de juego, los scripts Lua, las macros ejecutadas por la aplicación, la iluminación en vivo y la ventana emergente de DPI solo funcionan mientras G502 Hub está en ejecución. Los ajustes guardados en el ratón funcionan de todos modos.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="216"/>
+        <location filename="../pages/settings.py" line="142"/>
+        <source>Show the mouse&apos;s battery in the tray</source>
+        <translation>Mostrar la batería del ratón en la bandeja</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="143"/>
+        <source>The tray icon becomes a battery. Point at it to see the percentage.</source>
+        <translation>El icono de la bandeja pasa a ser una batería. Pasa el ratón por encima para ver el porcentaje.</translation>
+    </message>
+    <message>
+        <location filename="../pages/settings.py" line="227"/>
         <source>G502 Hub {version} is the latest version.</source>
         <translation>G502 Hub {version} es la última versión.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="217"/>
+        <location filename="../pages/settings.py" line="228"/>
         <source>You have G502 Hub {version}.</source>
         <translation>Tienes G502 Hub {version}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="234"/>
+        <location filename="../pages/settings.py" line="250"/>
         <source>Logitech&apos;s product photo of the {model}. It&apos;s their image, so G502 Hub doesn&apos;t include it: it was downloaded from logitechg.com the first time the app saw this mouse, and is kept in {path}.</source>
         <translation>Foto de producto del {model} de Logitech. Es su imagen, así que G502 Hub no la incluye: se descargó de logitechg.com la primera vez que la app detectó este ratón y se guarda en {path}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="240"/>
+        <location filename="../pages/settings.py" line="256"/>
         <source>Downloaded once from logitechg.com and kept in {path}.</source>
         <translation>Descargada una vez de logitechg.com y guardada en {path}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="243"/>
+        <location filename="../pages/settings.py" line="259"/>
         <source>Downloading…</source>
         <translation>Descargando…</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="243"/>
+        <location filename="../pages/settings.py" line="259"/>
         <source>Download again</source>
         <translation>Descargar de nuevo</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="249"/>
+        <location filename="../pages/settings.py" line="265"/>
         <source>Your user can configure the mouse without root.</source>
         <translation>Tu usuario puede configurar el ratón sin root.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="250"/>
+        <location filename="../pages/settings.py" line="266"/>
         <source>The permission rule is from an older version. Update it so macros run by the app can always type.</source>
         <translation>La regla de permisos es de una versión anterior. Actualízala para que las macros ejecutadas por la app siempre puedan escribir.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="252"/>
+        <location filename="../pages/settings.py" line="268"/>
         <source>The permission rule isn&apos;t installed, so the app can&apos;t open the mouse.</source>
         <translation>La regla de permisos no está instalada, así que la app no puede abrir el ratón.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="254"/>
+        <location filename="../pages/settings.py" line="270"/>
         <source>Update the rule (asks for your password)</source>
         <translation>Actualizar la regla (pide tu contraseña)</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="271"/>
+        <location filename="../pages/settings.py" line="287"/>
         <source>CS2 and Dota 2 live lighting: neither game is installed.</source>
         <translation>Iluminación en vivo de CS2 y Dota 2: ninguno de los dos juegos está instalado.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="277"/>
+        <location filename="../pages/settings.py" line="293"/>
         <source>✓ set up</source>
         <translation>✓ configurada</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="277"/>
+        <location filename="../pages/settings.py" line="293"/>
         <source>not set up</source>
         <translation>sin configurar</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="280"/>
+        <location filename="../pages/settings.py" line="296"/>
         <source>CS2 and Dota 2 live lighting: {state}.</source>
         <translation>Iluminación en vivo de CS2 y Dota 2: {state}.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="282"/>
+        <location filename="../pages/settings.py" line="298"/>
         <source>Remove CS2 / Dota 2 setup</source>
         <translation>Quitar configuración de CS2 / Dota 2</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="282"/>
+        <location filename="../pages/settings.py" line="298"/>
         <source>Set up CS2 / Dota 2 lighting</source>
         <translation>Configurar iluminación de CS2 / Dota 2</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="294"/>
+        <location filename="../pages/settings.py" line="310"/>
         <source>Couldn&apos;t change the game config: {error}</source>
         <translation>No se pudo cambiar la configuración del juego: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="307"/>
+        <location filename="../pages/settings.py" line="323"/>
         <source>Not available: {error}</source>
         <translation>No disponible: {error}</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="310"/>
+        <location filename="../pages/settings.py" line="326"/>
         <source>No Proton games found yet. Run a Windows game through Steam once, then come back here.</source>
         <translation>Aún no se han encontrado juegos de Proton. Ejecuta una vez un juego de Windows desde Steam y vuelve aquí.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="315"/>
+        <location filename="../pages/settings.py" line="331"/>
         <source>The bridge DLL isn&apos;t built in this copy yet: install lld (sudo pacman -S lld) and run bridge/logitechled/build.sh.</source>
         <translation>La DLL del puente aún no está compilada en esta copia: instala lld (sudo pacman -S lld) y ejecuta bridge/logitechled/build.sh.</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="324"/>
+        <location filename="../pages/settings.py" line="340"/>
         <source>On</source>
         <translation>Activado</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="327"/>
+        <location filename="../pages/settings.py" line="343"/>
         <source>Turn off</source>
         <translation>Desactivar</translation>
     </message>
     <message>
-        <location filename="../pages/settings.py" line="327"/>
+        <location filename="../pages/settings.py" line="343"/>
         <source>Turn on</source>
         <translation>Activar</translation>
     </message>

@@ -16,7 +16,7 @@ from ..device import saved_leds
 from ..keylabels import KeyLabels
 from . import system, theme
 from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
-                     RailMarker, Readout, Toast, UpdatePill, connection_text)
+                     RailMarker, Readout, Toast, UpdatePill, battery_icon, battery_text, connection_text)
 from ..rules import ANY_GAME, Rule
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
@@ -687,6 +687,7 @@ class MainWindow(QMainWindow):
         s = self.state
         if s.connected:
             return
+        self._show_tray()
         if s.asleep:
             kind = s.connection if s.connection != "cable" else "wireless"  # asleep: on a receiver
             self.device_chip.show_mouse(s.asleep, self.tr("{connection} · asleep").format(
@@ -721,6 +722,7 @@ class MainWindow(QMainWindow):
         self.battery.setVisible(battery is not None)
         if battery is not None:
             self.battery.show_battery(*battery)
+        self._show_tray()
 
     def _status(self, kind, text):
         self.status_label.setText(text)
@@ -879,8 +881,7 @@ class MainWindow(QMainWindow):
     def _make_tray(self):
         if not QSystemTrayIcon.isSystemTrayAvailable():
             return None
-        tray = QSystemTrayIcon(QIcon.fromTheme("input-mouse", theme.icon("assignments")), self)
-        tray.setToolTip("G502 Hub")
+        tray = QSystemTrayIcon(self)
         menu = QMenu(self)
         menu.addAction(self.tr("Open G502 Hub"), self._show_window)
         menu.addSeparator()
@@ -892,8 +893,22 @@ class MainWindow(QMainWindow):
         tray.setContextMenu(menu)
         tray.activated.connect(lambda reason: self._show_window()
                                if reason == QSystemTrayIcon.ActivationReason.Trigger else None)
+        self._show_tray(tray)
         tray.show()
         return tray
+
+    def _show_tray(self, tray=None):
+        """What the tray icon says: the live effect that's on and the battery of a mouse that has one. If
+        the user wants (#38), the icon itself is the battery."""
+        tray = tray or self.tray
+        if tray is None:
+            return
+        battery = self.state.battery if self.state.connected or self.state.asleep else None
+        live = self.live.running
+        tip = self.tr("G502 Hub · {effect} on").format(effect=effect_name(self.live.effect)) if live else "G502 Hub"
+        tray.setToolTip(tip if battery is None else f"{tip} · {battery_text(*battery)}")
+        tray.setIcon(battery_icon(*battery) if battery is not None and settings.load().get("tray_battery") else
+                     QIcon.fromTheme("input-mouse", theme.icon("assignments")))
 
     def _add_tray(self):
         """A tray turned up after G502 Hub started: put the icon in it."""
@@ -919,7 +934,7 @@ class MainWindow(QMainWindow):
             self.tray_live.setChecked(running)
             self.tray_live.blockSignals(False)
             self.tray_live.setText(self.tr("Live lighting: {effect}").format(effect=effect_name(self.live.selected)))
-            self.tray.setToolTip(self.tr("G502 Hub · {effect} on").format(effect=effect_name(self.live.effect)) if running else "G502 Hub")
+            self._show_tray()
 
     def quit(self):
         self.rules.stop()

@@ -769,7 +769,7 @@ brightness at 6. The trailing `0x01` is part of the 13-byte write, not a persist
 
 Event fn1 is onUserActivity.
 
-### 4.4 0x1300 LED SW control (present on c08b, purpose there unknown **[?]**)
+### 4.4 0x1300 LED SW control (present on c08b: the DPI indicator lights)
 Sources: libratbag [`hidpp20.c` L497-759](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L497-L759), [`hidpp20.h` L177-299](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.h#L177-L299), OpenLogi [`led_control.rs`](https://github.com/AprilNEA/OpenLogi/blob/7aaa4f1408a998006f17c53945ef71fa8d3dd5c4/crates/openlogi-hidpp/src/feature/led_control.rs).
 
 | fn | Name | Request | Reply / notes |
@@ -782,7 +782,15 @@ Sources: libratbag [`hidpp20.c` L497-759](https://github.com/libratbag/libratbag
 | 5 | setLedState | `idx, mode BE16, 6 param bytes` | Long report. Modes: 0x01 off, 0x02 on, 0x04 blink, 0x08 travel, 0x10 ramp up, 0x20 ramp down, 0x40 heartbeat, 0x80 breathing. |
 | 6 | getNvConfig | | |
 
-On c08b this probably drives the DPI-level indicator LEDs. libratbag #1181 reports "can't control DPI leds". Unverified.
+**[C08B]** Read and tried on 30 Dec 2026:
+- It has two lights: 0 is the DPI indicator (`00 02 03 00 03 07`: type 2, 3 lamps, modes off and on), 1 the
+  profile number (`01 03 03 00 03 00`), on the same lamps.
+- In host mode the firmware doesn't show the DPI level by itself. With setSwCtrl 1, setLedState
+  `00 00 02 00 <level>` takes levels 1 to 5 (and 255); 0, 6 and 7 are refused with INVALID_ARGUMENT, and so is a
+  level put in the wrong place. A change takes 2.0 ms (worst 3.5).
+- getLedState returns only the mode, never the level.
+- setSwCtrl stays 1 when host mode ends, so whoever set it has to set it back to 0.
+- The color still comes from 0x8070 zone 0.
 
 ---
 
@@ -992,7 +1000,7 @@ Events:
 
 1. ~~c08b getDescription bytes~~ Resolved by the probe: 16 sectors × 255 bytes, 5 ROM profiles, layout 0x0A, corded (§0.4).
 2. **0x8100 functions 9 and 10:** unknown. Do not probe them on a device you care about.
-3. **LED block to zone mapping on c08b:** whether block 0 is the "Primary" (DPI indicator) zone or the logo. What the "period" field `0x03E0` in getZoneEffectInfo means. What 0x1300 controls on this mouse.
+3. **LED block to zone mapping on c08b:** whether block 0 is the "Primary" (DPI indicator) zone or the logo. What the "period" field `0x03E0` in getZoneEffectInfo means.
 4. ~~**0x8110 setMouseButtonMapping:** the byte format~~ Verified on c08b (§7.2). Whether start is required (pfps vs #1831) is still unknown; G502 Hub always sends it.
 5. **Host mode:** whether it persists across replug, power cycle or a wireless mouse's sleep. What DPI and rate apply on entry (G502 Hub sets both).
 6. **Macro pointer high nibble** (Solaar's MACRO_STOP 0x1 and MACRO_STOP_ALL 0x2): only Solaar documents it.

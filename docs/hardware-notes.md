@@ -76,6 +76,8 @@ HID++ 4.2, profile format 2. Tested 2026-10-25.
 ## LEDs
 - 0x8070 zone 0 (location 1, "primary") is the **DPI indicator lights**. Zone 1
   (location 2) is the **G logo**. Confirmed visually.
+- In host mode the DPI lights don't follow the level by themselves: 0x1300 sets which level they show
+  (docs/protocol.md §4.4), and has to be given back afterwards.
 - The effect indexes are 0 off, 1 fixed, 2 breathing, 3 cycle.
 - Profile LED block *i* is assumed to drive zone *i* (libratbag's mapping). Not yet
   verified with two different colors.

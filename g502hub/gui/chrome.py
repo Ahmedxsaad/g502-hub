@@ -6,7 +6,8 @@ small capitals and the soft glow of a lit LED.
 
 from PySide6.QtCore import (QCoreApplication, QEasingCurve, QPoint, QPointF, QPropertyAnimation, QRectF, QSize,
                             Qt, Signal)
-from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPen, QRadialGradient
+from PySide6.QtGui import (QColor, QFont, QFontMetrics, QIcon, QPainter, QPen, QPixmap, QPolygonF,
+                           QRadialGradient)
 from PySide6.QtWidgets import QAbstractButton, QMenu, QWidget, QWidgetAction
 
 from . import theme
@@ -62,6 +63,51 @@ def battery_color(percent, charging):
     if charging:
         return theme.OK
     return theme.DANGER if percent <= 15 else theme.AMBER if percent <= 40 else theme.OK
+
+
+def battery_text(percent, charging):
+    return (QCoreApplication.translate("Chrome", "Battery: {percent} %, charging") if charging else
+            QCoreApplication.translate("Chrome", "Battery: {percent} %")).format(percent=percent)
+
+
+def battery_icon(percent, charging):
+    """The desktop's own battery icon for this level, so it suits a light panel as well as a dark one;
+    one drawn here if its icon theme has none."""
+    ten, end = round(min(100, max(0, percent)) / 10) * 10, "-charging" if charging else ""
+    word = "full" if percent >= 80 else "good" if percent >= 40 else "low" if percent >= 15 else "caution"
+    names = [f"battery-{ten:03d}{end}",                                                # Breeze
+             f"battery-level-{ten}-charg{'ed' if ten == 100 else 'ing'}-symbolic" if charging else
+             f"battery-level-{ten}-symbolic",                                          # Adwaita
+             f"battery-{word}{end}"]                                                   # the standard names
+    for name in names:
+        if QIcon.hasThemeIcon(name):
+            return QIcon.fromTheme(name)
+    icon = QIcon()
+    for size in (22, 32, 44, 64):
+        icon.addPixmap(_battery_pixmap(size, percent, charging))
+    return icon
+
+
+def _battery_pixmap(size, percent, charging):
+    pixmap = QPixmap(size, size)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pixmap)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.scale(size / 22, size / 22)
+    p.setPen(QPen(QColor("#8b95a5"), 1.5))  # seen on light and dark panels
+    p.drawRoundedRect(QRectF(1.75, 5.75, 16.5, 10.5), 2.5, 2.5)
+    p.setPen(Qt.PenStyle.NoPen)
+    p.setBrush(QColor("#8b95a5"))
+    p.drawRoundedRect(QRectF(19.5, 9, 1.75, 4), 0.8, 0.8)
+    p.setBrush(QColor(battery_color(percent, charging)))
+    p.drawRoundedRect(QRectF(3.75, 7.75, max(1.5, 12.5 * min(100, max(0, percent)) / 100), 6.5), 1, 1)
+    if charging:
+        bolt = QPolygonF([QPointF(11, 4), QPointF(6.5, 12), QPointF(9.8, 12), QPointF(8.8, 18), QPointF(13.5, 9.8), QPointF(10.2, 9.8)])
+        p.setPen(QPen(QColor(theme.BG), 0.8))
+        p.setBrush(QColor("#ffffff"))
+        p.drawPolygon(bolt)
+    p.end()
+    return pixmap
 
 
 class Flip:
@@ -368,8 +414,7 @@ class BatteryPill(Flip, QWidget):
 
     def show_battery(self, percent, charging):
         self.percent, self.charging = percent, charging
-        self.setToolTip(QCoreApplication.translate("Chrome", "Battery: {percent} %, charging").format(percent=percent)
-                        if charging else QCoreApplication.translate("Chrome", "Battery: {percent} %").format(percent=percent))
+        self.setToolTip(battery_text(percent, charging))
         self.updateGeometry()
         self.update()
 
