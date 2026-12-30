@@ -44,9 +44,10 @@ LED_RESYNC_S = 15 * 60  # the picture's color cycle and the mouse's drift apart 
 # The rail, top to bottom. What's saved in the profile comes first, Lighting third, so a mouse
 # without lights loses it without moving the others; then what the app does while it runs; then
 # the app itself, pinned to the bottom.
-RAIL = (SensitivityPage, AssignmentsPage, LightingPage, ProfilesPage, MacrosPage, ScriptsPage, GamesPage, SettingsPage,
+RAIL = (ProfilesPage, SensitivityPage, AssignmentsPage, LightingPage, MacrosPage, ScriptsPage, GamesPage, SettingsPage,
         AboutPage)
-RAIL_DIVIDER_AFTER = ProfilesPage
+FIRST_PAGE = SensitivityPage  # what the window opens on: a page with the mouse in it
+RAIL_DIVIDER_AFTER = LightingPage
 RAIL_BOTTOM = (SettingsPage, AboutPage)
 MENU_PROFILES = 8  # computer profiles listed in the top bar's menu; the rest are on the Profiles page
 RAIL_COMPACT_BELOW = 720  # a window this low gets shorter rail buttons
@@ -342,8 +343,8 @@ class MainWindow(QMainWindow):
         QTimer.singleShot(15_000, self.updates.check_if_due)  # once startup has settled
         self._update_timer = QTimer(self, interval=3_600_000, timeout=self.updates.check_if_due)
         self._update_timer.start()  # the app can run in the tray for days
-        self.rail_group.button(0).setChecked(True)
-        self.side.setCurrentIndex(0)  # built when the window first shows
+        self.rail_group.button(RAIL.index(FIRST_PAGE)).setChecked(True)
+        self.side.setCurrentIndex(RAIL.index(FIRST_PAGE))  # built when the window first shows
         self._connected(False)
         self.state.start()
         self._warn_ratbagd()

@@ -13,6 +13,8 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 from g502hub import device  # noqa: E402
 from g502hub.gui import app as app_mod, chrome, theme  # noqa: E402
 from g502hub.gui.pages.lighting import LightingPage  # noqa: E402
+from g502hub.gui.pages.assignments import AssignmentsPage  # noqa: E402
+from g502hub.gui.pages.profiles import ProfilesPage  # noqa: E402
 from g502hub.gui.pages.sensitivity import SensitivityPage  # noqa: E402
 from g502hub.onboard import LedEffect  # noqa: E402
 
@@ -59,9 +61,10 @@ def test_the_window_says_how_the_mouse_is_connected():
     assert mouse(0x409F, 1).connection == "wireless"  # the kernel's node doesn't say which receiver
 
 
-def test_the_rail_starts_with_sensitivity_and_lighting_is_third():
-    """Lighting is hidden on mice without lights: third, it doesn't move the first two."""
-    assert app_mod.RAIL[0] is SensitivityPage and app_mod.RAIL.index(LightingPage) == 2
+def test_the_rail_starts_with_the_profiles_and_ends_its_first_part_with_lighting():
+    """Lighting is hidden on mice without lights: there, it doesn't move the pages above it."""
+    assert app_mod.RAIL[:4] == (ProfilesPage, SensitivityPage, AssignmentsPage, LightingPage)
+    assert app_mod.RAIL_DIVIDER_AFTER is LightingPage and app_mod.FIRST_PAGE is SensitivityPage
     assert app_mod.RAIL[-2:] == app_mod.RAIL_BOTTOM
 
 
@@ -152,5 +155,5 @@ def test_the_status_gets_a_check_when_saved_and_none_when_cleared(app):
 
 def test_the_rail_names_pages_without_building_them(app):
     from g502hub.gui.app import RAIL
-    assert [k.rail_title() for k in RAIL][:2] == ["SENSITIVITY", "BUTTONS"]
+    assert [k.rail_title() for k in RAIL][:3] == ["PROFILES", "SENSITIVITY", "BUTTONS"]
     assert all(k.rail_title() for k in RAIL)
