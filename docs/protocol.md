@@ -790,7 +790,8 @@ Sources: libratbag [`hidpp20.c` L497-759](https://github.com/libratbag/libratbag
   level put in the wrong place. A change takes 2.0 ms (worst 3.5).
 - getLedState returns only the mode, never the level.
 - setSwCtrl stays 1 when host mode ends, so whoever set it has to set it back to 0.
-- The color still comes from 0x8070 zone 0.
+- Seen on the mouse: the lamps then show levels 1 to 4 as they do on its own profiles, in the color of 0x8070
+  zone 0. Once given back, they follow the mouse's own levels again.
 
 ---
 
