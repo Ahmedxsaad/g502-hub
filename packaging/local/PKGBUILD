@@ -2,7 +2,7 @@
 # Builds the package from this checkout, with the changes you made in it: makepkg -si
 
 pkgname=g502-hub
-pkgver=0.11.1
+pkgver=1.0.0
 pkgrel=1
 builddir="$pkgname-$pkgver"
 pkgdesc="Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, profiles and game rules"
