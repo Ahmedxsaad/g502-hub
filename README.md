@@ -1,99 +1,100 @@
-<img src="g502hub/gui/assets/logo.svg" width="96" alt="">
+<p align="center">
+  <a href="https://g502hub.ahmedxsaad.me">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/images/banner-dark-still.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/banner-light-still.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.webp">
+      <img src="docs/images/banner-light.webp" width="100%" alt="G502 Hub: the G502 app Linux never got. DPI, buttons, macros, lights, and a profile for every game.">
+    </picture>
+  </a>
+</p>
 
-# G502 Hub
+<p align="center">
+  <a href="https://github.com/Ahmedxsaad/g502-hub/releases"><img src="https://img.shields.io/badge/downloads-2%2C100%2B-0b7fb8?style=flat-square" alt="2,100+ downloads"></a>
+  <a href="https://github.com/Ahmedxsaad/g502-hub/releases/latest"><img src="https://img.shields.io/github/v/release/Ahmedxsaad/g502-hub?style=flat-square&label=version&color=0b7fb8" alt="Latest version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-0b7fb8?style=flat-square" alt="License: GPL 3.0"></a>
+</p>
 
-[![2,100+ downloads](https://img.shields.io/badge/downloads-2%2C100%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)
+<p align="center">
+  <b><a href="https://g502hub.ahmedxsaad.me">Website</a></b> ·
+  <b><a href="#install">Install</a></b> ·
+  <b><a href="#what-it-does">Features</a></b> ·
+  <b><a href="#supported-mice">Supported mice</a></b> ·
+  <b><a href="#faq">Questions</a></b> ·
+  <b><a href="#development">Development</a></b>
+</p>
 
-**An unofficial G HUB alternative for Logitech G502 mice, on Linux:** the G502 HERO,
-G502 Proteus Spectrum, G502 Proteus Core, G502 LIGHTSPEED, G502 X LIGHTSPEED, G502 X and
-G502 X PLUS.
-[g502hub.ahmedxsaad.me](https://g502hub.ahmedxsaad.me)
-
-DPI levels and sniper, lighting with live screen, audio and game effects,
-button remapping with G-Shift, onboard profiles, macros, and rules that change
-everything when you start a game or a YouTube video. No Windows, no Wine,
-no root.
-
-**Official downloads:** only this repository, its
-[releases](https://github.com/Ahmedxsaad/g502-hub/releases) and the install script on
-[g502hub.ahmedxsaad.me](https://g502hub.ahmedxsaad.me). Fake copies of this project exist, with
-their own download buttons: don't run what they offer. Packages made by other people are
-marked as such under [Install](#install).
-
-![G502 Hub: live lighting following the screen, per-game rules and onboard profiles](docs/screenshots/hero.webp)
-
-## Supported mice
-
-| | |
-|---|---|
-| <a href="docs/screenshots/models/g502-hero.webp"><img src="docs/screenshots/models/g502-hero.webp" width="320" alt="G502 Hub with a G502 HERO"></a> | **G502 HERO**<br>Wired (`046d:c08b`). 5 profiles, DPI lights and logo. |
-| <a href="docs/screenshots/models/g502-proteus-spectrum.webp"><img src="docs/screenshots/models/g502-proteus-spectrum.webp" width="320" alt="G502 Hub with a G502 Proteus Spectrum"></a> | **G502 Proteus Spectrum**<br>Wired (`046d:c332`). 3 profiles, DPI lights and logo. It has the HERO's shape, so the app shows the HERO's photo. |
-| <a href="docs/screenshots/models/g502-proteus-core.webp"><img src="docs/screenshots/models/g502-proteus-core.webp" width="320" alt="G502 Hub with a G502 Proteus Core"></a> | **G502 Proteus Core**<br>The first G502, wired (`046d:c07d`). 3 profiles. Its lights aren't supported yet (it uses an older lighting feature). The app shows the HERO's photo, which has the same shape. |
-| <a href="docs/screenshots/models/g502-lightspeed.webp"><img src="docs/screenshots/models/g502-lightspeed.webp" width="320" alt="G502 Hub with a G502 LIGHTSPEED"></a> | **G502 LIGHTSPEED**<br>On its cable (`046d:c08d`) or its LIGHTSPEED receiver. 5 profiles, the battery level, DPI lights and logo. The app shows the HERO's photo, which has the same shape. |
-| <a href="docs/screenshots/models/g502-x-lightspeed.webp"><img src="docs/screenshots/models/g502-x-lightspeed.webp" width="320" alt="G502 Hub with a G502 X LIGHTSPEED"></a> | **G502 X LIGHTSPEED**<br>On its cable (`046d:c098`), its LIGHTSPEED receiver or a POWERPLAY mousepad. 5 profiles and the battery level; it has no lights. |
-| <a href="docs/screenshots/models/g502-x.webp"><img src="docs/screenshots/models/g502-x.webp" width="320" alt="G502 Hub with a G502 X"></a> | **G502 X**<br>Wired (`046d:c099`). 5 profiles; it has no lights. The app shows the X LIGHTSPEED's photo, which has the same shape. |
-| <a href="docs/screenshots/models/g502-x-plus.webp"><img src="docs/screenshots/models/g502-x-plus.webp" width="320" alt="G502 Hub with a G502 X PLUS"></a> | **G502 X PLUS**<br>On its cable (`046d:c095`) or its LIGHTSPEED receiver. 5 profiles, the battery level and its lights, all together (each zone by itself isn't supported yet). The app shows the X LIGHTSPEED's photo, which has the same shape. |
-
-Want another Logitech mouse supported? [Here's how to help](docs/get-your-mouse-supported.md):
-two read-only commands, an issue, and trying a test version.
-
-## Install
+**G502 Hub is an unofficial G HUB alternative for Logitech G502 mice on Linux.** Set up your DPI,
+buttons, macros and lights, and give every game its own profile. Most of it is saved in the mouse,
+so it works on any computer, even without the app. No Windows, no Wine, no root, no account.
 
 ```sh
 curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh
 ```
 
-It installs the dependencies with your package manager, puts the app in
-`~/.local/share/g502-hub`, adds the permission rule that lets your user talk
-to the mouse, and adds **G502 Hub** to your applications menu. Uninstall with
-`curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh -s -- --uninstall`.
-
-On Ubuntu 26.04 and later, you can install a real Debian package instead:
-download `g502-hub_<version>-1_all.deb` from the
-[latest release](https://github.com/Ahmedxsaad/g502-hub/releases/latest), then
-
-```sh
-sudo apt install ./g502-hub_*_all.deb
-```
-
-apt fetches everything it needs, the permission rule included. Earlier Ubuntu
-versions don't package PySide6, so neither this nor the installer works there.
-
-On Arch, EndeavourOS, Manjaro and CachyOS you can build a real pacman
-package instead, from the PKGBUILD in [`packaging/aur`](packaging/aur):
-
-```sh
-mkdir g502-hub && cd g502-hub && curl -LO https://raw.githubusercontent.com/Ahmedxsaad/g502-hub/main/packaging/aur/PKGBUILD
-makepkg -si
-```
-
-To build it from a checkout instead, with your own changes in it, use the one in
-[`packaging/local`](packaging/local):
-
-```sh
-git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/local
-makepkg -si
-```
-
-There is also a community package on the AUR,
-[`g502-hub`](https://aur.archlinux.org/packages/g502-hub) (`yay -S g502-hub`). It is maintained by
-[ilovesusu](https://github.com/ilovesusu), not by this project. It uses that same PKGBUILD, and an
-[automatic check](.github/workflows/aur.yml) compares the two several times a day. As with any AUR
-package, read the PKGBUILD before you install it.
-
-On openSUSE Tumbleweed and Fedora 45, [throttlemeister](https://github.com/throttlemeister)
-(also not part of this project) builds RPM packages from each release tag on the
-[openSUSE Build Service](https://build.opensuse.org/package/show/home:throttlemeister/g502-hub):
-download one there, or add the repository to get updates.
-
-Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). The installer and
-the Debian package are tested on Ubuntu 26.04. On the Fedora side, the installer is
-reported working on Nobara (#24).
-
-Close Piper / ratbagd while using G502 Hub: ratbagd overwrites the mouse's
-G-Shift layer whenever it saves.
+![G502 Hub: live lighting following the screen, per-game rules and onboard profiles](docs/screenshots/hero.webp)
 
 ## What it does
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/games.webp"><img src="docs/screenshots/games.webp" alt="The Games &amp; apps page, with a rule that turned the mouse red for YouTube"></a>
+      <h3>A profile for every game</h3>
+      Start a game, open an app or play a video, and your buttons, DPI and lights change by
+      themselves. Yours come back when you leave.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/assignments.webp"><img src="docs/screenshots/assignments.webp" alt="The Buttons page, with the sniper button picked on the mouse"></a>
+      <h3>All 11 buttons, twice</h3>
+      Click a button on the mouse and choose what it does: keys, shortcuts, media, macros. Hold
+      G-Shift and each one does something else.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="docs/screenshots/lighting-live.webp"><img src="docs/screenshots/lighting-live.webp" alt="The Lighting page, with the lights following the screen"></a>
+      <h3>Lights that follow your screen</h3>
+      Or your music, your DPI level, the album cover on Spotify, or your health in Counter-Strike 2.
+    </td>
+    <td valign="top">
+      <a href="docs/screenshots/sensitivity.webp"><img src="docs/screenshots/sensitivity.webp" alt="The Sensitivity page, with four DPI levels"></a>
+      <h3>DPI and sniper</h3>
+      Up to 5 levels from 100 to 25,600 DPI, a sniper level, and up to 1000 reports a second.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="docs/screenshots/macros.webp"><img src="docs/screenshots/macros.webp" alt="The Macros page, with the steps of a macro"></a>
+      <h3>Macros</h3>
+      Record them or build them step by step: keys, text, clicks, scrolling, waits. Save them in the
+      mouse, or let the app repeat and toggle them.
+    </td>
+    <td valign="top">
+      <a href="docs/screenshots/profiles.webp"><img src="docs/screenshots/profiles.webp" alt="The Profiles page: five in the mouse, more on the computer"></a>
+      <h3>As many profiles as you like</h3>
+      Up to 5 live in the mouse. Keep any number of others on your computer, and share them as files.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <a href="docs/screenshots/scripts.webp"><img src="docs/screenshots/scripts.webp" alt="The Scripts page, with a Lua script in the editor"></a>
+      <h3>Your G HUB scripts</h3>
+      Lua scripts work like they do in G HUB, one per profile. Bring yours, or start from an example.
+    </td>
+    <td valign="top">
+      <a href="docs/screenshots/lighting.webp"><img src="docs/screenshots/lighting.webp" alt="The Lighting page, with a color cycle saved in the mouse"></a>
+      <h3>Colors saved in the mouse</h3>
+      Fixed, breathing or color cycle, for the logo and the DPI lights. They stay on any computer.
+    </td>
+  </tr>
+</table>
+
+It speaks 13 languages, and in the tray it uses under 2 % of one processor core
+(measured with a G502 HERO on an Intel i5-1235U).
+
+<details>
+<summary><b>Every feature in detail</b></summary>
 
 **Lighting**
 - *On the mouse*: Fixed, Breathing, Color cycle or Off for the DPI lights and
@@ -159,7 +160,7 @@ apps and window titles only work on KDE Plasma for now.
 **In the tray**: G502 Hub keeps your rules, macros and live effects going from
 there. With a wireless mouse, its icon can show the battery level (in Settings).
 
-**Game-driven lighting** (new in 0.2; reports from real matches welcome)
+**Game-driven lighting** (reports from real matches welcome)
 - **CS2 and Dota 2** through Valve's official Game State Integration (one
   click in Settings): health, team colors, bomb timer, flashbangs, kills, mana.
 - **LIGHTSYNC bridge for Proton games**: Windows games with built-in Logitech
@@ -167,21 +168,132 @@ there. With a wireless mouse, its icon can show the battery level (in Settings).
   Proton prefix, so they light the mouse like they do with G HUB on Windows.
   Experimental; turn it on per game in Settings.
 
-**Internationalization (i18n)**
+**Languages**
 - In 13 languages: English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe, Русский, العربية, 日本語, 한국어 and 简体中文. It follows your system language, or pick one in Settings.
   Fixes from native speakers are welcome (`g502hub/gui/translations/*.ts`, opened with Qt Linguist).
+</details>
 
-## Screenshots
+## Supported mice
 
-| | |
+| | Connects with | Profiles in the mouse | Battery level | Lights |
+|---|---|:---:|:---:|---|
+| **[G502 HERO](docs/screenshots/models/g502-hero.webp)** | cable | 5 | – | logo and DPI lights |
+| **[G502 Proteus Spectrum](docs/screenshots/models/g502-proteus-spectrum.webp)** | cable | 3 | – | logo and DPI lights |
+| **[G502 Proteus Core](docs/screenshots/models/g502-proteus-core.webp)** (the first G502) | cable | 3 | – | not yet: it uses an older lighting feature |
+| **[G502 LIGHTSPEED](docs/screenshots/models/g502-lightspeed.webp)** | receiver or cable | 5 | ✓ | logo and DPI lights |
+| **[G502 X LIGHTSPEED](docs/screenshots/models/g502-x-lightspeed.webp)** | receiver, POWERPLAY mousepad or cable | 5 | ✓ | the mouse has none |
+| **[G502 X](docs/screenshots/models/g502-x.webp)** | cable | 5 | – | the mouse has none |
+| **[G502 X PLUS](docs/screenshots/models/g502-x-plus.webp)** | receiver or cable | 5 | ✓ | all together, not each zone by itself yet |
+
+Click a name to see the app with that mouse. Mice with the same shape share a photo: the HERO's, or
+the X LIGHTSPEED's for the X family.
+
+<details>
+<summary><b>USB ids, to check which one you have</b></summary>
+
+Run `lsusb | grep 046d` with the mouse on its cable:
+
+| Id | Mouse |
 |---|---|
-| ![Games & apps rules](docs/screenshots/games.webp) | ![Lighting saved on the mouse](docs/screenshots/lighting.webp) |
-| ![Sensitivity](docs/screenshots/sensitivity.webp) | ![Buttons](docs/screenshots/assignments.webp) |
-| ![Onboard profiles](docs/screenshots/profiles.webp) | ![Macros](docs/screenshots/macros.webp) |
-| ![Lua scripts](docs/screenshots/scripts.webp) | ![Live lighting](docs/screenshots/lighting-live.webp) |
+| `046d:c08b` | G502 HERO |
+| `046d:c332` | G502 Proteus Spectrum |
+| `046d:c07d` | G502 Proteus Core |
+| `046d:c08d` | G502 LIGHTSPEED |
+| `046d:c098` | G502 X LIGHTSPEED |
+| `046d:c099` | G502 X |
+| `046d:c095` | G502 X PLUS |
 
-The mouse in the app is Logitech's product photo, which the app downloads from
-logitechg.com the first time it starts ([NOTICE.md](NOTICE.md)).
+</details>
+
+**Have another Logitech mouse?** [Here's how to get it supported](docs/get-your-mouse-supported.md):
+two read-only commands, an issue, and trying a test version.
+
+## Install
+
+```sh
+curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh
+```
+
+It installs the dependencies with your package manager, puts the app in
+`~/.local/share/g502-hub`, adds the permission rule that lets your user talk
+to the mouse, and adds **G502 Hub** to your applications menu.
+
+> [!WARNING]
+> **Fake copies of this project exist**, with their own download buttons: don't run what they offer.
+> The only official downloads are this repository, its
+> [releases](https://github.com/Ahmedxsaad/g502-hub/releases) and the install script on
+> [g502hub.ahmedxsaad.me](https://g502hub.ahmedxsaad.me). Packages made by other people are marked
+> as such below.
+
+> [!IMPORTANT]
+> Close Piper / ratbagd while using G502 Hub: ratbagd overwrites the mouse's G-Shift layer whenever
+> it saves.
+
+<details>
+<summary><b>Ubuntu 26.04 and later: a Debian package</b></summary>
+
+Download `g502-hub_<version>-1_all.deb` from the
+[latest release](https://github.com/Ahmedxsaad/g502-hub/releases/latest), then
+
+```sh
+sudo apt install ./g502-hub_*_all.deb
+```
+
+apt fetches everything it needs, the permission rule included. Earlier Ubuntu
+versions don't package PySide6, so neither this nor the installer works there.
+
+</details>
+
+<details>
+<summary><b>Arch, EndeavourOS, Manjaro and CachyOS: a pacman package</b></summary>
+
+Build it from the PKGBUILD in [`packaging/aur`](packaging/aur):
+
+```sh
+mkdir g502-hub && cd g502-hub && curl -LO https://raw.githubusercontent.com/Ahmedxsaad/g502-hub/main/packaging/aur/PKGBUILD
+makepkg -si
+```
+
+To build it from a checkout instead, with your own changes in it, use the one in
+[`packaging/local`](packaging/local):
+
+```sh
+git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/local
+makepkg -si
+```
+
+There is also a community package on the AUR,
+[`g502-hub`](https://aur.archlinux.org/packages/g502-hub) (`yay -S g502-hub`). It is maintained by
+[ilovesusu](https://github.com/ilovesusu), not by this project. It uses that same PKGBUILD, and an
+[automatic check](.github/workflows/aur.yml) compares the two several times a day. As with any AUR
+package, read the PKGBUILD before you install it.
+
+</details>
+
+<details>
+<summary><b>openSUSE Tumbleweed and Fedora 45: RPM packages</b></summary>
+
+[throttlemeister](https://github.com/throttlemeister) (not part of this project) builds RPM packages
+from each release tag on the
+[openSUSE Build Service](https://build.opensuse.org/package/show/home:throttlemeister/g502-hub):
+download one there, or add the repository to get updates.
+
+</details>
+
+<details>
+<summary><b>Uninstall</b></summary>
+
+```sh
+curl -fsSL https://g502hub.ahmedxsaad.me/install.sh | sh -s -- --uninstall
+```
+
+If you installed a package, remove it with your package manager instead.
+
+</details>
+
+Built and tested on EndeavourOS with KDE Plasma 6 (Wayland). The installer and
+the Debian package are tested on Ubuntu 26.04. On the Fedora side, the installer is
+reported working on Nobara ([#24](https://github.com/Ahmedxsaad/g502-hub/issues/24)).
 
 ## Safety
 
@@ -203,29 +315,27 @@ protocol G HUB uses.
 
 ## FAQ
 
-**Which G502 models?** The wired G502 HERO (USB `046d:c08b`), the G502
-Proteus Spectrum (`046d:c332`), the first G502 (Proteus Core, `046d:c07d`), the wireless G502
-LIGHTSPEED, on its cable (`046d:c08d`) or through its receiver, the G502 X LIGHTSPEED, on its cable
-(`046d:c098`), through its receiver or through a POWERPLAY mousepad, the
-wired-only G502 X (`046d:c099`) and the G502 X PLUS, on its cable (`046d:c095`) or
-through its receiver. For
-another model, follow [docs/get-your-mouse-supported.md](docs/get-your-mouse-supported.md):
-two read-only commands, then an ["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml).
-Adding a model needs someone with it to help test; how the code side works is in
-[docs/adding-a-mouse.md](docs/adding-a-mouse.md).
+**Does anything leave my computer?** No. Screen and audio are analysed
+locally, and nothing is sent anywhere. The only download is the mouse photo,
+once, from Logitech's website.
 
-**Wayland?** Yes, that's what it's built on. Screen capture goes through the
+**Does it work on Wayland?** Yes, that's what it's built on. Screen capture goes through the
 desktop's screen-sharing portal (KDE asks once which screen to share), the
 active window comes from a tiny KWin script, popups use Plasma's OSD. On
 other desktops everything except active-window rules works.
 
-**The mouse photo?** The picture of the mouse in the app is Logitech's
+**Do I have to keep it running?** Not for your DPI, buttons, onboard macros and saved lights: those
+live in the mouse. Live lights, Games & apps rules, scripts and the profiles kept on your computer
+need the app, in the window or in the tray.
+
+**Can you add my mouse?** Maybe, with your help: someone who has it needs to test. Follow
+[docs/get-your-mouse-supported.md](docs/get-your-mouse-supported.md), two read-only commands, then an
+["Another mouse" issue](https://github.com/Ahmedxsaad/g502-hub/issues/new?template=another_mouse.yml).
+How the code side works is in [docs/adding-a-mouse.md](docs/adding-a-mouse.md).
+
+**Where does the mouse photo come from?** The picture of the mouse in the app is Logitech's
 product photo. It isn't part of this project: the app downloads it once from
 logitechg.com the first time it starts. See [NOTICE.md](NOTICE.md).
-
-**Does anything leave my computer?** No. Screen and audio are analysed
-locally, and nothing is sent anywhere. The only download is the mouse photo,
-once, from Logitech's website.
 
 ## Command line
 
@@ -279,6 +389,9 @@ The packages it needs are the ones [install.sh](install.sh) installs. On Arch:
 
 ### Code map
 
+<details>
+<summary><b>What every file does</b></summary>
+
 ```
 g502hub/                  everything that works without a window
   hidpp.py                HID++ 2.0 transport over hidraw
@@ -331,6 +444,8 @@ docs/get-your-mouse-supported.md   what a mouse owner does to get it added
 docs/adding-a-mouse.md    how a new model gets supported
 ```
 
+</details>
+
 ## Credits
 
 Made by **Ahmed Saad**: [ahmedxsaad.me](https://ahmedxsaad.me) ·
@@ -342,6 +457,9 @@ Built on the public work of [libratbag](https://github.com/libratbag/libratbag),
 [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB) and the Linux kernel's
 `hid-logitech-hidpp` driver, whose notes on Logitech's HID++ protocol helped
 map the mouse (see [docs/protocol.md](docs/protocol.md)).
+
+The mouse at the top of this page and on the website is made from a 3D model by heraSK
+([CC0](NOTICE.md)).
 
 ## License
 

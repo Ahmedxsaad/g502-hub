@@ -80,8 +80,8 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
   pictures (`gui/photo.py`). `website/3d/` is packed from heraSK's CC0 model (see NOTICE.md).
 - `g502hub/gui/assets/logo.svg` (the app's logo and icon, installed as `g502-hub.svg` by every package)
   and `website/logo.svg` are the same file (a test checks). `chrome.paint_logo()` reads its shapes.
-- Every model in `device.ALL_MODELS` has a column in the README's "Supported mice" table
-  (`docs/screenshots/models/<slug>.webp`) and a card in the website's mice section (a test checks).
+- Every model in `device.ALL_MODELS` has a row in the README's "Supported mice" table, linking its
+  picture (`docs/screenshots/models/<slug>.webp`), and a card in the website's mice section (a test checks).
 - `effects/lightsync.py` constants mirror `bridge/logitechled/protocol.h` (a test checks them).
 
 ## Commands

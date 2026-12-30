@@ -7,14 +7,14 @@
 #   sh tools/source-archive.sh --check    make it, and fail unless packaging/aur has its checksum
 #
 # The same code always gives the same file: no dates or commit ids in it, and packaging/aur is left
-# out, since a file can't hold its own checksum.
+# out, since a file can't hold its own checksum. The README's banner is left out too: nobody runs it.
 set -eu
 cd "$(dirname "$0")/.."
 aur=packaging/aur
 version=$(git show "HEAD:$aur/PKGBUILD" | sed -n 's/^pkgver=//p')
 name=g502-hub-$version
 mkdir -p dist
-git archive --format=tar --mtime='2026-01-01 00:00:00 +0000' --prefix="$name/" 'HEAD^{tree}' -- . ":!$aur" > "dist/$name.tar"
+git archive --format=tar --mtime='2026-01-01 00:00:00 +0000' --prefix="$name/" 'HEAD^{tree}' -- . ":!$aur" ":!docs/images" > "dist/$name.tar"
 gzip -nf "dist/$name.tar"
 sum=$(sha256sum "dist/$name.tar.gz" | cut -d' ' -f1)
 echo "dist/$name.tar.gz  sha256 $sum"
