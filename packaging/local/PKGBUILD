@@ -1,0 +1,46 @@
+# Maintainer: Ahmed Saad
+# Builds the package from this checkout, with the changes you made in it: makepkg -si
+
+pkgname=g502-hub
+pkgver=0.11.1
+pkgrel=1
+builddir="$pkgname-$pkgver"
+pkgdesc="Unofficial G HUB alternative for Logitech G502 mice: DPI, lighting, buttons, macros, profiles and game rules"
+arch=('any')
+url="https://github.com/Ahmedxsaad/g502-hub"
+license=('GPL-3.0-or-later')
+depends=('python' 'pyside6' 'qt6-svg' 'python-numpy' 'python-gobject' 'python-dbus-fast' 'python-evdev'
+         'libxkbcommon' 'gstreamer' 'gst-plugins-base' 'gst-plugin-pipewire' 'libpulse')
+makedepends=('git' 'python-build' 'python-installer' 'python-setuptools' 'python-wheel'
+             'clang' 'llvm' 'lld')
+checkdepends=('python-pytest')
+optdepends=('steam: game detection, cover art colors and the LIGHTSYNC bridge for Proton games'
+            'python-lupa: Lua scripts')
+source=()
+sha256sums=()
+
+prepare() {
+    rm -rf "$builddir" && mkdir "$builddir"
+    cd "$startdir/../.."
+    git ls-files -z | xargs -0 cp --parents -t "$srcdir/$builddir"
+}
+
+build() {
+    cd "$builddir"
+    sh bridge/logitechled/build.sh   # LogitechLed.dll for Proton games (Windows DLLs, built with clang)
+    python -m build --wheel --no-isolation
+}
+
+check() {
+    cd "$builddir"
+    # The parts that need no mouse, desktop session or D-Bus
+    python -m pytest -q tests/test_onboard.py tests/test_lightfx.py tests/test_rules.py tests/test_sharing.py
+}
+
+package() {
+    cd "$builddir"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 udev/70-g502-hub.rules "$pkgdir/usr/lib/udev/rules.d/70-g502-hub.rules"
+    install -Dm644 packaging/g502-hub.desktop "$pkgdir/usr/share/applications/g502-hub.desktop"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
