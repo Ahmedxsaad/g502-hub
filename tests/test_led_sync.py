@@ -21,7 +21,8 @@ def app():
 
 def fake_state(leds, live=False):
     profile = SimpleNamespace(leds=leds)
-    s = SimpleNamespace(connected=True, zones=[0, 1], live_leds=live, led_epoch={}, _led_pending={}, preview_led=MagicMock())
+    s = SimpleNamespace(connected=True, zones=[0, 1], live_leds=live, _heading=None,
+                        led_epoch={}, _led_pending={}, preview_led=MagicMock())
     s.profile = lambda: profile
     return s
 

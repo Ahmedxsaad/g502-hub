@@ -574,6 +574,7 @@ class MouseState(QObject):
             if error:
                 if switch == self._switch:
                     self._heading = None
+                    self.sync_leds()
                 self.status.emit("error", self.tr("Could not switch profile: {error}").format(error=error))
                 if host is not None:
                     self._start_over()
@@ -592,6 +593,7 @@ class MouseState(QObject):
         """The mouse is being switched to this profile, or None for back to its own."""
         self._heading = key
         self._switch += 1
+        self._led_pending.clear()  # those lights were for the profile being left
         return self._switch
 
     # ------------------------------------------------------------ computer profiles
@@ -991,6 +993,8 @@ class MouseState(QObject):
         """Start the active profile's color cycle or breathing over (in RAM: nothing is saved) and
         note when, so the picture can run in step with the mouse. older_than: only if the last
         start is at least that many seconds ago (clocks drift a little)."""
+        if self._heading is not None:
+            return  # the profile being left: these would reach the mouse after the switch
         profile = self.profile()
         if not (self.connected and profile is not None and self.zones) or self.live_leds:
             return

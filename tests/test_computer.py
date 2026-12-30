@@ -875,6 +875,53 @@ def test_edits_are_saved_and_apply_at_once(rig, home):
     assert ("ok", "Saved") in rig.messages
 
 
+def lights_after(rig, switch):
+    """The lights once a switch is over and everything the app had queued for them was sent."""
+    switch()
+    rig.settle(lambda: not rig.state._led_timer.isActive())
+    return dict(rig.dev.leds)
+
+
+def in_red():
+    p = a_profile()
+    for zone in (0, 1):
+        p.set_led(zone, LedEffect.fixed((255, 0, 0)))
+    return p
+
+
+@pytest.mark.parametrize("edited", [False, True])
+def test_the_last_profiles_lights_dont_come_back_after_a_switch(rig, edited):
+    """The profile being left restarts its color cycle in a moment: when it loads, and when an edit is saved."""
+    s, red = rig.state, LedEffect.fixed((255, 0, 0))
+    key = s.add_computer_profile(in_red())
+    if edited:
+        rig.settle(lambda: not s._led_timer.isActive())
+        s.edit(lambda p: setattr(p, "name", "Edited"))
+    else:
+        assert s._led_pending  # its lights are about to be started over
+    assert lights_after(rig, lambda: s.activate(key)) == {0: red, 1: red}
+
+
+def test_the_last_slots_lights_dont_come_back_after_a_switch(rig):
+    """The same between the mouse's own profiles: nothing of slot 1's color cycle is sent on slot 2."""
+    s = rig.state
+    s.profiles[1] = in_red()
+    rig.settle(lambda: not s._led_timer.isActive())
+    s.edit(lambda p: setattr(p, "name", "Edited"))
+    s.flush()
+    rig.dev.leds.clear()
+    assert lights_after(rig, lambda: s.activate(2)) == {}
+
+
+def test_a_live_effect_ending_with_a_switch_leaves_the_new_profiles_lights(rig):
+    """A rule can end an effect and switch profile at once: the lights to put back are the new one's."""
+    from g502hub.gui.live import LiveLighting
+    s, red = rig.state, LedEffect.fixed((255, 0, 0))
+    key = s.add_computer_profile(in_red())
+    rig.settle(lambda: not s._led_timer.isActive())
+    assert lights_after(rig, lambda: (s.activate(key), LiveLighting._restore_saved_lighting(SimpleNamespace(state=s)))) == {0: red, 1: red}
+
+
 def test_an_edit_while_the_mouse_is_switching_isnt_lost(rig):
     key = rig.add(buttons={G4: Key(0, A)})
     rig.state.activate(key)  # on its way: its level 1 (1600) is asked for

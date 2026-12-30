@@ -207,7 +207,7 @@ class LiveLighting(QObject):
         self._shown = kind
 
     def _restore_saved_lighting(self):
-        profile = self.state.profile()
+        profile = self.state.profile(self.state.heading_key)  # the one a rule is switching to, if it is
         if profile is None or not self.state.connected:
             return
         if is_rgb(self.state.zones):
