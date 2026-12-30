@@ -151,7 +151,11 @@ memory.
 
 Triggers: a game is running (Steam and Proton games are found automatically),
 an app is in front, a window title contains something, or the media that's
-playing contains something (browsers, mpv, VLC, Spotify, anime apps…).
+playing contains something (browsers, mpv, VLC, Spotify, anime apps…). Rules for
+apps and window titles only work on KDE Plasma for now.
+
+**In the tray**: G502 Hub keeps your rules, macros and live effects going from
+there. With a wireless mouse, its icon can show the battery level (in Settings).
 
 **Game-driven lighting** (new in 0.2; reports from real matches welcome)
 - **CS2 and Dota 2** through Valve's official Game State Integration (one

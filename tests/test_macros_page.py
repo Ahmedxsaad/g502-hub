@@ -243,6 +243,25 @@ def test_the_hold_time_goes_to_every_selected_step_that_has_one(app):
     assert not page.hold.isEnabled() and page.hold.value() == 0
 
 
+def test_a_hold_time_can_be_typed(app):
+    from PySide6.QtTest import QTest
+    m = Macro("m", keys(*"abc"), target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    page.center.resize(1200, 900)
+    page.center.show()
+    page.center.activateWindow()
+    page.steps.setCurrentRow(1)
+    page.hold.setFocus()
+    page.hold.selectAll()
+    app.processEvents()
+    for digit in "150":  # each one changes the step, and the list with it
+        QTest.keyClicks(app.focusWidget(), digit)
+        app.processEvents()
+    assert page.editing.steps[1].args["hold_ms"] == 150 and page.hold.hasFocus() and page._selected() == [1]
+    page.center.hide()
+
+
 def test_the_keyboard_and_mouse_select_and_delete_steps(app):
     from PySide6.QtTest import QTest
     m = Macro("m", keys(*"abcdef"), target="app")

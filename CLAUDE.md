@@ -159,6 +159,7 @@ source file attached to the release, not a git clone, so that GitHub counts inst
      DPI buttons, G-Shift clicks and profile buttons go to the window's thread. The poll puts the
      mouse back in host mode if another program took it out, and gives up after 3 times in 30 s.
      `hostguard.py`, a small process holding the mouse open, restores it if the app dies.
+     The mouse doesn't show the DPI level by itself then: `hostmode.show_level()` does (0x1300).
      Any request that ends the connection starts it over (`Bridge.dropped`): the mouse may be on its
      own profile by then, or on its cable.
    - `LuaEngine` (#27): the active profile's G HUB-style script, sandboxed Lua 5.3 (optional lupa,

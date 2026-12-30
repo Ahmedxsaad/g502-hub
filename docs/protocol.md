@@ -784,7 +784,7 @@ Sources: libratbag [`hidpp20.c` L497-759](https://github.com/libratbag/libratbag
 
 **[C08B]** Read and tried on 30 Dec 2026:
 - It has two lights: 0 is the DPI indicator (`00 02 03 00 03 07`: type 2, 3 lamps, modes off and on), 1 the
-  profile number (`01 03 03 00 03 00`), on the same lamps.
+  profile number (`01 03 03 00 03 00`), probably on the same lamps.
 - In host mode the firmware doesn't show the DPI level by itself. With setSwCtrl 1, setLedState
   `00 00 02 00 <level>` takes levels 1 to 5 (and 255); 0, 6 and 7 are refused with INVALID_ARGUMENT, and so is a
   level put in the wrong place. A change takes 2.0 ms (worst 3.5).

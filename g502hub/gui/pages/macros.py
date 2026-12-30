@@ -546,6 +546,7 @@ class MacrosPage(Page):
 
     def _show_steps(self, select=()):
         """List the steps, with these ones (row numbers) selected."""
+        self.steps.blockSignals(True)  # with nothing selected for a moment, the hold box would lose the focus
         self.steps.clear()
         for n, step in enumerate(self._part(), 1):
             item = QListWidgetItem()
@@ -563,6 +564,7 @@ class MacrosPage(Page):
             self.steps.setCurrentRow(select[-1])
             for i in select:
                 self.steps.item(i).setSelected(True)
+        self.steps.blockSignals(False)
         self._selection_changed()
         self._update()
 
