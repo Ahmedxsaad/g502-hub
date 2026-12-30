@@ -126,7 +126,7 @@ For a G502-like mouse (11 buttons, known format), most of it is two entries:
    Logitech's photo on `resource.logitechg.com` (same crop as its `Photo`) and hosts none.
 7. **Docs**: the slot map in `docs/protocol.md`, the supported list in `README.md`,
    `website/index.html`, `.github/ISSUE_TEMPLATE/bug_report.yml`, and the descriptions in
-   `pyproject.toml`, `packaging/aur/PKGBUILD` and `.SRCINFO`, `packaging/g502-hub.desktop`
+   `pyproject.toml`, `packaging/aur/PKGBUILD` and `.SRCINFO`, `packaging/local/PKGBUILD`, `packaging/g502-hub.desktop`
    and `about.py`.
 
 If the mouse differs from the HERO:

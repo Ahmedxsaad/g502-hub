@@ -61,15 +61,16 @@ On Arch, EndeavourOS, Manjaro and CachyOS you can build a real pacman
 package instead, from the PKGBUILD in [`packaging/aur`](packaging/aur):
 
 ```sh
-mkdir "g502-hub" && cd "g502-hub" && curl -LO https://raw.githubusercontent.com/Ahmedxsaad/g502-hub/main/packaging/aur/PKGBUILD
+mkdir g502-hub && cd g502-hub && curl -LO https://raw.githubusercontent.com/Ahmedxsaad/g502-hub/main/packaging/aur/PKGBUILD
 makepkg -si
 ```
 
-Alternatively, still on Arch, EndeavourOS, Manjaro and CachyOS you can build the pacman package from local sources:
+To build it from a checkout instead, with your own changes in it, use the one in
+[`packaging/local`](packaging/local):
 
 ```sh
-git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/aur
-makepkg -p PKGBUILD.local -si
+git clone https://github.com/Ahmedxsaad/g502-hub && cd g502-hub/packaging/local
+makepkg -si
 ```
 
 There is also a community package on the AUR,

@@ -71,7 +71,7 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
 - `tools/hidpp_probe.py` must not import `g502hub`: it runs under sudo from a fresh clone.
   `BUTTON_GUIDE` and `GUIDE_HERO_SLOTS` there stay aligned.
 - The version appears in `pyproject.toml`, `g502hub/__init__.py`, `packaging/aur/PKGBUILD` and
-  `.SRCINFO`.
+  `.SRCINFO`, and `packaging/local/PKGBUILD` (the same package, built from a checkout).
 - `website/index.html` re-implements the HERO photo's LED masks and hotspots from `gui/photo.py`.
 - Every model in `device.ALL_MODELS` has a column in the README's "Supported mice" table
   (`docs/screenshots/models/<slug>.webp`) and a card in the website's mice section (a test checks).
@@ -96,7 +96,7 @@ sh packaging/deb/build.sh                       # dist/g502-hub_<version>-1_all.
 ```
 
 **Release X.Y.Z**
-1. Bump the four version spots, then run `makepkg --printsrcinfo > .SRCINFO` in `packaging/aur`.
+1. Bump the five version spots, then run `makepkg --printsrcinfo > .SRCINFO` in `packaging/aur`.
 2. Run the tests.
 3. Commit "Release X.Y.Z". Run `sh tools/source-archive.sh`: it makes `dist/g502-hub-X.Y.Z.tar.gz`
    from that commit and puts its checksum in `packaging/aur`. Amend the commit with it (the file

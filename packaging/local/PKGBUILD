@@ -1,5 +1,5 @@
 # Maintainer: Ahmed Saad
-# use `makepkg -p PKGBUILD.local -si` to execute this script
+# Builds the package from this checkout, with the changes you made in it: makepkg -si
 
 pkgname=g502-hub
 pkgver=0.11.1
