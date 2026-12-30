@@ -113,6 +113,18 @@ def test_every_language_is_complete_and_keeps_placeholders():
                 f"{code}: {context}: placeholders changed in {tr.text!r}"
 
 
+def test_a_delete_button_isnt_named_after_the_key():
+    """One English word, two meanings: lupdate copies the key's name (Entf, Suppr…) to a new button."""
+    import xml.etree.ElementTree as ET
+    from pathlib import Path
+    for ts in (Path(__file__).parent.parent / "g502hub/gui/translations").glob("*.ts"):
+        words = {context.findtext("name"): message.findtext("translation") for context in ET.parse(ts).iter("context")
+                 for message in context.iter("message") if message.findtext("source") == "Delete"}
+        key = words.pop("AssignmentsPage")
+        assert len(words) == 3 and len(set(words.values())) == 1, (ts.stem, words)
+        assert ts.stem == "zh_CN" or key not in words.values(), ts.stem
+
+
 def test_arabic_is_laid_out_right_to_left():
     from PySide6.QtCore import Qt
     app = QApplication.instance() or QApplication([])

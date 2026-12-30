@@ -360,15 +360,25 @@ class GamesPage(Page):
         else:
             lines.append(self.tr("Rule: {name}").format(name=e.active.name) if e.active else self.tr("No rule matches"))
         for source, problem in dict(e.watcher.errors).items():
-            lines.append(self._only_on_plasma() if source == "kwin" and e.watcher.only_on_plasma else
-                         f"({source}: {problem})")
+            why = self._why_not({"kwin": "app", "dbus": "media"}.get(source))
+            lines.append(why or f"({source}: {problem})")
         self.now_title.setText(title if len(title) <= 70 else title[:69] + "…")
         self.cover.setVisible(ctx is not None and bool(ctx.media or ctx.game or ctx.app))
         self.now.setText("\n".join(lines))
 
-    def _only_on_plasma(self):
-        return self.tr("Rules for apps and window titles only work on KDE Plasma for now. On this desktop, "
-                       "G502 Hub can't see which window is in front.")
+    def _why_not(self, trigger):
+        """Why rules of this kind can't work here, if we know."""
+        watcher = self.engine.watcher
+        if watcher is None:
+            return None
+        if watcher.no_dbus_fast and trigger in ("app", "title", "media"):
+            return self.tr("Rules for apps, window titles and media need dbus-fast, which isn't installed. Install the "
+                           "package python-dbus-fast (python3-dbus-fast on Fedora, Debian and Ubuntu), then quit "
+                           "G502 Hub from the tray menu and open it again.").replace("-", "\u2011")  # names in one piece
+        if watcher.only_on_plasma and trigger in ("app", "title"):
+            return self.tr("Rules for apps and window titles only work on KDE Plasma for now. On this desktop, "
+                           "G502 Hub can't see which window is in front.")
+        return None
 
     def _engine_changed(self):
         self._show_now()
@@ -500,8 +510,9 @@ class GamesPage(Page):
             seen = []
             self.value_hint.setText(self.tr("Steam and Proton games are found automatically, "
                                             "including non-Steam games added to Steam."))
-        if trigger in ("app", "title") and self.engine.watcher is not None and self.engine.watcher.only_on_plasma:
-            self.value_hint.setText(self._only_on_plasma())
+        why = self._why_not(trigger)
+        if why:
+            self.value_hint.setText(why)
         if seen:
             self.recent.addItem(self.tr("Recently seen…"), None)
             for v in seen:

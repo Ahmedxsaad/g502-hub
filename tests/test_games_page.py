@@ -19,7 +19,7 @@ def app():
 
 def page_with(rules, ctx=None, active=None):
     engine = MagicMock(seen_media=[], seen_apps=[], rules=rules, error=None, context=ctx, active=active)
-    engine.watcher.errors, engine.watcher.only_on_plasma = {}, False
+    engine.watcher.errors, engine.watcher.only_on_plasma, engine.watcher.no_dbus_fast = {}, False, False
     state = MagicMock(connected=True, zones=[1, 2], profiles=[MagicMock()] * 5)
     page = GamesPage(state, MagicMock(), MagicMock(), engine)
     page.refresh()
@@ -47,6 +47,21 @@ def test_it_says_when_this_desktop_hides_its_windows(app):
     engine.watcher.errors, engine.watcher.only_on_plasma = {"kwin": "RuntimeError: KWin refused"}, False
     page.refresh()
     assert "KWin refused" in page.now.text()  # on Plasma, what really went wrong
+
+
+def test_it_says_how_to_get_dbus_fast(app):
+    page, engine = page_with([], context.Context(app="", title="", pid=None, game=None, media=()))
+    engine.watcher.errors = {"dbus": "ModuleNotFoundError: No module named 'dbus_fast'"}
+    engine.watcher.no_dbus_fast = True
+    page.refresh()
+    package = "python-dbus-fast".replace("-", "\u2011")  # hyphens that don't break the name over two lines
+    assert package in page.now.text() and "ModuleNotFoundError" not in page.now.text()
+    for trigger in ("app", "title", "media", "game"):
+        page.edit(Rule("New", trigger, "any"), new=True)
+        assert (package in page.value_hint.text()) == (trigger != "game")  # Steam's are found without
+    engine.watcher.errors, engine.watcher.no_dbus_fast = {"dbus": "ConnectionRefusedError: no bus"}, False
+    page.refresh()
+    assert "no bus" in page.now.text()
 
 
 def test_a_rule_card_opens_its_rule_and_the_editor_can_delete_it(app):

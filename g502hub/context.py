@@ -411,6 +411,11 @@ class ContextWatcher:
         """There's no KWin here to say which window is in front."""
         return "ServiceUnknown" in self.errors.get("kwin", "")
 
+    @property
+    def no_dbus_fast(self):
+        """The module that sees windows and players isn't installed (games are found without it)."""
+        return "No module named 'dbus_fast" in self.errors.get("dbus", "")
+
     def _error(self, source, message):
         with self._lock:
             if message is None:

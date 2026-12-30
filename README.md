@@ -261,6 +261,9 @@ QT_QPA_PLATFORM=offscreen tools/screenshots.py   # README / website screenshots
 tools/deploy-site.sh                       # publish the website (Cloudflare)
 ```
 
+The packages it needs are the ones [install.sh](install.sh) installs. On Arch:
+`python pyside6 qt6-svg python-numpy python-gobject python-dbus-fast python-evdev gst-plugins-base gst-plugin-pipewire libpulse`.
+
 ### Where to start
 
 | You want to | Open first |

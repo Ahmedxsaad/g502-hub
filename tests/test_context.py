@@ -1,6 +1,8 @@
 import os
+import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -222,6 +224,26 @@ def test_only_a_desktop_without_kwin_is_not_plasma(tmp_path):
     assert w.only_on_plasma
     w._error("kwin", "RuntimeError: KWin refused to load the active-window script")
     assert not w.only_on_plasma
+
+
+def test_without_dbus_fast_the_watcher_says_so_and_still_finds_games(tmp_path, monkeypatch):
+    for name in [m for m in sys.modules if m.split(".")[0] == "dbus_fast"]:
+        monkeypatch.delitem(sys.modules, name)
+    monkeypatch.setattr(sys, "meta_path", [SimpleNamespace(find_spec=_not_installed), *sys.meta_path])
+    w = context.ContextWatcher(proc=tmp_path, steam=tmp_path)
+    monkeypatch.setattr(w._scanner, "scan", lambda: {1: "game"})
+    assert not w.no_dbus_fast
+    w.start()
+    try:
+        wait_for(lambda: w.no_dbus_fast and w._running)
+        assert not w.only_on_plasma and list(w.errors) == ["dbus"]
+    finally:
+        w.stop()
+
+
+def _not_installed(name, *_):
+    if name.split(".")[0] == "dbus_fast":
+        raise ModuleNotFoundError(f"No module named {name.split('.')[0]!r}", name=name)
 
 
 def test_installed_games_lists_games_not_tools(tmp_path):
