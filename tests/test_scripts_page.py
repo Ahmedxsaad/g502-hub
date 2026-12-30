@@ -31,7 +31,7 @@ def page(app, monkeypatch):
         saved[slot].enabled = saved[slot].enabled if enabled is None else enabled
         saved[slot].source = saved[slot].source if source is None else source
     engine.set_script.side_effect = set_script
-    profiles = [SimpleNamespace(label=n, name=n) for n in ("Desktop", None, "Aim")]
+    profiles = [SimpleNamespace(label=n, name=n or "PROFILE_NAME_DEFAULT") for n in ("Desktop", None, "Aim")]
     state = MagicMock(active_slot=1, profiles=profiles)
     state.profile.side_effect = lambda n: profiles[n - 1]
     return page_mod.ScriptsPage(state, MagicMock(), MagicMock(), engine)

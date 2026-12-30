@@ -7,15 +7,15 @@
 Needs no mouse and opens no /dev: a G502 HERO is simulated from its memory dump in
 tests/fixtures, with made-up macros, rules, scripts, activity and screen (no screen sharing;
 the scripts don't run, so lupa isn't needed). Settings
-go to a throwaway folder. Every page is saved as the full window in docs/screenshots/ (for the
-README). For the website, pages that show the mouse are saved as just the rail and settings
-panel (website/screenshots/NAME-panel.webp), shown there next to Logitech's photo loaded live
-from logitechg.com, and Profiles as the full window.
+go to a throwaway folder. Every page is saved as the full window in docs/screenshots/, for the
+README and the website (tools/deploy-site.sh copies them there).
 
 --hero lays three of the saved windows out as the README's first picture (docs/screenshots/hero.webp).
 
 --models saves the Buttons page of every supported model, for the README's "Supported mice"
-table (docs/screenshots/models/<model.slug>.webp). --model SLUG does one of them.
+table (docs/screenshots/models/<model.slug>.webp), and every page of each one for the website, which
+shows the app with the mouse you pick there (docs/screenshots/models/<model.slug>/; the HERO's are the
+ones above). --model SLUG does one of them.
 """
 
 import json
@@ -43,13 +43,16 @@ from g502hub.macros import Macro, Step  # noqa: E402
 from g502hub.rules import Rule  # noqa: E402
 
 FULL = ROOT / "docs" / "screenshots"
-SITE = ROOT / "website" / "screenshots"
 
 device.G502.set_led = lambda self, *a, **k: None  # screenshots never touch the lights
 
 if "--models" in sys.argv:
-    for m in device.ALL_MODELS:
-        subprocess.run([sys.executable, __file__, "--model", m.slug], check=True)
+    todo = [m.slug for m in device.ALL_MODELS]
+    while todo:  # three at a time
+        some, todo = todo[:3], todo[3:]
+        running = [subprocess.Popen([sys.executable, __file__, "--model", slug]) for slug in some]
+        if any([p.wait() for p in running]):
+            sys.exit("A mouse's pictures failed.")
     sys.exit()
 ONE = "--model" in sys.argv
 MODEL = device.ALL_MODELS[0]
@@ -315,7 +318,6 @@ w = MainWindow()
 w.resize(1280, 800)
 w.show()
 (FULL / "models").mkdir(parents=True, exist_ok=True)
-SITE.mkdir(parents=True, exist_ok=True)
 
 
 def shots():
@@ -324,18 +326,24 @@ def shots():
     def show(name):
         w.open_page(pages[name])
         return w.page_of(pages[name])
+    into = ""
     if ONE:
         yield f"models/{MODEL.slug}", lambda: show("assignments")
-        return
-    yield "lighting-live", lambda: (w.live.start("screen"), show("lighting").mode.group.button(1).click())
-    yield "lighting", lambda: (w.live.stop(), show("lighting").mode.group.button(0).click())
-    yield "games", lambda: (NOW.__setitem__(0, DEMO), show("games"))
-    yield "sensitivity", lambda: (NOW.__setitem__(0, IDLE), w.rules.live.set_override(None), show("sensitivity"))
-    yield "assignments", lambda: show("assignments")
-    yield "profiles", lambda: show("profiles")
-    yield "macros", lambda: (m := show("macros")).edit(m.engine.macros[0])
-    yield "scripts", lambda: show("scripts")
-    yield "about", lambda: show("about")
+        if MODEL is device.ALL_MODELS[0]:
+            return
+        into = f"models/{MODEL.slug}/"
+        (FULL / into).mkdir(exist_ok=True)
+    if w.state.zones:
+        yield f"{into}lighting-live", lambda: (w.live.start("screen"), show("lighting").mode.group.button(1).click())
+        yield f"{into}lighting", lambda: (w.live.stop(), show("lighting").mode.group.button(0).click())
+    yield f"{into}games", lambda: (NOW.__setitem__(0, DEMO), show("games"))
+    yield f"{into}sensitivity", lambda: (NOW.__setitem__(0, IDLE), w.rules.live.set_override(None), show("sensitivity"))
+    yield f"{into}assignments", lambda: show("assignments")
+    yield f"{into}profiles", lambda: show("profiles")
+    yield f"{into}macros", lambda: (m := show("macros")).edit(m.engine.macros[0])
+    yield f"{into}scripts", lambda: show("scripts")
+    if not ONE:
+        yield "about", lambda: show("about")
 
 
 def hero():
@@ -393,27 +401,15 @@ def run(it=None, wait=0):
         if not w.view.skin.ready and tries < 60:  # the photo is still downloading
             QTimer.singleShot(500, lambda: save(tries + 1))
             return
-        if name != "games":
+        if not name.endswith("games"):
             w._clear_status()  # what the shot before left there
         image = w.grab().toImage()
         full = image.scaledToWidth(1920, Qt.TransformationMode.SmoothTransformation)
         full.save(str(FULL / f"{name}.webp"), "WEBP", 88)
         print(f"saved {FULL / name}.webp")
-        if ONE or name in ("macros", "scripts", "about"):
-            pass  # the README only (About shows Logitech's photo, which the site never hosts)
-        elif w.center.currentWidget() is w.view:
-            # The rail and settings panel alone: the website puts Logitech's photo next to it, live
-            ratio = image.devicePixelRatio()
-            panel = w.rail.width() + w.side.width()
-            crop = image.copy(0, round(72 * ratio), round(panel * ratio), round((w.height() - 72) * ratio))
-            crop.save(str(SITE / f"{name}-panel.webp"), "WEBP", 88)
-            print(f"saved {SITE / name}-panel.webp")
-        else:
-            full.save(str(SITE / f"{name}.webp"), "WEBP", 88)
-            print(f"saved {SITE / name}.webp")
         run(it)
     # a rule stays 3 s after what it matched ends: let YouTube's color go
-    QTimer.singleShot(4500 if name == "sensitivity" else 1200, save)
+    QTimer.singleShot(4500 if name.endswith("sensitivity") else 1200, save)
 
 
 if "--hero" in sys.argv:

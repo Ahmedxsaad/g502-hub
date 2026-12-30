@@ -576,8 +576,7 @@ class ScriptsPage(Page):
 
     def _slot_name(self, slot):
         profile = self.state.profile(slot) if slot <= len(self.state.profiles or ()) else None
-        name = getattr(profile, "label", None) or getattr(profile, "name", None)
-        return name or self.tr("Profile {n}").format(n=slot)
+        return getattr(profile, "label", None) or self.tr("Profile {n}").format(n=slot)
 
     def _show_cards(self):
         for card in self.cards:

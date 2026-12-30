@@ -76,7 +76,8 @@ Repo: github.com/Ahmedxsaad/g502-hub. Site: g502hub.ahmedxsaad.me. Licence: GPL-
   `BUTTON_GUIDE` and `GUIDE_HERO_SLOTS` there stay aligned.
 - The version appears in `pyproject.toml`, `g502hub/__init__.py`, `packaging/aur/PKGBUILD` and
   `.SRCINFO`, and `packaging/local/PKGBUILD` (the same package, built from a checkout).
-- `website/index.html` re-implements the HERO photo's LED masks and hotspots from `gui/photo.py`.
+- `website/mouse.js` re-implements the photos' LED masks from `gui/photo.py`, with the mouse's shape
+  and parts measured on the same pictures.
 - Every model in `device.ALL_MODELS` has a column in the README's "Supported mice" table
   (`docs/screenshots/models/<slug>.webp`) and a card in the website's mice section (a test checks).
 - `effects/lightsync.py` constants mirror `bridge/logitechled/protocol.h` (a test checks them).
@@ -94,7 +95,7 @@ tools/new_mouse.py report.md --buttons b.md     # triage a new mouse from what t
 QT_QPA_PLATFORM=offscreen tools/screenshots.py  # README/site screenshots (a simulated HERO, no mouse needed)
 QT_QPA_PLATFORM=offscreen tools/screenshots.py --models  # one picture per model, simulated from tests/fixtures
 sh bridge/logitechled/build.sh                  # LogitechLed.dll (clang, llvm, lld)
-sh tools/deploy-site.sh                         # publish website/ + install.sh (Cloudflare)
+sh tools/deploy-site.sh                         # publish website/ + install.sh + docs/screenshots (Cloudflare)
 sh tools/source-archive.sh                      # dist/g502-hub-<version>.tar.gz for a release, and its checksum
 sh packaging/deb/build.sh                       # dist/g502-hub_<version>-1_all.deb (on Ubuntu 26.04+; CI does it)
 ```

@@ -1,4 +1,4 @@
-import { Mouse, PHOTOS } from "./mouse.js";
+import { Mouse, MICE } from "./mouse.js";
 
 const root = document.documentElement;
 const $ = (s, from = document) => from.querySelector(s), $$ = (s, from = document) => [...from.querySelectorAll(s)];
@@ -37,16 +37,17 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
 });
 
 // ------------------------------------------------------------------ what's on the page
-const MODELS = {
-  hero: ["hero", "It works, lights included."],
-  lightspeed: ["hero", "It works by cable or wireless, lights and battery included."],
-  spectrum: ["hero", "It works, lights included."],
-  core: ["hero", "It works. Its lights can’t be changed yet."],
-  x: ["x", "It works. This one has no lights to set."],
-  xls: ["x", "It works by cable or wireless, battery included."],
-  xplus: ["x", "It works by cable or wireless, lights and battery included."],
-  other: [null, "Not yet."],
+const MODELS = {   // its picture, its screenshots (docs/screenshots/), what works
+  hero: ["hero", "", "It works, lights included."],
+  lightspeed: ["hero", "g502-lightspeed", "It works by cable or wireless, lights and battery included."],
+  spectrum: ["hero", "g502-proteus-spectrum", "It works, lights included."],
+  core: ["hero", "g502-proteus-core", "It works. Its lights can’t be changed yet."],
+  x: ["x", "g502-x", "It works. This one has no lights to set."],
+  xls: ["x", "g502-x-lightspeed", "It works by cable or wireless, battery included."],
+  xplus: ["x", "g502-x-plus", "It works by cable or wireless, lights and battery included."],
+  other: [null, null, "Not yet."],
 };
+const LIT = ["hero", "lightspeed", "spectrum", "xplus"];   // the ones with a Lighting page
 const COLORS = { Blue: "#14b4ff", Pink: "#ff2d7a", Orange: "#ff8a00", Green: "#30d158", White: "#ffffff" };
 const RULES = [
   { name: "Counter-Strike 2", color: "#30d158", facts: { Buttons: "G5 throws a grenade", DPI: "800", Lights: "Your health" } },
@@ -61,44 +62,53 @@ const KEYS = [   // button, alone, with G-Shift, side
   ["G2", "Right click", "Paste", "r"], ["Wheel", "Middle click", "Close tab", "r"], ["Tilt", "Scroll sideways", "Switch tabs", "r"], ["G9", "G-Shift", "G-Shift", "r"],
 ];
 const PAGES = [
-  ["Profiles", "profiles", null, "The mouse holds up to five profiles. Keep as many more as you like on your computer, one for every game."],
-  ["Sensitivity", "sensitivity-panel", "#14b4ff", "Up to five DPI levels, a sniper speed while you hold a button, and the report rate."],
-  ["Buttons", "assignments-panel", "#14b4ff", "Pick a button, then what it does: keys, shortcuts, media, macros. Search instead of scrolling."],
-  ["Lighting", "lighting-live-panel", "#ff2d7a", "Follow the screen, the sound or the DPI level. Or pick a simple effect the mouse remembers."],
-  ["Games & apps", "games-panel", "#ff1e1e", "Rules for games, apps and what’s playing. The first one that matches wins."],
+  ["Lighting", "lighting-live", "Follow the screen, the sound or the DPI level. Or pick a simple effect the mouse remembers."],
+  ["Buttons", "assignments", "Pick a button, then what it does: keys, shortcuts, media, macros. Search instead of scrolling."],
+  ["Sensitivity", "sensitivity", "Up to five DPI levels, a sniper speed while you hold a button, and the report rate."],
+  ["Profiles", "profiles", "The mouse holds up to five profiles. Keep as many more as you like on your computer, one for every game."],
+  ["Games & apps", "games", "Rules for games, apps and what’s playing. The first one that matches wins."],
+  ["Macros", "macros", "Record keys as you type them, or build a macro step by step. Short ones are saved in the mouse."],
+  ["Scripts", "scripts", "Your G HUB Lua scripts, one for each profile. They can’t reach your files or the network."],
 ];
 
 // ------------------------------------------------------------------ the mouse: where it is and how it looks
-const rig = $("#rig"), slots = $$(".slot"), BASE = 900;
-let mouse = null, broken = false, model = "hero", chosen = rgb(COLORS.Blue), section = "top", rule = 0, live = "film";
-const now = { x: 0, y: 0, lampX: .3, lampY: .1, lampK: 0, rimK: 0, z0: [0, 0, 0], z1: [0, 0, 0], left: 0, right: 0, wheel: 0, h: 0, turn: 0, up: 0 };
-const aim = { x: 0, y: 0, lampX: .3, lampY: .1, wheel: 0, left: 0, right: 0 };
-const shown = {};
-let running = false, swing = 0, last = 0, started = 0, touched = 0;
+const rig = $("#rig"), halos = $(".halos", rig), sheet = $("#mouse"), slots = $$(".slot"), CYAN = rgb(COLORS.Blue), PARTS = ["G1", "G2", "G8", "G7", "mode", "G9", "G6", "G5", "G4", "Wheel"];
+let mouse = null, model = "hero", chosen = CYAN, section = "top", rule = 0, live = "film";
+const now = { x: 0, y: 0, night: 0, room: 0, z0: [0, 0, 0], z1: [0, 0, 0], apart: 1.7, gone: 0, wheel: 0, head: 0, pitch: 0 }, speed = { apart: 0, head: 0, pitch: 0 };
+const aim = { x: 0, y: 0, wheel: 0, gone: 0 }, at = { x: 0, y: 0 }, shown = {};
+const parts = Object.fromEntries(PARTS.map((k) => [k, { down: 0, glow: 0, flip: 0 }])), down = new Set(), lit = new Set();
+let running = false, swing = 0, last = 0, started = 0, touched = 0, grab = null, shifted = false, shiftedAt = -1e9;
 
-function wake() { if (!running && mouse) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+function wake() { if (!running && mouse) { running = true; last = performance.now(); pace.n = 0; requestAnimationFrame(loop); } }
 function loop(ms) { if (frame(ms) && !document.hidden) requestAnimationFrame(loop); else running = false; }
 
+const pace = { n: 0, sum: 0, before: 0, done: false };
+function keepPace(dt) {   // a slow graphics card gets a softer picture, if that makes it faster; with none at all, the plain photo
+  if (pace.done || document.hidden || ++pace.n < 12) return;
+  pace.sum += dt; if (pace.n < 40) return;
+  const mean = pace.sum / 29; pace.n = pace.sum = 0;
+  if (pace.before && mean > pace.before * .9) { if (mean > .09) return plain("drawing it is too slow here"); mouse.quality = Math.min(1, mouse.quality / .7); pace.done = true; }
+  else if (mean > .023 && mouse.quality > .45) { pace.before = mean; mouse.quality *= .7; }
+  else if (mean > .09) plain("drawing it is too slow here"); else pace.before = 0;
+}
+
+const slotAt = (s) => {
+  const r = s.getBoundingClientRect(), [pitch, yaw, head] = s.dataset.pose.split(" ").map(Number);
+  return { s, x: r.x + r.width / 2, y: r.y + r.height / 2, h: r.height * s.dataset.size, pitch, yaw, head, open: +(s === stageSlot) };
+};
 function place() {   // between two resting places, it travels along as the page scrolls
-  const mid = innerHeight / 2;
-  const at = slots.filter((s) => s.offsetParent !== null).map((s) => {
-    const r = s.getBoundingClientRect();
-    return { s, x: r.x + r.width / 2, y: r.y + r.height / 2, h: r.height, turn: +s.dataset.turn, tilt: +s.dataset.tilt };
-  });
-  let i = at.findIndex((a) => a.y > mid);
-  if (i === 0) return { ...at[0], near: at[0].s, t: 0 };
-  if (i < 0) { const a = at[at.length - 1]; return { ...a, near: a.s, t: 0 }; }
-  const a = at[i - 1], b = at[i], u = (mid - a.y) / (b.y - a.y);
-  if (small.matches || calm) { const c = u < .5 ? a : b; return { ...c, near: c.s, t: 0, fade: calm ? 1 : clamp(Math.abs(u - .5) * 9) }; }
-  let t = clamp((u - .22) / .56); t = t * t * (3 - 2 * t);
-  const p = { near: t < .5 ? a.s : b.s, t: Math.min(t, 1 - t) };
-  for (const k of ["x", "y", "h", "turn", "tilt"]) p[k] = mix(a[k], b[k], t);
-  return p;
+  const mid = innerHeight / 2, all = slots.filter((s) => s.offsetParent !== null).map(slotAt), i = all.findIndex((a) => a.y > mid);
+  if (i === 0) return all[0];
+  if (i < 0) return all[all.length - 1];
+  const a = all[i - 1], b = all[i], u = (mid - a.y) / (b.y - a.y);
+  if (small.matches || calm) return { ...(u < .5 ? a : b), fade: calm ? 1 : clamp(Math.abs(u - .5) * 9) };
+  let t = clamp((u - .2) / .6); t = t * t * (3 - 2 * t);
+  return Object.fromEntries(["x", "y", "h", "pitch", "yaw", "head", "open"].map((k) => [k, mix(a[k], b[k], t)]));
 }
 
 function lights(ms) {   // the two colors wanted right now
   const t = ms / 1000;
-  if (!PHOTOS[mouse.name].leds.length && section !== "lights") return [[.5, .56, .62], [.5, .56, .62]];
+  if (!mouse.info.leds.length && section !== "lights") return [[.5, .56, .62], [.5, .56, .62]];
   if (section === "games") {
     const r = RULES[rule], a = rgb(r.color);
     if (rule === 0) {   // health going down, then a new round
@@ -114,81 +124,117 @@ function lights(ms) {   // the two colors wanted right now
 
 function frame(ms) {
   if (!mouse) return false;
-  const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
-  let moving = false;
-  const go = (key, to, speed) => {
-    const next = calm ? to : mix(now[key], to, 1 - Math.exp(-dt * speed));
-    if (Math.abs(to - next) > .0008) moving = true;
-    now[key] = Math.abs(to - next) > .0004 ? next : to;
+  const gap = (ms - last) / 1000, dt = clamp(gap || .016, .001, .05); last = ms; keepPace(gap); if (!mouse) return false;
+  let moving = !!grab;
+  const go = (from, key, to, quick) => {
+    const next = calm ? to : mix(from[key], to, 1 - Math.exp(-dt * quick)), there = Math.abs(to - next) < .001;
+    if (!there) moving = true;
+    from[key] = there ? to : next;
   };
-  const p = place(), dark = root.dataset.theme === "dark" || root.dataset.room === "dark", intro = calm ? 1 : clamp((ms - started) / 1100);
-  const ease = 1 - (1 - intro) ** 4;
+  const spring = (key, to, pull, drag) => {
+    if (calm) { now[key] = to; return; }
+    speed[key] += ((to - now[key]) * pull - speed[key] * drag) * dt; now[key] += speed[key] * dt;
+    if (Math.abs(to - now[key]) + Math.abs(speed[key]) > .002) moving = true; else { now[key] = to; speed[key] = 0; }
+  };
+  const p = place(), dark = root.dataset.theme === "dark" || root.dataset.room === "dark", intro = calm ? 1 : clamp((ms - started) / 1300), ease = 1 - (1 - intro) ** 4;
   if (intro < 1) moving = true;
-  go("x", aim.x * p.tilt, 7); go("y", aim.y * p.tilt, 7);
-  go("lampX", aim.lampX, 9); go("lampY", aim.lampY, 9); go("lampK", dark ? 1.5 : 1, 4); go("rimK", root.dataset.room === "dark" ? 1.1 : dark ? .8 : .06, 4);
-  go("left", aim.left, 26); go("right", aim.right, 26); go("wheel", aim.wheel, 10);
   const [a, b] = ms - started > 500 || calm ? lights(ms) : [[0, 0, 0], [0, 0, 0]];
   const quick = section === "lights" || (section === "games" && rule === 0) ? 12 : 6;
-  for (const [z, to, late] of [["z0", a, 500], ["z1", b, 750]]) for (let i = 0; i < 3; i++) {
+  for (const [z, to, late] of [["z0", a, 700], ["z1", b, 950]]) for (let i = 0; i < 3; i++) {
     const want = ms - started > late || calm ? to[i] : 0, next = calm ? want : mix(now[z][i], want, 1 - Math.exp(-dt * quick));
     if (Math.abs(want - next) > .002) moving = true;
     now[z][i] = Math.abs(want - next) > .002 ? next : want;
   }
-  if (!calm) swing += dt;
-  const sway = Math.sin(swing / 1.9) * 1.1;
-  mouse.draw({ tilt: [now.x, now.y], lamp: [now.lampX, now.lampY, .42], lampK: now.lampK, rimK: now.rimK, z0: now.z0, z1: now.z1, press: [now.left, now.right], wheel: now.wheel });
-  const w = BASE * mouse.aspect;
-  rig.style.width = `${w}px`; rig.style.opacity = (p.fade ?? 1) * ease;
-  rig.style.transform = `translate3d(${p.x - w / 2 + now.x * 16}px, ${p.y - BASE / 2 + now.y * 12 + (1 - ease) * 150}px, 0) scale(${p.h / BASE}) perspective(1500px) ` +
-    `rotateX(${-now.y * 9}deg) rotateY(${now.x * 12}deg) rotateZ(${p.turn + sway * (p.tilt ? 1 : 0) * .4 - (1 - ease) * 16}deg)`;
-  $(".shadow", rig).style.transform = `translate(${-now.x * 34}px, ${26 - now.y * 26}px)`;
   for (const z of ["z0", "z1"]) { const c = hex(now[z]); if (c !== shown[z]) root.style.setProperty(`--${z}`, shown[z] = c); }
-  stage.classList.toggle("ready", small.matches || (p.near === stageSlot && p.t < .004 && intro === 1));
-  return moving || section === "games" || section === "lights" || ms - touched < 200;
+  const busy = moving || section === "games" || section === "lights";
+
+  const out = p.y + p.h * .8 < 0;   // scrolled away: nothing to draw
+  if (out !== shown.out) sheet.style.visibility = halos.style.visibility = (shown.out = out) ? "hidden" : "";
+  if (out) return busy;
+
+  go(now, "x", aim.x, 6); go(now, "y", aim.y, 6); go(now, "night", +dark, 4); go(now, "room", +(root.dataset.room === "dark"), 4); go(now, "wheel", aim.wheel, 9); go(now, "gone", aim.gone, 8);
+  spring("apart", ms - started < 420 && !calm ? 1.7 : p.open > .85 ? 1 : 0, 62, 10.5);
+  if (!grab) { spring("head", Math.round(now.head / 360) * 360, 22, 5); spring("pitch", 0, 22, 6); }
+  for (const [i, key] of PARTS.entries()) {
+    const part = parts[key], here = section === "buttons";
+    go(part, "down", +(down.has(key) || (key === "G9" && shifted)), down.has(key) ? 40 : 16);
+    go(part, "glow", !here ? 0 : lit.has(key) || down.has(key) || (key === "G9" && shifted) ? 1 : shifted && key !== "mode" ? .4 : 0, 14);
+    const k = calm ? 1 : clamp((ms - shiftedAt - i * 38) / 620);   // G-Shift turns every button over
+    part.flip = k < 1 && k > 0 && !["G9", "mode"].includes(key) ? (shifted ? 360 : -360) * k * k * (3 - 2 * k) : 0;
+    if (k < 1) moving = true;
+  }
+  if (!calm) swing += dt;
+  const drift = calm ? 0 : clamp(4 - (ms - touched) / 2000);   // floats a little, then rests
+  const away = now.gone ** 2, float = Math.sin(swing * 1.1) * drift, start = 1 - ease, tilt = p.open > .5 ? .55 : 1;
+  const look = {
+    x: p.x + away * innerWidth * .75, y: p.y + start * innerHeight * .24 + Math.sin(swing * .8) * 5 * drift, h: p.h,
+    pitch: clamp(p.pitch - now.y * 9 * tilt + now.pitch + start * 24, -8, 84), yaw: p.yaw + now.x * 13 * tilt + float * 1.6, heading: p.head + now.head + now.x * 4 * tilt - start * 120 + away * 140,
+    apart: Math.max(-.02, now.apart + away * .9), wheel: now.wheel, sweep: now.x * .32 + Math.sin(swing * .5) * .06 * drift, shade: (1 - now.night) * ease * (1 - .35 * clamp(now.apart)),
+    reach: small.matches ? .1 : 2.5, night: now.night, room: now.room, z0: now.z0, z1: now.z1, accent: mouse.info.leds.length ? chosen : CYAN, parts,
+  };
+  rig.style.opacity = (p.fade ?? 1) * Math.min(1, ease * 1.6);
+  halos.style.transform = `translate3d(${look.x}px, ${look.y}px, 0) scale(${p.h / 900})`;
+  mouse.draw(look);
+
+  const ready = small.matches || (p.open > .996 && now.apart > .8 && intro === 1 && now.gone < .02);
+  if (ready !== shown.ready) { stage.classList.toggle("ready", shown.ready = ready); if (ready) { arrange(); demo(); } }
+  if (ready && !small.matches) trace();
+  return moving || busy || drift > 0;
 }
 
 // ------------------------------------------------------------------ it feels your mouse
+const stir = () => { touched = performance.now(); wake(); };
 addEventListener("pointermove", (e) => {
+  if (grab && e.pointerId === grab.id) {   // turning it by hand
+    const dx = e.clientX - grab.x, dy = e.clientY - grab.y, t = performance.now(), dt = Math.max(8, t - grab.t) / 1000; Object.assign(grab, { x: e.clientX, y: e.clientY, t });
+    now.head -= dx * .45; now.pitch = clamp(now.pitch - dy * .25, -60, 45); speed.head = mix(speed.head, clamp(-dx * .45 / dt, -900, 900), .4); speed.pitch = 0;
+    return stir();
+  }
   if (e.pointerType === "touch") return;
-  const r = rig.getBoundingClientRect();
-  aim.x = clamp((e.clientX - (r.x + r.width / 2)) / (innerWidth * .55), -1, 1); aim.y = clamp((e.clientY - (r.y + r.height / 2)) / (innerHeight * .6), -1, 1);
-  aim.lampX = clamp((e.clientX - r.x) / r.width, -.6, 1.6); aim.lampY = clamp((e.clientY - r.y) / r.height, -.4, 1.4);
-  wake();
+  aim.x = clamp((e.clientX - innerWidth * .6) / (innerWidth * .5), -1, 1); aim.y = clamp((e.clientY - innerHeight / 2) / (innerHeight / 2), -1, 1); stir();
 }, { passive: true });
+slots.forEach((s) => s.addEventListener("pointerdown", (e) => {
+  if (e.button || !mouse || e.target.closest("button")) return;
+  s.setPointerCapture(e.pointerId); grab = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; s.classList.add("held"); $(".hint").classList.add("known"); stir();
+}));
+for (const end of ["pointerup", "pointercancel"]) addEventListener(end, (e) => { if (grab?.id === e.pointerId) { if (performance.now() - grab.t > 90) speed.head = 0; grab = null; $$(".held").forEach((s) => s.classList.remove("held")); stir(); } });
+
+// What a page can see of a real mouse: the clicks, the wheel, and the two thumb buttons. G-Shift, DPI
+// and sniper never leave the mouse, so those are on the page's own button and labels.
 const REAL = { 0: "G1", 1: "Wheel", 2: "G2", 3: "G4", 4: "G5" };
-const overStage = (e) => section === "buttons" && e.target.closest?.("#stage");
+const overStage = (e) => section === "buttons" && !!e.target.closest?.("#stage");
 addEventListener("mousedown", (e) => {
-  if (e.button === 0) aim.left = 1; if (e.button === 2) aim.right = 1;
-  if (section === "buttons") light(REAL[e.button], true);
-  if (e.button > 2 && overStage(e)) e.preventDefault();   // over the picture, Back and Forward only show themselves
-  wake();
+  const key = REAL[e.button]; if (!key) return;
+  if (!e.target.closest?.("#shift")) { down.add(key); light(key, true); if (overStage(e)) stopDemo(); }
+  if (e.button && overStage(e)) e.preventDefault();   // over the picture they only show themselves
+  stir();
 });
 addEventListener("mouseup", (e) => {
-  if (e.button === 0) setTimeout(() => { aim.left = 0; wake(); }, 70); if (e.button === 2) setTimeout(() => { aim.right = 0; wake(); }, 70);
-  setTimeout(() => light(REAL[e.button], false), 260);
-  if (e.button > 2 && overStage(e)) e.preventDefault();
-  wake();
+  const key = REAL[e.button]; if (!key) return;
+  setTimeout(() => { down.delete(key); wake(); }, 90); setTimeout(() => light(key, false), 420);
+  if (e.button && overStage(e)) e.preventDefault();
 });
-addEventListener("blur", () => { aim.left = aim.right = 0; wake(); });
+for (const name of ["contextmenu", "auxclick"]) addEventListener(name, (e) => { if (overStage(e)) e.preventDefault(); });
+addEventListener("blur", () => { down.clear(); if (shifted) setShift(false); wake(); });
 addEventListener("wheel", (e) => {
   if (section !== "buttons") return;
   const key = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? "Tilt" : "Wheel";
-  light(key, true); clearTimeout(light[key]); light[key] = setTimeout(() => light(key, false), 350);
+  light(key, true); clearTimeout(light[key]); light[key] = setTimeout(() => light(key, false), 450);
 }, { passive: true });
 let scrolled = scrollY;
 addEventListener("scroll", () => {
-  aim.wheel -= (scrollY - scrolled) / 700; scrolled = scrollY; touched = performance.now();
+  aim.wheel -= (scrollY - scrolled) * .28; scrolled = scrollY;
   if (small.matches) aim.y = clamp((scrollY % 900) / 900 - .5, -.5, .5);
-  look(); wake();
+  look(); stir();
 }, { passive: true });
-addEventListener("resize", () => { drawLines(); look(); wake(); });
+addEventListener("resize", () => { arrange(); look(); stir(); });
 document.addEventListener("visibilitychange", wake);
 
 // ------------------------------------------------------------------ which section we're in
 const sections = $$("section"), nav = $("nav");
 function look() {
   const mid = innerHeight / 2, at = sections.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
-  if (at && at.id !== section) { section = at.id; if (section === "games") pickRule(0); }
+  if (at && at.id !== section) { section = at.id; if (section === "games") pickRule(0); if (section === "buttons") demo(); else if (shifted) setShift(false); }
   const room = section === "lights" ? "dark" : "";
   if ((root.dataset.room ?? "") !== room) { if (room) root.dataset.room = room; else delete root.dataset.room; }
   nav.classList.toggle("on-band", sections.some((s) => { const r = s.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34 && s.classList.contains("band"); }));
@@ -204,19 +250,18 @@ for (const [name, c] of Object.entries(COLORS)) {
 }
 async function pickModel(name) {
   model = name;
-  const [photo, says] = MODELS[name];
+  const [photo, , says] = MODELS[name];
   answer.innerHTML = photo ? `${TICK}<span>${says}</span>` : `<span>${says} <a class="link" href="https://github.com/Ahmedxsaad/g502-hub/blob/main/docs/get-your-mouse-supported.md">Two safe commands help add it</a></span>`;
   dots.hidden = !["hero", "lightspeed", "spectrum"].includes(name);
+  showApp();
   if (!mouse || !photo || mouse.name === photo) return;
-  try {
-    const other = photo; await swapTo(other);
-  } catch { /* the other photo didn't load: keep this one */ }
+  try { await swapTo(photo); } catch { /* the other photo didn't load: keep this one */ }
+  aim.gone = 0; stir();
 }
-async function swapTo(photo) {   // slides out, comes back as the other one
-  if (!calm) await rig.animate([{ translate: "0" }, { translate: `${innerWidth * .6}px`, opacity: 0 }], { duration: 260, easing: "ease-in" }).finished;
+async function swapTo(photo) {   // flies out in pieces, comes back as the other one
+  if (!calm) { aim.gone = 1; stir(); await new Promise((r) => setTimeout(r, 420)); }
   await mouse.show(photo);
-  root.style.setProperty("--ar", mouse.aspect); drawLines(); wake();
-  if (!calm) rig.animate([{ translate: `${innerWidth * .5}px`, opacity: 0 }, { translate: "0" }], { duration: 480, easing: "cubic-bezier(.2, .9, .3, 1)" });
+  if (stage.classList.contains("ready")) arrange();
 }
 $("#model").addEventListener("change", (e) => pickModel(e.target.value));
 
@@ -242,40 +287,67 @@ const stage = $("#stage"), stageSlot = $(".slot", stage), lines = $("svg.lines",
 for (const [key, alone, shifted, side] of KEYS) {
   const li = el("li", {}, el("b", { textContent: key }), el("span", { textContent: alone }));
   li.dataset.alone = alone; li.dataset.shifted = shifted; $(`.keys.${side}`, stage).append(li);
-  li.addEventListener("pointerenter", () => light(key, true)); li.addEventListener("pointerleave", () => light(key, false));
+  li.addEventListener("pointerenter", () => { stopDemo(); light(key, true); }); li.addEventListener("pointerleave", () => light(key, false));
   const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
   g.innerHTML = '<path pathLength="1"/><circle/>'; lines.append(g); callouts[key] = { li, g, side };
 }
-function light(key, on) { const c = callouts[key]; if (c) { c.li.classList.toggle("on", on); c.g.classList.toggle("on", on); } }
-function drawLines() {
-  if (small.matches) return;
-  const { size: [w, h], spots } = mouse?.info ?? PHOTOS.hero, box = stage.getBoundingClientRect(), s = stageSlot.getBoundingClientRect();
+function light(key, on) { const c = callouts[key]; if (!c) return; c.li.classList.toggle("on", on); c.g.classList.toggle("on", on); lit[on ? "add" : "delete"](key); wake(); }
+const flat = ({ parts, wheel, Tilt }, key) => (key === "Tilt" ? Tilt : key === "Wheel" ? [(wheel.x[0] + wheel.x[1]) / 2, wheel.y] : parts[key].at);
+function spots() {   // where each button is, inside the stage
+  const box = stage.getBoundingClientRect(), s = stageSlot.getBoundingClientRect(), [w, h] = MICE.hero.size;
+  return Object.fromEntries(KEYS.map(([key]) => {
+    const [x, y] = mouse ? mouse.spot(key, 1) : flat(MICE.hero, key);
+    return [key, mouse ? [x - box.x, y - box.y] : [s.x - box.x + x / w * s.width, s.y - box.y + y / h * s.height]];
+  }));
+}
+function arrange() {   // the names line up beside the mouse, in the order of the buttons
+  if (small.matches || (mouse && !mouse.look)) return;
+  const where = spots();
   for (const side of ["l", "r"]) {
-    const keys = Object.keys(callouts).filter((k) => callouts[k].side === side).sort((a, b) => spots[a][1] - spots[b][1]);
     let y = 30;
-    keys.forEach((key, n) => {
-      const { li, g } = callouts[key], [sx, sy] = spots[key];
-      const px = s.x - box.x + sx / w * s.width, py = s.y - box.y + sy / h * s.height;
-      y = Math.max(y, py - 40); const edge = side === "l" ? 276 : box.width - 276;
-      li.style.setProperty("--y", `${y}px`); const late = `${n * 70 + (side === "r" ? 120 : 0)}ms`; li.style.setProperty("--late", late); g.style.setProperty("--late", late);
-      const bend = side === "l" ? Math.min(px - 14, edge + 60) : Math.max(px + 14, edge - 60);
-      $("path", g).setAttribute("d", `M${edge} ${y}L${bend} ${y}L${px} ${py}`);
-      $("circle", g).setAttribute("cx", px); $("circle", g).setAttribute("cy", py);
-      y += 74;
+    Object.keys(callouts).filter((k) => callouts[k].side === side).sort((a, b) => where[a][1] - where[b][1]).forEach((key, n) => {
+      const c = callouts[key], late = `${n * 60 + (side === "r" ? 100 : 0)}ms`;
+      c.y = y = Math.max(y, where[key][1] - 40); y += 74;
+      c.li.style.setProperty("--y", `${c.y}px`); c.li.style.setProperty("--late", late); c.g.style.setProperty("--late", late);
     });
   }
+  trace(where);
 }
+function trace(where) {   // the lines stay on the buttons while the mouse moves
+  const box = stage.getBoundingClientRect();
+  for (const [key, { g, side, y }] of Object.entries(callouts)) {
+    let [px, py] = where?.[key] ?? mouse.spot(key); if (!where) { px -= box.x; py -= box.y; }
+    const edge = side === "l" ? 276 : box.width - 276, bend = side === "l" ? Math.min(px - 14, edge + 60) : Math.max(px + 14, edge - 60);
+    g.firstChild.setAttribute("d", `M${edge} ${y}L${bend.toFixed(1)} ${y}L${px.toFixed(1)} ${py.toFixed(1)}`);
+    g.lastChild.setAttribute("cx", px.toFixed(1)); g.lastChild.setAttribute("cy", py.toFixed(1));
+  }
+}
+
 function setShift(on) {
-  if ((shift.getAttribute("aria-pressed") === "true") === on) return;
-  shift.setAttribute("aria-pressed", on); light("G9", on);
+  if (shifted === on) return;
+  shifted = on; shiftedAt = performance.now(); shift.setAttribute("aria-pressed", on); light("G9", on);
   Object.values(callouts).forEach(({ li }) => {
     $("span", li).textContent = on ? li.dataset.shifted : li.dataset.alone;
     li.classList.remove("flip"); void li.offsetWidth; if (li.dataset.alone !== li.dataset.shifted) li.classList.add("flip");
   });
+  stir();
 }
-shift.addEventListener("click", () => setShift(shift.getAttribute("aria-pressed") !== "true"));
-addEventListener("keydown", (e) => { if (e.key === "Shift" && section === "buttons" && !e.repeat) setShift(true); });
+let pressed = 0, stay = false;   // hold it, or tap it to keep it on
+shift.addEventListener("pointerdown", (e) => { if (e.button) return; stopDemo(); shift.setPointerCapture(e.pointerId); pressed = performance.now(); stay = !shifted; setShift(true); });
+for (const end of ["pointerup", "pointercancel", "lostpointercapture"]) shift.addEventListener(end, () => { if (!pressed) return; if (!stay || performance.now() - pressed > 350) setShift(false); pressed = 0; });
+shift.addEventListener("click", (e) => { if (!e.detail) { stopDemo(); setShift(!shifted); } });   // from the keyboard
+shift.addEventListener("contextmenu", (e) => e.preventDefault());
+addEventListener("keydown", (e) => { if (e.key === "Shift" && section === "buttons" && !e.repeat) { stopDemo(); setShift(true); } });
 addEventListener("keyup", (e) => { if (e.key === "Shift" && section === "buttons") setShift(false); });
+
+let showing = 0, seen = false;   // it plays by itself until someone tries it
+function demo() {
+  clearTimeout(showing); if (seen || calm) return;
+  const here = () => !seen && section === "buttons" && stage.classList.contains("ready"), steps = [[900, () => setShift(true)], [1900, () => setShift(false)], [1500, () => light("G5", true)], [700, () => light("G5", false)], [500, () => light("G1", true)], [700, () => light("G1", false)]];
+  let i = 0; const next = () => { showing = setTimeout(() => { if (!here()) return; steps[i][1](); i = (i + 1) % steps.length; next(); }, steps[i][0]); };
+  next();
+}
+function stopDemo() { if (seen) return; seen = true; clearTimeout(showing); setShift(false); ["G5", "G1"].forEach((k) => light(k, false)); }
 
 // ------------------------------------------------------------------ the film the lights follow
 const film = $("#film"), F = film.getContext("2d", { willReadFrequently: true }), tip = $(".tip");
@@ -340,23 +412,21 @@ $$("[data-live]").forEach((b) => b.addEventListener("click", () => {
   live = b.dataset.live; press($$("[data-live]"), b); $(".zones").hidden = live === "music"; tip.hidden = live === "music"; wake();
 }));
 
-// ------------------------------------------------------------------ the app's window
-const win = $(".window"), appTabs = $("#app .tabs"), say = $("#app .say");
-PAGES.forEach(([name, file, color, words], i) => {
-  const img = el("img", { src: `screenshots/${file}.webp`, alt: `The ${name} page of G502 Hub`, loading: "lazy", className: color ? "" : "wide" });
-  const pic = el("canvas"); win.append(img, pic);
-  const tab = el("button", { type: "button", textContent: name }); tab.setAttribute("role", "tab"); appTabs.append(tab);
-  tab.addEventListener("click", () => {
-    press($$("button", appTabs), tab, "aria-selected"); $$("img, canvas", win).forEach((e) => e.classList.toggle("on", e === img || (e === pic && !!color)));
-    say.textContent = words;
-    if (color && mouse) {   // our own copy of the mouse, lit in this page's color
-      const c = mouse.info.leds.length ? rgb(color) : [.5, .56, .62];
-      mouse.draw({ tilt: [0, 0], lamp: [.3, .1, .42], lampK: 1.3, rimK: .7, z0: c, z1: name === "Lighting" ? rgb("#4a6bff") : c, press: [0, 0], wheel: 0 });
-      pic.width = mouse.canvas.width; pic.height = mouse.canvas.height; pic.getContext("2d").drawImage(mouse.canvas, 0, 0); wake();
-    }
-  });
-  if (!i) tab.click();
-});
+// ------------------------------------------------------------------ the app's window: real screenshots, taken with the mouse you picked
+const win = $(".window"), appTabs = $("#app .tabs"), say = $("#app .say"); let pageShown = PAGES[0];
+const appTab = new Map(PAGES.map((page) => {
+  const tab = el("button", { type: "button", textContent: page[0] }); tab.setAttribute("role", "tab"); appTabs.append(tab);
+  tab.addEventListener("click", () => { pageShown = page; showApp(); }); return [page, tab];
+}));
+function showApp() {
+  const kind = MODELS[model][0] ? model : "hero", folder = MODELS[kind][1], lit = LIT.includes(kind), title = $(`#model [value="${kind}"]`).textContent;
+  appTab.get(PAGES[0]).hidden = !lit; if (!lit && pageShown === PAGES[0]) pageShown = PAGES[1];
+  const [name, file, text] = pageShown, src = `screenshots/${folder ? `models/${folder}/` : ""}${file}.webp`;
+  press([...appTab.values()], appTab.get(pageShown), "aria-selected"); say.textContent = text;
+  let img = $$("img", win).find((e) => e.getAttribute("src") === src);
+  if (!img) { img = el("img", { alt: `The ${name} page of G502 Hub with a ${title}`, loading: "lazy", width: 1920, height: 1200 }); img.setAttribute("src", src); win.append(img); }
+  $$("img", win).forEach((e) => e.classList.toggle("on", e === img));
+}
 
 // ------------------------------------------------------------------ install, feedback
 const wayTabs = $$("#install [role=tab]");
@@ -388,11 +458,13 @@ $("#tell").addEventListener("submit", (e) => {
 // ------------------------------------------------------------------ start
 press(rows, rows[0], "aria-current"); pickModel("hero"); showTheme(); look(); drawFilm(0);
 try {
-  const m = new Mouse($("#mouse")); await m.show("hero"); mouse = m;
-  root.style.setProperty("--ar", m.aspect); started = performance.now(); drawLines(); look(); wake();
+  const m = new Mouse(sheet); await m.show("hero"); mouse = m;
+  if (scrollY > innerHeight / 2) now.apart = 0;
+  started = touched = performance.now(); look(); wake();
   if (section === "games") pickRule(0);
-} catch (error) {   // no WebGL: the plain photo. Logitech's server is away: our logo, and the buttons as a list
-  console.warn("G502 Hub: showing a plain picture.", error); rig.hidden = true; dots.hidden = true; stage.classList.add("ready");
-  slots.forEach((s) => s.append(el("img", { src: PHOTOS.hero.url, alt: "", onerror() { root.classList.add("no-photo"); this.onerror = null; this.src = "logo.svg"; } })));
-  drawLines();
+} catch (error) { plain(error); }
+function plain(why) {   // no WebGL: the plain photo. Logitech's server is away: our logo, and the buttons as a list
+  console.warn("G502 Hub: showing a plain picture.", why); mouse = null; rig.hidden = true; dots.hidden = true; $(".hint").hidden = true; stage.classList.add("ready");
+  slots.forEach((s) => s.append(el("img", { src: MICE.hero.url, alt: "", onerror() { root.classList.add("no-photo"); this.onerror = null; this.src = "logo.svg"; } })));
+  arrange();
 }
