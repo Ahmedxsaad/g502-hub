@@ -184,6 +184,26 @@ def test_the_battery_can_be_seen_on_its_panel(monkeypatch, percent, dark):
             assert max(abs(c.lightness() - behind.lightness()) for c in row) > 50
 
 
+@pytest.mark.parametrize("dark", [True, False])
+def test_the_logo_can_be_seen_on_its_panel(monkeypatch, dark):
+    from g502hub.gui import chrome, theme
+    monkeypatch.setattr(chrome, "panel_is_dark", lambda: dark)
+    behind = QColor("#1b1e20" if dark else "#eff0f1")
+    icon = chrome.tray_icon()
+    for size in (16, 22, 24, 32, 44, 48, 64):
+        image = QImage(size, size, QImage.Format.Format_RGB32)
+        image.fill(behind)
+        p = QPainter(image)
+        p.drawPixmap(0, 0, icon.pixmap(size, size))
+        p.end()
+        half = [image.pixelColor(x, size // 2) for x in range(size)]
+        assert sum(abs(c.lightness() - behind.lightness()) > 100 for c in half) >= size * 0.4  # its two sides
+        cyan = QColor(theme.ACCENT).hue()
+        assert any(abs(image.pixelColor(size // 2, y).hue() - cyan) < 12 and image.pixelColor(size // 2, y).saturation() > 150
+                   for y in range(size // 2))  # the wheel, lit
+        assert image.pixelColor(size // 2, size - 1 - size // 6) == behind  # the slit at the back: an H, not a blob
+
+
 def test_the_battery_fills_with_the_level(monkeypatch):
     from g502hub.gui import chrome, theme
 

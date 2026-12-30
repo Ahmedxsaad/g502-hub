@@ -6,12 +6,13 @@ small capitals and the soft glow of a lit LED.
 
 import os
 import re
+from functools import cache
 from pathlib import Path
 
 from PySide6.QtCore import (QCoreApplication, QEasingCurve, QPoint, QPointF, QPropertyAnimation, QRectF, QSize,
                             Qt, Signal)
-from PySide6.QtGui import (QColor, QFont, QFontMetrics, QGuiApplication, QIcon, QPainter, QPen, QPixmap,
-                           QPolygonF, QRadialGradient)
+from PySide6.QtGui import (QColor, QFont, QFontMetrics, QGuiApplication, QIcon, QLinearGradient, QPainter, QPainterPath,
+                           QPen, QPixmap, QPolygonF, QRadialGradient)
 from PySide6.QtWidgets import QAbstractButton, QMenu, QWidget, QWidgetAction
 
 from . import theme
@@ -95,11 +96,82 @@ def panel_is_dark():
     return QGuiApplication.styleHints().colorScheme() != Qt.ColorScheme.Light
 
 
+@cache
+def _logo():
+    """The logo's mouse and wheel, from the SVG that is also the app's icon and on the website (512 x 512).
+    Read here, as QtSvg can be missing."""
+    svg = Path(theme.ASSETS, "logo.svg").read_text()
+    points = re.findall(r"[ML](-?[\d.]+) (-?[\d.]+)", re.search(r'<path d="([^"]+)"', svg)[1])
+    mouse = QPainterPath()
+    mouse.addPolygon(QPolygonF([QPointF(float(x), float(y)) for x, y in points]))
+    mouse.closeSubpath()
+    rects = re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', svg)
+    wheel = QRectF(*map(float, rects[-1]))  # the tile's outline comes first
+    return mouse, wheel
+
+
+def paint_logo(p, rect, tile=True, ink="#ffffff"):
+    """The mouse whose shape makes an H, with its wheel lit: on the dark tile, or by itself, filling the height."""
+    mouse, wheel = _logo()
+    p.save()
+    if tile:
+        p.translate(rect.topLeft())
+        p.scale(rect.width() / 512, rect.height() / 512)
+        shade = QLinearGradient(0, 0, 0, 512)
+        shade.setColorAt(0, QColor("#1c222d"))
+        shade.setColorAt(1, QColor("#0a0d12"))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(shade)
+        p.drawRoundedRect(QRectF(0, 0, 512, 512), 116, 116)
+        line = 512 / rect.width()  # one pixel, at any size
+        p.setPen(QPen(QColor(255, 255, 255, 26), line))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawRoundedRect(QRectF(line / 2, line / 2, 512 - line, 512 - line), 116, 116)
+    else:
+        box = mouse.boundingRect()
+        p.translate(rect.center())
+        p.scale(rect.height() / box.height(), rect.height() / box.height())
+        p.translate(-box.center())
+    p.setPen(Qt.PenStyle.NoPen)
+    p.setBrush(QColor(ink))
+    p.drawPath(mouse)
+    p.setBrush(QColor(theme.ACCENT))
+    p.drawRoundedRect(wheel, wheel.width() / 2, wheel.width() / 2)
+    p.restore()
+
+
+def _drawn(sizes, draw):
+    icon = QIcon()
+    for size in sizes:
+        pixmap = QPixmap(size, size)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        p = QPainter(pixmap)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        draw(p, size)
+        p.end()
+        icon.addPixmap(pixmap)
+    return icon
+
+
+def app_icon():
+    return _drawn((16, 24, 32, 48, 64, 128, 256), lambda p, size: paint_logo(p, QRectF(0, 0, size, size)))
+
+
+def tray_icon():
+    """The logo without its tile, dark or light to be seen on the panel."""
+    ink, margin = theme.TEXT if panel_is_dark() else "#232629", 2 / 22
+    return _drawn(PANEL_SIZES, lambda p, size: paint_logo(
+        p, QRectF(0, round(size * margin), size, size - 2 * round(size * margin)), tile=False, ink=ink))
+
+
+PANEL_SIZES = (16, 22, 24, 28, 32, 33, 44, 48, 64, 66)  # a panel's icons at the usual screen scales
+
+
 def battery_icon(percent, charging):
     """The top bar's battery as a tray icon: a cell filled to the level, with a bolt in it while it charges."""
     percent, dark = min(100, max(0, percent)), panel_is_dark()
     icon = QIcon()
-    for size in (16, 22, 24, 28, 32, 33, 44, 48, 64, 66):  # a panel's icons at the usual screen scales
+    for size in PANEL_SIZES:
         icon.addPixmap(_battery_pixmap(size, percent, charging, dark))
     return icon
 
@@ -176,19 +248,14 @@ def _painter(widget):
 # ------------------------------------------------------------------------------ the rail
 
 class Mark(QWidget):
-    """The app's mark, as on the website: a dark tile with a lit cyan dot."""
+    """The app's logo, on its tile."""
 
     def __init__(self, size=38, parent=None):
         super().__init__(parent)
         self.setFixedSize(size, size)
 
     def paintEvent(self, _):
-        p = _painter(self)
-        s = self.width()
-        p.setPen(QPen(QColor("#262b36"), 1))
-        p.setBrush(QColor("#07080b"))
-        p.drawRoundedRect(QRectF(0.5, 0.5, s - 1, s - 1), s * 0.27, s * 0.27)
-        dot(p, QPointF(s / 2, s / 2), s * 0.42, theme.ACCENT)
+        paint_logo(_painter(self), QRectF(self.rect()))
 
 
 class RailButton(QAbstractButton):

@@ -25,4 +25,5 @@ g502hub --help >/dev/null
 command -v g502hub-gui parec >/dev/null
 test -f /usr/lib/udev/rules.d/70-g502-hub.rules
 test -f /usr/share/applications/g502-hub.desktop
+test -f /usr/share/icons/hicolor/scalable/apps/g502-hub.svg
 echo "the installed package is complete"

@@ -15,6 +15,7 @@ BRANCH="${G502HUB_BRANCH:-main}"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 APP="$DATA/g502-hub/app"
 MENU="$DATA/applications/g502-hub.desktop"
+ICON="$DATA/icons/hicolor/scalable/apps/g502-hub.svg"
 AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/g502-hub.desktop"
 RULE="${G502HUB_RULE:-/etc/udev/rules.d/70-g502-hub.rules}"
 
@@ -32,7 +33,7 @@ have sudo || { have doas && SUDO=doas; } || die "needs sudo or doas to install p
 
 uninstall() {
     say "Removing G502 Hub"
-    rm -rf "$APP" "$MENU" "$AUTOSTART"
+    rm -rf "$APP" "$MENU" "$ICON" "$AUTOSTART"
     if [ -e "$RULE" ]; then
         $SUDO rm -f "$RULE" && $SUDO udevadm control --reload || true
     fi

@@ -31,6 +31,7 @@ done
 
 install -Dm644 udev/70-g502-hub.rules "$pkg/usr/lib/udev/rules.d/70-g502-hub.rules"
 install -Dm644 packaging/g502-hub.desktop "$pkg/usr/share/applications/g502-hub.desktop"
+install -Dm644 g502hub/gui/assets/logo.svg "$pkg/usr/share/icons/hicolor/scalable/apps/g502-hub.svg"
 install -Dm644 LICENSE "$pkg/usr/share/doc/g502-hub/copyright"
 
 mkdir -p "$pkg/DEBIAN"

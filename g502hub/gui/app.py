@@ -5,7 +5,7 @@ import sys
 import time
 
 from PySide6.QtCore import QCoreApplication, QPoint, Qt, QTimer, QUrl
-from PySide6.QtGui import QAction, QColor, QDesktopServices, QGuiApplication, QIcon, QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QColor, QDesktopServices, QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QFrame, QHBoxLayout, QLabel,
                                QMainWindow, QMenu, QPushButton, QSizePolicy, QStackedWidget, QSystemTrayIcon,
@@ -16,7 +16,8 @@ from ..device import saved_leds
 from ..keylabels import KeyLabels
 from . import system, theme
 from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
-                     RailMarker, Readout, Toast, UpdatePill, battery_icon, battery_text, connection_text)
+                     RailMarker, Readout, Toast, UpdatePill, app_icon, battery_icon, battery_text, connection_text,
+                     tray_icon)
 from ..rules import ANY_GAME, Rule
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
@@ -911,7 +912,7 @@ class MainWindow(QMainWindow):
         tip = self.tr("G502 Hub · {effect} on").format(effect=effect_name(self.live.effect)) if live else "G502 Hub"
         tray.setToolTip(tip if battery is None else f"{tip} · {battery_text(*battery)}")
         tray.setIcon(battery_icon(*battery) if battery is not None and settings.load().get("tray_battery") else
-                     QIcon.fromTheme("input-mouse", theme.icon("assignments")))
+                     tray_icon())
 
     def _add_tray(self):
         """A tray turned up after G502 Hub started: put the icon in it."""
@@ -1072,6 +1073,7 @@ def main():
     setup_translation(app)
     app.setApplicationName("G502 Hub")
     app.setDesktopFileName("g502-hub")
+    app.setWindowIcon(app_icon())
     app.setQuitOnLastWindowClosed(False)  # the tray keeps live effects running
     app.setStyle("Fusion")
     app.setPalette(theme.palette())

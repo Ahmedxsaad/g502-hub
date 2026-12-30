@@ -1,13 +1,14 @@
 """The window's frame: rail, top bar pills and menus (gui/chrome.py, gui/app.py)."""
 
+import sys
 from types import SimpleNamespace
 
 import pytest
 
 pytest.importorskip("PySide6")
 from PySide6.QtCore import Qt  # noqa: E402
-from PySide6.QtGui import QMouseEvent  # noqa: E402
-from PySide6.QtCore import QEvent, QPointF  # noqa: E402
+from PySide6.QtGui import QImage, QMouseEvent, QPainter  # noqa: E402
+from PySide6.QtCore import QEvent, QPointF, QRectF  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from g502hub import device  # noqa: E402
@@ -22,6 +23,26 @@ from g502hub.onboard import LedEffect  # noqa: E402
 @pytest.fixture(scope="module")
 def app():
     return QApplication.instance() or QApplication([])
+
+
+def test_the_logo_is_the_same_in_the_app_and_its_icon(app, monkeypatch):
+    """chrome.paint_logo() against the SVG that the menus show, drawn by Qt."""
+    svg = pytest.importorskip("PySide6.QtSvg")
+    for size in (38, 76, 256):
+        ours, theirs = (QImage(size, size, QImage.Format.Format_ARGB32_Premultiplied) for _ in range(2))
+        for image, draw in ((ours, chrome.paint_logo),
+                            (theirs, lambda p, r: svg.QSvgRenderer(theme.ASSETS + "/logo.svg").render(p, r))):
+            image.fill(0)
+            p = QPainter(image)
+            p.setRenderHint(QPainter.RenderHint.Antialiasing)
+            draw(p, QRectF(0, 0, size, size))
+            p.end()
+        far = sum(max(abs(a - b) for a, b in zip(ours.pixelColor(x, y).getRgb(), theirs.pixelColor(x, y).getRgb())) > 60
+                  for x in range(size) for y in range(size))
+        assert far < size * size * 0.01
+    monkeypatch.setitem(sys.modules, "PySide6.QtSvg", None)  # it can be missing: the logo is still there
+    chrome._logo.cache_clear()
+    assert chrome.app_icon().pixmap(64, 64).toImage().pixelColor(18, 32).lightness() > 240
 
 
 def test_battery_is_green_then_amber_then_red_and_green_while_charging():

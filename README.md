@@ -1,3 +1,5 @@
+<img src="g502hub/gui/assets/logo.svg" width="96" alt="">
+
 # G502 Hub
 
 [![1,500+ downloads](https://img.shields.io/badge/downloads-1%2C500%2B-0b7fb8)](https://github.com/Ahmedxsaad/g502-hub/releases)

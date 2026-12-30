@@ -1,6 +1,8 @@
 """The version, source file and checksum that a release writes in several places."""
 
+import os
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -36,3 +38,22 @@ def test_the_aur_package_uses_the_release_file_with_a_checksum():
     assert url == f"https://github.com/Ahmedxsaad/g502-hub/releases/download/v{v}/g502-hub-{v}.tar.gz"
     ours = re.search(r"^sha256sums=\('([0-9a-f]{64})'\)$", pkgbuild, re.M)
     assert ours and f"\tsha256sums = {ours[1]}\n" in srcinfo
+
+
+def test_every_way_to_install_brings_the_icon_the_menus_ask_for():
+    logo = ROOT / "g502hub" / "gui" / "assets" / "logo.svg"
+    assert logo.read_bytes() == (ROOT / "website" / "logo.svg").read_bytes()
+    place = "icons/hicolor/scalable/apps"
+    for path in ("packaging/aur/PKGBUILD", "packaging/local/PKGBUILD", "packaging/deb/build.sh", "packaging/deb/test.sh",
+                 "tools/install-desktop.sh", "install.sh"):
+        assert f"{place}/g502-hub.svg" in (ROOT / path).read_text(), path
+    for path in ("packaging/g502-hub.desktop", "tools/install-desktop.sh", "g502hub/gui/system.py"):
+        assert "\nIcon=g502-hub\n" in (ROOT / path).read_text(), path
+
+
+def test_a_checkout_adds_the_menu_entry_and_its_icon(tmp_path):
+    subprocess.run(["sh", ROOT / "tools" / "install-desktop.sh"], check=True, capture_output=True,
+                   env={**os.environ, "XDG_DATA_HOME": str(tmp_path)})
+    assert "Icon=g502-hub" in (tmp_path / "applications" / "g502-hub.desktop").read_text()
+    icon = tmp_path / "icons" / "hicolor" / "scalable" / "apps" / "g502-hub.svg"
+    assert icon.read_bytes() == (ROOT / "website" / "logo.svg").read_bytes()

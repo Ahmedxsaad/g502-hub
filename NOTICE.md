@@ -30,8 +30,11 @@ app as it looks, with that photo in it.
 ## The 3D mouse on the website
 
 The G502 in 3D on the website (`website/3d/`) is made from a model of the mouse by
-heraSK, published under CC0 1.0 (public domain). We split it into its parts,
-simplified it, replaced its materials and drew the current logo.
+heraSK, published on Blend Swap under CC0 1.0 (public domain):
+https://blendswap.com/blend/16092. We used the copy on Printables, uploaded there by
+Books: https://www.printables.com/model/816364-logitech-g502-gaming-mouse-model. We
+split it into its parts, simplified it, replaced its materials and drew the current
+logo.
 
 ## How the mouse is supported
 
