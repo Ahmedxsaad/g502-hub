@@ -792,6 +792,7 @@ Sources: libratbag [`hidpp20.c` L497-759](https://github.com/libratbag/libratbag
 - setSwCtrl stays 1 when host mode ends, so whoever set it has to set it back to 0.
 - Seen on the mouse: the lamps then show levels 1 to 4 as they do on its own profiles, in the color of 0x8070
   zone 0. Once given back, they follow the mouse's own levels again.
+- A G502 Proteus Spectrum (c332) shows the levels the same way, its owner reports (#24).
 
 ---
 
