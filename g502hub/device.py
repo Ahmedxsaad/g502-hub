@@ -99,6 +99,7 @@ ADJUSTABLE_DPI, EXTENDED_ADJUSTABLE_DPI = 0x2201, 0x2202
 REPORT_RATE, EXTENDED_ADJUSTABLE_REPORT_RATE = 0x8060, 0x8061
 COLOR_LED_EFFECTS, ONBOARD_PROFILES, BUTTON_SPY = 0x8070, 0x8100, 0x8110
 RGB_EFFECTS = 0x8071
+LED_CONTROL = 0x1300  # the lights that show the DPI level and the profile
 # HID++ function numbers are nibbles here; Solaar's 0x10 (set effect) and 0x50 (manageSwControl)
 # are the same calls written as a 16-bit request id. 0x8071 manageSwControl: subfn 1, mode 3 =
 # software, flags 0x04 = keep the firmware's NvConfig (idle/sleep settings) while we own the LEDs.
@@ -387,6 +388,8 @@ class G502:
 
     _rgb_claimed = False  # 0x8071: whether we hold the lights (it refuses writes otherwise)
     _button_count = None  # 0x8110's, read once
+    _dpi_light = None  # 0x1300: which light shows the DPI level, read once; -1: none does
+    dpi_lights_ours = False  # whether the mouse leaves them to us now
     guard = None  # while a computer profile is on: puts the mouse back if the app dies (hostmode.py)
 
     def __init__(self, path=None, product_id=0xC08B, index=CORDED):
@@ -851,6 +854,34 @@ class G502:
         if effect.effect == 0x01:
             params = params[:3] + b"\x02" + params[4:]  # no ramp, as G HUB does for live colors
         self._call(COLOR_LED_EFFECTS, 3, bytes([zone, z.effects[effect.effect]]) + params + bytes([persistence]))
+
+    def dpi_light(self):
+        """Which light of 0x1300 shows the DPI level (on the HERO, three lamps), or None."""
+        if self._dpi_light is None:
+            light = -1
+            if self._has_feature(LED_CONTROL):
+                for i in range(self._call(LED_CONTROL, 0)[0]):
+                    info = self._call(LED_CONTROL, 1, [i])
+                    if info[1] == 2 and info[4] & 0x02:  # a DPI light that can be turned on
+                        light = i
+                        break
+            self._dpi_light = light
+        return None if self._dpi_light < 0 else self._dpi_light
+
+    @_exclusive
+    def show_dpi_level(self, level):
+        """Light the DPI lights for a level (1-5). The mouse only does that itself on its own profiles.
+        In RAM; until release_dpi_lights(), it leaves them to us."""
+        light = self.dpi_light()
+        if light is not None and 1 <= level <= 5:
+            self._call(LED_CONTROL, 3, [1])
+            self.dpi_lights_ours = True
+            self._call(LED_CONTROL, 5, bytes([light, 0, 2, 0, level]).ljust(16, b"\0"))
+
+    def release_dpi_lights(self):
+        if self._has_feature(LED_CONTROL):
+            self._call(LED_CONTROL, 3, [0])
+        self.dpi_lights_ours = False
 
     def set_led_software_control(self, on):
         fid = self._led_feature()

@@ -638,9 +638,16 @@ class MouseState(QObject):
         rate = profile.report_interval_ms
         plan = computer.make_plan(key, profile, self.button_count,
                                   lambda layer, button: self.app_action(key, layer, button))
+        index = self.dpi_index if dpi_index is None else dpi_index
         return hostmode.HostSetup(
-            mapping=plan.base, dpi=self._host_dpi(profile, self.dpi_index if dpi_index is None else dpi_index),
+            mapping=plan.base, dpi=self._host_dpi(profile, index), level=self._level_number(profile, index),
             interval_ms=rate if rate in self.intervals else None, leds=self._host_leds(profile)), plan
+
+    @staticmethod
+    def _level_number(profile, index):
+        """The level's place among the profile's levels, from 1, as the mouse's DPI lights count them."""
+        levels = [i for i, _ in profile.dpi_levels()]
+        return levels.index(index) + 1 if index in levels else None
 
     def _host_dpi(self, profile, index):
         dpi = profile.dpi[index]
@@ -764,9 +771,14 @@ class MouseState(QObject):
         if target == self.dpi_index:
             return
         self.dpi_index = target
-        dpi = self._host_dpi(profile, target)
-        self._host = replace(self._host, dpi=dpi)
-        self.bridge.call(lambda dev: self.playing and dev.set_dpi(dpi))  # not if it's on its own profile
+        dpi, level = self._host_dpi(profile, target), self._level_number(profile, target)
+        self._host = replace(self._host, dpi=dpi, level=level)
+
+        def job(dev):
+            if self.playing:  # not if it's on its own profile
+                dev.set_dpi(dpi)
+                hostmode.show_level(dev, level)
+        self.bridge.call(job)
         self.activeChanged.emit()
 
     def name_of(self, key):

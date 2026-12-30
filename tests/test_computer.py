@@ -7,13 +7,14 @@ import subprocess
 import sys
 import time
 from collections import deque
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from g502hub import computer, device, hostmode, macros, onboard, settings, sharing
-from g502hub.device import BUTTON_SPY, MODE_HOST, MODE_ONBOARD, ONBOARD_PROFILES
+from g502hub.device import BUTTON_SPY, LED_CONTROL, MODE_HOST, MODE_ONBOARD, ONBOARD_PROFILES
 from g502hub.hidpp import Event, HidppError
 from g502hub.onboard import (SPECIAL_CODES, Consumer, Disabled, Key, LedEffect, Macro, MouseButton, Special,
                              Unassigned)
@@ -183,8 +184,9 @@ class HostG502(MemoryG502):
         self.fail = {}    # method name -> exception to raise
         self.gone = False
         self.unread = []  # button masks the mouse reported since the last mapping change
+        self.dpi_lights = None  # the level the app has them show; None: the mouse's own business
         self.hidpp = SimpleNamespace(
-            events=deque(), index=0xFF, feature_index=lambda f: {BUTTON_SPY: 9, ONBOARD_PROFILES: 12}.get(f), close=lambda: None)
+            events=deque(), index=0xFF, feature_index=lambda f: {LED_CONTROL: 5, BUTTON_SPY: 9, ONBOARD_PROFILES: 12}.get(f), close=lambda: None)
 
     def _do(self, name, *args):
         if self.gone:
@@ -249,7 +251,27 @@ class HostG502(MemoryG502):
     def spy_mapping(self):
         return list(self.mapping)
 
+    def _light_control(self, function, params):
+        """0x1300 as the real one answers (2026-12-30): light 0 is the DPI's, light 1 the profile's."""
+        if function == 0:
+            return bytes([2])
+        if function == 1:
+            return bytes([[0, 2, 3, 0, 3, 7], [1, 3, 3, 0, 3, 0]][params[0]])
+        if function == 3:
+            self._do("lights", "app" if params[0] else "mouse")
+            self.dpi_lights = 0 if params[0] else None
+            return bytes(params)
+        light, mode, level = params[0], params[1] << 8 | params[2], params[3] << 8 | params[4]
+        if function != 5 or mode != 2 or not 1 <= level <= 5:
+            raise HidppError(0x02, 5, function)
+        assert light == 0 and self.dpi_lights is not None and len(params) == 16
+        self._do("level", level)
+        self.dpi_lights = level
+        return bytes(params)
+
     def _call(self, feature, function, params=b"", **kw):
+        if feature == LED_CONTROL:
+            return self._light_control(function, params)
         assert (feature, function) == (BUTTON_SPY, 4)
         self.on_mapping("before")
         self._do("mapping", tuple(params[:self.BUTTONS]))
@@ -293,6 +315,63 @@ def test_enter_sets_everything_up_and_leave_undoes_it():
     dev.log.clear()
     hostmode.leave(dev)
     assert dev.log == []
+
+
+def test_the_dpi_lights_show_the_level():
+    dev = HostG502()
+    setup = replace(SETUP, level=2)
+    hostmode.enter(dev, setup)
+    assert dev.dpi_lights == 2
+    dev.log.clear()
+    hostmode.enter(dev, setup, before=setup)
+    assert dev.log == []
+    hostmode.enter(dev, replace(setup, level=3), before=setup)
+    assert dev.dpi_lights == 3 and "dpi" not in [e[0] for e in dev.log]
+    hostmode.leave(dev)
+    assert dev.dpi_lights is None and dev.mode == MODE_ONBOARD and not dev.dpi_lights_ours
+
+
+def test_the_dpi_lights_go_back_when_another_program_ends_host_mode():
+    dev = HostG502()
+    hostmode.enter(dev, replace(SETUP, level=2))
+    dev.mode = MODE_ONBOARD
+    hostmode.leave(dev)
+    assert dev.dpi_lights is None
+    dev.log.clear()
+    hostmode.leave(dev)
+    assert dev.log == []
+
+
+@pytest.mark.parametrize("failure", ["lights", "level"])
+def test_dpi_lights_that_refuse_dont_matter(failure):
+    dev = HostG502()
+    dev.fail[failure] = HidppError(0x02, 5, 5)
+    hostmode.enter(dev, replace(SETUP, level=2))
+    assert dev.mode == MODE_HOST and dev.dpi == 1600 and dev.leds
+    hostmode.leave(dev)
+    assert dev.mode == MODE_ONBOARD and dev.mapping == list(range(1, 12))
+
+
+@pytest.mark.parametrize("infos", [
+    [],                       # none at all
+    [[0, 3, 3, 0, 3, 0]],     # only the profile's
+    [[0, 2, 3, 0, 1, 0]],     # a DPI light that can't be turned on
+    None])                    # a mouse without this feature
+def test_a_mouse_without_dpi_lights_is_asked_once(infos):
+    dev, asked = HostG502(), []
+
+    def answer(function, params):
+        asked.append(function)
+        assert function in (0, 1, 3) and (function != 3 or params[0] == 0), "nothing may be lit"
+        return bytes([len(infos)] if function == 0 else infos[params[0]] if function == 1 else params)
+    dev._light_control = answer
+    if infos is None:
+        dev.hidpp.feature_index = lambda f: {BUTTON_SPY: 9, ONBOARD_PROFILES: 12}.get(f)
+    for level in (1, 2, 3):
+        hostmode.enter(dev, replace(SETUP, level=level))
+    assert asked.count(0) == (infos is not None)
+    hostmode.leave(dev)
+    assert dev.mode == MODE_ONBOARD
 
 
 def test_after_another_program_everything_is_sent_again():
@@ -349,16 +428,19 @@ def test_buttons_a_profile_doesnt_know_keep_working():
 # ------------------------------------------------------------ the crash guard (a plain file is the mouse)
 
 MAPPING_BACK = bytes([0x11, 0xFF, 9]) + bytes([4 << 4 | hostmode.SW_ID]) + bytes(range(1, 12)) + bytes(5)
+DPI_LIGHTS_BACK = bytes([0x10, 0xFF, 5, 3 << 4 | hostmode.SW_ID, 0, 0, 0])
 MODE_BACK = bytes([0x10, 0xFF, 12, 1 << 4 | hostmode.SW_ID, MODE_ONBOARD, 0, 0])
 
 
 def test_the_guards_reports():
     dev = HostG502()
-    assert hostmode.restore_reports(dev) == [MAPPING_BACK, MODE_BACK]
+    assert hostmode.restore_reports(dev) == [DPI_LIGHTS_BACK, MAPPING_BACK, MODE_BACK]
     find = dev.hidpp.feature_index
     dev.hidpp.feature_index = lambda f: 15 if f == device.RGB_EFFECTS else find(f)
     lights = bytes([0x10, 0xFF, 15, 5 << 4 | hostmode.SW_ID]) + device.RGB_SW_RELEASE
-    assert hostmode.restore_reports(dev) == [lights, MAPPING_BACK, MODE_BACK]
+    assert hostmode.restore_reports(dev) == [lights, DPI_LIGHTS_BACK, MAPPING_BACK, MODE_BACK]
+    dev.hidpp.feature_index = lambda f: None if f == LED_CONTROL else find(f)
+    assert hostmode.restore_reports(dev) == [MAPPING_BACK, MODE_BACK]
 
 
 def test_the_guard_leaves_quietly(tmp_path):
@@ -382,7 +464,7 @@ def test_the_guard_puts_the_mouse_back_when_the_app_lost_it(tmp_path):
     hostmode.enter(dev, SETUP)
     dev._lock_fd = None
     dev.close()  # the device thread drops it after an error
-    assert dev.guard is None and node.read_bytes() == (MAPPING_BACK + MODE_BACK) * 2
+    assert dev.guard is None and node.read_bytes() == (DPI_LIGHTS_BACK + MAPPING_BACK + MODE_BACK) * 2
 
 
 @pytest.mark.parametrize("how", ["SIGKILL", "SIGTERM"])
@@ -641,6 +723,36 @@ def test_dpi_buttons(rig):
     assert dev.dpi == 800
     rig.tap(7)
     assert dev.dpi == 1600
+
+
+def test_the_dpi_lights_follow_every_change(rig):
+    s, dev = rig.state, rig.dev
+    slot = s.active_slot
+    key = rig.add(buttons={G4: special("dpi-up"), G5: special("dpi-shift"), 5: special("dpi-cycle")})
+    rig.turn_on(key)
+    assert dev.dpi_lights == 2  # the default level
+    rig.tap(G4)
+    assert dev.dpi_lights == 3
+    rig.button(G5, True)
+    assert dev.dpi_lights == 1
+    rig.button(G5, False)
+    assert dev.dpi_lights == 3
+    rig.tap(5)
+    assert dev.dpi_lights == 1
+    s.edit(lambda p: p.dpi.__setitem__(0, 0), dpi_index=1)  # the first level is taken away
+    s.flush()
+    rig.settle()
+    assert (dev.dpi, dev.dpi_lights) == (1600, 1)  # counted among those there are
+    s.edit(lambda p: setattr(p, "name", "Slot"), slot=slot)  # its own memory: it leaves host mode for that
+    s.flush()
+    rig.settle()
+    assert dev.mode == MODE_HOST and dev.dpi_lights == 1
+    rig.turn_on(slot)
+    assert dev.mode == MODE_ONBOARD and dev.dpi_lights is None
+    rig.turn_on(key)
+    s.leave_computer()
+    rig.settle()
+    assert dev.mode == MODE_ONBOARD and dev.dpi_lights is None
 
 
 def test_gshift_hands_a_click_over_and_back(rig):

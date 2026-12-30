@@ -11,7 +11,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .device import BUTTON_SPY, MODE_HOST, MODE_ONBOARD, ONBOARD_PROFILES, RGB_EFFECTS, RGB_SW_RELEASE
+from .device import BUTTON_SPY, LED_CONTROL, MODE_HOST, MODE_ONBOARD, ONBOARD_PROFILES, RGB_EFFECTS, RGB_SW_RELEASE
 from .hidpp import LONG, SHORT, SIZES, SW_ID, HidppError
 
 
@@ -24,6 +24,7 @@ class HostSetup:
     """How the mouse is set while a computer profile is on."""
     mapping: tuple             # computer.button_mapping()
     dpi: int | None = None
+    level: int | None = None   # which of the profile's DPI levels that is, from 1
     interval_ms: float | None = None
     leds: tuple = ()           # ((zone, LedEffect), ...); empty while something live has the lights
 
@@ -56,6 +57,8 @@ def enter(dev, setup, before=None, mapped=lambda: None):
                 dev.set_report_interval(setup.interval_ms)
             if setup.dpi is not None and (before is None or before.dpi != setup.dpi):
                 dev.set_dpi(setup.dpi)
+            if setup.level is not None and (before is None or before.level != setup.level):
+                show_level(dev, setup.level)
         except (HidppError, HostModeRefused) as e:
             if isinstance(e, HidppError) and e.receiver:
                 raise  # it fell asleep or went out of range, which ends host mode too
@@ -70,15 +73,31 @@ def enter(dev, setup, before=None, mapped=lambda: None):
                     pass  # an effect this mouse doesn't have: the buttons and DPI matter more
 
 
+def show_level(dev, level):
+    """Show a DPI level on the mouse's DPI lights, if it has any: in host mode it leaves them to us."""
+    try:
+        dev.show_dpi_level(level)
+    except HidppError as e:
+        if e.receiver:
+            raise
+        # else it can't: the DPI itself matters more
+
+
 def leave(dev):
     """Give the mouse back to its own profiles. Does nothing if it already has them."""
     with dev.exclusive():
         if dev.get_mode() == MODE_HOST:
-            try:
-                dev.set_button_mapping(())
-            except HidppError:
-                pass  # the mapping only counts in host mode, which ends now
+            for undo in (dev.release_dpi_lights, lambda: dev.set_button_mapping(())):
+                try:
+                    undo()
+                except HidppError:
+                    pass  # the mapping only counts in host mode, which ends now
             dev.set_mode(MODE_ONBOARD)
+        elif dev.dpi_lights_ours:  # something else ended host mode, which doesn't give these back
+            try:
+                dev.release_dpi_lights()
+            except HidppError:
+                pass
     if dev.guard is not None:
         dev.guard.dismiss()
         dev.guard = None
@@ -104,6 +123,8 @@ def restore_reports(dev):
         return (bytes([kind, dev.hidpp.index, index, function << 4 | SW_ID]) + bytes(params)).ljust(SIZES[kind], b"\0")
     out = [report(BUTTON_SPY, 4, bytes(native_mapping(dev.spy_button_count())).ljust(16, b"\0")),
            report(ONBOARD_PROFILES, 1, [MODE_ONBOARD])]
+    if dev.hidpp.feature_index(LED_CONTROL):
+        out.insert(0, report(LED_CONTROL, 3, [0]))
     if dev.hidpp.feature_index(RGB_EFFECTS):
         out.insert(0, report(RGB_EFFECTS, 5, RGB_SW_RELEASE))
     return out
