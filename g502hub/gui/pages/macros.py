@@ -3,8 +3,8 @@
 import copy
 import time
 
-from PySide6.QtCore import QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QPainter
+from PySide6.QtCore import QRectF, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QShortcut
 from PySide6.QtWidgets import (QAbstractItemView, QFrame, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QPushButton, QScrollArea, QSpinBox, QToolButton, QVBoxLayout,
                                QWidget)
@@ -372,12 +372,16 @@ class MacrosPage(Page):
         col.addWidget(self.part_hint)
         self.steps = QListWidget()
         self.steps.setObjectName("Steps")
-        self.steps.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.steps.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.steps.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self.steps.setSpacing(2)
         self.steps.setMinimumHeight(150)
-        self.steps.currentRowChanged.connect(self._show_hold)
-        self.steps.model().rowsMoved.connect(self._dragged)
+        self.steps.itemSelectionChanged.connect(self._selection_changed)
+        # Several steps dragged together are moved one by one: only then is the new order known
+        self._drop_timer = QTimer(self.steps, singleShot=True, interval=0, timeout=self._dragged)
+        self.steps.model().rowsMoved.connect(lambda *_: self._drop_timer.start())
+        delete = QShortcut(QKeySequence(Qt.Key.Key_Delete), self.steps, self._remove)
+        delete.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         col.addWidget(self.steps)
         row = QHBoxLayout()
         for text, tip, fn in (("↑", self.tr("Move up"), lambda: self._move(-1)), ("↓", self.tr("Move down"), lambda: self._move(1))):
@@ -386,6 +390,13 @@ class MacrosPage(Page):
             b.setToolTip(tip)
             b.clicked.connect(fn)
             row.addWidget(b)
+        self.remove_btn = QPushButton(self.tr("Remove"))
+        self.remove_btn.setObjectName("Quiet")
+        self.remove_btn.setIcon(theme.icon("trash"))
+        self.remove_btn.setToolTip(self.tr("Removes the selected steps, like the Delete key. Click with Shift or Ctrl "
+                                           "to select several, or press Ctrl+A for all of them."))
+        self.remove_btn.clicked.connect(lambda: self._remove())
+        row.addWidget(self.remove_btn)
         row.addStretch()
         self.hold_label = QLabel(self.tr("Hold for"))
         self.hold_label.setObjectName("Muted")
@@ -398,7 +409,7 @@ class MacrosPage(Page):
         self.hold.valueChanged.connect(self._hold_changed)
         row.addWidget(self.hold)
         col.addLayout(row)
-        self.hold_hint = muted("", "Faint")  # see _show_hold
+        self.hold_hint = muted("", "Faint")  # see _selection_changed
         col.addWidget(self.hold_hint)
 
         col.addWidget(heading(self.tr("Add a step")))
@@ -524,7 +535,8 @@ class MacrosPage(Page):
             return self.editing.steps
         return [self.editing.steps, self.editing.hold_steps, self.editing.release_steps][self.part_tabs.index()]
 
-    def _show_steps(self, select=None):
+    def _show_steps(self, select=()):
+        """List the steps, with these ones (row numbers) selected."""
         self.steps.clear()
         for n, step in enumerate(self._part(), 1):
             item = QListWidgetItem()
@@ -533,60 +545,69 @@ class MacrosPage(Page):
             item.setToolTip(labels.step_text(step, self.keylabels.combo))
             self.steps.addItem(item)
             row = StepRow(n, step, self.keylabels.combo)
-            row.removed.connect(lambda i=n - 1: (self.steps.setCurrentRow(i), self._remove()))
+            row.removed.connect(lambda i=n - 1: self._remove([i]))
             self.steps.setItemWidget(item, row)
         self.steps.setFixedHeight(max(150, min(46 * 7, 48 * len(self._part()) + 8)))
         self.steps_heading.setText(self.tr("Steps · {count}").format(count=len(self._part())).upper())
-        if select is not None and 0 <= select < self.steps.count():
-            self.steps.setCurrentRow(select)
-        self._show_hold()
+        select = [i for i in select if 0 <= i < self.steps.count()]
+        if select:
+            self.steps.setCurrentRow(select[-1])
+            for i in select:
+                self.steps.item(i).setSelected(True)
+        self._selection_changed()
         self._update()
 
-    def _selected_step(self):
-        i = self.steps.currentRow()
-        if self.editing is not None and 0 <= i < len(self._part()):
-            return self._part()[i]
-        return None
+    def _selected(self):
+        """The rows selected, top to bottom."""
+        if self.editing is None:
+            return []
+        return sorted(i.row() for i in self.steps.selectedIndexes() if i.row() < len(self._part()))
 
-    def _show_hold(self, _row=None):
-        """The hold time box follows the selected step; only key presses and clicks have one."""
-        step = self._selected_step()
-        holds = step is not None and step.kind in ("key", "click")
+    def _held_steps(self):
+        """The selected steps that have a hold time: key presses and clicks."""
+        return [step for step in (self._part()[i] for i in self._selected()) if step.kind in ("key", "click")]
+
+    def _selection_changed(self):
+        self.remove_btn.setEnabled(bool(self._selected()))
+        holds = self._held_steps()
         self.hold.blockSignals(True)
-        self.hold.setValue(step.hold_ms if holds else 0)
+        self.hold.setValue(holds[0].hold_ms if holds else 0)
         self.hold.blockSignals(False)
-        self.hold.setEnabled(holds)
-        self.hold_label.setEnabled(holds)
+        self.hold.setEnabled(bool(holds))
+        self.hold_label.setEnabled(bool(holds))
         self.hold_hint.setText(self.tr("To hold it with no time limit, use Toggle on the Buttons page instead.") if holds
                                else self.tr("Select a key or click step to set how long it's held down."))
 
     def _hold_changed(self, ms):
-        step = self._selected_step()
-        if step is None or step.kind not in ("key", "click"):
-            return
-        if ms:
-            step.args["hold_ms"] = ms
-        else:
-            step.args.pop("hold_ms", None)
-        self._show_steps(select=self.steps.currentRow())
+        steps = self._held_steps()
+        for step in steps:
+            if ms:
+                step.args["hold_ms"] = ms
+            else:
+                step.args.pop("hold_ms", None)
+        if steps:
+            self._show_steps(select=self._selected())
 
     def _add(self, step):
-        at = self.steps.currentRow() + 1 if self.steps.currentRow() >= 0 else len(self._part())
+        """Add a step after the selected ones, or at the end."""
+        rows = self._selected()
+        at = rows[-1] + 1 if rows else len(self._part())
         self._part().insert(at, step)
-        self._show_steps(select=at)
+        self._show_steps(select=[at])
 
     def _recorded(self, steps):
         for step in steps:
             self._add(step)
 
     def _dragged(self, *_):
-        """A step was dragged elsewhere: put the steps in the list's new order."""
+        """Steps were dragged elsewhere: put them in the list's new order."""
+        if self.editing is None or self.steps.count() != len(self._part()):
+            return  # closed, or another macro's steps are shown by now
         order = [self.steps.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.steps.count())]
         part = self._part()
         moved = [part[i] for i in order]
         part[:] = moved
-        current = self.steps.currentRow()
-        self._show_steps(select=current)
+        self._show_steps(select=self._selected())
 
     def _delete(self):
         if self.editing is not None and not self.editing_new:
@@ -605,18 +626,36 @@ class MacrosPage(Page):
             self.engine.assign(slot, layer, button, macro.id)
 
     def _move(self, d):
-        i = self.steps.currentRow()
-        j = i + d
-        s = self._part()
-        if 0 <= i < len(s) and 0 <= j < len(s):
-            s[i], s[j] = s[j], s[i]
-            self._show_steps(select=j)
+        """Move the selected steps up (-1) or down (1), unless the first or last of them is at the end already."""
+        rows, s = self._selected(), self._part()
+        if not rows or not 0 <= (rows[0] if d < 0 else rows[-1]) + d < len(s):
+            return
+        for i in rows if d < 0 else reversed(rows):
+            s[i], s[i + d] = s[i + d], s[i]
+        self._show_steps(select=[i + d for i in rows])
 
-    def _remove(self):
-        i = self.steps.currentRow()
-        if 0 <= i < len(self._part()):
-            del self._part()[i]
-            self._show_steps(select=min(i, len(self._part()) - 1))
+    def _remove(self, rows=None):
+        """Remove these steps, or the selected ones. Several at once can be brought back."""
+        rows = self._selected() if rows is None else rows
+        if self.editing is None or not rows:
+            return
+        macro, part = self.editing, self._part()
+        gone = [(i, part[i]) for i in rows]
+        for i in reversed(rows):
+            del part[i]
+        self._show_steps(select=[min(rows[0], len(part) - 1)])
+        if len(rows) > 1 and self.toast:
+            self.toast(self.tr("Steps removed: {count}").format(count=len(rows)), lambda: self._put_back(macro, part, gone))
+
+    def _put_back(self, macro, part, gone):
+        if self.editing is not macro:
+            return  # it was saved without them, or left as it was
+        for i, step in gone:
+            part.insert(min(i, len(part)), step)
+        if self._part() is part:
+            self._show_steps(select=[i for i, _ in gone])
+        else:
+            self._update()
 
     def _update(self):
         """Keep the choices consistent and show how much mouse memory the macro needs."""

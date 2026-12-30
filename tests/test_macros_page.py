@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 import pytest
 
 pytest.importorskip("PySide6")
-from PySide6.QtCore import QObject, Signal  # noqa: E402
+from PySide6.QtCore import QObject, Qt, Signal  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from g502hub.gui.pages.macros import MacroCard, MacrosPage  # noqa: E402
@@ -89,6 +89,159 @@ def test_steps_can_be_put_in_another_order(app):
     page.steps.insertItem(0, item)
     page._dragged()
     assert [s.args["combo"] for s in page.editing.steps] == ["c", "b", "a"]
+
+
+def combos(page):
+    return [s.args["combo"] for s in page._part()]
+
+
+def select(page, *rows):
+    page.steps.clearSelection()
+    for row in rows:
+        page.steps.item(row).setSelected(True)
+
+
+def test_several_steps_go_at_once_and_come_back(app):
+    m = Macro("m", keys(*"abcdef"), target="app")
+    page, _ = page_with(m)
+    toasts = []
+    page.toast = lambda text, undo: toasts.append((text, undo))
+    page.edit(m)
+    assert not page.remove_btn.isEnabled()
+    select(page, 1, 2, 4)
+    page.remove_btn.click()
+    assert combos(page) == ["a", "d", "f"] and page._selected() == [1]
+    assert "3" in toasts[0][0]
+    page._add(Step("key", {"combo": "x"}))  # added since: it stays
+    toasts[0][1]()
+    assert combos(page) == ["a", "b", "c", "d", "e", "x", "f"] and page._selected() == [1, 2, 4]
+    page.steps.selectAll()
+    page._remove()
+    assert page._part() == [] and not page.remove_btn.isEnabled()
+    page._remove()
+    assert len(toasts) == 2
+    assert [s.args["combo"] for s in m.steps] == list("abcdef")  # nothing is saved yet
+
+
+def test_one_step_goes_without_a_note(app):
+    m = Macro("m", keys("a", "b", "c"), target="app")
+    page, _ = page_with(m)
+    page.toast = lambda *a: pytest.fail("a note for one step")
+    page.edit(m)
+    select(page, 0, 1)
+    page.steps.itemWidget(page.steps.item(2)).removed.emit()  # the row's own x, whatever is selected
+    assert combos(page) == ["a", "b"]
+
+
+def test_undo_after_the_macro_was_closed_changes_nothing(app):
+    m, other = Macro("m", keys(*"abc"), target="app"), Macro("n", keys("z"), target="app")
+    page, _ = page_with(m, other)
+    undo = []
+    page.toast = lambda text, back: undo.append(back)
+    page.edit(m)
+    page.steps.selectAll()
+    page._remove()
+    page.edit(other)
+    undo[0]()
+    assert combos(page) == ["z"]
+    page._close()
+    undo[0]()
+    assert page.editing is None
+
+
+def test_undo_puts_steps_back_in_the_part_they_were_in(app):
+    m = Macro("m", keys("a"), mode="sequence", target="app", hold_steps=keys("b", "c"), release_steps=keys("d"))
+    page, _ = page_with(m)
+    undo = []
+    page.toast = lambda text, back: undo.append(back)
+    page.edit(m)
+    page.part_tabs.set_index(1)
+    page._show_steps()
+    page.steps.selectAll()
+    page._remove()
+    page.part_tabs.set_index(2)
+    page._show_steps()
+    undo[0]()
+    assert combos(page) == ["d"] and [s.args["combo"] for s in page.editing.hold_steps] == ["b", "c"]
+
+
+def test_several_steps_move_together(app):
+    m = Macro("m", keys(*"abcde"), target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    select(page, 1, 3)
+    page._move(-1)
+    assert combos(page) == list("badce") and page._selected() == [0, 2]
+    page._move(-1)  # the first is at the top
+    assert combos(page) == list("badce")
+    page._move(1)
+    page._move(1)
+    assert combos(page) == list("acbed") and page._selected() == [2, 4]
+    page._move(1)
+    assert combos(page) == list("acbed")
+
+
+def test_several_steps_dragged_together_keep_every_step(app):
+    """Qt moves them one at a time: the list isn't rebuilt until it's done."""
+    m = Macro("m", keys(*"abcdef"), target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    select(page, 0, 1)
+    model, top = page.steps.model(), page.steps.rootIndex()
+    assert model.moveRow(top, 0, top, 5) and model.moveRow(top, 0, top, 5)
+    assert combos(page) == list("abcdef")
+    app.processEvents()
+    assert combos(page) == list("cdeabf") and page._selected() == [3, 4]
+
+
+def test_a_drop_that_ends_after_the_editor_closed_is_dropped(app):
+    m = Macro("m", keys(*"abc"), target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    top = page.steps.rootIndex()
+    page.steps.model().moveRow(top, 0, top, 3)
+    page._close()
+    app.processEvents()
+    assert page.editing is None
+
+
+def test_the_hold_time_goes_to_every_selected_step_that_has_one(app):
+    m = Macro("m", [*keys("a", "b"), Step("delay", {"ms": 30}), Step("click", {"button": "left"})], target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    assert not page.hold.isEnabled()
+    select(page, 1, 2, 3)
+    assert page.hold.isEnabled() and page.hold.value() == 0
+    page.hold.setValue(150)
+    assert [s.args.get("hold_ms") for s in page.editing.steps] == [None, 150, None, 150]
+    assert page._selected() == [1, 2, 3] and page.hold.value() == 150
+    select(page, 2)
+    assert not page.hold.isEnabled() and page.hold.value() == 0
+
+
+def test_the_keyboard_and_mouse_select_and_delete_steps(app):
+    from PySide6.QtTest import QTest
+    m = Macro("m", keys(*"abcdef"), target="app")
+    page, _ = page_with(m)
+    page.edit(m)
+    page.center.resize(1200, 900)
+    page.center.show()
+    app.processEvents()
+    page.center.activateWindow()
+    at = lambda row: page.steps.visualItemRect(page.steps.item(row)).center()
+    port, left = page.steps.viewport(), Qt.MouseButton.LeftButton
+    QTest.mouseClick(port, left, Qt.KeyboardModifier.NoModifier, at(1))
+    QTest.mouseClick(port, left, Qt.KeyboardModifier.ShiftModifier, at(3))
+    QTest.mouseClick(port, left, Qt.KeyboardModifier.ControlModifier, at(2))
+    assert page._selected() == [1, 3]
+    page.steps.setFocus()
+    app.processEvents()
+    QTest.keyClick(page.steps, Qt.Key.Key_Delete)
+    assert combos(page) == ["a", "c", "e", "f"]
+    QTest.keyClick(page.steps, Qt.Key.Key_A, Qt.KeyboardModifier.ControlModifier)
+    QTest.keyClick(page.steps, Qt.Key.Key_Delete)
+    assert combos(page) == []
+    page.center.hide()
 
 
 def test_macros_and_steps_are_described_in_the_window_language(app):
