@@ -153,8 +153,10 @@ class MouseState(QObject):
         # toggle on a button (key, layer, button), as a computer.action()
         self.ready_to_play = lambda: None
         self.app_action = lambda key, layer, button: None
-        # (computer.Plan, button mapping) while the mouse leaves buttons to the app, else None. Set on the
-        # device thread as soon as the mouse has it, and read on the Button Spy's.
+        self.held = lambda: 0  # and the buttons down right now, as a mask
+        # (computer.Plan, button mapping) while the mouse leaves buttons to the app, else None: what they do,
+        # and the mapping the mouse really has. A switch changes the plan at once, but the mapping only when
+        # no button is held that this would end. Set on the device thread, and read on the Button Spy's.
         self.playing = None
         self._heading = None  # the key activate() was last asked for, until the mouse is on it
         self._switch = 0  # counts the switches asked for: only the last one's answer matters
@@ -350,6 +352,13 @@ class MouseState(QObject):
             return
         # Only the buttons the profiles have: a model may have more
         if playing is not None and (result[0], result[1][:len(playing[1])]) == (MODE_HOST, playing[1]):
+            if playing[0].wanted(self.held()) != playing[1]:
+                self.hand_over(playing[0])  # what it waited for ended unseen: the Button Spy started over
+            return
+        if self.held():
+            # Setting it up again would end what that button does: at the next look. But if the mouse started
+            # over by itself, it reports no button any more, and the end of this one would never be seen
+            self.bridge.call(lambda dev: dev.spy_start())
             return
         if self._too_often():
             self.leave_computer(self.tr("Another program keeps taking the mouse back, so the profile was turned off. "
@@ -532,10 +541,10 @@ class MouseState(QObject):
 
     def _enter(self, dev, setup, plan, before=None):
         """On the device thread: put the mouse in host mode, or change how it's set there."""
-        def mapped():
-            self.playing = plan, setup.mapping
+        def mapped(mapping):
+            self.playing = plan, mapping
         try:
-            hostmode.enter(dev, setup, before, mapped)
+            hostmode.enter(dev, setup, before, mapped, self.held)
         except BaseException:
             self.playing = None
             raise
@@ -672,7 +681,11 @@ class MouseState(QObject):
         self._host, self._plan = setup, plan
 
         def job(dev):
-            has = self.playing  # the mapping may be the one for G-Shift
+            has = self.playing  # the mapping may be the one for G-Shift, or from before the last switch
+            if has:
+                # From here on nothing of the last profile is played, whatever the mouse still sends. Done
+                # before enter() looks at the held buttons: any release after that asks for the mapping
+                self.playing = plan, has[1]
             self._enter(dev, setup, plan, before and replace(before, mapping=has and has[1]))
 
         def finished(_, error):
@@ -725,22 +738,24 @@ class MouseState(QObject):
         except OSError as e:  # a full disk: the switch itself still works
             self.status.emit("error", self.tr("Saving failed: {error}").format(error=e))
 
-    def hand_over(self, plan, held):
-        """G-Shift went down on a computer profile that gives left or right click another action, or
-        came up: change who has those clicks. held(): the buttons down right now, which may not be the
-        ones from when this was asked. Never during such a click, or the mouse wouldn't end what it
-        started; the Button Spy asks again when it's over."""
+    def hand_over(self, plan):
+        """Give the mouse the button mapping it should have by now: G-Shift went down on a computer profile
+        that gives left or right click another action, or came up, or a button held during a switch was let
+        go. It goes by the buttons down right then, which may not be the ones from when this was asked. Never
+        while one is down that the change would end; the Button Spy asks again when it's over."""
         def job(dev):
             while True:
-                playing, mask = self.playing, held()
-                if playing is None or playing[0] is not plan or mask & plan.handed_over:
+                playing, mask = self.playing, self.held()
+                if playing is None or playing[0] is not plan:
                     return
-                wanted = plan.wanted(mask)
-                if playing[1] == wanted:
+                has, wanted = playing[1], plan.wanted(mask)
+                if has == wanted or mask & hostmode.busy_buttons(has, wanted):
                     return
                 before = dev.set_button_mapping(wanted)
-                if before and before & plan.handed_over:  # one went down just before: whoever has it keeps it
-                    dev.set_button_mapping(playing[1])
+                # One that changes hands went down just before: whoever has it keeps it. A click that stays the
+                # mouse's gains nothing from changing back: if the mouse lets go of it, it already has
+                if before and any(before >> i & 1 and a != b for i, (a, b) in enumerate(zip(has, wanted))):
+                    dev.set_button_mapping(has)
                     return
                 self.playing = plan, wanted  # and look again: what changed until now went by the old one
         if self._host is not None:

@@ -135,7 +135,7 @@ def test_clicking_never_depends_on_the_app():
     assert computer.button_mapping(p, 6) == (1, 2, 0, 4, 0, 0)
     assert computer.button_mapping(p, 6, shifted=True) == (0, 3, 0, 4, 0, 0)
     plan = computer.make_plan("c1", p, 6)
-    assert plan.handed_over == 0b11 and plan.gshift == 1 << G5
+    assert plan.gshift == 1 << G5 and (plan.wanted(0), plan.wanted(1 << G5)) == (plan.base, plan.shifted)
 
 
 def test_the_gshift_layer_only_counts_with_a_gshift_button():
@@ -389,6 +389,17 @@ def test_a_mapping_left_behind_is_never_trusted():
     setup = hostmode.HostSetup(mapping=(1, 2, 3, 0, 5))
     hostmode.enter(dev, setup, before=setup)
     assert dev.mode == MODE_HOST and dev.mapping == [1, 2, 3, 0, 5, 6, 7, 8, 9, 10, 11]
+
+
+def test_a_new_mapping_waits_for_what_the_mouse_is_sending():
+    has, wanted = (1, 2, 3, 0, 4, 0), (1, 2, 3, 0, 0, 5)
+    for down, sent in ((0, True), (1 << LEFT, False), (1 << G4, True), (1 << G5, False), (1 << 5, False)):
+        dev, told = HostG502(), []
+        hostmode.enter(dev, replace(SETUP, mapping=has))
+        dev.log.clear()
+        hostmode.enter(dev, replace(SETUP, mapping=wanted, dpi=800), replace(SETUP, mapping=has), told.append, lambda: down)
+        assert told == [wanted if sent else has], down
+        assert [name for name, *_ in dev.log] == ["mapping", "dpi"][not sent:]  # nothing else waits
 
 
 @pytest.mark.parametrize("failure", ["mapping", "dpi", "rate"])
@@ -1111,6 +1122,273 @@ def test_a_release_the_window_sees_late_spares_the_next_press(rig):
     rig.raw(0)
     rig.pump(0.02)
     assert not rig.uinput.held
+
+
+# ------------------------------------------------------------ a switch while a button is held
+
+BACK, BTN_SIDE = MouseButton(8), 0x113
+MOUSES, APPS = (1, 2, 3, 0, 4) + (0,) * 6, (1, 2, 3) + (0,) * 8  # G5 is the mouse's own button 4, or the app's
+
+
+@pytest.fixture
+def two(rig):
+    """Two computer profiles as in the report: G5 is "back" on one and closes a window on the other."""
+    return SimpleNamespace(back=rig.add("Back", {G5: BACK}), closes=rig.add("Closes", {G5: Key(1, W)}))
+
+
+def mappings(rig):
+    """The mappings sent since the last look."""
+    sent = [args[0] for name, *args in rig.dev.log if name == "mapping"]
+    rig.dev.log.clear()
+    return sent
+
+
+def test_a_drag_across_a_rule_switch_keeps_the_mouses_mapping(rig, rules, two):
+    """The mouse lets go of every button when it gets another mapping: the dragged file would drop."""
+    chrome = context.Context(app="google-chrome", title="", pid=None, game=None, media=())
+    rules.rules = [Rule("Chrome", "app", "google-chrome", profile=two.closes)]
+
+    def into_chrome():
+        rules.tick(chrome)
+        assert rig.state.active_key == two.closes
+
+    def out_again():
+        rules.tick(DESKTOP)
+        assert rig.state.active_key == two.closes  # the rule's wait
+        rules.tick(DESKTOP, rules_engine.GRACE_S)
+        assert rig.state.active_key == two.back
+    rig.turn_on(two.back)
+    mappings(rig)
+    for switch, mapping in ((into_chrome, APPS), (out_again, MOUSES)):  # no button held: at once
+        switch()
+        assert mappings(rig) == [mapping]
+    for switch, mapping in ((into_chrome, APPS), (out_again, MOUSES)):
+        rig.button(LEFT, True)
+        switch()
+        assert mappings(rig) == []
+        rig.button(LEFT, False)
+        assert mappings(rig) == [mapping]
+    rig.button(LEFT, True)
+    into_chrome()
+    out_again()
+    rig.button(LEFT, False)
+    assert mappings(rig) == [] and rig.state.playing[1] == MOUSES  # it never lost the right one
+    assert rig.dev.sent == [(1, True), (1, False)] * 3 and rig.uinput.keys == []
+
+
+def test_a_button_that_changes_does_one_thing_until_the_mapping_is_sent(rig, two):
+    """And never what it did in the profile that was left: there it closes windows."""
+    dev, keys = rig.dev, rig.uinput
+    rig.turn_on(two.back)
+    rig.button(LEFT, True)
+    rig.turn_on(two.closes)
+    dev.sent.clear()
+    rig.tap(G5)
+    assert dev.sent == [(4, True), (4, False)] and keys.keys == []  # the mouse's: the app leaves it alone
+    rig.button(LEFT, False)
+    dev.sent.clear()
+    rig.tap(G5)
+    assert dev.sent == [] and keys.keys == [(CTRL, 1), (KEY_W, 1), (KEY_W, 0), (CTRL, 0)]
+    rig.button(LEFT, True)
+    rig.turn_on(two.back)
+    dev.sent.clear()
+    keys.log.clear()
+    rig.tap(G5)
+    assert dev.sent == [] and keys.keys == [(BTN_SIDE, 1), (BTN_SIDE, 0)]  # the app stands in for the mouse
+    rig.button(LEFT, False)
+    dev.sent.clear()
+    keys.log.clear()
+    rig.tap(G5)
+    assert dev.sent == [(4, True), (4, False)] and keys.keys == []
+
+
+def test_a_button_the_mouse_still_sends_isnt_gshift_yet(rig, two):
+    rig.turn_on(two.back)
+    rig.button(LEFT, True)
+    rig.turn_on(rig.add("Shifts", {G4: Key(0, A), G5: special("gshift")}, gshift={G4: Key(0, B)}))
+    rig.button(G5, True)
+    rig.tap(G4)
+    rig.button(LEFT, False)
+    rig.tap(G4)  # G5 is down all along: it stays what it began as
+    assert rig.dev.sent[1:] == [(4, True), (1, False)] and rig.uinput.keys == [(KEY_A, 1), (KEY_A, 0)] * 2
+    rig.button(G5, False)
+    rig.uinput.log.clear()
+    rig.button(G5, True)
+    rig.tap(G4)
+    assert rig.dev.sent[3:] == [(4, False)] and rig.uinput.keys == [(KEY_B, 1), (KEY_B, 0)]
+
+
+@pytest.mark.parametrize("on", ["back", "closes"])
+def test_a_button_held_over_the_switch_ends_with_whoever_it_began_with(rig, two, on):
+    """Held alone, it's let go before the mapping changes, though the app plays the next profile already."""
+    first, then = (two.back, two.closes) if on == "back" else (two.closes, two.back)
+    rig.turn_on(first)
+    rig.button(G5, True)
+    mappings(rig)
+    rig.turn_on(then)
+    assert mappings(rig) == [] and rig.state.playing[0].key == then
+    rig.button(G5, False)
+    assert mappings(rig) == [APPS if on == "back" else MOUSES]
+    assert rig.dev.sent == ([(4, True), (4, False)] if on == "back" else [])
+    assert rig.uinput.keys == ([] if on == "back" else [(CTRL, 1), (KEY_W, 1), (KEY_W, 0), (CTRL, 0)])
+
+
+@pytest.mark.parametrize("when", ["before", "after", "read back"])
+def test_the_last_profiles_keys_end_before_the_mouse_has_the_new_mapping(rig, two, monkeypatch, when):
+    """G5 pressed while the mapping is on its way, just taken, or being checked: no window is closed any more."""
+    dev, read, pressed = rig.dev, rig.dev.spy_mapping, []
+    rig.turn_on(two.closes)
+
+    def press(now):
+        if now == when and not pressed:
+            pressed.append(now)
+            rig.raw(1 << G5)
+            time.sleep(0.02)  # for the Button Spy's thread
+    monkeypatch.setattr(dev, "on_mapping", press)
+    monkeypatch.setattr(dev, "spy_mapping", lambda: press("read back") or read())
+    rig.turn_on(two.back)
+    rig.raw(0)
+    rig.pump(0.03)
+    assert pressed and not {KEY_W, CTRL} & {code for code, _ in rig.uinput.keys}
+    if when != "after":  # until its answer is there, the app can't know that the mouse has the new one
+        assert rig.uinput.keys == ([(BTN_SIDE, 1), (BTN_SIDE, 0)] if when == "before" else [])
+        assert ((4, True) in dev.sent) == (when == "read back")
+    assert not rig.uinput.held and tuple(dev.mapping) == MOUSES
+
+
+def test_a_release_during_the_switch_isnt_missed(rig, two, monkeypatch):
+    """Let go of just after the switch looked at the held buttons: that release already asks for the mapping."""
+    rig.turn_on(two.back)
+    rig.button(LEFT, True)
+    mappings(rig)
+    real, looks = macro_engine.MacroEngine.spy_mask.fget, []
+
+    def look(engine):
+        mask = real(engine)
+        looks.append(mask)
+        if len(looks) == 1:
+            rig.raw(0)
+            time.sleep(0.02)
+        return mask
+    monkeypatch.setattr(macro_engine.MacroEngine, "spy_mask", property(look))
+    rig.turn_on(two.closes)
+    rig.pump(0.03)
+    assert looks[:1] == [1 << LEFT] and mappings(rig) == [APPS]
+
+
+def test_the_poll_leaves_a_held_button_alone(rig, two):
+    s, dev = rig.state, rig.dev
+
+    def poll():
+        s._poll()
+        rig.settle()
+    rig.turn_on(two.back)
+    rig.button(LEFT, True)
+    rig.turn_on(two.closes)
+    dev.log.clear()
+    for _ in range(state_module.TAKE_BACK_TIMES + 2):  # the mapping kept back isn't another program's doing
+        poll()
+    assert dev.log == [] and s._taken_back == [] and s.active_key == two.closes
+    dev.mode = MODE_ONBOARD  # this is: it's put right once the button is up
+    poll()
+    assert dev.log == [("spy_start",)] and s._taken_back == []  # nothing is set up, it only watches the button
+    rig.button(LEFT, False)
+    poll()
+    assert dev.mode == MODE_HOST and tuple(dev.mapping) == APPS and s.active_key == two.closes
+    assert not any(kind == "error" for kind, _ in rig.messages)
+
+
+def test_a_mapping_isnt_kept_back_for_good(rig, two, monkeypatch):
+    """The end of the click it waits for may never be seen."""
+    monkeypatch.setattr(macro_engine, "RETRY_MS", 10)
+    s = rig.state
+    rig.turn_on(two.back)
+    rig.button(LEFT, True)
+    rig.turn_on(two.closes)
+    mappings(rig)
+    rig.mask = 0  # lost over the radio: the next button says so too
+    s._poll()
+    rig.settle()
+    assert mappings(rig) == []
+    rig.button(RIGHT, True)
+    assert mappings(rig) == []  # it's the mouse's as well
+    rig.button(RIGHT, False)
+    assert mappings(rig) == [APPS]
+    rig.button(LEFT, True)
+    rig.turn_on(two.back)
+    first = rig.engine.spy
+    os.close(rig.pipes[-1][1])  # the Button Spy starts over and knows of no button: the poll sees to it
+    rig.pipes[-1] = (rig.pipes[-1][0],)
+    rig.settle(lambda: rig.engine.spy not in (None, first))
+    assert mappings(rig) == []
+    s._poll()
+    rig.settle()
+    assert mappings(rig) == [MOUSES] and s.playing[1] == MOUSES
+
+
+@pytest.mark.parametrize("button", [LEFT, G4])
+def test_a_mouse_that_started_over_while_a_button_was_held(rig, two, button):
+    """It's on its own profile then, and reports no button any more: the app would wait for ever for the end
+    of one that's up long since."""
+    s, dev = rig.state, rig.dev
+    rig.turn_on(two.closes)
+    rig.button(button, True)
+    dev.mode, dev.mapping, dev.spying = MODE_ONBOARD, list(range(1, 12)), False
+    rig.button(button, False)
+    assert s.held() == 1 << button  # nobody said so
+    dev.log.clear()
+    for _ in range(3):
+        s._poll()
+        rig.settle()
+    assert dev.mode == MODE_ONBOARD and mappings(rig) == []  # for all the app knows it's still down
+    rig.tap(RIGHT)
+    s._poll()
+    rig.settle()
+    assert dev.mode == MODE_HOST and tuple(dev.mapping) == APPS and s.active_key == two.closes
+    assert not any(kind == "error" for kind, _ in rig.messages)
+
+
+def test_gshift_waits_for_any_click_of_the_mouses(rig):
+    """Handing over left click would end a right click that's held, too."""
+    dev = rig.dev
+    rig.turn_on(rig.add(buttons={G5: special("gshift")}, gshift={LEFT: Key(0, W)}))
+    rig.button(RIGHT, True)
+    mappings(rig)
+    rig.button(G5, True)
+    rig.tap(LEFT)
+    assert mappings(rig) == [] and dev.sent == [(2, True), (1, True), (1, False)] and rig.uinput.keys == []
+    rig.button(RIGHT, False)
+    assert mappings(rig) == [(0, 2, 3) + (0,) * 8]
+    rig.button(RIGHT, True)
+    rig.button(G5, False)
+    dev.sent.clear()
+    rig.tap(LEFT)
+    assert mappings(rig) == [] and dev.sent == [] and rig.uinput.keys == [(0x110, 1), (0x110, 0)]  # a click all the same
+    rig.button(RIGHT, False)
+    assert mappings(rig) == [APPS]
+
+
+@pytest.mark.parametrize("button", [G5, RIGHT])
+def test_a_click_just_before_the_late_mapping(rig, two, button):
+    """Its report comes before the mouse's answer. G5 changes hands, so the change is undone until it's let
+    go; right click stays the mouse's, and changing back would only be one change more."""
+    rig.turn_on(two.back)
+    rig.button(LEFT, True)
+    rig.turn_on(two.closes)
+    mappings(rig)
+    rig.dev.unread.clear()
+
+    def click(now):
+        del rig.dev.on_mapping
+        rig.raw(1 << button)
+    rig.dev.on_mapping = click
+    rig.raw(0)
+    rig.pump(0.04)
+    assert mappings(rig) == ([APPS, MOUSES] if button == G5 else [APPS])
+    rig.raw(0)
+    rig.pump(0.04)
+    assert mappings(rig) == ([APPS] if button == G5 else []) and rig.uinput.keys == []
+    assert rig.dev.sent[-1] == ({G5: 4, RIGHT: 2}[button], False)
 
 
 def test_the_mouse_goes_on_its_cable_while_a_slot_is_on(rig, monkeypatch):
