@@ -2,6 +2,7 @@
 LIGHTSPEED (#6, #14: format 3, receivers, battery, no lights, its own button order)."""
 
 import json
+import os
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -181,6 +182,95 @@ def test_x_asleep(monkeypatch):
     with pytest.raises(device.DeviceAsleep, match="G502 X LIGHTSPEED is asleep"):
         device.G502("/dev/hidraw5", 0x409F, 1)
     assert made[0].closed
+
+
+class NodeHidpp(FakeHidpp):
+    """Holds a real file open for its node. Request number `fails_at` ends with `error`."""
+    error, fails_at = None, 0
+
+    def __init__(self, path, index=0xFF):
+        super().__init__(path, index)
+        self.features[0x0005] = 5
+        self.fd, self.asked = os.open(path, os.O_RDWR), 0
+
+    def _answer(self, reply):
+        self.asked += 1
+        if self.error is not None and self.asked == self.fails_at:
+            raise self.error
+        return reply
+
+    def protocol_version(self, **kw):
+        return self._answer((4, 2))
+
+    def request(self, idx, fn, params=b"", **kw):
+        name = b"G502 X PLUS"
+        return self._answer(bytes([len(name)]).ljust(16, b"\0") if fn == 0 else name[params[0]:].ljust(16, b"\0"))
+
+    def close(self):
+        if self.fd is not None:
+            os.close(self.fd)
+            self.fd = None
+
+
+GONE = OSError(19, "No such device")
+
+
+@pytest.mark.parametrize("node, error, fails_at, raises", [
+    ((0xC098,), None, 0, None),  # on its cable
+    ((0x409F, 1), None, 0, None),  # and through a receiver
+    ((0xC547, 1), None, 0, None),  # which several models pair with, so its name is read
+    ((0x409F, 1), TimeoutError("no reply"), 1, device.DeviceAsleep),
+    ((0x409F, 1), GONE, 1, OSError),  # still listed, and opens, but the mouse behind it is gone
+    ((0xC547, 1), GONE, 2, OSError),
+])
+def test_reconnecting_leaves_no_file_open(monkeypatch, tmp_path, node, error, fails_at, raises):
+    """The window makes a new G502 each time the mouse comes back: whatever one leaves open adds up
+    until the app can't open anything any more."""
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    monkeypatch.setattr(device, "Hidpp", NodeHidpp)
+    monkeypatch.setattr(NodeHidpp, "error", error)
+    monkeypatch.setattr(NodeHidpp, "fails_at", fails_at)
+    path = tmp_path / "hidraw5"
+    path.touch()
+
+    def still_open():
+        """The names of the files in tmp_path this process has open: the node's and the lock's."""
+        links = []
+        for fd in os.listdir("/proc/self/fd"):
+            try:
+                links.append(os.readlink(f"/proc/self/fd/{fd}"))
+            except OSError:
+                pass  # the one that listed them
+        return [os.path.basename(link) for link in links if link.startswith(f"{tmp_path}/")]
+    for _ in range(50):
+        if raises:
+            with pytest.raises(raises) as e:
+                device.G502(str(path), *node)
+            assert (e.type is device.DeviceAsleep) == (raises is device.DeviceAsleep)
+            continue
+        dev = device.G502(str(path), *node)
+        with dev.exclusive(), dev.exclusive():
+            assert sorted(still_open())[:2] == ["g502-hub.lock", "hidraw5"]
+        dev.close()
+    assert still_open() == []
+
+
+def test_closing_the_mouse_in_the_middle_of_a_sequence(monkeypatch, tmp_path):
+    """The lock goes with the mouse, so another program can have it, and the sequence still ends well."""
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path))
+    monkeypatch.setattr(device, "Hidpp", FakeHidpp)
+    dev, other = device.G502("/dev/hidraw3", 0xC098), device.G502("/dev/hidraw3", 0xC098)
+    with dev.exclusive():
+        with pytest.raises(IOError, match="another program is busy"):
+            with other.exclusive(timeout=0):
+                pass
+        dev.close()
+        with other.exclusive(timeout=0):
+            pass
+    dev.close()  # twice does no harm
+    with other.exclusive(timeout=0):
+        pass
+    other.close()
 
 
 def test_x_memory_reads_and_writes_like_the_hero():

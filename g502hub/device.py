@@ -391,6 +391,7 @@ class G502:
     _dpi_light = None  # 0x1300: which light shows the DPI level, read once; -1: none does
     dpi_lights_ours = False  # whether the mouse leaves them to us now
     guard = None  # while a computer profile is on: puts the mouse back if the app dies (hostmode.py)
+    _lock_fd, _lock_depth = None, 0  # exclusive()'s file, open from its first use until close()
 
     def __init__(self, path=None, product_id=0xC08B, index=CORDED):
         if path is None:
@@ -405,19 +406,23 @@ class G502:
         self._zones = None
         self._dpi_ranges = {}
         self._dpi_caps = {}
-        self._lock_fd = None
-        self._lock_depth = 0
         if self.wireless:
             try:
-                self.hidpp.protocol_version(timeout=0.5, retries=0)
-            except (HidppError, TimeoutError):
+                self._look_behind_receiver()
+            except BaseException:  # whoever asked gets no G502 to close, so the node would stay open
                 self.hidpp.close()
-                raise DeviceAsleep(self.model) from None
-            if len(RECEIVERS.get(product_id, ())) > 1:
-                try:
-                    self._paired_name = self.name()
-                except (HidppError, TimeoutError):
-                    pass
+                raise
+
+    def _look_behind_receiver(self):
+        try:
+            self.hidpp.protocol_version(timeout=0.5, retries=0)
+        except (HidppError, TimeoutError):
+            raise DeviceAsleep(self.model) from None
+        if len(RECEIVERS.get(self.product_id, ())) > 1:
+            try:
+                self._paired_name = self.name()
+            except (HidppError, TimeoutError):
+                pass
 
     @property
     def info(self):
@@ -456,6 +461,9 @@ class G502:
             self.guard.give_up()
             self.guard = None
         self.hidpp.close()
+        if self._lock_fd is not None:
+            os.close(self._lock_fd)  # which lets go of the lock too
+            self._lock_fd = None
 
     def __enter__(self):
         return self
@@ -552,7 +560,7 @@ class G502:
             yield
         finally:
             self._lock_depth -= 1
-            if self._lock_depth == 0:
+            if self._lock_depth == 0 and self._lock_fd is not None:  # None: the mouse was closed meanwhile
                 fcntl.flock(self._lock_fd, fcntl.LOCK_UN)
 
     @_exclusive
