@@ -17,7 +17,7 @@ from ..keylabels import KeyLabels
 from . import system, theme
 from .chrome import (Backdrop, BatteryPill, DeviceCard, DeviceChip, HelpButton, Mark, Menu, ProfilePill, RailButton,
                      RailMarker, Readout, Toast, UpdatePill, app_icon, battery_icon, battery_text, connection_text,
-                     tray_icon)
+                     panel_is_dark, tray_icon)
 from ..rules import ANY_GAME, Rule
 from .i18n import setup_translation
 from .live import LiveLighting, effect_name
@@ -690,7 +690,7 @@ class MainWindow(QMainWindow):
         s = self.state
         if s.connected:
             return
-        self._show_tray()
+        self._show_tray(reread=False)
         if s.asleep:
             kind = s.connection if s.connection != "cable" else "wireless"  # asleep: on a receiver
             self.device_chip.show_mouse(s.asleep, self.tr("{connection} · asleep").format(
@@ -901,18 +901,30 @@ class MainWindow(QMainWindow):
         tray.show()
         return tray
 
-    def _show_tray(self, tray=None):
+    def _show_tray(self, tray=None, reread=True):
         """What the tray icon says: the live effect that's on and the battery of a mouse that has one. If
-        the user wants (#38), the icon itself is the battery."""
+        the user wants (#38), the icon itself is the battery.
+
+        The tray is only told of something new: it fetches the icon in all its sizes again each time, and
+        while the mouse is away this is called every second (reread=False: without reading that setting from
+        the file, as its switch in Settings calls this too)."""
         tray = tray or self.tray
         if tray is None:
             return
         battery = self.state.battery if self.state.connected or self.state.asleep else None
         live = self.live.running
         tip = self.tr("G502 Hub · {effect} on").format(effect=effect_name(self.live.effect)) if live else "G502 Hub"
-        tray.setToolTip(tip if battery is None else f"{tip} · {battery_text(*battery)}")
-        tray.setIcon(battery_icon(*battery) if battery is not None and settings.load().get("tray_battery") else
-                     tray_icon())
+        if battery is not None:
+            tip = f"{tip} · {battery_text(*battery)}"
+        if reread:
+            self._tray_battery = bool(settings.load().get("tray_battery"))
+        as_battery = battery is not None and self._tray_battery
+        says = tray, tip, battery, as_battery, panel_is_dark()
+        if says == getattr(self, "_tray_says", None):
+            return
+        self._tray_says = says
+        tray.setToolTip(tip)
+        tray.setIcon(battery_icon(*battery) if as_battery else tray_icon())
 
     def _add_tray(self):
         """A tray turned up after G502 Hub started: put the icon in it."""

@@ -1,6 +1,7 @@
 """Started with --tray before there's a tray, as at login before the panel is up (#32)."""
 
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -229,3 +230,93 @@ def test_another_color_scheme_redraws_the_tray_icon(monkeypatch):
     app_mod.MainWindow._make_tray(window).hide()
     changed[0]("Light")
     assert len(shown) == 2
+
+
+# ------------------------------------------------------------ while the mouse is away
+
+class Told(Tray):
+    """A tray that counts what it's told: each time, the desktop's panel fetches all of it again."""
+
+    def __init__(self):
+        self.times = {"icon": 0, "tip": 0}
+
+    def setToolTip(self, text):
+        super().setToolTip(text)
+        self.times["tip"] += 1
+
+    def setIcon(self, icon):
+        super().setIcon(icon)
+        self.times["icon"] += 1
+
+
+@pytest.fixture
+def away(monkeypatch, tmp_path):
+    """A window with a tray on Plasma, whose mouse is asleep at 80 %. away.look(n) -> how often the tray was told
+    something while the app looked for the mouse n times, as it does every two seconds: it says that it looks, then
+    that the mouse is asleep. away.reads counts how often the settings were read for it."""
+    from g502hub import settings
+    monkeypatch.setattr(settings, "PATH", tmp_path / "g502-hub" / "settings.json")
+    monkeypatch.setenv("XDG_CURRENT_DESKTOP", "KDE")
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    monkeypatch.setattr(app_mod.system, "udev_rule_status", lambda: "current")
+    w = MagicMock(tr=lambda text: text, tray=Told(), live=SimpleNamespace(running=False, effect="wave"),
+                  state=SimpleNamespace(connected=False, asleep="G502 X PLUS", battery=(80, False), connection="receiver",
+                                        asleep_since=0, no_permission=False))
+    for name in ("_status", "_show_away", "_show_battery", "_show_tray"):
+        setattr(w, name, getattr(app_mod.MainWindow, name).__get__(w))
+    a = SimpleNamespace(window=w, state=w.state, panel=tmp_path / "plasmarc", reads=0, load=settings.load)
+
+    def load():
+        a.reads += 1
+        return a.load()
+    monkeypatch.setattr(settings, "load", load)
+
+    def look(times=1):
+        w.tray.times.update(icon=0, tip=0)
+        a.reads = 0
+        for _ in range(times):
+            w._status("busy", "Looking for the mouse…")
+            w._status("info", "The G502 X PLUS is asleep or out of range.")
+        return w.tray.times["icon"], w.tray.times["tip"]
+    a.look = look
+    w._show_battery()  # the mouse fell asleep (MainWindow._connected)
+    assert w.tray.times == {"icon": 1, "tip": 1} and w.tray.tip == "G502 Hub · Battery: 80 %"
+    return a
+
+
+def test_looking_for_a_mouse_thats_away_leaves_the_tray_alone(away):
+    assert away.look(30) == (0, 0) and away.reads == 0
+    assert away.window.placeholder.show_asleep.call_count == 60  # the window goes on counting the minutes
+
+
+def test_the_tray_is_told_once_of_each_thing_that_changed(away):
+    away.state.battery = (79, False)
+    assert away.look(5) == (1, 1) and away.window.tray.tip == "G502 Hub · Battery: 79 %"
+    before = away.window.tray.icon.pixmap(22, 22).toImage()
+    away.panel.write_text("[Theme]\nname=breeze-light\n")  # the panel's own theme, not the color scheme
+    assert away.look(5) == (1, 1) and away.window.tray.icon.pixmap(22, 22).toImage() != before
+    away.window.live.running = True
+    away.window._show_tray()
+    assert away.window.tray.tip.count("·") == 2 and away.look(5) == (0, 0)
+    away.window.live.effect = "audio"  # another live effect
+    assert away.look(5) == (1, 1)
+    away.state.asleep = None  # its receiver was pulled out: the level is no longer known
+    assert away.look(5) == (1, 1) and "Battery" not in away.window.tray.tip
+
+
+def test_the_battery_icon_can_be_switched_on_while_the_mouse_is_away(away):
+    from g502hub import settings
+    tray = away.window.tray
+    plain = tray.icon.pixmap(22, 22).toImage()
+    for wanted in (True, False):
+        settings.update(tray_battery=wanted)
+        away.look(0)
+        away.window._show_battery()  # what the switch in Settings asks for
+        assert tray.times == {"icon": 1, "tip": 1}
+        assert (tray.icon.pixmap(22, 22).toImage() != plain) == wanted
+        assert away.look(5) == (0, 0)
+
+
+def test_a_tray_that_turns_up_late_is_told_everything(away):
+    late = away.window.tray = Told()  # what there is to say is the same, but this one hasn't heard it
+    assert away.look(5) == (1, 1) and late.tip == "G502 Hub · Battery: 80 %"
