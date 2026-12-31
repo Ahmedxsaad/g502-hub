@@ -10,7 +10,7 @@ from ...onboard import SPECIAL_CODES, Consumer, Disabled, Key, MouseButton, Spec
 from .. import labels, theme
 from ..macro_engine import toggleable
 from ..widgets import (ActionList, Card, ChoiceList, KeyCapture, LinkButton, SegmentBar, Segmented, Switch,
-                       heading, key_chips, muted, page_heading)
+                       clear_layout, heading, key_chips, muted, page_heading)
 from . import Page
 
 LEFT_CLICK = MouseButton(0x0001)
@@ -422,10 +422,7 @@ class AssignmentsPage(Page):
         if name:
             self.current.setText(prefix + name)
             layout = self.detail_keys.layout()
-            while layout.count():
-                item = layout.takeAt(0)
-                if item.widget():
-                    item.widget().deleteLater()
+            clear_layout(layout)
             layout.addWidget(key_chips(labels.binding(current, self.keylabels)))
             self.detail.setCurrentWidget(self.detail_keys)
         else:

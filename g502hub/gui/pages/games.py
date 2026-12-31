@@ -12,7 +12,7 @@ from ... import context, rules
 from ...rules import LIGHTING, TRIGGERS, Rule
 from .. import labels, theme
 from ..chrome import Menu
-from ..widgets import ColorPicker, Dropdown, SliderRow, Switch, Switcher, heading, muted
+from ..widgets import ColorPicker, Dropdown, SliderRow, Switch, Switcher, clear_layout, heading, muted
 from . import Page
 
 
@@ -310,10 +310,7 @@ class GamesPage(Page):
         m.addAction(self.tr("Blank rule"), lambda: self.edit(Rule(self.tr("New rule"), "media", ""), new=True))
 
     def _show_rules(self):
-        while self.rule_list.count():
-            item = self.rule_list.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        clear_layout(self.rule_list)
         names = self._game_names()
         active = self.engine.active.id if self.engine.active else None
         for rule in self.engine.rules:

@@ -197,7 +197,7 @@ class CardGrid(QWidget):
             self.grid.setColumnStretch(column, 0)
         self.columns = columns
         while self.grid.count():
-            self.grid.takeAt(0)
+            self.grid.removeWidget(self.grid.itemAt(0).widget())  # takeAt() would leave its item to nobody
         for i, card in enumerate(self.cards):
             self.grid.addWidget(card, i // columns, i % columns)
         for column in range(columns):  # an unfilled row keeps the card width of a full one

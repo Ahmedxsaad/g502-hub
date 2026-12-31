@@ -5,7 +5,9 @@ from unittest.mock import MagicMock
 import pytest
 
 pytest.importorskip("PySide6")
-from PySide6.QtWidgets import QApplication  # noqa: E402
+import shiboken6  # noqa: E402
+from PySide6.QtCore import QEvent  # noqa: E402
+from PySide6.QtWidgets import QApplication, QLabel  # noqa: E402
 
 from g502hub import context  # noqa: E402
 from g502hub.gui.pages.games import GamesPage, RuleCard  # noqa: E402
@@ -131,3 +133,89 @@ def test_right_now_takes_the_cover_of_whats_playing(app, tmp_path):
         art=f"file://{tmp_path}/a.png"),))
     page, _ = page_with([], ctx, None)
     assert page.cover.image is not None and not page.cover.isHidden()
+
+
+# ------------------------------------------------------------ lists that are filled again and again
+
+def left_over(layout, fill, times=5):
+    """Fill a layout again and again. What's still there of what it held before each time: the layout's
+    own item for each widget, and the widgets."""
+    items, rows = [], []
+    for _ in range(times):
+        here = [layout.itemAt(i) for i in range(layout.count())]
+        assert here
+        items += here
+        rows += [item.widget() for item in here]
+        fill()
+        assert all(shiboken6.isValid(row) for row in rows[-len(here):])  # not under a click it's still handling
+        QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
+    return sum(map(shiboken6.isValid, items)), sum(map(shiboken6.isValid, rows))
+
+
+def test_the_rules_shown_again_leave_nothing_of_the_old_ones(app):
+    """The cards are made again whenever another window comes to the front, for as long as the app runs."""
+    page, engine = page_with([Rule(f"Rule {n}", "app", f"app{n}", slot=1) for n in range(10)])
+    assert left_over(page.rule_list, page._show_rules) == (0, 0)
+    assert page.rule_list.count() == len(page.panel.findChildren(RuleCard)) == 10
+    engine.rules = []
+    page._show_rules()
+    assert left_over(page.rule_list, page._show_rules) == (0, 0)  # the line that says there are none
+
+
+def test_the_other_pages_lists_leave_nothing_either(app, monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from g502hub import lightsync_bridge
+    from g502hub.gui.pages import computer_profiles
+    from g502hub.gui.pages.about import AboutPage
+    from g502hub.gui.pages.assignments import AssignmentsPage
+    from g502hub.gui.pages.macros import MacrosPage
+    from g502hub.gui.pages.settings import SettingsPage
+    from g502hub.gui.updates import Release, Updates
+    from g502hub.keylabels import KeyLabels
+    from g502hub.macros import Macro
+    from g502hub.onboard import Key, Unassigned
+    monkeypatch.setattr(lightsync_bridge, "steam_prefixes", lambda: [("570", "Dota 2", tmp_path)])
+    state = MagicMock(positions=tuple(range(11)), firmware=[], active_key=1)
+    state.profile.return_value = SimpleNamespace(buttons=[Key(0x01, 0x06)] * 11, gshift=[Unassigned()] * 11)
+    engine = MagicMock(macros=[Macro("Copy", []), Macro("Paste", [])], toggle_on=lambda *a: None,
+                       macro_on=lambda *a: None)
+    list_of = MacrosPage(state, MagicMock(), KeyLabels(), engine)
+    list_of.refresh()
+    assert left_over(list_of.list_col, list_of.refresh) == (0, 0) and list_of.list_col.count() == 2
+    buttons = AssignmentsPage(state, MagicMock(), KeyLabels(), engine)
+    buttons.refresh()  # Ctrl+C: "Copy", and its keys under it
+    keys = buttons.detail_keys.layout()
+    assert left_over(keys, buttons.refresh) == (0, 0) and keys.count() == 1
+    updates = Updates()
+    updates.latest = Release("99.0.0", "https://example.invalid/release", ("Faster", "Quieter"))
+    about = AboutPage(state, MagicMock(), MagicMock(), updates)
+    about.refresh()
+    facts = about.info.count()
+    assert left_over(about.info, about.refresh) == (0, 0) and about.info.count() == facts > 2
+    assert left_over(about.notes, about._show_updates) == (0, 0) and about.notes.count() == 2
+    prefs = SettingsPage(state, MagicMock(), MagicMock())
+    prefs._show_bridge()
+    assert left_over(prefs.bridge_col, prefs._show_bridge) == (0, 0) and prefs.bridge_col.count() >= 1
+    grid = computer_profiles.CardGrid()  # the cards stay, and move to other columns
+    cards = [QLabel(str(n)) for n in range(6)]
+    grid.resize(600, 400)
+    grid.show_cards(cards)
+    places = [grid.grid.itemAt(i) for i in range(6)]
+    grid.resize(900, 400)
+    grid._place()
+    assert grid.columns == 3 and not any(map(shiboken6.isValid, places)) and all(map(shiboken6.isValid, cards))
+    assert [grid.grid.itemAtPosition(n // 3, n % 3).widget() for n in range(6)] == cards
+
+
+def test_emptying_a_layout_leaves_its_stretch(app):
+    from PySide6.QtWidgets import QHBoxLayout, QWidget
+    from g502hub.gui.widgets import clear_layout
+    host = QWidget()
+    row = QHBoxLayout(host)
+    for n in range(3):
+        row.addWidget(QLabel(str(n)))
+        row.addStretch()
+    clear_layout(row)
+    QApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete.value)
+    assert row.count() == 3 and not host.findChildren(QLabel)
+    clear_layout(row)  # with nothing in it

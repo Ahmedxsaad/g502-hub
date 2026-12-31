@@ -13,7 +13,7 @@ from ... import about, settings
 from .. import system, theme
 from ..chrome import Mark, connection_text
 from ..updates import Updates
-from ..widgets import LinkButton, Switch, heading, muted
+from ..widgets import LinkButton, Switch, clear_layout, heading, muted
 from . import Page
 
 LINK_ICONS = {"Website": "globe", "Source code": "code", "Report a bug": "bug"}
@@ -305,10 +305,7 @@ class AboutPage(Page):
         self.notes_btn.setVisible(u.available)
         # what's new: in the release that's out, or in this one once a check said it's the latest
         notes = u.latest.notes if u.latest and getattr(u.latest, "notes", None) else ()
-        while self.notes.count():
-            item = self.notes.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        clear_layout(self.notes)
         self.notes_heading.setText(self.tr("New in {version}").format(version=latest).upper() if notes else "")
         for line in notes:
             row = QLabel(f"•  {line}")
@@ -391,10 +388,7 @@ class AboutPage(Page):
         return lines
 
     def refresh(self):
-        while self.info.count():
-            item = self.info.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        clear_layout(self.info)
         for row, (name, value) in enumerate(self._facts()):
             k = QLabel(name)
             k.setObjectName("Muted")
