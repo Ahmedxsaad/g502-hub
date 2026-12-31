@@ -68,6 +68,53 @@ def test_f13_to_f24_can_be_put_on_a_button(app):
         assert page.current.text() == f"F{n}" and listed[f"F{n}"].isChecked()
 
 
+ESC, CTRL, SHIFT, ALT, KEY_W, KEY_LEFT = 1, 29, 42, 56, 17, 105  # as Linux numbers the keys
+
+
+@pytest.fixture
+def record(app):
+    """Click the key recorder, then press (a key) and let go of (minus the key): what it reports."""
+    from PySide6.QtCore import QEvent
+    from PySide6.QtGui import QKeyEvent
+    from g502hub.gui.widgets import KeyCapture
+    capture, got = KeyCapture(), []
+    capture.captured.connect(lambda mods, usage: got.append((mods, usage)))
+    capture.show()
+
+    def run(*codes):
+        got.clear()
+        capture.setChecked(False)
+        capture.setChecked(True)
+        for code in codes:
+            kind = QEvent.Type.KeyPress if code > 0 else QEvent.Type.KeyRelease
+            # It goes by the scan code (X11's: 8 more), whatever the layout says the key is
+            app.sendEvent(capture, QKeyEvent(kind, Qt.Key.Key_unknown, Qt.KeyboardModifier.NoModifier, abs(code) + 8, 0, 0))
+        return list(got), capture.isChecked()
+    yield run
+    capture.setChecked(False)
+    capture.close()
+
+
+@pytest.mark.parametrize("codes, combo", [((ALT, KEY_LEFT), (4, 80)), ((CTRL, KEY_W), (1, 26)),
+                                          ((CTRL, SHIFT, KEY_W), (3, 26))])
+def test_a_recorded_key_keeps_its_modifiers(record, codes, combo):
+    assert record(*codes) == ([combo], False)
+    assert record(KEY_W) == ([(0, 26)], False)  # and the next one doesn't get them
+
+
+def test_a_modifier_let_go_before_the_key_isnt_recorded(record):
+    assert record(CTRL, SHIFT, -SHIFT, KEY_W) == ([(1, 26)], False)
+
+
+def test_recording_a_key_or_a_modifier_alone_and_giving_up(record):
+    assert record(KEY_LEFT) == ([(0, 80)], False)
+    assert record(SHIFT) == ([], True)  # there may be more to come
+    assert record(SHIFT, -SHIFT) == ([(2, 0)], False)
+    assert record(CTRL, SHIFT, -SHIFT, -CTRL) == ([(3, 0)], False)
+    assert record(ESC) == ([], False)
+    assert record(CTRL, ESC) == ([(1, 41)], False)  # with a modifier it's a key like any other
+
+
 def test_a_long_status_ends_in_an_ellipsis_and_shows_whole_on_hover(app):
     from g502hub.gui.widgets import ElideLabel
     label = ElideLabel("Rule “YouTube”: Color #ff1e1e, and then some more")
