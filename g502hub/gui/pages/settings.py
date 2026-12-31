@@ -10,7 +10,7 @@ from ... import about, settings
 from .. import photo, system, theme
 from ..i18n import AVAILABLE_LANGUAGES, detect_system_language, effective_language, get_current_language
 from ..updates import Updates
-from ..widgets import LinkButton, Switch, heading, muted
+from ..widgets import LinkButton, Switch, clear_layout, heading, muted
 from . import Page
 
 
@@ -312,10 +312,7 @@ class SettingsPage(Page):
         self._show_games()
 
     def _show_bridge(self):
-        while self.bridge_col.count():
-            item = self.bridge_col.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        clear_layout(self.bridge_col)
         try:
             from ... import lightsync_bridge as bridge
             prefixes = bridge.steam_prefixes()

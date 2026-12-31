@@ -13,7 +13,7 @@ from ... import keys, macros
 from ...buttons import HERO_BUTTONS
 from ...macros import Macro, Step
 from .. import labels, theme
-from ..widgets import ChoiceList, Dropdown, KeyCapture, SegmentBar, Switcher, heading, key_chips, muted
+from ..widgets import ChoiceList, Dropdown, KeyCapture, SegmentBar, Switcher, clear_layout, heading, key_chips, muted
 from . import Page
 
 STEP_ICONS = {"key": "keyboard", "key-down": "keyboard", "key-up": "keyboard", "text": "keyboard", "delay": "timer",
@@ -295,10 +295,7 @@ class MacrosPage(Page):
         return w
 
     def _show_list(self):
-        while self.list_col.count():
-            item = self.list_col.takeAt(0)
-            if item.widget():
-                item.widget().deleteLater()
+        clear_layout(self.list_col)
         open_id = self.editing.id if self.editing is not None and not self.editing_new else None
         for macro in self.engine.macros:
             self.list_col.addWidget(MacroCard(self, macro, selected=macro.id == open_id))

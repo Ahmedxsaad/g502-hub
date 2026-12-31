@@ -36,6 +36,16 @@ def muted(text, name="Muted"):
     return label
 
 
+def clear_layout(layout):
+    """Take the widgets out of a layout and delete them, to fill it again. Not with takeAt(): that hands
+    over the layout's own item for each, which from Python nobody deletes."""
+    for i in reversed(range(layout.count())):
+        widget = layout.itemAt(i).widget()
+        if widget is not None:  # a stretch stays
+            layout.removeWidget(widget)
+            widget.deleteLater()
+
+
 class Card(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
