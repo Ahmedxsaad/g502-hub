@@ -159,6 +159,8 @@ source file attached to the release, not a git clone, so that GitHub counts inst
      `active_slot` is None. The mouse is in host mode: it sends only the buttons `button_mapping()`
      leaves it, and `MacroEngine._play` plays the rest on the Button Spy's own thread, reading
      `state.playing` (the `computer.Plan` and mapping the mouse really has, set on the device thread).
+     A switch changes the plan at once, but the mapping only while no button the mouse sends is held
+     (`hostmode.busy_buttons`): the mouse lets go of it, which ends a drag.
      DPI buttons, G-Shift clicks and profile buttons go to the window's thread. The poll puts the
      mouse back in host mode if another program took it out, and gives up after 3 times in 30 s.
      `hostguard.py`, a small process holding the mouse open, restores it if the app dies.

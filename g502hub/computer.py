@@ -203,11 +203,6 @@ class Plan:
     base: tuple      # button_mapping() normally, and while G-Shift is held
     shifted: tuple
 
-    @property
-    def handed_over(self):
-        """The buttons whose mapping changes while G-Shift is held, as a mask."""
-        return sum(1 << i for i, (a, b) in enumerate(zip(self.base, self.shifted)) if a != b)
-
     def wanted(self, held):
         """The mapping the mouse should have while these buttons (a mask) are down."""
         return self.shifted if held & self.gshift else self.base

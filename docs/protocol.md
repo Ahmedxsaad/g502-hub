@@ -927,8 +927,10 @@ G502 Hub uses A for app macros and toggles, and B for the profiles kept on the c
 
 **[?]** Unknowns for B:
 - whether the mode itself survives a replug, or a wireless mouse's sleep. It doesn't matter to G502 Hub, which sets the mouse up again when it reconnects (verified on c08b by unplugging it, 29 Dec 2026; not yet on a wireless one);
-- whether a button held down while its mapping changes is let go (G502 Hub waits for a click to end before it changes that click's mapping, and undoes the change if one began just before it);
-- how the G502 X family and the Proteus mice behave: only c08b has been measured.
+- whether the other models let go of a held button when they get a new mapping, as the G502 X PLUS does (below), and whether that one presses it again by itself afterwards;
+- how the rest of the G502 X family and the Proteus mice behave: only c08b has been measured, and this one thing on a G502 X PLUS.
+
+**A new mapping ends what is held** (G502 X PLUS, 31 Dec 2026): the mouse lets go of a held button when it gets a new mapping, even when that button's own entry stays the same. Seen from what it does, not in its reports: a file dragged with left click dropped by itself right after a rule switched between two profiles whose mappings differ only in G5's entry. With G5's entry the same as well, the profiles still switched and every drag stayed whole. So as long as the mouse is in host mode, G502 Hub sends no new mapping while a button is down that the mouse sends itself, before or after the change (`hostmode.busy_buttons`): what the app plays changes at once, the mapping when the last of them is let go. If a click that changes hands began just before a change, G502 Hub undoes it, for a mouse that doesn't let go.
 
 ### 7.4 0x1B04 Reprogrammable Controls V4 (absent on c08b, for reference)
 Sources: libratbag [`hidpp20.c` L1269-1455](https://github.com/libratbag/libratbag/blob/8235b5bb6032dea15901ab58a8218956f4494d08/src/hidpp20.c#L1269-L1455), Solaar `ReprogrammableKeyV4` / `KeyFlag` / `MappingFlag` ([`hidpp20.py` L91-131, L445-613, L761-779](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp20.py#L445-L613)), events in [`notifications.py` L364-377](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/notifications.py#L364-L377) and [`diversion.py` L1444-1458](https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/diversion.py#L1444-L1458).

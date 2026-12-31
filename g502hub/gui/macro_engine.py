@@ -17,7 +17,7 @@ import time
 
 from PySide6.QtCore import QObject, Qt, QTimer, Signal, Slot
 
-from .. import macros, onboard, settings
+from .. import hostmode, macros, onboard, settings
 from ..device import DeviceNotFound
 from ..onboard import SPECIAL_CODES, Special
 
@@ -85,6 +85,7 @@ class MacroEngine(QObject):
         state.activeChanged.connect(self.sync)
         state.ready_to_play = self.get_ready
         state.app_action = self.app_action
+        state.held = lambda: self.spy_mask
 
     # ------------------------------------------------------------ the list
 
@@ -270,7 +271,8 @@ class MacroEngine(QObject):
     @property
     def spy_mask(self):
         """Live 16-bit physical button mask from Mouse Button Spy (0 if not running)."""
-        return self.spy.mask if self.spy is not None else 0
+        spy = self.spy  # the window's thread may end it meanwhile
+        return spy.mask if spy is not None else 0
 
     def _ensure_player(self):
         from ..effects.macroplayer import MacroPlayer
@@ -521,11 +523,14 @@ class MacroEngine(QObject):
                 player.let_go(_started_by(button))
             elif not player.unlatch(_started_by(button)):  # the second press of a toggled key ends it
                 if button < len(mapping) and not mapping[button]:  # otherwise the mouse sends it
-                    self._press(player, plan, 1 if new & plan.gshift else 0, button)
-        # Left and right click are the app's only while G-Shift is held and they have an action there
-        if plan.wanted(new) != mapping and not new & plan.handed_over:
-            spy = self.spy
-            self._asked.emit(("hand over", plan, lambda: spy.mask))
+                    # A G-Shift button the mouse sends something else for until its new mapping isn't one yet
+                    gshift = new & plan.gshift & ~hostmode.busy_buttons(mapping, mapping)
+                    self._press(player, plan, 1 if gshift else 0, button)
+        # Left and right click are the app's only while G-Shift is held and they have an action there. And
+        # a switch of profiles while a button was held left the mouse its last mapping
+        wanted = plan.wanted(new)
+        if wanted != mapping and not new & hostmode.busy_buttons(mapping, wanted):
+            self._asked.emit(("hand over", plan))
         return True
 
     def _press(self, player, plan, layer, button):

@@ -34,10 +34,22 @@ def native_mapping(count):
     return tuple(range(1, count + 1))
 
 
-def enter(dev, setup, before=None, mapped=lambda: None):
+def busy_buttons(has, wanted):
+    """The buttons (a mask) that mustn't be down when the mouse's mapping changes from `has` to `wanted`:
+    the ones it sends itself, before or after.
+
+    A mouse that gets another mapping lets go of whatever it's sending, also of a button that's the same in
+    both (seen on a G502 X PLUS): a file being dragged drops. And a button that changes hands while it's
+    down would be begun by one, the mouse or the app, and ended by the other."""
+    return sum(1 << i for i, (now, then) in enumerate(zip(has, wanted)) if now or then)
+
+
+def enter(dev, setup, before=None, mapped=lambda mapping: None, held=lambda: 0):
     """Take the mouse over and set it up. `before`: the setup it already has, to send only what changed.
-    mapped() is called as soon as the mouse has the button mapping: from then on the app has to play
-    the buttons it left out, without waiting for the DPI and the lights.
+    held(): the buttons down right now. While one of the busy_buttons() is, a mouse that's in host mode
+    already keeps the mapping it has.
+    mapped(mapping) is called as soon as the mouse has its button mapping, and says which: from then on the
+    app has to play the buttons it left out, without waiting for the DPI and the lights.
 
     If it doesn't take the button mapping, its own profile is put back and HostModeRefused raised: a
     mouse whose buttons do both their own thing and the app's is worse than none."""
@@ -48,11 +60,14 @@ def enter(dev, setup, before=None, mapped=lambda: None):
                 before = None
                 dev.set_mode(MODE_HOST)
                 dev.spy_start()
-            if before is None or before.mapping != setup.mapping:
-                dev.set_button_mapping(setup.mapping)
-                if tuple(dev.spy_mapping()[:len(setup.mapping)]) != tuple(setup.mapping):
-                    raise HostModeRefused("the mouse didn't take the new button settings")
-            mapped()
+            mapping = before.mapping if before else None
+            new = mapping != setup.mapping and not (mapping and held() & busy_buttons(mapping, setup.mapping))
+            if new:
+                mapping = setup.mapping
+                dev.set_button_mapping(mapping)
+            mapped(mapping)
+            if new and tuple(dev.spy_mapping()[:len(mapping)]) != tuple(mapping):
+                raise HostModeRefused("the mouse didn't take the new button settings")
             if setup.interval_ms is not None and (before is None or before.interval_ms != setup.interval_ms):
                 dev.set_report_interval(setup.interval_ms)
             if setup.dpi is not None and (before is None or before.dpi != setup.dpi):
